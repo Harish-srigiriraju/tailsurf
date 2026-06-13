@@ -35,9 +35,9 @@ const Pricing = () => {
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
   return (
-    <section className="bg-[#E8945A] px-5 py-8 min-h-[240px]">
+    <section className="bg-[#E8945A] px-6 py-10 min-h-[320px]">
       <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">Services</h2>
-      <div className="space-y-2">
+      <div className="space-y-3">
         {serviceCatalog.map((pricing, idx) => (
           <PricingCard key={idx} pricing={pricing} />
         ))}
