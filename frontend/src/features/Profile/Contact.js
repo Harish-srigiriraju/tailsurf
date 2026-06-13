@@ -14,7 +14,7 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-24 h-24 rounded-full bg-white p-1 flex justify-center items-center overflow-hidden mx-auto shadow-lg -mt-14 relative z-10">
+    <div className="w-24 h-24 rounded-full bg-white p-1 flex justify-center items-center overflow-hidden mx-auto shadow-xl -mt-14 relative z-10">
       {extImg ? (
         <img src={extImg} alt="Profile" className="w-full h-full object-cover rounded-full" />
       ) : (
@@ -54,8 +54,28 @@ const Contact = () => {
 
   return (
     <div className="w-full">
-      <div className="h-32 bg-gradient-to-r from-[#c0705b] via-[#d4896e] to-[#b8654f] relative">
-        <div className="absolute inset-0 opacity-30" style={{ background: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.15\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
+      {/* Vibrant abstract header */}
+      <div className="h-40 relative overflow-hidden rounded-t-3xl">
+        <div className="absolute inset-0" style={{
+          background: `
+            radial-gradient(ellipse at 20% 50%, #1a5276 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 20%, #e67e22 0%, transparent 40%),
+            radial-gradient(ellipse at 50% 80%, #c0392b 0%, transparent 45%),
+            radial-gradient(ellipse at 10% 10%, #2980b9 0%, transparent 50%),
+            radial-gradient(ellipse at 90% 90%, #d4a03c 0%, transparent 40%),
+            linear-gradient(135deg, #1a3c5e 0%, #c0705b 40%, #e8a87c 60%, #2471a3 100%)
+          `
+        }} />
+        <div className="absolute inset-0" style={{
+          background: `
+            radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 30%),
+            radial-gradient(circle at 70% 60%, rgba(0,0,0,0.15) 0%, transparent 35%)
+          `
+        }} />
+        {/* Decorative swirl shapes */}
+        <div className="absolute top-4 right-8 w-20 h-20 rounded-full border-4 border-white/10" />
+        <div className="absolute bottom-6 left-6 w-12 h-12 rounded-full bg-white/5" />
+        <div className="absolute top-10 left-1/3 w-8 h-8 rounded-full bg-orange-400/20" />
       </div>
 
       <div className="px-6 pb-6 flex flex-col items-center text-center bg-white">
@@ -79,14 +99,13 @@ const Contact = () => {
           <button
             onClick={() => setModalOpen(true)}
             className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
-            style={{ background: '#c0705b' }}
+            style={{ background: 'linear-gradient(135deg, #1a5276, #2471a3)' }}
           >
             Contact
           </button>
           <button
             onClick={() => {
-              const url = window.location.href;
-              navigator.clipboard.writeText(url);
+              navigator.clipboard.writeText(window.location.href);
               toastr.success("Link copied!");
             }}
             className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 hover:scale-105 transition-all"
