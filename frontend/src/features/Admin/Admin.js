@@ -153,6 +153,18 @@ const Admin = () => {
   const userId = sessionStorage.getItem("userId") || "";
   const profileUrl = `petreach.io/${userName.toLowerCase()}-${userId}`;
 
+  const [profile, setProfile] = React.useState(null);
+  React.useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const { getuserProfileDetails } = await import("../../services/userProfileService");
+        const data = await getuserProfileDetails(userId);
+        setProfile(data);
+      } catch (e) {}
+    };
+    if (userId) fetchProfile();
+  }, [userId]);
+
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return "Good morning";
@@ -160,11 +172,22 @@ const Admin = () => {
     return "Good evening";
   };
 
+  const hasProfile = !!profile?.firstName;
+  const hasServices = profile?.serviceCatalog?.length > 0;
+  const hasPhotos = profile?.photoGallery?.length >= 4;
+  const hasTestimonials = profile?.testimonials?.some(t => t?.testimonial?.trim());
+  const hasSocial = !!(profile?.socialMediaUrls?.instagram || profile?.socialMediaUrls?.facebook || profile?.socialMediaUrls?.tiktok);
+  const hasBio = !!profile?.bio?.trim();
+
   const checklist = [
-    { label: "Create your profile", to: "/profile/edit", icon: <FiUser className="text-sm" />, done: true },
-    { label: "Add your services & pricing", to: "/profile/edit", icon: <FiCalendar className="text-sm" />, done: true },
-    { label: "Set your availability", to: "/dashboard/availability", icon: <FiClock className="text-sm" />, done: false },
-    { label: "Share your link with clients", to: "/profile", icon: <FiEye className="text-sm" />, done: false },
+    { label: "Create your profile", to: "/profile/edit", done: hasProfile },
+    { label: "Add your services & pricing", to: "/profile/edit", done: hasServices },
+    { label: "Upload at least 4 photos", to: "/profile/edit", done: hasPhotos },
+    { label: "Add a bio to your profile", to: "/profile/edit", done: hasBio },
+    { label: "Add testimonials from clients", to: "/profile/edit", done: hasTestimonials },
+    { label: "Connect your social media", to: "/profile/edit", done: hasSocial },
+    { label: "Set your availability", to: "/dashboard/availability", done: false },
+    { label: "Share your link with clients", to: `/profile/${userName.toLowerCase()}-${userId}`, done: false },
   ];
 
   const handleCopyLink = () => {
@@ -286,7 +309,7 @@ const Admin = () => {
         <div className="rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden bg-white">
           <div className="px-5 pt-5 pb-3 flex items-center justify-between">
             <h3 className="font-bold text-gray-900 text-[15px]">Getting started</h3>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#e8f0e6', color: '#43623D' }}>2 of 4</span>
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#e8f0e6', color: '#43623D' }}>{checklist.filter(c => c.done).length} of {checklist.length}</span>
           </div>
           <div className="px-3 pb-3">
             {checklist.map((item, i) => (
@@ -311,7 +334,7 @@ const Admin = () => {
           </div>
           <div className="px-5 pb-4">
             <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-              <div className="h-full rounded-full transition-all duration-500" style={{ width: '50%', background: '#43623D' }} />
+              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.round((checklist.filter(c => c.done).length / checklist.length) * 100)}%`, background: '#43623D' }} />
             </div>
           </div>
         </div>
