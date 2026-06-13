@@ -34,22 +34,24 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   };
 
   const handleFileUpload = async (file) => {
+    if (uploadedPhotos.length >= maxPhotos) {
+      if (maxPhotos === 4) {
+        toastr.error("Upgrade to Pro to upload up to 8 photos!");
+      } else {
+        toastr.error("Maximum photos reached.");
+      }
+      return;
+    }
+
     const formData = new FormData();
     formData.append("file", file);
-
 
     try {
       const response = await uploadUserPhotos(formData);
       const uploadedUrl = response?.imageUrl;
 
       if (uploadedUrl) {
-        // Find next available slot (max 4)
-        const nextIndex =
-          uploadedPhotos.length < maxPhotos ? uploadedPhotos.length : -1;
-
-        if (nextIndex !== -1) {
-          dispatch(addPhotos({ index: nextIndex, url: uploadedUrl }));
-        }
+        dispatch(addPhotos({ index: uploadedPhotos.length, url: uploadedUrl }));
       }
     } catch (err) {
       toastr.error("Please upload small Size Image");
