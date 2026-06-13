@@ -40,8 +40,8 @@ const Testimonials = () => {
   if (valid.length === 0) return null;
 
   return (
-    <div className="bg-[#e8f0e6] px-5 py-6">
-      <h2 className="text-xs font-bold text-[#43623D] uppercase tracking-widest mb-4">What Clients Say</h2>
+    <div className="bg-[#3B5AE6] px-5 py-6">
+      <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">What Clients Say</h2>
       <div className="space-y-3">
         {valid.map((item, index) => (
           <TestimonialsCard key={index} name={item?.customerName} content={item?.testimonial} idx={index} />
