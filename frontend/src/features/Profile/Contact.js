@@ -61,12 +61,12 @@ const Contact = () => {
           {profileData?.firstName} {profileData?.lastName}
         </h1>
 
-        <p className="text-xs text-gray-500 mt-2 max-w-sm leading-relaxed">
+        <p className="text-sm text-gray-700 mt-2 max-w-sm leading-relaxed">
           {profileData?.bio}
         </p>
 
         {profileData?.city && (
-          <p className="mt-1.5 text-[11px] text-gray-400">
+          <p className="mt-1.5 text-[11px] text-gray-500">
             📍 {profileData.city}, {profileData.state}
           </p>
         )}

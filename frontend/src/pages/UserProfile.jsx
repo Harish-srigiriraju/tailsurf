@@ -86,7 +86,7 @@ const UserProfile = () => {
         <LoaderUi />
       ) : (
         <div className="relative z-10 max-w-[680px] mx-auto pt-16 pb-8 px-4">
-          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div className="bg-white rounded-3xl shadow-2xl overflow-visible pt-16">
             <Contact />
             <Pricing />
             <Testimonials />
