@@ -11,7 +11,7 @@ const TestimonialsCard = ({ content, name, idx }) => {
         <div className="flex gap-0.5">
           {[1,2,3,4,5].map(i => <span key={i} className="text-sm" style={{ color: '#43623D' }}>★</span>)}
         </div>
-        <span className="text-[10px] text-gray-400">⭐ Verified</span>
+        <span className="text-[10px] text-gray-300">⭐</span>
       </div>
 
       <p className="text-sm text-gray-700 leading-relaxed mb-3">"{content}"</p>
