@@ -79,7 +79,7 @@ const ServicesPricingForm = () => {
   const formatUnit = (u) => u === "THIRTY_MIN" ? "30 min" : u === "Hourly" ? "Hour" : u;
 
   return (
-    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border-2 border-gray-200 shadow-sm">
+    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100">
       <header className="flex justify-between items-center mb-2">
         <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>Services & Pricing</h2>
         <span className={`${profileData?.isEdit ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#655CBC', color: '#fff' }}>
@@ -98,7 +98,7 @@ const ServicesPricingForm = () => {
             onClick={() => setServiceName(name)}
             className={`text-[12px] px-3 py-1.5 rounded-full border transition-all ${
               serviceName === name
-                ? "bg-gray-900 text-white border-gray-900"
+                ? "bg-[#655CBC] text-white border-[#655CBC]"
                 : "border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-700"
             }`}
           >
@@ -108,7 +108,7 @@ const ServicesPricingForm = () => {
       </div>
 
       {/* Input form */}
-      <div className="bg-gray-50 rounded-xl border-2 border-gray-200 p-5 mb-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-5 mb-8">
         <div className="flex flex-col gap-4">
           <div>
             <label className="text-sm font-semibold text-gray-700">Service Name <span className="text-red-400">*</span></label>
@@ -172,7 +172,7 @@ const ServicesPricingForm = () => {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between px-4 py-3 bg-gray-50 rounded-xl border-2 border-gray-200 hover:border-gray-300 transition"
+                className="flex items-center justify-between px-4 py-3 bg-white rounded-xl border border-gray-200 hover:border-[#655CBC]/30 transition"
               >
                 <div className="min-w-0 flex-1 mr-3">
                   <span className="text-[14px] font-medium text-gray-900 capitalize truncate block max-w-[300px]">{service.serviceName}</span>
@@ -181,7 +181,7 @@ const ServicesPricingForm = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleEditService(index)}
-                    className="w-8 h-8 rounded-lg hover:bg-gray-200 flex items-center justify-center text-gray-400 hover:text-gray-600 transition"
+                    className="w-8 h-8 rounded-lg hover:bg-[#655CBC]/10 flex items-center justify-center text-gray-400 hover:text-[#655CBC] transition"
                   >
                     <FiEdit2 className="text-sm" />
                   </button>

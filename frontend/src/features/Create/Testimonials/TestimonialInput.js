@@ -18,7 +18,7 @@ function TestimonialInput({ index }) {
   const wordCount = (testimonialData.testimonial || "").trim().split(/\s+/).filter(Boolean).length;
 
   return (
-    <section className="bg-gray-50 rounded-xl border-2 border-gray-200 p-5">
+    <section className="bg-white rounded-xl border border-gray-200 p-5">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-gray-700">Testimonial {index + 1}</h3>
         <span className="text-[11px] text-gray-400">{wordCount}/40 words</span>

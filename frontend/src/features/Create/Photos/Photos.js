@@ -29,7 +29,7 @@ const PhotoUploadForm = () => {
 
 
   return (
-    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border-2 border-gray-200 shadow-sm">
+    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100">
       <div>
         <ProgressHeader />
 

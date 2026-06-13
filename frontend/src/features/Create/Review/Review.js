@@ -26,7 +26,7 @@ function ReviewProfile() {
   const formatUnit = (u) => u === "THIRTY_MIN" ? "30 min" : u === "Hourly" ? "Hour" : u;
 
   return (
-    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border-2 border-gray-200 shadow-sm">
+    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100">
       <div className="w-full max-w-2xl mx-auto">
         <header className="flex justify-between items-center mb-2">
           <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>Review Your Profile</h2>

@@ -7,7 +7,7 @@ function TestimonialsForm() {
   const editTag = useSelector((state) => state.profile.isEdit);
 
   return (
-    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border-2 border-gray-200 shadow-sm">
+    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100">
       <header className="flex justify-between items-center mb-2">
         <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>
           Testimonials

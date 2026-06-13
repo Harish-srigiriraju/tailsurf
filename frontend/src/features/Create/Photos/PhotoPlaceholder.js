@@ -58,7 +58,7 @@ const PhotoPlaceholder = ({ number, photo,isReview=false }) => {
           />
         </div>
       ) : (
-        <div className="flex items-center justify-center rounded-lg border border-gray-200 aspect-square bg-gray-50 w-full h-full text-gray-300 text-[12px]">
+        <div className="flex items-center justify-center rounded-lg border border-dashed border-[#655CBC]/30 aspect-square bg-[#f8f6ff] w-full h-full text-[#655CBC]/40 text-[12px]">
           Photo {number}
         </div>
       )}
