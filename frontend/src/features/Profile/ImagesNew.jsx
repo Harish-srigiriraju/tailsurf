@@ -1,110 +1,87 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { fetchImgs } from "../../services/userProfileService";
-import { Carousel } from "react-responsive-carousel";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+
+const POLAROID_STYLES = [
+  { rotate: "-3deg", caption: "good times 🐾" },
+  { rotate: "2.5deg", caption: "best friends!" },
+  { rotate: "-1.5deg", caption: "adventure time ✨" },
+  { rotate: "3deg", caption: "living the dream" },
+  { rotate: "-2deg", caption: "so much love 💕" },
+  { rotate: "1.5deg", caption: "tail wags only" },
+  { rotate: "-4deg", caption: "pawsitively cute" },
+  { rotate: "2deg", caption: "snuggle mode 🐶" },
+];
+
+const PolaroidCard = ({ img, idx }) => {
+  const style = POLAROID_STYLES[idx % POLAROID_STYLES.length];
+  return (
+    <div
+      className="flex-shrink-0 bg-white p-1.5 pb-8 rounded shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
+      style={{ width: 150, transform: `rotate(${style.rotate})`, transition: "transform 0.3s, box-shadow 0.3s" }}
+      onMouseEnter={(e) => { e.currentTarget.style.transform = "rotate(0deg) scale(1.08)"; }}
+      onMouseLeave={(e) => { e.currentTarget.style.transform = `rotate(${style.rotate})`; }}
+    >
+      <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-36 object-cover rounded-sm" />
+      <p className="absolute bottom-1.5 left-0 right-0 text-center text-[9px] text-gray-400 italic font-medium" style={{ fontFamily: "'Caveat', cursive" }}>
+        {style.caption}
+      </p>
+    </div>
+  );
+};
 
 const ImageGrid = () => {
   const [extImgs, setExtImgs] = useState([]);
-  const profileData = useSelector(
-    (state) => state.homeNew?.profileData?.photoGallery ?? []
-  );
+  const scrollRef = useRef(null);
+  const profileData = useSelector((state) => state.homeNew?.profileData?.photoGallery ?? []);
 
   useEffect(() => {
     const fetchAllImages = async () => {
       const urls = [];
-
       for (const key of profileData) {
         try {
           const response = await fetchImgs(key);
-          if (response) {
-            urls.push(response);
-          }
-        } catch (err) {
-          console.log("Failed to fetch image URL for:", key, err);
-        }
+          if (response) urls.push(response);
+        } catch (err) {}
       }
       setExtImgs(urls);
     };
-
     fetchAllImages();
   }, [profileData]);
 
-  const DesktopGrid = () => (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl md:mx-10 lg:mx-auto relative">
-      <div className="bg-white p-2 rounded-lg flex items-center justify-center">
-        <img
-          src={extImgs[0]}
-          alt="Main"
-          className="rounded-lg w-full h-[340px] object-cover"
-        />
-      </div>
+  const scroll = (dir) => {
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 180, behavior: "smooth" });
+  };
 
-      <div className="relative hidden md:block h-[340px]">
-        <div className="absolute -top-10 left-0 right-0 bg-white p-2 rounded-lg">
-          <img
-            src={extImgs[1]}
-            alt="Top"
-            className="rounded-lg w-full object-cover h-[190px]"
-          />
-        </div>
-        <div className="absolute -bottom-14 left-0 right-0 bg-white p-2 rounded-lg">
-          <img
-            src={extImgs[2]}
-            alt="Bottom"
-            className="rounded-lg w-full object-cover h-[190px]"
-          />
-        </div>
-      </div>
-
-      <div className="bg-white p-2 rounded-lg flex items-center justify-center">
-        <img
-          src={extImgs[3]}
-          alt="Side"
-          className="rounded-lg w-full h-[340px] object-cover"
-        />
-      </div>
-    </div>
-  );
-
-  const MobileCarousel = () => (
-    <div className="block md:hidden max-w-sm mx-auto px-4">
-      <Carousel
-        showThumbs={false}
-        showStatus={false}
-        infiniteLoop
-        autoPlay
-        interval={3000}
-        swipeable
-        emulateTouch
-      >
-        {extImgs.map((img, idx) => (
-          <div key={idx} className="bg-white p-2 rounded-lg flex items-center justify-center">
-            <img src={img} alt={`Slide ${idx}`} className="h-56 object-cover" />
-          </div>
-        ))}
-      </Carousel>
-    </div>
-  );
+  if (extImgs.length === 0) return null;
 
   return (
-    <div className="bg-[url('./images/background-pet.png')] bg-cover py-10 md:py-24">
-      {extImgs.length >= 4 ? (
-        <>
-          <div className="hidden md:block">
-            <DesktopGrid />
-          </div>
-          <div className="md:hidden">
-            <MobileCarousel />
-          </div>
-        </>
-      ) : (
-        <p className="text-center text-gray-600">Loading images...</p>
-      )}
+    <div className="bg-[url('./images/background-pet.png')] bg-cover px-5 py-6">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-sm font-bold text-[#3C2D4D] uppercase tracking-wider">Gallery</h2>
+        <div className="flex gap-1.5">
+          <button onClick={() => scroll(-1)} className="w-7 h-7 rounded-full bg-white shadow flex items-center justify-center text-[#3C2D4D] hover:bg-[#3C2D4D] hover:text-white transition-all">
+            <FiChevronLeft className="text-xs" />
+          </button>
+          <button onClick={() => scroll(1)} className="w-7 h-7 rounded-full bg-white shadow flex items-center justify-center text-[#3C2D4D] hover:bg-[#3C2D4D] hover:text-white transition-all">
+            <FiChevronRight className="text-xs" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="flex gap-5 overflow-x-auto pb-3 scroll-smooth items-start pt-2"
+        style={{ scrollbarWidth: "none" }}
+      >
+        <style>{`div::-webkit-scrollbar { display: none; }`}</style>
+        {extImgs.map((img, idx) => (
+          <PolaroidCard key={idx} img={img} idx={idx} />
+        ))}
+      </div>
     </div>
   );
 };
 
-export const ImagesNew = () => {
-  return <ImageGrid />;
-};
+export const ImagesNew = () => <ImageGrid />;

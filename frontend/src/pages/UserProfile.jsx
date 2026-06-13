@@ -47,7 +47,6 @@ const UserProfile = () => {
         dispatch(setProfilePic(data.profilePhoto));
         sessionStorage.setItem("userName", data.firstName);
         sessionStorage.setItem("userId", data.id);
-        // Track profile view for public visits (not the owner viewing their own)
         if (extID && extID !== userId) {
           analyticsService.trackProfileView(data.id);
         }
@@ -62,20 +61,19 @@ const UserProfile = () => {
   }, [dispatch, extID, store_slug, userId]);
 
   return (
-    <>
+    <div className="min-h-screen bg-[#e8e0f0]">
       {loader ? (
         <LoaderUi />
       ) : (
-        <>
-          {/* <ProfileHeader/> */}
+        <div className="max-w-[680px] mx-auto min-h-screen bg-white shadow-2xl">
           <Contact />
           <Pricing />
           <Testimonials />
           <ImagesNew />
           <Footer />
-        </>
+        </div>
       )}
-    </>
+    </div>
   );
 };
 
