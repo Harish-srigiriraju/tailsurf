@@ -1,14 +1,28 @@
 import { useSelector } from "react-redux"
 
+const OFFSETS = [
+  { ml: "ml-0", rotate: "-1deg" },
+  { ml: "ml-6", rotate: "0.5deg" },
+  { ml: "ml-2", rotate: "-0.5deg" },
+  { ml: "ml-8", rotate: "1deg" },
+  { ml: "ml-1", rotate: "-0.8deg" },
+];
+
 const TestimonialsCard = ({ content, name, idx }) => {
   const initials = name?.charAt(0)?.toUpperCase() || "?";
-  const bgColors = ["#43623D", "#2471a3", "#8859A5", "#c0705b", "#1a5276"];
+  const bgColors = ["#43623D", "#3B5AE6", "#8859A5", "#E8945A", "#1a5276"];
   const bg = bgColors[idx % bgColors.length];
+  const offset = OFFSETS[idx % OFFSETS.length];
 
   return (
-    <div className="bg-white rounded-2xl px-5 py-4 shadow-sm hover:shadow-md transition-all border border-gray-100 relative overflow-hidden">
+    <div
+      className={`bg-white rounded-2xl px-5 py-4 shadow-sm hover:shadow-lg transition-all border border-white/50 ${offset.ml}`}
+      style={{ transform: `rotate(${offset.rotate})`, transition: "transform 0.3s, box-shadow 0.3s" }}
+      onMouseEnter={(e) => { e.currentTarget.style.transform = "rotate(0deg) scale(1.02)"; }}
+      onMouseLeave={(e) => { e.currentTarget.style.transform = `rotate(${offset.rotate})`; }}
+    >
       <div className="flex gap-0.5 mb-3">
-        {[1,2,3,4,5].map(i => <span key={i} className="text-sm" style={{ color: '#43623D' }}>★</span>)}
+        {[1,2,3,4,5].map(i => <span key={i} className="text-sm" style={{ color: '#3B5AE6' }}>★</span>)}
       </div>
 
       <p className="text-sm text-gray-700 leading-relaxed mb-3">"{content}"</p>
@@ -37,7 +51,7 @@ const Testimonials = () => {
   if (valid.length === 0) return null;
 
   return (
-    <div className="bg-[#3B5AE6] px-5 py-6">
+    <div className="bg-[#3B5AE6] px-5 py-6 overflow-hidden">
       <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">What Clients Say</h2>
       <div className="space-y-3">
         {valid.map((item, index) => (
