@@ -35,11 +35,7 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
 
   const handleFileUpload = async (file) => {
     if (uploadedPhotos.length >= maxPhotos) {
-      if (maxPhotos === 4) {
-        toastr.error("Upgrade to Pro to upload up to 8 photos!");
-      } else {
-        toastr.error("Maximum photos reached.");
-      }
+      toastr.error("Upgrade to Pro for unlimited photo uploads!");
       return;
     }
 
@@ -81,7 +77,7 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
           </p>
           <div className="flex gap-6 self-stretch mt-3">
             <p className="grow text-gray-600">
-              {uploadedPhotos.length} of {maxPhotos} photos uploaded
+              {uploadedPhotos.length} photo{uploadedPhotos.length !== 1 ? "s" : ""} uploaded
             </p>
             <p className="flex items-center w-max grow shrink text-red-400">
               <BsDot className="text-xl" /> Min 4 photos required
