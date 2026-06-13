@@ -12,7 +12,7 @@ function TestimonialsForm() {
         <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>
           Testimonials
         </h2>
-        <span className={`${editTag ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#3B5AE6', color: '#fff' }}>
+        <span className={`${editTag ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#655CBC', color: '#fff' }}>
           Step 4 of 6
         </span>
       </header>

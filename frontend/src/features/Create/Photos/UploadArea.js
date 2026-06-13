@@ -59,7 +59,7 @@ const UploadArea = ({ uploadedCount }) => {
 
   return (
     <div
-      className="relative px-5 text-[13px] max-md:mr-1 max-md:max-w-full border-2 border-dashed border-gray-200 rounded-xl"
+      className="relative px-5 text-[13px] max-md:mr-1 max-md:max-w-full border-2 border-dashed border-[#655CBC]/30 rounded-xl bg-[#f8f6ff]"
     >
       <div
         className="flex relative flex-col justify-center items-center px-20 py-8 min-h-[188px] max-md:px-5 max-md:max-w-full cursor-pointer"
@@ -69,10 +69,10 @@ const UploadArea = ({ uploadedCount }) => {
       >
         <div className="flex relative flex-col items-center max-w-full w-[393px]">
           <Upload
-            className="object-contain size-16 aspect-square w-[100px] text-gray-400"
+            className="object-contain size-16 aspect-square w-[100px] text-[#655CBC]"
             aria-label="Upload icon"
           />
-          <p className="mt-5 leading-6 text-center text-gray-400">
+          <p className="mt-5 leading-6 text-center text-[#655CBC]/70">
             Click to upload or drag and drop
             <br />
             PNG, JPG or GIF (max. 1MB)

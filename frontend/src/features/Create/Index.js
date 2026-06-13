@@ -53,7 +53,7 @@ const LivePreview = ({ profileData }) => {
             {/* Header — matches Contact.js green banner + white */}
             <div style={{ background: '#43623D' }} className="px-4 py-5">
               <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#655CBC] to-[#3B5AE6] p-0.5 flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#655CBC] to-[#AA7FFF] p-0.5 flex-shrink-0">
                   {profilePic ? (
                     <img src={profilePic} alt="" className="w-full h-full rounded-full object-cover" />
                   ) : (
@@ -262,7 +262,7 @@ export default function Create() {
         <div className="w-full h-2 bg-gray-100 rounded-full mb-2 overflow-hidden">
           <div
             className="h-2 rounded-full transition-all duration-500"
-            style={{ width: `${((currentTab + 1) / tabNames.length) * 100}%`, background: 'linear-gradient(90deg, #3B5AE6, #655CBC)' }}
+            style={{ width: `${((currentTab + 1) / tabNames.length) * 100}%`, background: 'linear-gradient(90deg, #655CBC, #AA7FFF)' }}
           />
         </div>
       )}
@@ -271,7 +271,7 @@ export default function Create() {
       {!editTag && (
         <div className="flex items-center justify-between mb-4">
           <p className="text-sm text-gray-500">Step {currentTab + 1} of {tabNames.length}</p>
-          <p className="text-sm font-semibold" style={{ color: '#3B5AE6' }}>
+          <p className="text-sm font-semibold" style={{ color: '#655CBC' }}>
             {['📝 Tell us about you', '💼 Add your services', '📸 Show your work', '⭐ Client love', '🔗 Connect socials', '👀 Review & launch'][currentTab]}
           </p>
         </div>
@@ -285,9 +285,9 @@ export default function Create() {
                 key={idx}
                 className={`px-4 sm:px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-200 whitespace-nowrap
                   ${currentTab === idx
-                    ? "bg-[#3B5AE6] text-white shadow-sm"
+                    ? "bg-[#655CBC] text-white shadow-sm"
                     : currentTab > idx
-                    ? "text-[#3B5AE6] bg-blue-50"
+                    ? "text-[#655CBC] bg-[#f8f6ff]"
                     : "text-gray-400 hover:text-gray-700 hover:bg-gray-50"}
                 `}
                 onClick={() => setCurrentTab(idx)}

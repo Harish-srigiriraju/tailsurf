@@ -42,7 +42,7 @@ export default function FormField({
         <textarea
           name={name}
           placeholder={placeholder}
-          className={`px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#3B5AE6] focus:ring-1 focus:ring-[#3B5AE6]/20 outline-none transition-all resize-none ${
+          className={`px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all resize-none ${
             height ? height : "h-[120px]"
           }`}
           value={value}
@@ -58,7 +58,7 @@ export default function FormField({
           required={required}
           maxLength={maxlength}
           onChange={handleChange}
-          className="w-full px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#3B5AE6] focus:ring-1 focus:ring-[#3B5AE6]/20 outline-none transition-all"
+          className="w-full px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
         />
       )}
       {wordCount && multiline && (

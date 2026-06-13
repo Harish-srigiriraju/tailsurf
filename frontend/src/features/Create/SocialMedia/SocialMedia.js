@@ -15,7 +15,7 @@ function SocialMediaForm() {
           <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>
             Social Media
           </h2>
-          <span className={`${profileData?.isEdit ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#3B5AE6', color: '#fff' }}>
+          <span className={`${profileData?.isEdit ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#655CBC', color: '#fff' }}>
             Step 5 of 6
           </span>
         </header>

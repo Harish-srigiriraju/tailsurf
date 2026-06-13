@@ -8,7 +8,7 @@ const ProgressHeader = () => {
     <header className="mb-8">
       <div className="flex justify-between items-center mb-2">
         <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>Photos</h2>
-        <span className={`${isEdit ? 'hidden' : ''} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#3B5AE6', color: '#fff' }}>
+        <span className={`${isEdit ? 'hidden' : ''} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#655CBC', color: '#fff' }}>
           Step 3 of 6
         </span>
       </div>

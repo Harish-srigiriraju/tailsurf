@@ -82,7 +82,7 @@ const ServicesPricingForm = () => {
     <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border-2 border-gray-200 shadow-sm">
       <header className="flex justify-between items-center mb-2">
         <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>Services & Pricing</h2>
-        <span className={`${profileData?.isEdit ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#3B5AE6', color: '#fff' }}>
+        <span className={`${profileData?.isEdit ? "hidden" : ""} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#655CBC', color: '#fff' }}>
           Step 2 of 6
         </span>
       </header>
@@ -119,7 +119,7 @@ const ServicesPricingForm = () => {
               onChange={onChange}
               placeholder="e.g., Dog Walking"
               maxLength={40}
-              className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#3B5AE6] focus:ring-1 focus:ring-[#3B5AE6]/20 outline-none transition-all"
+              className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
             />
           </div>
 
@@ -132,7 +132,7 @@ const ServicesPricingForm = () => {
                 value={price}
                 onChange={onChange}
                 placeholder="25"
-                className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#3B5AE6] focus:ring-1 focus:ring-[#3B5AE6]/20 outline-none transition-all"
+                className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
               />
             </div>
             <div className="flex-1 relative">

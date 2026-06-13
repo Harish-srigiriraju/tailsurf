@@ -90,7 +90,7 @@ export default function PersonalInfoForm() {
           className={`${
             profileData?.isEdit ? "hidden" : ""
           } text-[11px] font-bold px-3 py-1 rounded-full`}
-          style={{ background: '#3B5AE6', color: '#fff' }}
+          style={{ background: '#655CBC', color: '#fff' }}
         >
           Step 1 of 6
         </span>

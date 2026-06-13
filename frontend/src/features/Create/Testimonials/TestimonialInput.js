@@ -27,7 +27,7 @@ function TestimonialInput({ index }) {
         name="testimonial"
         value={testimonialData.testimonial || ""}
         placeholder="Enter testimonial from a previous customer..."
-        className="w-full px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#3B5AE6] focus:ring-1 focus:ring-[#3B5AE6]/20 outline-none transition-all resize-none h-20"
+        className="w-full px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all resize-none h-20"
         onChange={handleTestimonialChange}
       />
       <div className="mt-3">
@@ -39,7 +39,7 @@ function TestimonialInput({ index }) {
           type="text"
           value={testimonialData.customerName || ""}
           placeholder="Full name"
-          className="w-full mt-1 px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#3B5AE6] focus:ring-1 focus:ring-[#3B5AE6]/20 outline-none transition-all"
+          className="w-full mt-1 px-4 py-3 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
           onChange={handleCustomerNameChange}
         />
       </div>

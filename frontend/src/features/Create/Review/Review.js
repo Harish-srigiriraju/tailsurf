@@ -30,7 +30,7 @@ function ReviewProfile() {
       <div className="w-full max-w-2xl mx-auto">
         <header className="flex justify-between items-center mb-2">
           <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>Review Your Profile</h2>
-          <span className={`${profileData?.isEdit ? 'hidden' : ''} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#3B5AE6', color: '#fff' }}>
+          <span className={`${profileData?.isEdit ? 'hidden' : ''} text-[11px] font-bold px-3 py-1 rounded-full`} style={{ background: '#655CBC', color: '#fff' }}>
             Step 6 of 6
           </span>
         </header>
@@ -52,7 +52,7 @@ function ReviewProfile() {
               {services.map((s, i) => (
                 <div key={i} className="flex items-center justify-between py-2 border-b border-gray-200 last:border-0">
                   <span className="text-[13px] text-gray-900 font-medium capitalize">{s.serviceName}</span>
-                  <span className="text-[12px] text-[#3B5AE6] font-semibold">${s.price} / {formatUnit(s.priceType)}</span>
+                  <span className="text-[12px] text-[#655CBC] font-semibold">${s.price} / {formatUnit(s.priceType)}</span>
                 </div>
               ))}
             </div>

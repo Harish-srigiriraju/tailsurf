@@ -34,7 +34,7 @@ function ProfileInputField({ name, label, placeholder, helperText }) {
         onChange={handleChange}
         placeholder={placeholder}
         className={`w-full px-4 py-3 text-[15px] bg-white rounded-xl border-2 text-gray-900 placeholder:text-gray-300 focus:ring-1 outline-none transition-all ${
-          error ? "border-red-300 focus:border-red-400 focus:ring-red-100" : "border-gray-200 focus:border-[#3B5AE6] focus:ring-[#3B5AE6]/20"
+          error ? "border-red-300 focus:border-red-400 focus:ring-red-100" : "border-gray-200 focus:border-[#655CBC] focus:ring-[#655CBC]/20"
         }`}
       />
       {error ? (
