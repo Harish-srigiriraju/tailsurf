@@ -1,0 +1,77 @@
+package com.example.petReach.controller;
+
+import com.example.petReach.entity.UserProfile;
+import com.example.petReach.service.EmailService;
+import com.example.petReach.service.UserProfileServiceImpl;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+
+
+@RestController
+@RequestMapping("/api/email")
+@RequiredArgsConstructor          // Lombok generates constructor for final fields
+@Slf4j
+@Validated                        // enables @Email / @NotBlank validation
+public class EmailController {
+
+    private final EmailService emailService;
+    private final UserProfileServiceImpl userProfileService;
+
+    /** DTO used only for request payload */
+    public static record EmailRequest(
+            @Email(message = "Invalid recipient address")
+            String to,
+            @NotBlank(message = "Subject cannot be blank")
+            String subject,
+            @NotBlank(message = "Body cannot be blank")
+            String body) {}
+
+    public static record ContactEmailRequest(
+            @NotBlank(message = "Name cannot be blank")
+            String name,
+
+            @Email(message = "Invalid recipient address")
+            @NotBlank(message = "Email cannot be blank")
+            String email,
+
+            @NotBlank(message = "Message body cannot be blank")
+            String message
+    ) {}
+
+
+    @PostMapping("/send")
+    public ResponseEntity<String> sendMail(@RequestBody @Validated EmailRequest req) {
+        try {
+            emailService.sendEmail(req.to(), req.subject(), req.body());
+            return ResponseEntity.ok("Mail sent successfully to %s".formatted(req.to()));
+        } catch (Exception ex) {
+            log.error("Failed to send mail", ex);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Failed to send mail: " + ex.getMessage());
+        }
+    }
+    @PostMapping("/contact/{id}")
+    public ResponseEntity<String> sendContactMail(@PathVariable Long id,
+            @RequestBody @Validated ContactEmailRequest req) {
+            UserProfile up = new UserProfile();
+            up = userProfileService.findByIdUserProfile(id);
+        try {
+            String subject = "You have a new Message from "+req.name;
+            String message = req.message()+" my contact detail"+req.email;
+            emailService.sendEmail(up.getEmail(), subject, req.message());
+            return ResponseEntity.ok("Mail sent successfully to %s".formatted(req.email()));
+        } catch (Exception ex) {
+            log.error("Failed to send mail", ex);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Failed to send mail: " + ex.getMessage());
+        }
+    }
+
+}

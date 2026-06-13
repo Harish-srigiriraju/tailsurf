@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petreach — Palette Options for Pet Sitters</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8f8f8; padding: 40px; color: #222; }
+  h1 { font-family: 'DM Sans'; font-size: 36px; font-weight: 800; margin-bottom: 4px; }
+  .sub { font-size: 16px; color: #888; margin-bottom: 48px; }
+  .options { display: flex; gap: 24px; }
+  .option { flex: 1; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+
+  .opt-header { padding: 20px 24px 14px; }
+  .opt-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #aaa; margin-bottom: 4px; }
+  .opt-name { font-family: 'DM Sans'; font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .opt-desc { font-size: 12px; color: #999; line-height: 1.5; }
+
+  /* Palette */
+  .palette { display: flex; gap: 6px; padding: 14px 24px; }
+  .sw { flex: 1; height: 40px; border-radius: 10px; position: relative; }
+  .sw-label { position: absolute; bottom: -15px; left: 0; right: 0; text-align: center; font-size: 7px; font-weight: 600; color: #bbb; }
+
+  /* Mini hero */
+  .mini-hero {
+    margin: 10px 24px; border-radius: 14px; padding: 28px 24px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .mh-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .mh-title { font-family: 'DM Sans'; font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+  .mh-sub { font-size: 10px; font-weight: 500; margin-bottom: 14px; line-height: 1.5; }
+  .mh-btn { display: inline-block; font-size: 10px; font-weight: 700; padding: 8px 20px; border-radius: 100px; }
+
+  /* Mini cards */
+  .mini-cards { display: flex; gap: 8px; padding: 14px 24px; }
+  .mc {
+    flex: 1; border-radius: 12px; padding: 14px 12px; text-align: center;
+  }
+  .mc-icon { font-size: 18px; margin-bottom: 6px; }
+  .mc-title { font-size: 9px; font-weight: 700; margin-bottom: 3px; }
+  .mc-desc { font-size: 8px; font-weight: 500; line-height: 1.4; }
+
+  /* IG grid */
+  .ig-section { padding: 14px 24px; }
+  .ig-label { font-size: 9px; font-weight: 700; color: #bbb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .ig-cell {
+    aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center;
+    justify-content: center; font-size: 8px; font-weight: 700; text-align: center;
+    padding: 4px;
+  }
+
+  /* Mini nav */
+  .mini-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px; border-bottom: 1px solid #f0f0f0;
+  }
+  .mn-logo { font-family: 'DM Sans'; font-size: 14px; font-weight: 800; }
+  .mn-btn { font-size: 9px; font-weight: 700; padding: 6px 14px; border-radius: 100px; }
+
+  /* Vibe tags */
+  .vibes { display: flex; gap: 6px; padding: 14px 24px; flex-wrap: wrap; }
+  .vibe {
+    font-size: 9px; font-weight: 600; padding: 5px 12px; border-radius: 100px;
+    background: #f5f5f5; color: #888;
+  }
+
+  /* Footer notes */
+  .notes { padding: 16px 24px 20px; border-top: 1px solid #f0f0f0; }
+  .notes-title { font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+  .note { font-size: 10px; color: #888; line-height: 1.8; padding-left: 12px; position: relative; }
+  .note::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; }
+  .note.pro::before { background: #4ade80; }
+  .note.con::before { background: #f87171; }
+</style>
+</head>
+<body>
+
+<h1>Petreach Brand Palettes</h1>
+<div class="sub">Designed for women pet sitters — white base, bright/pastel accents</div>
+
+<div class="options">
+
+  <!-- OPTION 1: Soft Bloom -->
+  <div class="option">
+    <div class="opt-header">
+      <div class="opt-label">Option 1</div>
+      <div class="opt-name">Soft Bloom</div>
+      <div class="opt-desc">Sage green + blush pink + lavender. Warm, nurturing, premium feel.</div>
+    </div>
+
+    <div class="palette">
+      <div class="sw" style="background: #fff; border: 1px solid #eee;"><div class="sw-label">White</div></div>
+      <div class="sw" style="background: #7ec88b;"><div class="sw-label">Sage</div></div>
+      <div class="sw" style="background: #f9a8c9;"><div class="sw-label">Blush</div></div>
+      <div class="sw" style="background: #b8a9e8;"><div class="sw-label">Lavender</div></div>
+      <div class="sw" style="background: #1a1a1a;"><div class="sw-label">Dark</div></div>
+    </div>
+
+    <div class="mini-nav">
+      <div class="mn-logo" style="color: #7ec88b;">petreach</div>
+      <div class="mn-btn" style="background: #7ec88b; color: #fff;">Get Started</div>
+    </div>
+
+    <div class="mini-hero" style="background: #7ec88b;">
+      <div class="mh-tag" style="color: rgba(255,255,255,0.7);">For Pet Care Pros</div>
+      <div class="mh-title" style="color: #fff;">Your booking page,<br>built for pet sitters</div>
+      <div class="mh-sub" style="color: rgba(255,255,255,0.8);">Create your profile and share one link with clients.</div>
+      <div class="mh-btn" style="background: #fff; color: #2d6a4f;">Start Free</div>
+    </div>
+
+    <div class="mini-cards" style="background: #fff;">
+      <div class="mc" style="background: #eefbf0;">
+        <div class="mc-icon">&#128197;</div>
+        <div class="mc-title" style="color: #2d6a4f;">Bookings</div>
+        <div class="mc-desc" style="color: #7a9e8a;">Calendar built in</div>
+      </div>
+      <div class="mc" style="background: #fde8f0;">
+        <div class="mc-icon">&#128100;</div>
+        <div class="mc-title" style="color: #9e3a5a;">Profile</div>
+        <div class="mc-desc" style="color: #c97a94;">Your own page</div>
+      </div>
+      <div class="mc" style="background: #eeebf7;">
+        <div class="mc-icon">&#128176;</div>
+        <div class="mc-title" style="color: #5a4a8a;">Invoicing</div>
+        <div class="mc-desc" style="color: #9a8aba;">Get paid easily</div>
+      </div>
+    </div>
+
+    <div class="ig-section">
+      <div class="ig-label">Instagram Grid</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #7ec88b; color: #fff;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #2d4a3e;">Quote</div>
+        <div class="ig-cell" style="background: #f9a8c9; color: #fff;">Ask</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #2d4a3e;">Quote</div>
+        <div class="ig-cell" style="background: #b8a9e8; color: #fff;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #2d4a3e;">Quote</div>
+      </div>
+    </div>
+
+    <div class="vibes">
+      <div class="vibe">Nurturing</div>
+      <div class="vibe">Premium</div>
+      <div class="vibe">Feminine</div>
+      <div class="vibe">Warm</div>
+      <div class="vibe">Trustworthy</div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-title">Why this works</div>
+      <div class="note pro">Green = nature/trust, pink = care, lavender = premium</div>
+      <div class="note pro">3 accent colors give IG grid variety without chaos</div>
+      <div class="note pro">Feels like a wellness/self-care brand — aspirational</div>
+      <div class="note con">Pink + lavender could feel too "feminine" for some</div>
+    </div>
+  </div>
+
+  <!-- OPTION 2: Sunny & Warm -->
+  <div class="option">
+    <div class="opt-header">
+      <div class="opt-label">Option 2</div>
+      <div class="opt-name">Sunny Paws</div>
+      <div class="opt-desc">Coral + mint green + golden yellow. Energetic, cheerful, playful.</div>
+    </div>
+
+    <div class="palette">
+      <div class="sw" style="background: #fff; border: 1px solid #eee;"><div class="sw-label">White</div></div>
+      <div class="sw" style="background: #f87171;"><div class="sw-label">Coral</div></div>
+      <div class="sw" style="background: #6ee7b7;"><div class="sw-label">Mint</div></div>
+      <div class="sw" style="background: #fbbf24;"><div class="sw-label">Golden</div></div>
+      <div class="sw" style="background: #1a1a1a;"><div class="sw-label">Dark</div></div>
+    </div>
+
+    <div class="mini-nav">
+      <div class="mn-logo" style="color: #f87171;">petreach</div>
+      <div class="mn-btn" style="background: #f87171; color: #fff;">Get Started</div>
+    </div>
+
+    <div class="mini-hero" style="background: linear-gradient(135deg, #f87171, #fb923c);">
+      <div class="mh-tag" style="color: rgba(255,255,255,0.8);">For Pet Care Pros</div>
+      <div class="mh-title" style="color: #fff;">Your booking page,<br>built for pet sitters</div>
+      <div class="mh-sub" style="color: rgba(255,255,255,0.85);">Create your profile and share one link with clients.</div>
+      <div class="mh-btn" style="background: #fff; color: #e04848;">Start Free</div>
+    </div>
+
+    <div class="mini-cards" style="background: #fff;">
+      <div class="mc" style="background: #fde8e8;">
+        <div class="mc-icon">&#128197;</div>
+        <div class="mc-title" style="color: #c53030;">Bookings</div>
+        <div class="mc-desc" style="color: #e87878;">Calendar built in</div>
+      </div>
+      <div class="mc" style="background: #d1fae5;">
+        <div class="mc-icon">&#128100;</div>
+        <div class="mc-title" style="color: #065f46;">Profile</div>
+        <div class="mc-desc" style="color: #34d399;">Your own page</div>
+      </div>
+      <div class="mc" style="background: #fef3c7;">
+        <div class="mc-icon">&#128176;</div>
+        <div class="mc-title" style="color: #92400e;">Invoicing</div>
+        <div class="mc-desc" style="color: #d97706;">Get paid easily</div>
+      </div>
+    </div>
+
+    <div class="ig-section">
+      <div class="ig-label">Instagram Grid</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #f87171; color: #fff;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #6ee7b7; color: #065f46;">Ask</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #fbbf24; color: #713f12;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+      </div>
+    </div>
+
+    <div class="vibes">
+      <div class="vibe">Cheerful</div>
+      <div class="vibe">Energetic</div>
+      <div class="vibe">Playful</div>
+      <div class="vibe">Bold</div>
+      <div class="vibe">Fun</div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-title">Why this works</div>
+      <div class="note pro">Coral is warm and inviting — reads as "friendly"</div>
+      <div class="note pro">3 bright colors make the IG grid pop in feeds</div>
+      <div class="note pro">Feels joyful — matches the energy of working with pets</div>
+      <div class="note con">Could feel too playful / not professional enough</div>
+    </div>
+  </div>
+
+  <!-- OPTION 3: Clean Peach -->
+  <div class="option">
+    <div class="opt-header">
+      <div class="opt-label">Option 3</div>
+      <div class="opt-name">Peach & Green</div>
+      <div class="opt-desc">Soft peach + sage green + white. Clean, modern, balanced.</div>
+    </div>
+
+    <div class="palette">
+      <div class="sw" style="background: #fff; border: 1px solid #eee;"><div class="sw-label">White</div></div>
+      <div class="sw" style="background: #fda4af;"><div class="sw-label">Peach</div></div>
+      <div class="sw" style="background: #7ec88b;"><div class="sw-label">Sage</div></div>
+      <div class="sw" style="background: #93c5fd;"><div class="sw-label">Sky</div></div>
+      <div class="sw" style="background: #1a1a1a;"><div class="sw-label">Dark</div></div>
+    </div>
+
+    <div class="mini-nav">
+      <div class="mn-logo" style="color: #1a1a1a;">petreach</div>
+      <div class="mn-btn" style="background: #1a1a1a; color: #fff;">Get Started</div>
+    </div>
+
+    <div class="mini-hero" style="background: #fff; border: 1px solid #eee; border-left: 0; border-right: 0;">
+      <div class="mh-tag" style="color: #7ec88b;">For Pet Care Pros</div>
+      <div class="mh-title" style="color: #1a1a1a;">Your booking page,<br>built for pet sitters</div>
+      <div class="mh-sub" style="color: #888;">Create your profile and share one link with clients.</div>
+      <div class="mh-btn" style="background: #1a1a1a; color: #fff;">Start Free</div>
+    </div>
+
+    <div class="mini-cards" style="background: #fff;">
+      <div class="mc" style="background: #fde8ec;">
+        <div class="mc-icon">&#128197;</div>
+        <div class="mc-title" style="color: #9f1239;">Bookings</div>
+        <div class="mc-desc" style="color: #e06b84;">Calendar built in</div>
+      </div>
+      <div class="mc" style="background: #eefbf0;">
+        <div class="mc-icon">&#128100;</div>
+        <div class="mc-title" style="color: #2d6a4f;">Profile</div>
+        <div class="mc-desc" style="color: #6aa882;">Your own page</div>
+      </div>
+      <div class="mc" style="background: #e8f1fd;">
+        <div class="mc-icon">&#128176;</div>
+        <div class="mc-title" style="color: #1e40af;">Invoicing</div>
+        <div class="mc-desc" style="color: #60a5fa;">Get paid easily</div>
+      </div>
+    </div>
+
+    <div class="ig-section">
+      <div class="ig-label">Instagram Grid</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #7ec88b; color: #fff;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #fda4af; color: #fff;">Ask</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #93c5fd; color: #fff;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+      </div>
+    </div>
+
+    <div class="vibes">
+      <div class="vibe">Clean</div>
+      <div class="vibe">Modern</div>
+      <div class="vibe">Balanced</div>
+      <div class="vibe">Approachable</div>
+      <div class="vibe">Professional</div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-title">Why this works</div>
+      <div class="note pro">White hero = most modern, lets content breathe</div>
+      <div class="note pro">Peach + sage is warm without being loud</div>
+      <div class="note pro">Sky blue adds variety without clashing</div>
+      <div class="note pro">Black CTA buttons feel confident and clean</div>
+      <div class="note con">White hero needs strong visuals (mockups/photos) to not feel empty</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build in Public #1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #43623D; font-family: 'Inter', sans-serif; }
+  .post {
+    width: 100vw; height: 100vh; background: #43623D;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8vh 8vw; text-align: center;
+  }
+
+  .tag {
+    font-size: 1.3vw; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3vw;
+    color: #C8F169; margin-bottom: 4vh;
+    background: rgba(200,241,105,0.15); padding: 0.8vw 2vw; border-radius: 100px;
+    display: inline-flex; align-items: center; gap: 0.6vw;
+  }
+  .tag-dot { width: 0.7vw; height: 0.7vw; background: #C8F169; border-radius: 50%; }
+
+  .big-number {
+    font-family: 'DM Sans'; font-size: 28vw; font-weight: 800;
+    color: #C8F169; line-height: 0.85; margin-bottom: 1vh;
+  }
+
+  .label {
+    font-family: 'DM Sans'; font-size: 4vw; font-weight: 800;
+    color: #fff; margin-bottom: 3vh;
+  }
+
+  .detail {
+    font-size: 2vw; color: rgba(255,255,255,0.6); line-height: 1.6;
+    max-width: 70vw; margin-bottom: 5vh; font-weight: 500;
+  }
+
+  .stats {
+    display: flex; gap: 2vw; justify-content: center; margin-bottom: 4vh;
+  }
+  .stat {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 1.5vw; padding: 2vw 3vw; text-align: center; min-width: 14vw;
+  }
+  .stat-num { font-family: 'DM Sans'; font-size: 3.5vw; font-weight: 800; color: #C8F169; }
+  .stat-label { font-size: 1.2vw; color: rgba(255,255,255,0.5); font-weight: 600; margin-top: 0.3vh; }
+
+  .source {
+    display: inline-flex; align-items: center; gap: 0.8vw;
+    background: rgba(255,255,255,0.08); border-radius: 100px;
+    padding: 1vw 2.5vw;
+  }
+  .source-icon { font-size: 2vw; }
+  .source-text { font-size: 1.4vw; color: rgba(255,255,255,0.5); font-weight: 600; }
+
+  .footer {
+    position: absolute; bottom: 3vh;
+    font-size: 1.2vw; color: rgba(255,255,255,0.25); font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="tag">
+    <div class="tag-dot"></div>
+    Building in Public — Week 1
+  </div>
+
+  <div class="big-number">3</div>
+  <div class="label">pet sitters signed up<br>within 1 hour</div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">1</div>
+      <div class="stat-label">FB post</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">signups</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7</div>
+      <div class="stat-label">spots left</div>
+    </div>
+  </div>
+
+
+  <div class="footer">petreach.io — booking pages for pet sitters</div>
+</div>
+</body>
+</html>

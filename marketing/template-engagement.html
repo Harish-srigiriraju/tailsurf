@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template: Engagement Post</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #3B5AE6; font-family: 'Inter', sans-serif; }
+  .post {
+    width: 100vw; height: 100vh; background: #3B5AE6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10vh 10vw; text-align: center;
+  }
+  .label { font-size: 1.4vw; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.25vw; margin-bottom: 4vh; }
+  .emoji { font-size: 8vw; margin-bottom: 4vh; }
+  .question { font-family: 'DM Sans'; font-size: 5vw; font-weight: 800; color: #fff; line-height: 1.25; margin-bottom: 4vh; max-width: 75vw; }
+  .cta { font-size: 2vw; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 5vh; }
+  .options { display: flex; gap: 1.5vw; flex-wrap: wrap; justify-content: center; }
+  .option {
+    background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 100px; padding: 1.5vw 3vw; font-size: 1.6vw; font-weight: 700; color: #fff;
+  }
+  .footer { position: absolute; bottom: 4vh; font-size: 1.3vw; color: rgba(255,255,255,0.3); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="label">Question for Pet Sitters</div>
+  <div class="emoji">&#x1F914;</div>
+  <h1 class="question">What's the weirdest thing a client has ever asked you to do?</h1>
+  <div class="cta">Drop your answer below</div>
+  <div class="options">
+    <div class="option">Sing to the dog</div>
+    <div class="option">Cook for the cat</div>
+    <div class="option">FaceTime the pet</div>
+    <div class="option">Something crazier...</div>
+  </div>
+  <div class="footer">petreach.io</div>
+</div>
+</body>
+</html>

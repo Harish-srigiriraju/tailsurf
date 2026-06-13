@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petreach Brand Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f5f5f5; padding: 40px; }
+  h1 { font-family: 'DM Sans', sans-serif; font-size: 36px; font-weight: 800; color: #111; margin-bottom: 6px; }
+  .subtitle { font-size: 16px; color: #888; margin-bottom: 48px; }
+  .options { display: flex; gap: 28px; }
+  .option {
+    flex: 1;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .option-header {
+    padding: 20px 24px 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .option-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+  .option-name { font-family: 'DM Sans'; font-size: 20px; font-weight: 800; color: #111; margin-bottom: 4px; }
+  .option-desc { font-size: 13px; color: #888; line-height: 1.5; }
+
+  /* Mini hero mockup */
+  .hero-mock {
+    height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+  }
+  .hero-tagline {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: 'DM Sans';
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.5;
+    max-width: 85%;
+  }
+  .hero-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 22px;
+    border-radius: 100px;
+    display: inline-block;
+  }
+
+  /* Mini nav mockup */
+  .nav-mock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .nav-logo { font-weight: 800; font-size: 13px; }
+  .nav-links { display: flex; gap: 14px; }
+  .nav-btn {
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* Card mockup */
+  .cards-mock {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 20px;
+    justify-content: center;
+  }
+  .card-mock {
+    border-radius: 10px;
+    padding: 14px;
+    flex: 1;
+    text-align: center;
+  }
+  .card-icon { font-size: 18px; margin-bottom: 6px; }
+  .card-title { font-size: 10px; font-weight: 700; margin-bottom: 3px; }
+  .card-desc { font-size: 9px; font-weight: 500; line-height: 1.4; }
+
+  /* IG preview */
+  .ig-section {
+    padding: 16px 20px;
+    border-top: 1px solid #eee;
+  }
+  .ig-label { font-size: 10px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .ig-cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    padding: 4px;
+  }
+
+  /* Palette strip */
+  .palette {
+    display: flex;
+    padding: 16px 20px;
+    gap: 6px;
+    border-top: 1px solid #eee;
+  }
+  .swatch {
+    flex: 1;
+    height: 32px;
+    border-radius: 6px;
+    position: relative;
+  }
+  .swatch-label {
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8px;
+    color: #aaa;
+    font-weight: 600;
+  }
+
+  .pros { padding: 28px 20px 20px; }
+  .pros-title { font-size: 11px; font-weight: 700; color: #111; margin-bottom: 8px; }
+  .pro-item { font-size: 11px; color: #666; line-height: 1.8; padding-left: 14px; position: relative; }
+  .pro-item::before { content: "+"; position: absolute; left: 0; color: #22c55e; font-weight: 800; }
+  .con-item { font-size: 11px; color: #666; line-height: 1.8; padding-left: 14px; position: relative; }
+  .con-item::before { content: "-"; position: absolute; left: 0; color: #ef4444; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<h1>Pick a Direction</h1>
+<div class="subtitle">3 brand options for Petreach — website + Instagram unified</div>
+
+<div class="options">
+
+  <!-- OPTION A: Purple Tech -->
+  <div class="option">
+    <div class="option-header">
+      <div class="option-label">Option A</div>
+      <div class="option-name">Purple Tech</div>
+      <div class="option-desc">Current site direction, cleaned up. Bold, startup energy.</div>
+    </div>
+
+    <div class="nav-mock" style="background: #fff; color: #333; border-bottom: 1px solid #eee;">
+      <div class="nav-logo" style="color: #655CBC;">petreach</div>
+      <div class="nav-links" style="color: #666;">Features &nbsp; Pricing &nbsp; Blog</div>
+      <div class="nav-btn" style="background: #C8F169; color: #1a1a1a;">Get Started</div>
+    </div>
+
+    <div class="hero-mock" style="background: linear-gradient(135deg, #43623D, #2d4a2a);">
+      <div class="hero-tagline" style="color: #C8F169;">For Pet Care Pros</div>
+      <div class="hero-title" style="color: #fff;">Your booking page,<br>built for pet sitters</div>
+      <div class="hero-sub" style="color: rgba(255,255,255,0.7);">Create your profile, manage bookings, and grow your pet care business.</div>
+      <div class="hero-btn" style="background: #C8F169; color: #1a1a1a;">Start Free</div>
+    </div>
+
+    <div class="cards-mock" style="background: #fff; padding-top: 16px;">
+      <div class="card-mock" style="background: #f3f0ff;">
+        <div class="card-icon">&#9889;</div>
+        <div class="card-title" style="color: #655CBC;">Quick Setup</div>
+        <div class="card-desc" style="color: #8b7cc8;">5 min to launch</div>
+      </div>
+      <div class="card-mock" style="background: #f0fdf4;">
+        <div class="card-icon">&#128197;</div>
+        <div class="card-title" style="color: #16a34a;">Bookings</div>
+        <div class="card-desc" style="color: #4ade80;">Calendar built in</div>
+      </div>
+      <div class="card-mock" style="background: #fefce8;">
+        <div class="card-icon">&#128279;</div>
+        <div class="card-title" style="color: #a16207;">Share Link</div>
+        <div class="card-desc" style="color: #ca8a04;">One link does it all</div>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="swatch" style="background: #655CBC;"><div class="swatch-label">Purple</div></div>
+      <div class="swatch" style="background: #C8F169;"><div class="swatch-label">Lime</div></div>
+      <div class="swatch" style="background: #43623D;"><div class="swatch-label">Forest</div></div>
+      <div class="swatch" style="background: #111827;"><div class="swatch-label">Dark</div></div>
+      <div class="swatch" style="background: #f8f9fa; border: 1px solid #e5e7eb;"><div class="swatch-label">Light</div></div>
+    </div>
+
+    <div class="ig-section">
+      <div class="ig-label">Instagram Grid</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #43623D; color: #C8F169;">TIP</div>
+        <div class="ig-cell" style="background: #f3f0ff; color: #655CBC;">QUOTE</div>
+        <div class="ig-cell" style="background: #655CBC; color: #fff;">ASK</div>
+        <div class="ig-cell" style="background: #f3f0ff; color: #655CBC;">QUOTE</div>
+        <div class="ig-cell" style="background: #43623D; color: #C8F169;">TIP</div>
+        <div class="ig-cell" style="background: #f3f0ff; color: #655CBC;">QUOTE</div>
+      </div>
+    </div>
+
+    <div class="pros">
+      <div class="pros-title">Pros & Cons</div>
+      <div class="pro-item">Already built — less work to implement</div>
+      <div class="pro-item">Stands out from competitors (pet = usually green/blue)</div>
+      <div class="pro-item">Lime green CTAs grab attention</div>
+      <div class="con-item">Feels more "tech startup" than "pet care"</div>
+      <div class="con-item">Purple has no natural connection to pets</div>
+      <div class="con-item">Current site has too many colors — needs cleanup either way</div>
+    </div>
+  </div>
+
+  <!-- OPTION B: Nature Sage -->
+  <div class="option">
+    <div class="option-header">
+      <div class="option-label">Option B</div>
+      <div class="option-name">Warm Sage</div>
+      <div class="option-desc">The brand kit direction. Warm, approachable, nature-inspired.</div>
+    </div>
+
+    <div class="nav-mock" style="background: #fff; color: #333; border-bottom: 1px solid #eee;">
+      <div class="nav-logo" style="color: #5a9e6b;">petreach</div>
+      <div class="nav-links" style="color: #666;">Features &nbsp; Pricing &nbsp; Blog</div>
+      <div class="nav-btn" style="background: #7ec88b; color: #fff;">Get Started</div>
+    </div>
+
+    <div class="hero-mock" style="background: #7ec88b;">
+      <div class="hero-tagline" style="color: rgba(255,255,255,0.7);">For Pet Care Pros</div>
+      <div class="hero-title" style="color: #fff;">Your booking page,<br>built for pet sitters</div>
+      <div class="hero-sub" style="color: rgba(255,255,255,0.8);">Create your profile, manage bookings, and grow your pet care business.</div>
+      <div class="hero-btn" style="background: #fff; color: #2d6a4f;">Start Free</div>
+    </div>
+
+    <div class="cards-mock" style="background: #f5f0eb; padding-top: 16px;">
+      <div class="card-mock" style="background: #fff;">
+        <div class="card-icon">&#9889;</div>
+        <div class="card-title" style="color: #2d4a3e;">Quick Setup</div>
+        <div class="card-desc" style="color: #7a9e8a;">5 min to launch</div>
+      </div>
+      <div class="card-mock" style="background: #fff;">
+        <div class="card-icon">&#128197;</div>
+        <div class="card-title" style="color: #2d4a3e;">Bookings</div>
+        <div class="card-desc" style="color: #7a9e8a;">Calendar built in</div>
+      </div>
+      <div class="card-mock" style="background: #fff;">
+        <div class="card-icon">&#128279;</div>
+        <div class="card-title" style="color: #2d4a3e;">Share Link</div>
+        <div class="card-desc" style="color: #7a9e8a;">One link does it all</div>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="swatch" style="background: #7ec88b;"><div class="swatch-label">Sage</div></div>
+      <div class="swatch" style="background: #f5f0eb; border: 1px solid #e5e0d8;"><div class="swatch-label">Cream</div></div>
+      <div class="swatch" style="background: #4a8fe7;"><div class="swatch-label">Blue</div></div>
+      <div class="swatch" style="background: #2d4a3e;"><div class="swatch-label">Forest</div></div>
+      <div class="swatch" style="background: #facc15;"><div class="swatch-label">Gold</div></div>
+    </div>
+
+    <div class="ig-section">
+      <div class="ig-label">Instagram Grid</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #7ec88b; color: #fff;">TIP</div>
+        <div class="ig-cell" style="background: #f5f0eb; color: #2d4a3e;">QUOTE</div>
+        <div class="ig-cell" style="background: #4a8fe7; color: #fff;">ASK</div>
+        <div class="ig-cell" style="background: #f5f0eb; color: #2d4a3e;">QUOTE</div>
+        <div class="ig-cell" style="background: #7ec88b; color: #fff;">TIP</div>
+        <div class="ig-cell" style="background: #f5f0eb; color: #2d4a3e;">QUOTE</div>
+      </div>
+    </div>
+
+    <div class="pros">
+      <div class="pros-title">Pros & Cons</div>
+      <div class="pro-item">Feels natural — green = pets, nature, trust</div>
+      <div class="pro-item">Warm cream is easy on the eyes</div>
+      <div class="pro-item">Simple 3-color system, hard to mess up</div>
+      <div class="con-item">Could feel too "safe" or generic</div>
+      <div class="con-item">Sage green is everywhere right now (trendy fatigue)</div>
+      <div class="con-item">Full website reskin needed</div>
+    </div>
+  </div>
+
+  <!-- OPTION C: Bold Green -->
+  <div class="option">
+    <div class="option-header">
+      <div class="option-label">Option C</div>
+      <div class="option-name">Bold Evergreen</div>
+      <div class="option-desc">Best of both. Deep green confidence + warm accents.</div>
+    </div>
+
+    <div class="nav-mock" style="background: #1a3a2a; color: #ccc; border-bottom: 1px solid rgba(255,255,255,0.1);">
+      <div class="nav-logo" style="color: #6ee7b7;">petreach</div>
+      <div class="nav-links" style="color: rgba(255,255,255,0.6);">Features &nbsp; Pricing &nbsp; Blog</div>
+      <div class="nav-btn" style="background: #f0c05a; color: #1a2a1e;">Get Started</div>
+    </div>
+
+    <div class="hero-mock" style="background: linear-gradient(160deg, #1a3a2a, #1e4535);">
+      <div class="hero-tagline" style="color: #6ee7b7;">For Pet Care Pros</div>
+      <div class="hero-title" style="color: #fff;">Your booking page,<br>built for pet sitters</div>
+      <div class="hero-sub" style="color: rgba(255,255,255,0.6);">Create your profile, manage bookings, and grow your pet care business.</div>
+      <div class="hero-btn" style="background: #f0c05a; color: #1a2a1e;">Start Free</div>
+    </div>
+
+    <div class="cards-mock" style="background: #f7f5f0; padding-top: 16px;">
+      <div class="card-mock" style="background: #fff; border: 1px solid #eee;">
+        <div class="card-icon">&#9889;</div>
+        <div class="card-title" style="color: #1a3a2a;">Quick Setup</div>
+        <div class="card-desc" style="color: #6b8a7a;">5 min to launch</div>
+      </div>
+      <div class="card-mock" style="background: #fff; border: 1px solid #eee;">
+        <div class="card-icon">&#128197;</div>
+        <div class="card-title" style="color: #1a3a2a;">Bookings</div>
+        <div class="card-desc" style="color: #6b8a7a;">Calendar built in</div>
+      </div>
+      <div class="card-mock" style="background: #fff; border: 1px solid #eee;">
+        <div class="card-icon">&#128279;</div>
+        <div class="card-title" style="color: #1a3a2a;">Share Link</div>
+        <div class="card-desc" style="color: #6b8a7a;">One link does it all</div>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="swatch" style="background: #1a3a2a;"><div class="swatch-label">Evergreen</div></div>
+      <div class="swatch" style="background: #6ee7b7;"><div class="swatch-label">Mint</div></div>
+      <div class="swatch" style="background: #f0c05a;"><div class="swatch-label">Gold</div></div>
+      <div class="swatch" style="background: #f7f5f0; border: 1px solid #e5e0d8;"><div class="swatch-label">Warm</div></div>
+      <div class="swatch" style="background: #e76f51;"><div class="swatch-label">Coral</div></div>
+    </div>
+
+    <div class="ig-section">
+      <div class="ig-label">Instagram Grid</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #1a3a2a; color: #6ee7b7;">TIP</div>
+        <div class="ig-cell" style="background: #f7f5f0; color: #1a3a2a;">QUOTE</div>
+        <div class="ig-cell" style="background: #f0c05a; color: #1a2a1e;">ASK</div>
+        <div class="ig-cell" style="background: #f7f5f0; color: #1a3a2a;">QUOTE</div>
+        <div class="ig-cell" style="background: #1a3a2a; color: #6ee7b7;">TIP</div>
+        <div class="ig-cell" style="background: #f7f5f0; color: #1a3a2a;">QUOTE</div>
+      </div>
+    </div>
+
+    <div class="pros">
+      <div class="pros-title">Pros & Cons</div>
+      <div class="pro-item">Premium feel — dark green reads as "established" brand</div>
+      <div class="pro-item">Gold CTAs feel premium but warm, not corporate</div>
+      <div class="pro-item">Mint accent is fresh and modern</div>
+      <div class="pro-item">Works for both website dark hero + light content sections</div>
+      <div class="con-item">Full website reskin needed</div>
+      <div class="con-item">Dark theme can feel heavy if overused</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

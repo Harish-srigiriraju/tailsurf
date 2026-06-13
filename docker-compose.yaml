@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: petreach-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: petreach
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  petreach:
+    build: .
+    container_name: petreach-api
+    restart: always
+    depends_on:
+      - mysql
+    env_file:
+      - .env.local
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/petreach
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

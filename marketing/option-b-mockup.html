@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petreach — Option B: Warm Sage</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: #2d4a3e; background: #fff; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+  }
+  .nav-logo {
+    font-family: 'DM Sans'; font-size: 22px; font-weight: 800; color: #5a9e6b;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 600; color: #666; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #2d4a3e; }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-secondary {
+    font-size: 14px; font-weight: 600; color: #2d4a3e; padding: 10px 20px;
+    border-radius: 100px; border: 1px solid #ddd; background: #fff;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: #aaa; }
+  .btn-primary {
+    font-size: 14px; font-weight: 700; color: #fff; padding: 10px 24px;
+    border-radius: 100px; border: none; background: #7ec88b;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(126,200,139,0.3);
+  }
+  .btn-primary:hover { background: #6bb87a; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    background: #7ec88b;
+    padding: 160px 48px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.2); border-radius: 100px;
+    padding: 8px 20px; margin-bottom: 32px;
+    font-size: 13px; font-weight: 700; color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: #facc15; border-radius: 50%; }
+  .hero h1 {
+    font-family: 'DM Sans'; font-size: 56px; font-weight: 800;
+    color: #fff; line-height: 1.15; margin-bottom: 20px;
+    max-width: 700px; margin-left: auto; margin-right: auto;
+  }
+  .hero p {
+    font-size: 18px; color: rgba(255,255,255,0.85); line-height: 1.6;
+    max-width: 520px; margin: 0 auto 36px; font-weight: 500;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #2d6a4f;
+    font-size: 16px; font-weight: 700; padding: 16px 36px;
+    border-radius: 100px; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.15); }
+  .hero-sub {
+    margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 500;
+  }
+
+  /* FEATURES */
+  .features {
+    background: #f5f0eb;
+    padding: 80px 48px;
+  }
+  .section-label {
+    font-size: 13px; font-weight: 700; color: #7ec88b;
+    text-transform: uppercase; letter-spacing: 2px;
+    text-align: center; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'DM Sans'; font-size: 38px; font-weight: 800;
+    color: #2d4a3e; text-align: center; margin-bottom: 12px;
+  }
+  .section-desc {
+    font-size: 16px; color: #7a9e8a; text-align: center;
+    max-width: 500px; margin: 0 auto 48px; line-height: 1.6;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; max-width: 900px; margin: 0 auto;
+  }
+  .feature-card {
+    background: #fff; border-radius: 16px; padding: 32px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: all 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .feature-icon.green { background: #e8f5e9; }
+  .feature-icon.blue { background: #e3f2fd; }
+  .feature-icon.amber { background: #fff8e1; }
+  .feature-icon.coral { background: #fce4ec; }
+  .feature-icon.purple { background: #f3e5f5; }
+  .feature-icon.teal { background: #e0f2f1; }
+  .feature-title {
+    font-family: 'DM Sans'; font-size: 18px; font-weight: 700;
+    color: #2d4a3e; margin-bottom: 8px;
+  }
+  .feature-desc {
+    font-size: 14px; color: #7a9e8a; line-height: 1.6;
+  }
+
+  /* HOW IT WORKS */
+  .how-it-works {
+    background: #fff;
+    padding: 80px 48px;
+  }
+  .steps {
+    display: flex; gap: 40px; max-width: 900px; margin: 0 auto;
+    align-items: flex-start;
+  }
+  .step {
+    flex: 1; text-align: center;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'DM Sans'; font-size: 48px; font-weight: 800;
+    color: #7ec88b; opacity: 0.3; margin-bottom: 12px;
+  }
+  .step-title {
+    font-family: 'DM Sans'; font-size: 18px; font-weight: 700;
+    color: #2d4a3e; margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 14px; color: #7a9e8a; line-height: 1.6;
+  }
+  .step-connector {
+    position: absolute; top: 30px; right: -24px;
+    font-size: 18px; color: #ccc;
+  }
+
+  /* SOCIAL PROOF */
+  .social-proof {
+    background: #4a8fe7;
+    padding: 80px 48px;
+    text-align: center;
+  }
+  .social-proof .section-label { color: rgba(255,255,255,0.6); }
+  .social-proof .section-title { color: #fff; }
+  .testimonials {
+    display: flex; gap: 24px; max-width: 900px; margin: 0 auto;
+    justify-content: center;
+  }
+  .testimonial {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 28px;
+    flex: 1; text-align: left;
+  }
+  .testimonial-text {
+    font-family: 'DM Sans'; font-size: 16px; font-weight: 500;
+    font-style: italic; color: #fff; line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .testimonial-author {
+    font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7);
+  }
+
+  /* PRICING */
+  .pricing {
+    background: #f5f0eb;
+    padding: 80px 48px;
+  }
+  .pricing-cards {
+    display: flex; gap: 24px; max-width: 700px; margin: 0 auto;
+    justify-content: center;
+  }
+  .pricing-card {
+    background: #fff; border-radius: 20px; padding: 36px 32px;
+    flex: 1; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    border: 2px solid transparent;
+  }
+  .pricing-card.featured {
+    border-color: #7ec88b;
+    box-shadow: 0 8px 32px rgba(126,200,139,0.2);
+    position: relative;
+  }
+  .pricing-card.featured::before {
+    content: 'Most Popular';
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: #7ec88b; color: #fff; font-size: 11px; font-weight: 700;
+    padding: 4px 16px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .pricing-tier {
+    font-size: 13px; font-weight: 700; color: #7a9e8a;
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;
+  }
+  .pricing-price {
+    font-family: 'DM Sans'; font-size: 42px; font-weight: 800;
+    color: #2d4a3e; margin-bottom: 4px;
+  }
+  .pricing-price span { font-size: 16px; font-weight: 500; color: #aaa; }
+  .pricing-desc {
+    font-size: 14px; color: #7a9e8a; margin-bottom: 24px;
+  }
+  .pricing-features { list-style: none; margin-bottom: 28px; }
+  .pricing-features li {
+    font-size: 14px; color: #5a7a6a; padding: 8px 0;
+    border-bottom: 1px solid #f0ebe5;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pricing-features li::before {
+    content: ''; width: 18px; height: 18px; border-radius: 50%;
+    background: #e8f5e9; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 10px; flex-shrink: 0;
+  }
+  .pricing-btn {
+    width: 100%; padding: 14px; border-radius: 100px;
+    font-size: 14px; font-weight: 700; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pricing-btn.outline {
+    background: #fff; color: #2d4a3e; border: 2px solid #ddd;
+  }
+  .pricing-btn.filled {
+    background: #7ec88b; color: #fff;
+    box-shadow: 0 2px 8px rgba(126,200,139,0.3);
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: #7ec88b;
+    padding: 80px 48px;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'DM Sans'; font-size: 38px; font-weight: 800;
+    color: #fff; margin-bottom: 16px;
+  }
+  .cta-section p {
+    font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 32px;
+    font-weight: 500;
+  }
+  .cta-section .hero-cta { font-size: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: #2d4a3e;
+    padding: 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'DM Sans'; font-size: 20px; font-weight: 800; color: #7ec88b;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-copy {
+    font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">petreach</div>
+  <div class="nav-links">
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#">Blog</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-secondary">Log in</button>
+    <button class="btn-primary">Get Started Free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    Now in beta
+  </div>
+  <h1>Your booking page, built for pet sitters</h1>
+  <p>Create your profile, set your availability, and share one link with clients. Petreach handles the rest.</p>
+  <button class="hero-cta">Get Started Free &#8594;</button>
+  <div class="hero-sub">No credit card required &middot; Setup in 5 minutes</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-label">Everything you need</div>
+  <h2 class="section-title">Built for how you work</h2>
+  <p class="section-desc">Stop juggling DMs, spreadsheets, and calendar apps. One place for everything.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon green">&#128197;</div>
+      <div class="feature-title">Smart Booking</div>
+      <div class="feature-desc">Clients pick from your real-time availability. No back-and-forth texting.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon blue">&#128100;</div>
+      <div class="feature-title">Your Profile Page</div>
+      <div class="feature-desc">Bio, photos, services, pricing, testimonials — all in one shareable link.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon amber">&#128176;</div>
+      <div class="feature-title">Invoicing</div>
+      <div class="feature-desc">Send invoices and get paid. Stripe-powered, professional, and automatic.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon coral">&#128231;</div>
+      <div class="feature-title">Email Reminders</div>
+      <div class="feature-desc">Automatic booking confirmations and reminders for you and your clients.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon purple">&#128247;</div>
+      <div class="feature-title">Photo Gallery</div>
+      <div class="feature-desc">Showcase your best moments with pets. Build trust before the first visit.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon teal">&#128279;</div>
+      <div class="feature-title">Share Anywhere</div>
+      <div class="feature-desc">One link for Instagram bio, Facebook, texts, business cards — everywhere.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title">Live in 5 minutes</h2>
+  <p class="section-desc">Three steps to your own booking page.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Create your profile</div>
+      <div class="step-desc">Add your services, pricing, photos, and a bio that shows clients who you are.</div>
+      <div class="step-connector">&#8594;</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Set your hours</div>
+      <div class="step-desc">Tell us when you're available. Clients can only book open slots.</div>
+      <div class="step-connector">&#8594;</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Share your link</div>
+      <div class="step-desc">Drop your Petreach link in your bio, texts, or cards. Bookings come to you.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <div class="section-label">What sitters say</div>
+  <h2 class="section-title" style="margin-bottom: 40px;">Trusted by pet care pros</h2>
+
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="testimonial-text">"I used to spend hours coordinating bookings over text. Now clients just pick a slot and I'm done."</div>
+      <div class="testimonial-author">Sarah M. &mdash; Dog Walker, Austin TX</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">"My profile page looks so professional. Clients trust me more before we even meet."</div>
+      <div class="testimonial-author">James K. &mdash; Pet Sitter, Denver CO</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">"The invoicing alone saved me. No more awkward payment conversations at pickup."</div>
+      <div class="testimonial-author">Maria L. &mdash; Cat Sitter, Portland OR</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-label">Simple pricing</div>
+  <h2 class="section-title">Start free, grow when ready</h2>
+  <p class="section-desc">No hidden fees. No contracts. Cancel anytime.</p>
+
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <div class="pricing-tier">Free</div>
+      <div class="pricing-price">$0 <span>/ month</span></div>
+      <div class="pricing-desc">Everything to get started</div>
+      <ul class="pricing-features">
+        <li>Your profile page</li>
+        <li>Basic booking calendar</li>
+        <li>Up to 5 photos</li>
+        <li>Email notifications</li>
+      </ul>
+      <button class="pricing-btn outline">Get Started</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-tier">Pro</div>
+      <div class="pricing-price">$12 <span>/ month</span></div>
+      <div class="pricing-desc">For serious pet care pros</div>
+      <ul class="pricing-features">
+        <li>Everything in Free</li>
+        <li>Unlimited photos</li>
+        <li>Invoicing + payments</li>
+        <li>Custom availability</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="pricing-btn filled">Start Pro Free for 14 Days</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to level up your pet sitting?</h2>
+  <p>Join pet sitters who've already made the switch.</p>
+  <button class="hero-cta">Create Your Free Page &#8594;</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">petreach</div>
+  <div class="footer-links">
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Petreach</div>
+</footer>
+
+</body>
+</html>

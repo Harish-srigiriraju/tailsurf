@@ -1,0 +1,33 @@
+package com.example.petReach.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Getter @Setter
+public class ScheduleSlot {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+
+    @Enumerated(EnumType.STRING)
+    private SlotStatus status;
+    private AdditionalStatus additionalStatus;
+    private String timeZone;
+
+    private String serviceType;
+    private String pricingType;
+    private String note;
+
+    private Long userProfileId;  // <-- Just storing user profile ID
+
+    private Long clientId;        // <-- Just storing client ID
+}
+
+

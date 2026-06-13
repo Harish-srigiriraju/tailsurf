@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template: Tips Post</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #43623D; font-family: 'Inter', sans-serif; }
+  .post {
+    width: 100vw; height: 100vh; background: #43623D;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8vh 10vw;
+  }
+  .label { font-size: 1.4vw; font-weight: 700; color: #C8F169; text-transform: uppercase; letter-spacing: 0.25vw; margin-bottom: 3vh; }
+  .title { font-family: 'DM Sans'; font-size: 5.5vw; font-weight: 800; color: #fff; text-align: center; line-height: 1.15; margin-bottom: 5vh; }
+  .tips-list { list-style: none; width: 100%; max-width: 75vw; display: flex; flex-direction: column; gap: 1.8vh; }
+  .tip { display: flex; align-items: flex-start; gap: 1.5vw; background: rgba(255,255,255,0.1); border-radius: 1.5vw; padding: 2vw 2.5vw; }
+  .tip-num { font-family: 'DM Sans'; font-size: 2.5vw; font-weight: 800; color: #C8F169; flex-shrink: 0; line-height: 1; min-width: 3vw; }
+  .tip-text { font-size: 1.8vw; font-weight: 600; color: #fff; line-height: 1.4; }
+  .footer { margin-top: 4vh; font-size: 1.3vw; color: rgba(255,255,255,0.4); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="label">Pet Care Tips</div>
+  <h1 class="title">5 Spring Tips<br>for Pet Sitters</h1>
+  <ul class="tips-list">
+    <li class="tip"><span class="tip-num">1</span><span class="tip-text">Check for fleas and ticks after every outdoor walk</span></li>
+    <li class="tip"><span class="tip-num">2</span><span class="tip-text">Watch for pollen allergies — paw licking is an early sign</span></li>
+    <li class="tip"><span class="tip-num">3</span><span class="tip-text">Lilies, tulip bulbs, and azaleas are toxic to pets</span></li>
+    <li class="tip"><span class="tip-num">4</span><span class="tip-text">Keep lawns freshly treated — fertilizer is harmful if ingested</span></li>
+    <li class="tip"><span class="tip-num">5</span><span class="tip-text">The 7-second rule: if pavement is too hot for your hand, it's too hot for paws</span></li>
+  </ul>
+  <div class="footer">petreach.io</div>
+</div>
+</body>
+</html>

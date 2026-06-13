@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petreach Brand Kit — Official Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; padding: 48px; max-width: 900px; margin: 0 auto; }
+
+  h1 { font-family: 'DM Sans'; font-size: 42px; font-weight: 800; margin-bottom: 4px; }
+  .version { font-size: 14px; color: #999; margin-bottom: 40px; }
+  h2 { font-family: 'DM Sans'; font-size: 24px; font-weight: 800; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #eee; }
+  h3 { font-family: 'DM Sans'; font-size: 18px; font-weight: 700; margin: 28px 0 12px; }
+  p { font-size: 15px; line-height: 1.7; color: #555; margin-bottom: 16px; }
+  code { background: #f5f5f5; padding: 2px 8px; border-radius: 4px; font-size: 13px; color: #333; }
+  strong { color: #1a1a1a; }
+
+  /* Color cards */
+  .colors { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0 24px; }
+  .color-card { width: 160px; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .color-swatch { height: 90px; display: flex; align-items: flex-end; padding: 10px 14px; }
+  .color-swatch span { font-size: 12px; font-weight: 700; }
+  .color-info { background: #fff; padding: 12px 14px; }
+  .color-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .color-hex { font-size: 12px; color: #999; font-family: monospace; }
+  .color-use { font-size: 11px; color: #bbb; margin-top: 4px; line-height: 1.4; }
+
+  /* Typography samples */
+  .type-sample { background: #fafafa; border-radius: 12px; padding: 24px 28px; margin-bottom: 12px; }
+  .type-label { font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: 600; }
+
+  /* Template grid */
+  .templates { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .tmpl { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .tmpl-preview { height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  .tmpl-info { background: #fff; padding: 14px 18px; border-top: 1px solid #eee; }
+  .tmpl-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .tmpl-file { font-size: 12px; color: #999; font-family: monospace; }
+  .tmpl-desc { font-size: 12px; color: #bbb; margin-top: 4px; }
+
+  /* IG grid preview */
+  .ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 16px 0; max-width: 500px; }
+  .ig-cell { aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+
+  /* Rules */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .rule { border-radius: 10px; padding: 16px 20px; }
+  .rule-do { background: #f0fdf4; border-left: 4px solid #43623D; }
+  .rule-dont { background: #fef2f2; border-left: 4px solid #ef4444; }
+  .rule-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .rule-desc { font-size: 12px; color: #888; line-height: 1.5; }
+
+  /* Hierarchy table */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { text-align: left; font-size: 12px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 1px; padding: 8px 12px; border-bottom: 2px solid #eee; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; }
+  td:first-child { font-weight: 600; }
+
+  .divider { border: none; border-top: 1px solid #eee; margin: 40px 0; }
+</style>
+</head>
+<body>
+
+<h1>Petreach Brand Kit</h1>
+<div class="version">Official Guide &middot; Locked June 2026 &middot; v1.0</div>
+
+<p>This is the single source of truth for all Petreach visual design — website, Instagram, marketing materials, and any future channels. Every design decision should reference this document.</p>
+
+<!-- ==================== COLORS ==================== -->
+<h2>1. Color Palette</h2>
+<p>Four brand colors + white. That's it. Never introduce new colors without updating this guide.</p>
+
+<h3>Primary</h3>
+<div class="colors">
+  <div class="color-card">
+    <div class="color-swatch" style="background: #43623D;"><span style="color: #C8F169;">Forest Green</span></div>
+    <div class="color-info">
+      <div class="color-name">Forest Green</div>
+      <div class="color-hex">#43623D</div>
+      <div class="color-use">Hero sections, primary backgrounds, nav buttons, IG tips/announcement posts</div>
+    </div>
+  </div>
+  <div class="color-card">
+    <div class="color-swatch" style="background: #C8F169;"><span style="color: #2a3e26;">Lime</span></div>
+    <div class="color-info">
+      <div class="color-name">Lime</div>
+      <div class="color-hex">#C8F169</div>
+      <div class="color-use">CTAs, buttons, highlights, badges, text on dark backgrounds. NEVER as a background.</div>
+    </div>
+  </div>
+</div>
+
+<h3>Secondary</h3>
+<div class="colors">
+  <div class="color-card">
+    <div class="color-swatch" style="background: #3B5AE6;"><span style="color: #fff;">Royal Blue</span></div>
+    <div class="color-info">
+      <div class="color-name">Royal Blue</div>
+      <div class="color-hex">#3B5AE6</div>
+      <div class="color-use">Secondary sections, IG engagement posts, "setup" sections</div>
+    </div>
+  </div>
+  <div class="color-card">
+    <div class="color-swatch" style="background: #655CBC;"><span style="color: #fff;">Purple</span></div>
+    <div class="color-info">
+      <div class="color-name">Purple</div>
+      <div class="color-hex">#655CBC</div>
+      <div class="color-use">Tertiary sections, IG quote posts, premium/pro features</div>
+    </div>
+  </div>
+</div>
+
+<h3>Neutrals</h3>
+<div class="colors">
+  <div class="color-card">
+    <div class="color-swatch" style="background: #ffffff; border: 1px solid #eee;"><span style="color: #333;">White</span></div>
+    <div class="color-info">
+      <div class="color-name">White</div>
+      <div class="color-hex">#FFFFFF</div>
+      <div class="color-use">Base background everywhere. IG quote post backgrounds. Cards.</div>
+    </div>
+  </div>
+  <div class="color-card">
+    <div class="color-swatch" style="background: #1a1a1a;"><span style="color: #fff;">Dark</span></div>
+    <div class="color-info">
+      <div class="color-name">Dark</div>
+      <div class="color-hex">#1A1A1A</div>
+      <div class="color-use">Body text on white backgrounds. Footer background.</div>
+    </div>
+  </div>
+</div>
+
+<h3>Color Hierarchy</h3>
+<table>
+  <tr><th>Role</th><th>Color</th><th>When to Use</th></tr>
+  <tr><td>Hero / Primary BG</td><td><code>#43623D</code> Forest</td><td>First thing users see. Hero, CTA sections, IG tips.</td></tr>
+  <tr><td>CTA / Accent</td><td><code>#C8F169</code> Lime</td><td>Buttons, highlights, badges. Always on dark backgrounds.</td></tr>
+  <tr><td>Secondary BG</td><td><code>#3B5AE6</code> Blue</td><td>One section per page max. IG engagement posts.</td></tr>
+  <tr><td>Tertiary BG</td><td><code>#655CBC</code> Purple</td><td>One section per page max. IG quote posts. Pro badges.</td></tr>
+  <tr><td>Base</td><td><code>#FFFFFF</code> White</td><td>Everything else. Content sections, cards, IG quote posts.</td></tr>
+  <tr><td>Text</td><td><code>#1A1A1A</code> Dark</td><td>All body text on white. Footer.</td></tr>
+</table>
+
+<!-- ==================== TYPOGRAPHY ==================== -->
+<h2>2. Typography</h2>
+<p>Two fonts. No exceptions.</p>
+
+<div class="type-sample">
+  <div class="type-label">Headlines &mdash; DM Sans, 800 weight</div>
+  <div style="font-family: 'DM Sans'; font-weight: 800; font-size: 36px; color: #1a1a1a; margin-bottom: 4px;">Pet Sitters Wanted</div>
+  <div style="font-family: 'DM Sans'; font-weight: 800; font-size: 24px; color: #43623D;">5 Tips for Better Walks</div>
+</div>
+
+<div class="type-sample">
+  <div class="type-label">Body Text &mdash; Inter, 500 weight</div>
+  <div style="font-family: 'Inter'; font-weight: 500; font-size: 16px; color: #555; line-height: 1.6;">Create your profile in minutes. Bookings, invoicing, and a professional page — all in one place.</div>
+</div>
+
+<div class="type-sample">
+  <div class="type-label">Labels &mdash; Inter, 700 weight, ALL CAPS</div>
+  <div style="font-family: 'Inter'; font-weight: 700; font-size: 13px; color: #999; letter-spacing: 2px; text-transform: uppercase;">Pet Care Tips &middot; For Pet Care Pros &middot; Beta Program</div>
+</div>
+
+<div class="type-sample">
+  <div class="type-label">Quotes &mdash; DM Sans, 600 Italic</div>
+  <div style="font-family: 'DM Sans'; font-weight: 600; font-style: italic; font-size: 22px; color: #1a1a1a; line-height: 1.5;">"I don't clock in. I show up for tail wags, purrs, and muddy paws."</div>
+</div>
+
+<div class="type-sample">
+  <div class="type-label">CTA Buttons &mdash; Inter or DM Sans, 700-800 weight</div>
+  <div style="display: inline-block; background: #C8F169; color: #2a3e26; font-family: 'Inter'; font-weight: 800; font-size: 15px; padding: 12px 28px; border-radius: 100px;">Get Started Free</div>
+  <div style="display: inline-block; background: #43623D; color: #C8F169; font-family: 'Inter'; font-weight: 800; font-size: 15px; padding: 12px 28px; border-radius: 100px; margin-left: 8px;">Claim Your Link</div>
+</div>
+
+<!-- ==================== BUTTON STYLES ==================== -->
+<h2>3. Button Styles</h2>
+<table>
+  <tr><th>Context</th><th>Background</th><th>Text</th><th>Example</th></tr>
+  <tr><td>On dark (forest/blue/purple)</td><td><code>#C8F169</code></td><td><code>#2a3e26</code></td><td>Lime button, dark text</td></tr>
+  <tr><td>On white</td><td><code>#43623D</code></td><td><code>#C8F169</code></td><td>Forest button, lime text</td></tr>
+  <tr><td>Secondary on white</td><td><code>#1A1A1A</code></td><td><code>#FFFFFF</code></td><td>Black button, white text</td></tr>
+</table>
+<p>All buttons use <code>border-radius: 100px</code> (full pill shape). No square or slightly-rounded buttons.</p>
+
+<!-- ==================== IG TEMPLATES ==================== -->
+<h2>4. Instagram Templates</h2>
+<p>Every IG post must use one of these templates. All files are in <code>/marketing/</code>.</p>
+
+<div class="templates">
+  <div class="tmpl">
+    <div class="tmpl-preview" style="background: #43623D;">
+      <div>
+        <div style="font-family: 'Inter'; font-weight: 700; font-size: 10px; color: #C8F169; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Pet Care Tips</div>
+        <div style="font-family: 'DM Sans'; font-weight: 800; font-size: 24px; color: #fff; margin-bottom: 8px;">5 Spring Tips<br>for Pet Sitters</div>
+        <div style="font-family: 'Inter'; font-weight: 500; font-size: 11px; color: rgba(255,255,255,0.6);">Numbered list format</div>
+      </div>
+    </div>
+    <div class="tmpl-info">
+      <div class="tmpl-name">Tips Post</div>
+      <div class="tmpl-file">template-tips.html</div>
+      <div class="tmpl-desc">Educational content, how-tos, numbered lists</div>
+    </div>
+  </div>
+
+  <div class="tmpl">
+    <div class="tmpl-preview" style="background: #655CBC;">
+      <div>
+        <div style="font-family: 'DM Sans'; font-weight: 600; font-style: italic; font-size: 18px; color: #fff; line-height: 1.5; margin-bottom: 10px;">"I show up for tail wags<br>and muddy paws."</div>
+        <div style="width: 30px; height: 3px; background: #C8F169; border-radius: 10px; margin: 0 auto 8px;"></div>
+        <div style="font-family: 'Inter'; font-weight: 700; font-size: 10px; color: #C8F169; text-transform: uppercase; letter-spacing: 1px;">Pet Sitters</div>
+      </div>
+    </div>
+    <div class="tmpl-info">
+      <div class="tmpl-name">Quote Post</div>
+      <div class="tmpl-file">template-quote.html</div>
+      <div class="tmpl-desc">Inspiration, sitter testimonials, motivational</div>
+    </div>
+  </div>
+
+  <div class="tmpl">
+    <div class="tmpl-preview" style="background: #3B5AE6;">
+      <div>
+        <div style="font-size: 28px; margin-bottom: 10px;">&#x1F914;</div>
+        <div style="font-family: 'DM Sans'; font-weight: 800; font-size: 18px; color: #fff; margin-bottom: 8px;">What's the weirdest<br>thing a client asked?</div>
+        <div style="font-family: 'Inter'; font-weight: 500; font-size: 11px; color: rgba(255,255,255,0.6);">Drop your answer below</div>
+      </div>
+    </div>
+    <div class="tmpl-info">
+      <div class="tmpl-name">Engagement Post</div>
+      <div class="tmpl-file">template-engagement.html</div>
+      <div class="tmpl-desc">Questions, polls, comment bait, community</div>
+    </div>
+  </div>
+
+  <div class="tmpl">
+    <div class="tmpl-preview" style="background: #43623D;">
+      <div>
+        <div style="font-family: 'DM Sans'; font-weight: 800; font-size: 32px; color: #C8F169; margin-bottom: 6px;">NEW</div>
+        <div style="font-family: 'DM Sans'; font-weight: 800; font-size: 16px; color: #fff; margin-bottom: 8px;">We Just Launched!</div>
+        <div style="display: inline-block; background: #C8F169; color: #2a3e26; font-size: 10px; font-weight: 700; padding: 5px 14px; border-radius: 100px;">Try it free</div>
+      </div>
+    </div>
+    <div class="tmpl-info">
+      <div class="tmpl-name">Announcement Post</div>
+      <div class="tmpl-file">template-announcement.html</div>
+      <div class="tmpl-desc">Launches, features, CTAs, promos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IG GRID ==================== -->
+<h2>5. Instagram Grid Pattern</h2>
+<p>Alternate colored posts with white quote posts. Never place two of the same color next to each other. Forest green should appear most frequently (it's the brand anchor).</p>
+
+<div class="ig-grid">
+  <div class="ig-cell" style="background: #43623D; color: #C8F169;">Tips</div>
+  <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+  <div class="ig-cell" style="background: #3B5AE6; color: #fff;">Ask</div>
+  <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+  <div class="ig-cell" style="background: #655CBC; color: #fff;">Quote</div>
+  <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+  <div class="ig-cell" style="background: #43623D; color: #C8F169;">News</div>
+  <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+  <div class="ig-cell" style="background: #3B5AE6; color: #C8F169;">Tips</div>
+  <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+  <div class="ig-cell" style="background: #43623D; color: #fff;">Ask</div>
+  <div class="ig-cell" style="background: #655CBC; color: #C8F169;">News</div>
+</div>
+
+<h3>Grid Rules</h3>
+<ul style="font-size: 14px; color: #555; line-height: 2; padding-left: 20px;">
+  <li><strong>Forest green</strong> = most frequent colored post (~40% of colored posts)</li>
+  <li><strong>Royal blue</strong> = second most (~30%)</li>
+  <li><strong>Purple</strong> = least frequent (~30%), used for quotes</li>
+  <li><strong>White</strong> = every other post is a white quote/text post</li>
+  <li>Never two of the same background color adjacent</li>
+</ul>
+
+<!-- ==================== WEBSITE SECTIONS ==================== -->
+<h2>6. Website Section Colors</h2>
+<table>
+  <tr><th>Section</th><th>Background</th><th>Text</th><th>CTA</th></tr>
+  <tr><td>Hero</td><td><code>#43623D</code> Forest</td><td>White + Lime label</td><td>Lime button</td></tr>
+  <tr><td>Features / How it works</td><td><code>#FFFFFF</code> White</td><td>Dark</td><td>Forest button</td></tr>
+  <tr><td>Share / Social proof</td><td><code>#655CBC</code> Purple</td><td>White</td><td>Lime button</td></tr>
+  <tr><td>Setup / CTA mid-page</td><td><code>#3B5AE6</code> Blue</td><td>White + Lime headline</td><td>Lime button</td></tr>
+  <tr><td>Final CTA</td><td><code>#43623D</code> Forest</td><td>Lime headline + White</td><td>Lime button</td></tr>
+  <tr><td>Footer</td><td><code>#1A1A1A</code> Dark</td><td>White / Gray</td><td>—</td></tr>
+</table>
+
+<!-- ==================== RULES ==================== -->
+<h2>7. Do's and Don'ts</h2>
+<div class="rules">
+  <div class="rule rule-do">
+    <div class="rule-title">Use lime ONLY on dark backgrounds</div>
+    <div class="rule-desc">Lime text/buttons on forest, blue, or purple. Never lime on white — it's unreadable.</div>
+  </div>
+  <div class="rule rule-dont">
+    <div class="rule-title">Don't use lime as a background</div>
+    <div class="rule-desc">Lime is an accent, not a base. Keep it for CTAs, highlights, and badges only.</div>
+  </div>
+  <div class="rule rule-do">
+    <div class="rule-title">Keep text in the safe zone (IG)</div>
+    <div class="rule-desc">All text must stay within the center 75% of the image. Nothing within 135px of any edge.</div>
+  </div>
+  <div class="rule rule-dont">
+    <div class="rule-title">Don't introduce new colors</div>
+    <div class="rule-desc">No pink, orange, teal, maroon, or anything not in this guide. If you need variety, use the 4 existing colors differently.</div>
+  </div>
+  <div class="rule rule-do">
+    <div class="rule-title">One message per IG post</div>
+    <div class="rule-desc">Each post should communicate one clear idea. If you need more, make it a carousel.</div>
+  </div>
+  <div class="rule rule-dont">
+    <div class="rule-title">Don't place text directly on photos</div>
+    <div class="rule-desc">Always use a solid color background or a semi-transparent overlay before adding text.</div>
+  </div>
+  <div class="rule rule-do">
+    <div class="rule-title">Use DM Sans for headlines, Inter for body</div>
+    <div class="rule-desc">Two fonts only. DM Sans 800 for big text, Inter 500-700 for everything else.</div>
+  </div>
+  <div class="rule rule-dont">
+    <div class="rule-title">Don't use more than 2 font sizes per post</div>
+    <div class="rule-desc">One headline size + one body size. Labels are optional as a third smaller size.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<p style="color: #bbb; font-size: 13px; text-align: center;">Petreach Brand Kit v1.0 &middot; Last updated June 2026<br>All templates in <code>/petreach/marketing/</code></p>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petreach — Linktree-Inspired Palette</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #f8f8f8; padding: 40px; color: #222; }
+  h1 { font-family: 'DM Sans'; font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+  .sub { font-size: 15px; color: #888; margin-bottom: 36px; }
+  .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #bbb; margin-bottom: 10px; }
+
+  .palette-strip { display: flex; gap: 10px; margin-bottom: 36px; }
+  .ps { flex: 1; height: 70px; border-radius: 14px; display: flex; align-items: flex-end; padding: 10px 12px; }
+  .ps-name { font-size: 11px; font-weight: 700; color: #fff; }
+  .ps-hex { font-size: 9px; color: rgba(255,255,255,0.6); font-family: monospace; }
+
+  .sections { display: flex; flex-direction: column; gap: 24px; }
+
+  /* Full-width section mockups */
+  .section-mock { border-radius: 18px; padding: 40px 32px; text-align: center; }
+  .sm-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+  .sm-title { font-family: 'DM Sans'; font-size: 28px; font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+  .sm-sub { font-size: 13px; font-weight: 500; margin-bottom: 20px; line-height: 1.5; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .sm-btn { display: inline-block; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 100px; }
+
+  /* Nav */
+  .nav-mock { background: #fff; border-radius: 14px; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .nm-logo { font-family: 'DM Sans'; font-size: 20px; font-weight: 800; }
+  .nm-links { display: flex; gap: 24px; font-size: 13px; font-weight: 600; color: #888; }
+  .nm-btn { font-size: 13px; font-weight: 700; padding: 10px 22px; border-radius: 100px; }
+
+  /* Cards */
+  .cards-row { display: flex; gap: 14px; max-width: 600px; margin: 0 auto; }
+  .card { flex: 1; background: #fff; border-radius: 14px; padding: 20px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); text-align: center; }
+  .card-icon { width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .card-title { font-family: 'DM Sans'; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .card-desc { font-size: 11px; color: #888; }
+
+  /* IG Grid */
+  .ig-mock { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .ig-title { font-family: 'DM Sans'; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .ig-desc { font-size: 12px; color: #888; margin-bottom: 16px; }
+  .ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .ig-cell { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Petreach — Final Brand Kit</h1>
+<div class="sub">Linktree-inspired: bold color sections on white, each page section owns a color</div>
+
+<!-- PALETTE -->
+<div class="label">The palette</div>
+<div class="palette-strip">
+  <div class="ps" style="background: #C8F169;">
+    <div><div class="ps-name" style="color: #2a3e26;">Lime</div><div class="ps-hex" style="color: rgba(0,0,0,0.4);">#C8F169</div></div>
+  </div>
+  <div class="ps" style="background: #3B5AE6;">
+    <div><div class="ps-name">Royal Blue</div><div class="ps-hex">#3B5AE6</div></div>
+  </div>
+  <div class="ps" style="background: #655CBC;">
+    <div><div class="ps-name" style="color: #ffffff;">Purple</div><div class="ps-hex" style="color: rgba(0,0,0,0.3);">#655CBC</div></div>
+  </div>
+  <div class="ps" style="background: #43623D;">
+    <div><div class="ps-name">Forest</div><div class="ps-hex">#43623D</div></div>
+  </div>
+  <div class="ps" style="background: #fff; border: 1px solid #eee;">
+    <div><div class="ps-name" style="color: #222;">White</div><div class="ps-hex" style="color: #aaa;">#FFFFFF</div></div>
+  </div>
+</div>
+
+<div class="sections">
+
+  <!-- NAV -->
+  <div>
+    <div class="label">Navigation</div>
+    <div class="nav-mock">
+      <div class="nm-logo" style="color: #43623D;">petreach</div>
+      <div class="nm-links">Features &nbsp;&nbsp; Pricing &nbsp;&nbsp; Blog</div>
+      <div class="nm-btn" style="background: #43623D; color: #C8F169;">Get Started</div>
+    </div>
+  </div>
+
+  <!-- HERO — LIME -->
+  <div>
+    <div class="label">Hero — Forest Green (primary)</div>
+    <div class="section-mock" style="background: #43623D;">
+      <div class="sm-label" style="color: #C8F169;">For Pet Care Pros</div>
+      <div class="sm-title" style="color: #fff;">Your pet sitting business deserves a website</div>
+      <div class="sm-sub" style="color: rgba(255,255,255,0.7);">Create your profile in minutes. Bookings, invoicing, and a professional page — all in one place.</div>
+      <div class="sm-btn" style="background: #C8F169; color: #2a3e26;">Claim your free link</div>
+    </div>
+  </div>
+
+  <!-- SECTION — LAVENDER -->
+  <div>
+    <div class="label">Features section — Purple</div>
+    <div class="section-mock" style="background: #655CBC;">
+      <div class="sm-title" style="color: #ffffff;">Share every service in one link</div>
+      <div class="sm-sub" style="color: rgba(255,255,255,0.7);">Dog walking, pet sitting, grooming — list everything on your Petreach page.</div>
+
+      <div class="cards-row" style="margin-top: 20px;">
+        <div class="card">
+          <div class="card-icon" style="background: rgba(255,255,255,0.2);">&#128197;</div>
+          <div class="card-title" style="color: #ffffff;">Bookings</div>
+          <div class="card-desc">Calendar built in</div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(255,255,255,0.2);">&#128100;</div>
+          <div class="card-title" style="color: #ffffff;">Profile</div>
+          <div class="card-desc">Your own page</div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(255,255,255,0.2);">&#128176;</div>
+          <div class="card-title" style="color: #ffffff;">Invoicing</div>
+          <div class="card-desc">Get paid easily</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION — ROYAL BLUE -->
+  <div>
+    <div class="label">Setup section — Royal Blue</div>
+    <div class="section-mock" style="background: #3B5AE6;">
+      <div class="sm-title" style="color: #C8F169;">Set up your Petreach in minutes</div>
+      <div class="sm-sub" style="color: rgba(255,255,255,0.8);">No tech skills needed. Answer a few questions, add your services, and your professional profile is ready to share.</div>
+      <div class="sm-btn" style="background: #C8F169; color: #1a1a1a;">Get started for free</div>
+    </div>
+  </div>
+
+  <!-- SECTION — FOREST CTA -->
+  <div>
+    <div class="label">Final CTA — Forest Green</div>
+    <div class="section-mock" style="background: #43623D;">
+      <div class="sm-title" style="color: #C8F169;">Ready to level up your pet sitting?</div>
+      <div class="sm-sub" style="color: rgba(255,255,255,0.7);">Join pet sitters who've already made the switch.</div>
+      <div class="sm-btn" style="background: #C8F169; color: #2a3e26;">Create your free page</div>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM GRID -->
+  <div>
+    <div class="label">Instagram Grid</div>
+    <div class="ig-mock">
+      <div class="ig-title">How your feed looks</div>
+      <div class="ig-desc">Each color = a content type. White quotes as breathing room. Bold, recognizable, consistent.</div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background: #43623D; color: #C8F169;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #3B5AE6; color: #fff;">Ask</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #655CBC; color: #ffffff;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #43623D; color: #C8F169;">News</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #3B5AE6; color: #C8F169;">Tips</div>
+        <div class="ig-cell" style="background: #fff; border: 1px solid #eee; color: #333;">Quote</div>
+        <div class="ig-cell" style="background: #655CBC; color: #ffffff;">Ask</div>
+        <div class="ig-cell" style="background: #43623D; color: #fff;">News</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
