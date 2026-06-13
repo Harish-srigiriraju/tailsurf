@@ -61,11 +61,11 @@ const UserProfile = () => {
   }, [dispatch, extID, store_slug, userId]);
 
   return (
-    <div className="min-h-screen bg-[#e8e0f0]">
+    <div className="min-h-screen bg-[#f0eeee]">
       {loader ? (
         <LoaderUi />
       ) : (
-        <div className="max-w-[680px] mx-auto min-h-screen bg-white shadow-2xl">
+        <div className="max-w-[680px] mx-auto min-h-screen bg-white shadow-2xl rounded-t-3xl mt-2 overflow-hidden">
           <Contact />
           <Pricing />
           <Testimonials />

@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setSelectedDate, setSlotTime } from "../../store/slice/bookingSlice";
 
-const PricingCard = ({ pricing, idx }) => {
+const PricingCard = ({ pricing }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const handleNavigate = () => {
@@ -15,27 +15,13 @@ const PricingCard = ({ pricing, idx }) => {
 
   const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "Hour" : type;
 
-  const cardColors = [
-    { bg: "bg-white", accent: "#8859A5" },
-    { bg: "bg-[#f8f4ff]", accent: "#7c4dbd" },
-    { bg: "bg-white", accent: "#9c6bc4" },
-    { bg: "bg-[#f8f4ff]", accent: "#6a3fa0" },
-    { bg: "bg-white", accent: "#8859A5" },
-  ];
-  const c = cardColors[idx % cardColors.length];
-
   return (
     <div
       onClick={handleNavigate}
-      className={`${c.bg} rounded-2xl px-5 py-4 flex items-center justify-between cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all duration-200 border border-purple-100`}
+      className="bg-white rounded-2xl px-5 py-4 flex items-center justify-between cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all border border-gray-100"
     >
-      <div className="min-w-0 flex-1 mr-3">
-        <h3 className="text-sm font-bold text-[#3C2D4D] truncate">{pricing.serviceName}</h3>
-      </div>
-      <span
-        className="flex-shrink-0 text-xs font-bold px-4 py-2 rounded-full text-white shadow-sm"
-        style={{ background: c.accent }}
-      >
+      <h3 className="text-sm font-semibold text-gray-800 truncate mr-3">{pricing.serviceName}</h3>
+      <span className="flex-shrink-0 text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: '#c0705b' }}>
         ${pricing.price} / {formatPrice(pricing.priceType)}
       </span>
     </div>
@@ -49,11 +35,11 @@ const Pricing = () => {
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
   return (
-    <section className="bg-[#ede8f5] px-5 py-6">
-      <h2 className="text-xs font-bold text-[#7c4dbd] uppercase tracking-widest mb-4">Services & Pricing</h2>
-      <div className="space-y-2.5">
+    <section className="bg-[#faf8f7] px-5 py-5">
+      <h2 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Services</h2>
+      <div className="space-y-2">
         {serviceCatalog.map((pricing, idx) => (
-          <PricingCard key={idx} pricing={pricing} idx={idx} />
+          <PricingCard key={idx} pricing={pricing} />
         ))}
       </div>
     </section>

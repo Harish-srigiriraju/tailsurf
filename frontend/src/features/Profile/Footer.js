@@ -3,15 +3,14 @@ import { Link } from "react-router-dom";
 const Footer = () => {
   const year = new Date().getFullYear();
   return (
-    <div className="bg-gradient-to-r from-[#655CBC] to-[#AA7FFF] px-5 py-6 text-center">
-      <p className="text-white/70 text-xs mb-2">Want your own page like this?</p>
-      <h3 className="text-white text-base font-bold mb-3">Create your own Petreach</h3>
+    <div className="px-5 py-6 text-center bg-[#faf8f7]">
+      <p className="text-gray-400 text-xs mb-2">Want your own page like this?</p>
       <Link to="/register">
-        <button className="px-5 py-2 bg-white text-[#655CBC] font-bold rounded-full text-xs shadow hover:shadow-lg hover:scale-105 transition-all">
-          Get Started — It's Free
+        <button className="px-6 py-2.5 font-bold rounded-full text-white text-xs shadow hover:shadow-lg hover:scale-105 transition-all" style={{ background: '#c0705b' }}>
+          Create your own Petreach
         </button>
       </Link>
-      <p className="text-white/30 text-[9px] mt-4">&copy; {year} Petreach. All Rights Reserved.</p>
+      <p className="text-gray-300 text-[9px] mt-4">&copy; {year} Petreach. All Rights Reserved.</p>
     </div>
   );
 };
