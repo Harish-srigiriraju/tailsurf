@@ -7,11 +7,8 @@ const TestimonialsCard = ({ content, name, idx }) => {
 
   return (
     <div className="bg-white rounded-2xl px-5 py-4 shadow-sm hover:shadow-md transition-all border border-gray-100 relative overflow-hidden">
-      <div className="flex items-start justify-between mb-3">
-        <div className="flex gap-0.5">
-          {[1,2,3,4,5].map(i => <span key={i} className="text-sm" style={{ color: '#43623D' }}>★</span>)}
-        </div>
-        <span className="text-[10px] text-gray-300">⭐</span>
+      <div className="flex gap-0.5 mb-3">
+        {[1,2,3,4,5].map(i => <span key={i} className="text-sm" style={{ color: '#43623D' }}>★</span>)}
       </div>
 
       <p className="text-sm text-gray-700 leading-relaxed mb-3">"{content}"</p>
