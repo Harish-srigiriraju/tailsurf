@@ -44,10 +44,12 @@ if (!profileData.phone.trim()) {
       if (!instagram?.trim() && !facebook?.trim() && !tiktok?.trim()) {
         errors.push("Provide at least one social media profile.");
       }
-      const urlPattern = /^https?:\/\/.+\..+/;
-      if (instagram?.trim() && !urlPattern.test(instagram)) errors.push("Instagram must be a valid URL (e.g., https://www.instagram.com/yourname)");
-      if (facebook?.trim() && !urlPattern.test(facebook)) errors.push("Facebook must be a valid URL (e.g., https://www.facebook.com/yourname)");
-      if (tiktok?.trim() && !urlPattern.test(tiktok)) errors.push("TikTok must be a valid URL (e.g., https://www.tiktok.com/@yourname)");
+      if (instagram?.trim() && !/^https?:\/\/(www\.)?instagram\.com\/.+/i.test(instagram))
+        errors.push("Instagram link must be a valid instagram.com URL");
+      if (facebook?.trim() && !/^https?:\/\/(www\.)?facebook\.com\/.+/i.test(facebook))
+        errors.push("Facebook link must be a valid facebook.com URL");
+      if (tiktok?.trim() && !/^https?:\/\/(www\.)?tiktok\.com\/@?.+/i.test(tiktok))
+        errors.push("TikTok link must be a valid tiktok.com URL");
     }
     
     return errors;
