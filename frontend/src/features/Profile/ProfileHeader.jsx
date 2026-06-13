@@ -3,7 +3,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const navItems = [
-  { label: "Dashboard", href: "/dashboard", handle: () => {} },
+  { label: "Dashboard", href: "/admin", handle: () => {} },
   {
     label: "Logout",
     href:'/',
@@ -31,7 +31,7 @@ const ProfileHeader = () => {
 
   return (
     <header
-      className={`  backdrop-blur-md bg-[#655CBC]/90 shadow-lg w-full px-4 sm:px-6 py-4 flex items-center justify-between relative z-50  `}
+      className={`  backdrop-blur-md bg-[#3C2D4D]/90 shadow-lg w-full px-4 sm:px-6 py-4 flex items-center justify-between relative z-50  `}
     >
       {/* Desktop Nav */}
       <nav className="hidden md:flex w-full justify-end  gap-6">

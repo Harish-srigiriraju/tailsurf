@@ -1,15 +1,12 @@
-import { Logo } from "../../ui/ui/Logo";
-
 const Footer = () => {
-  const year = new Date().getFullYear();
-  return (
-    <div className="bg-[#655CBC] w-full h-[80px] flex">
-      <div className="max-w-6xl mx-auto w-full px-6 flex items-center justify-between">
-        <Logo size="sm" />
-        <p className="text-xs text-white/60">&copy; {year} Petreach. All Rights Reserved.</p>
-      </div>
-    </div>
-  );
-};
+    const year = new Date().getFullYear();
+    return (
+        <div className="bg-[#3C2D4D] w-full h-[130px] flex">
+            <span className="text-white px-4 text-[12px] text-center md:text-[30px] mx-auto my-auto">
+                @ {year} Petreach. All Right Reserved Privacy Policy
+            </span>
+        </div>
+    )
+}
 
-export default Footer;
+export default Footer

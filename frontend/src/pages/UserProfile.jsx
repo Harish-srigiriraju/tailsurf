@@ -73,18 +73,6 @@ const UserProfile = () => {
           <Testimonials />
           <ImagesNew />
           <Footer />
-          {/* Growth CTA — encourages visitors to create their own page */}
-          <div className="bg-white py-6 flex justify-center">
-            <a
-              href="/"
-              className="flex items-center gap-2 px-6 py-3 bg-gray-100 rounded-full hover:bg-gray-200 hover:shadow-sm transition-all duration-200 group"
-            >
-              <img src="/images/home/dog1.png" alt="" className="w-5 h-5 object-contain opacity-60 group-hover:opacity-100 transition" />
-              <span className="text-sm font-semibold text-gray-600 group-hover:text-gray-900 transition">
-                Create your own Petreach
-              </span>
-            </a>
-          </div>
         </>
       )}
     </>
