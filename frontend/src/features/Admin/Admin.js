@@ -1,0 +1,367 @@
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { FiHome, FiUser, FiEye, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight } from "react-icons/fi";
+import { Logo } from "../../ui/ui/Logo";
+import { useDispatch } from "react-redux";
+import { resetHomeState } from "../../store/slice/homeSliceNew";
+
+// Sidebar nav groups — matching Beacons structure
+const navGroups = [
+  {
+    items: [
+      { icon: <FiHome />, label: "Home", to: "/", iconBg: "#f0f0f0", iconColor: "#555" },
+    ]
+  },
+  {
+    items: [
+      { icon: <FiEye />, label: "View Profile", to: "/profile", iconBg: "#FF6B6B", iconColor: "#fff" },
+      { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
+      { icon: <FiCalendar />, label: "Manage Bookings", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
+      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
+    ]
+  },
+  {
+    items: [
+      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics", iconBg: "#9B59B6", iconColor: "#fff" },
+    ]
+  },
+];
+
+const DashboardSidebar = () => {
+  const location = useLocation();
+  const dispatch = useDispatch();
+  const userName = sessionStorage.getItem("userName") || "User";
+
+  const handleLogout = () => {
+    dispatch(resetHomeState());
+    sessionStorage.clear();
+    window.location.href = "/";
+  };
+
+  return (
+    <aside className="hidden lg:flex flex-col w-[250px] bg-white border-r border-gray-200 min-h-screen fixed left-0 top-0 z-20">
+      {/* Logo — matching Beacons top-left */}
+      <div className="px-5 py-4">
+        <Logo />
+      </div>
+
+      {/* Nav groups */}
+      <nav className="flex-1 px-3 pt-2">
+        {navGroups.map((group, gi) => (
+          <div key={gi} className={gi > 0 ? "mt-4 pt-4 border-t border-gray-100" : ""}>
+            {group.items.map((item) => {
+              const isActive = location.pathname === item.to && !item.badge;
+              return (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 mb-1 group ${
+                    isActive
+                      ? "bg-gray-50 text-gray-900"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  }`}
+                >
+                  <div
+                    className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm transition-transform duration-150 group-hover:scale-110"
+                    style={{ background: item.iconBg || '#f0f0f0', color: item.iconColor || '#555' }}
+                  >
+                    {item.icon}
+                  </div>
+                  <span className="flex-1">{item.label}</span>
+                  <FiChevronRight className="text-gray-500 text-xs opacity-0 group-hover:opacity-100 transition" />
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      {/* Bottom user section — matching Beacons */}
+      <div className="px-3 pb-4">
+        {/* User */}
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition cursor-pointer">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#655CBC] to-[#655CBC] flex items-center justify-center text-white text-xs font-bold">
+            {userName.charAt(0).toUpperCase()}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[13px] font-semibold text-gray-900 truncate">@{userName.toLowerCase()}</p>
+          </div>
+          <FiChevronRight className="text-gray-500 text-xs" />
+        </div>
+
+        {/* Progress bar — like Beacons credits */}
+        <div className="px-3 mt-2">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-[10px] text-gray-600">Profile completeness</span>
+          </div>
+          <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-full bg-blue-500 rounded-full" style={{ width: '60%' }} />
+          </div>
+        </div>
+
+        {/* Upgrade button — matching Beacons green */}
+        <Link to="/register/trial" className="block mt-3 mx-2">
+          <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#3B5AE6] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
+            <span>👑</span> UPGRADE
+          </button>
+        </Link>
+
+        {/* Logout */}
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-2 px-3 py-2 mt-2 w-full rounded-lg text-[12px] text-gray-600 hover:text-red-500 hover:bg-red-50 transition-all duration-200"
+        >
+          <FiLogOut className="text-sm" />
+          Log out
+        </button>
+      </div>
+    </aside>
+  );
+};
+
+// Dashboard wrapper — used by all admin pages
+export const DashboardLayout = ({ children, title, subtitle }) => {
+  return (
+    <div className="min-h-screen bg-white" style={{ fontFamily: 'Inter, -apple-system, sans-serif' }}>
+      <DashboardSidebar />
+
+      <div className="lg:ml-[250px]">
+        {/* Mobile top bar */}
+        <div className="lg:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between sticky top-0 z-10">
+          <Logo size="sm" />
+          <Link to="/dashboard" className="text-gray-600 text-xs">Dashboard</Link>
+        </div>
+
+        {/* Page header */}
+        <div className="border-b border-gray-200 px-8 py-5">
+          <h1 className="text-xl font-bold text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>{title || "Dashboard"}</h1>
+          {subtitle && <p className="text-gray-600 text-[13px] mt-0.5">{subtitle}</p>}
+        </div>
+
+        {/* Page content */}
+        <div className="px-8 py-6">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Main dashboard home page
+const Admin = () => {
+  const userName = sessionStorage.getItem("userName") || "there";
+  const userId = sessionStorage.getItem("userId") || "";
+  const profileUrl = `petreach.io/${userName.toLowerCase()}-${userId}`;
+
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 17) return "Good afternoon";
+    return "Good evening";
+  };
+
+  const checklist = [
+    { label: "Create your profile", to: "/profile/edit", icon: <FiUser className="text-sm" />, done: true },
+    { label: "Add your services & pricing", to: "/profile/edit", icon: <FiCalendar className="text-sm" />, done: true },
+    { label: "Set your availability", to: "/dashboard/availability", icon: <FiClock className="text-sm" />, done: false },
+    { label: "Share your link with clients", to: "/profile", icon: <FiEye className="text-sm" />, done: false },
+  ];
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(`https://${profileUrl}`).then(() => {
+      alert("Link copied!");
+    });
+  };
+
+  return (
+    <DashboardLayout title="Dashboard" subtitle="Manage your pet sitting business">
+      {/* Welcome banner */}
+      <div className="rounded-2xl p-6 sm:p-8 mb-6" style={{ background: '#655CBC' }}>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-white">
+              {getGreeting()}, {userName}! 👋
+            </h2>
+            <p className="text-white/60 text-sm mt-1">Here's what's happening with your pet sitting business.</p>
+          </div>
+          <Link to={`/profile/${userName.toLowerCase()}-${userId}`} target="_blank">
+            <button className="px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105 bg-white text-[#655CBC] hover:shadow-lg">
+              View my profile
+            </button>
+          </Link>
+        </div>
+
+        {/* Share link — inline compact */}
+        <div className="mt-5 inline-flex items-center bg-white/10 rounded-full px-4 py-2 gap-2">
+          <span className="text-white/40 text-sm">🔗</span>
+          <span className="text-white text-sm font-mono">{profileUrl}</span>
+          <button onClick={handleCopyLink} className="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#655CBC] hover:shadow-md transition-all">
+            Copy
+          </button>
+        </div>
+      </div>
+
+      {/* Tools to grow — visual cards */}
+      <div className="rounded-2xl border-2 border-gray-200 shadow-sm p-5 mb-6">
+      <h3 className="font-bold text-gray-900 text-[15px] mb-4">Tools to grow your business</h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        {[
+          {
+            title: "Edit Profile", desc: "Update your bio, photos, and services", to: "/profile/edit", bg: "#43623D",
+            mockup: (
+              <div className="bg-white rounded-xl shadow-lg p-3 w-32 transform rotate-2 group-hover:rotate-0 transition-transform duration-300">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-8 h-8 rounded-full bg-[#43623D]" />
+                  <div><div className="w-12 h-1.5 bg-gray-200 rounded mb-1" /><div className="w-8 h-1 bg-gray-100 rounded" /></div>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="bg-gray-50 rounded-lg py-1.5 px-2 flex justify-between items-center">
+                    <div className="w-10 h-1 bg-gray-200 rounded" />
+                    <div className="w-6 h-3 rounded-full" style={{background: '#C8F169'}} />
+                  </div>
+                  <div className="bg-gray-50 rounded-lg py-1.5 px-2 flex justify-between items-center">
+                    <div className="w-8 h-1 bg-gray-200 rounded" />
+                    <div className="w-6 h-3 rounded-full" style={{background: '#C8F169'}} />
+                  </div>
+                </div>
+              </div>
+            ),
+          },
+          {
+            title: "Manage Bookings", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6",
+            mockup: (
+              <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                <div className="grid grid-cols-5 gap-0.5 mb-1">
+                  {[9,10,11,12,13,16,17,18,19,20].map(n => (
+                    <div key={n} className={`text-center text-[6px] py-1 rounded ${n === 12 ? 'text-white font-bold' : 'bg-gray-50 text-gray-600'}`} style={n === 12 ? {background: '#C8F169', color: '#2a3e26'} : {}}>{n}</div>
+                  ))}
+                </div>
+                <div className="bg-green-50 rounded px-1.5 py-1"><span className="text-[6px] text-green-600 font-bold">✓ 2 booked</span></div>
+              </div>
+            ),
+          },
+          {
+            title: "Set Availability", desc: "Tell clients when you're free", to: "/dashboard/availability", bg: "#E8945A",
+            mockup: (
+              <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                {['Mon','Tue','Wed'].map(d => (
+                  <div key={d} className="flex items-center justify-between py-1 border-b border-gray-50 last:border-0">
+                    <span className="text-[7px] font-medium text-gray-500">{d}</span>
+                    <div className="flex gap-0.5"><div className="w-6 h-2 rounded-full" style={{background:'#C8F169'}} /><div className="w-4 h-2 rounded-full bg-gray-100" /></div>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          {
+            title: "View Analytics", desc: "Track views, bookings, and revenue", to: "/dashboard/analytics", bg: "#C8F169",
+            mockup: (
+              <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">
+                <div className="flex items-end gap-0.5 h-10 px-1">
+                  {[3,5,4,7,6,8,5].map((h,i) => (
+                    <div key={i} className="flex-1 rounded-t" style={{height:`${h*12}%`, background: i===5 ? '#43623D' : '#e8f0e6'}} />
+                  ))}
+                </div>
+                <div className="mt-1 text-center"><span className="text-[7px] font-bold text-gray-600">142 views</span></div>
+              </div>
+            ),
+          },
+        ].map((tool) => (
+          <Link key={tool.title} to={tool.to} className="rounded-2xl overflow-hidden border-2 border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group bg-white">
+            <div className="h-32 flex items-center justify-center" style={{ background: tool.bg }}>
+              {tool.mockup}
+            </div>
+            <div className="p-4 border-t border-gray-100">
+              <h4 className="font-bold text-gray-900 text-[14px] mb-1">{tool.title}</h4>
+              <p className="text-gray-500 text-[12px] leading-relaxed">{tool.desc}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+      </div>
+
+      {/* Two column: Checklist + Activity */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Getting started — visual checklist */}
+        <div className="rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden bg-white">
+          <div className="px-5 pt-5 pb-3 flex items-center justify-between">
+            <h3 className="font-bold text-gray-900 text-[15px]">Getting started</h3>
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#e8f0e6', color: '#43623D' }}>2 of 4</span>
+          </div>
+          <div className="px-3 pb-3">
+            {checklist.map((item, i) => (
+              <Link key={i} to={item.to} className="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-gray-50 transition-all group">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
+                  item.done
+                    ? 'bg-[#43623D] text-white'
+                    : 'bg-gray-100 text-gray-600 group-hover:bg-[#e8f0e6] group-hover:text-[#43623D]'
+                }`}>
+                  {item.done ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  ) : (
+                    <span className="text-[11px] font-bold">{i + 1}</span>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className={`text-[13px] font-medium ${item.done ? 'text-gray-600 line-through' : 'text-gray-800'}`}>{item.label}</span>
+                </div>
+                {!item.done && <FiChevronRight className="text-gray-500 text-sm group-hover:text-[#43623D] group-hover:translate-x-0.5 transition-all" />}
+              </Link>
+            ))}
+          </div>
+          <div className="px-5 pb-4">
+            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div className="h-full rounded-full transition-all duration-500" style={{ width: '50%', background: '#43623D' }} />
+            </div>
+          </div>
+        </div>
+
+        {/* Activity / Overview — Linktree style */}
+        <div className="rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden bg-white">
+          <div className="px-5 pt-5 pb-3 flex items-center justify-between">
+            <h3 className="font-bold text-gray-900 text-[15px]">Petreach activity</h3>
+            <Link to="/dashboard/analytics" className="text-[12px] font-semibold hover:underline transition" style={{ color: '#655CBC' }}>
+              View analytics →
+            </Link>
+          </div>
+          {/* Stat cards row */}
+          <div className="px-5 grid grid-cols-3 gap-3 mb-4">
+            {[
+              { label: "Views", value: "0", icon: <FiEye className="text-sm" />, bg: "#1DD1A1", color: "#fff" },
+              { label: "Bookings", value: "0", icon: <FiCalendar className="text-sm" />, bg: "#9B59B6", color: "#fff" },
+              { label: "Revenue", value: "$0", icon: <FiBarChart2 className="text-sm" />, bg: "#54A0FF", color: "#fff" },
+            ].map((stat) => (
+              <div key={stat.label} className="rounded-xl p-3 text-center" style={{ background: stat.bg }}>
+                <div className="hidden">
+                  {stat.icon}
+                </div>
+                <p className="text-lg font-bold" style={{ color: stat.color }}>{stat.value}</p>
+                <p className="text-[10px] font-medium" style={{ color: stat.color, opacity: 0.6 }}>{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          {/* Empty activity state */}
+          <div className="px-5 pb-5">
+            <div className="bg-gray-50 rounded-xl py-8 flex flex-col items-center justify-center text-center">
+              <div className="text-3xl mb-3">📊</div>
+              <p className="text-sm font-medium text-gray-600">No activity yet</p>
+              <p className="text-xs text-gray-500 mt-1 max-w-[200px]">Share your link to start getting views and bookings</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Feedback row */}
+      <div className="mt-6 flex items-center gap-3 px-4 py-3 rounded-xl border-2 border-gray-200 shadow-sm bg-white">
+        <span className="text-lg">💡</span>
+        <div className="flex-1">
+          <p className="text-[13px] font-medium text-gray-700">Got ideas?</p>
+          <p className="text-[11px] text-gray-600">We're listening! <a href="mailto:support@petreach.io" className="underline hover:text-[#43623D] transition">Share feedback</a></p>
+        </div>
+      </div>
+
+    </DashboardLayout>
+  );
+};
+
+export default Admin;

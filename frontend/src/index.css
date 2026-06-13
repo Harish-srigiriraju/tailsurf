@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..700&display=swap');
+/* League Spartan font utility class */
+.league-spartan {
+  font-family: 'League Spartan', sans-serif !important;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Use Poppins font for large text (font-size > 40px) */
+.poppins {
+  font-family: "Poppins", sans-serif !important;
+}
+
+/* Dosis font utility class */
+.dosis {
+   font-family: "Dosis", sans-serif;
+}
+
+/* Optional: helper class for large font size */
+.font-size-large {
+  font-size: 48px;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ------- Not found animation -------- */
+
+.paw-print-bg {
+  background-size: 40px 40px;
+  background-repeat: repeat;
+  animation: pawWalk 10s linear infinite;
+}
+
+@keyframes pawWalk {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 200px 200px;
+  }
+}
+
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 2.5s ease-in-out infinite;
+}
+
+
+/* -------- Loader animation ---------- */
+
+.animate-bounce-slow {
+  animation: bounce-slow 1.5s infinite;
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.dot {
+  animation: blink 1.4s infinite both;
+}
+
+.dot1 {
+  animation-delay: 0s;
+}
+.dot2 {
+  animation-delay: 0.2s;
+}
+.dot3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+/* -------- Hero animations ---------- */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatPhone {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* -------- Hero notification animations ---------- */
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-40px); }
+  15% { opacity: 1; transform: translateX(0); }
+  85% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-40px); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(40px); }
+  15% { opacity: 1; transform: translateX(0); }
+  85% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  15% { opacity: 1; transform: translateY(0); }
+  85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes profileScroll {
+  0%, 20% { transform: translateY(0); }
+  30%, 50% { transform: translateY(-90px); }
+  60%, 80% { transform: translateY(-180px); }
+  90%, 100% { transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(200, 241, 105, 0); }
+}
+
+.hero-notif-1 { animation: slideInLeft 4s ease-in-out infinite; }
+.hero-notif-2 { animation: slideInRight 4s ease-in-out infinite 2s; }
+.hero-notif-3 { animation: slideUp 5s ease-in-out infinite 1s; }
+.hero-profile-scroll { animation: profileScroll 8s ease-in-out infinite; }
+.hero-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* -------- Marquee animation ---------- */
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee-scroll 30s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}

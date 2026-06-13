@@ -1,0 +1,104 @@
+import React, { useRef } from "react";
+import { Upload } from "lucide-react";
+import { useSelector, useDispatch } from "react-redux";
+import { BsDot } from "react-icons/bs";
+import { uploadUserPhotos } from "../../../services/userProfileService";
+import { addPhotos } from "../../../store/slice/formSlice";
+import { toastr } from "../../../utils/toastr";
+
+const UploadArea = ({ uploadedCount }) => {
+  const fileInputRef = useRef(null);
+  const dispatch = useDispatch();
+
+  const isEdit = useSelector((state) => state.profile.isEdit);
+  const uploadedPhotos = useSelector((state) => state.form.photoGallery);
+
+  const handleClick = () => fileInputRef.current.click();
+
+  const handleDragOver = (e) => e.preventDefault();
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleFileUpload(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      await handleFileUpload(file);
+      // Reset the file input value so the same file can be selected again
+      e.target.value = null;
+    }
+  };
+
+  const handleFileUpload = async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+
+    try {
+      const response = await uploadUserPhotos(formData);
+      const uploadedUrl = response?.imageUrl;
+
+      if (uploadedUrl) {
+        // Find next available slot (max 4)
+        const nextIndex =
+          uploadedPhotos.length < 4 ? uploadedPhotos.length : -1;
+
+        if (nextIndex !== -1) {
+          dispatch(addPhotos({ index: nextIndex, url: uploadedUrl }));
+        }
+      }
+    } catch (err) {
+      toastr.error("Please upload small Size Image");
+      console.error("Error uploading image:", err);
+    }
+  };
+
+  return (
+    <div
+      className="relative px-5 text-[13px] max-md:mr-1 max-md:max-w-full border-2 border-dashed border-gray-200 rounded-xl"
+    >
+      <div
+        className="flex relative flex-col justify-center items-center px-20 py-8 min-h-[188px] max-md:px-5 max-md:max-w-full cursor-pointer"
+        onClick={handleClick}
+        onDragOver={handleDragOver}
+        onDrop={handleDrop}
+      >
+        <div className="flex relative flex-col items-center max-w-full w-[393px]">
+          <Upload
+            className="object-contain size-16 aspect-square w-[100px] text-gray-400"
+            aria-label="Upload icon"
+          />
+          <p className="mt-5 leading-6 text-center text-gray-400">
+            Click to upload or drag and drop
+            <br />
+            PNG, JPG or GIF (max. 1MB)
+          </p>
+          <div className="flex gap-6 self-stretch mt-3">
+            <p className="grow text-gray-600">
+              {uploadedPhotos.length} of 4 photos uploaded
+            </p>
+            <p className="flex items-center w-max grow shrink text-red-400">
+              <BsDot className="text-xl" /> All 4 photos required
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleFileChange}
+        accept="image/png, image/jpeg, image/gif"
+        multiple={false}
+        className="hidden"
+        aria-label="Upload photos"
+      />
+    </div>
+  );
+};
+
+export default UploadArea;
