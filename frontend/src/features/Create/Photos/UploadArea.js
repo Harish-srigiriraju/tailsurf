@@ -6,7 +6,7 @@ import { uploadUserPhotos } from "../../../services/userProfileService";
 import { addPhotos } from "../../../store/slice/formSlice";
 import { toastr } from "../../../utils/toastr";
 
-const UploadArea = ({ uploadedCount }) => {
+const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
 
@@ -45,7 +45,7 @@ const UploadArea = ({ uploadedCount }) => {
       if (uploadedUrl) {
         // Find next available slot (max 4)
         const nextIndex =
-          uploadedPhotos.length < 4 ? uploadedPhotos.length : -1;
+          uploadedPhotos.length < maxPhotos ? uploadedPhotos.length : -1;
 
         if (nextIndex !== -1) {
           dispatch(addPhotos({ index: nextIndex, url: uploadedUrl }));
@@ -79,10 +79,10 @@ const UploadArea = ({ uploadedCount }) => {
           </p>
           <div className="flex gap-6 self-stretch mt-3">
             <p className="grow text-gray-600">
-              {uploadedPhotos.length} of 4 photos uploaded
+              {uploadedPhotos.length} of {maxPhotos} photos uploaded
             </p>
             <p className="flex items-center w-max grow shrink text-red-400">
-              <BsDot className="text-xl" /> All 4 photos required
+              <BsDot className="text-xl" /> Min 4 photos required
             </p>
           </div>
         </div>

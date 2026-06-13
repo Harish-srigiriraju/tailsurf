@@ -4,7 +4,7 @@ import { fetchImgs } from "../../../services/userProfileService";
 import { useDispatch, useSelector } from "react-redux";
 import { setExtractedPhotos } from "../../../store/slice/profileSlice";
 
-const PhotoGrid = ({ uploadedPhotos, onEditPhoto, isReview }) => {
+const PhotoGrid = ({ uploadedPhotos, onEditPhoto, isReview, maxPhotos = 4 }) => {
   const profileData = useSelector((state)=>state.form.photoGallery)
   const profileInfo = useSelector((state)=>state.profile.extractedPhotoes)
   const dispatch= useDispatch()
@@ -15,10 +15,8 @@ const PhotoGrid = ({ uploadedPhotos, onEditPhoto, isReview }) => {
 
       for (const key of profileData) {
         try {
-          const response = await fetchImgs(key); // API accepts only one key
+          const response = await fetchImgs(key);
           if (response) {
-
-
             urls.push(response);
           }
         } catch (err) {
@@ -33,57 +31,36 @@ const PhotoGrid = ({ uploadedPhotos, onEditPhoto, isReview }) => {
     fetchAllImages();
   }, [dispatch, profileData]);
 
-
-  const photoSlots = Array(4)
+  const slots = Array(maxPhotos)
     .fill(null)
-    .map((_, index) => uploadedPhotos[index] || null);
+    .map((_, index) => profileInfo[index] || null);
+
+  const rows = [];
+  for (let i = 0; i < slots.length; i += 2) {
+    rows.push(slots.slice(i, i + 2));
+  }
 
   return (
     <div className="flex relative flex-col items-center mt-3.5 w-full max-md:-mr-2.5 max-md:max-w-full">
-      <div className="w-full max-w-[809px] max-md:max-w-full mb-5">
-        <div className="flex gap-5 max-md:flex-col">
-          <div className="w-6/12 max-md:ml-0 max-md:w-full">
-            <PhotoPlaceholder
-              number={1}
-              isReview={isReview}
-              photo={profileInfo[0]}
-              onEdit={onEditPhoto}
-            />
-          </div>
-          <div className="ml-5 w-6/12 max-md:ml-0 max-md:w-full">
-            <PhotoPlaceholder
-              number={2}
-              isReview={isReview}
-
-              photo={profileInfo[1]}
-              onEdit={onEditPhoto}
-            />
+      {rows.map((row, rowIdx) => (
+        <div key={rowIdx} className="w-full max-w-[809px] max-md:max-w-full mb-5">
+          <div className="flex gap-5 max-md:flex-col">
+            {row.map((photo, colIdx) => {
+              const slotNum = rowIdx * 2 + colIdx + 1;
+              return (
+                <div key={slotNum} className={`${colIdx > 0 ? 'ml-5 ' : ''}w-6/12 max-md:ml-0 max-md:w-full`}>
+                  <PhotoPlaceholder
+                    number={slotNum}
+                    isReview={isReview}
+                    photo={photo}
+                    onEdit={onEditPhoto}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
-      </div>
-
-      <div className="w-full max-w-[809px] max-md:max-w-full">
-        <div className="flex gap-5 max-md:flex-col">
-          <div className="w-6/12 max-md:ml-0 max-md:w-full">
-            <PhotoPlaceholder
-              number={3}
-              isReview={isReview}
-
-              photo={profileInfo[2]}
-              onEdit={onEditPhoto}
-            />
-          </div>
-          <div className="ml-5 w-6/12 max-md:ml-0 max-md:w-full">
-            <PhotoPlaceholder
-              number={4}
-              isReview={isReview}
-
-              photo={profileInfo[3]}
-              onEdit={onEditPhoto}
-            />
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
   );
 };

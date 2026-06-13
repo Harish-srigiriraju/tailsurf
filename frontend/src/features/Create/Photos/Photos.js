@@ -13,6 +13,10 @@ const PhotoUploadForm = () => {
   const profileData = useSelector((state) => state.profile);
   const valueTag = profileData?.updateNewData;
 
+  const plan = sessionStorage.getItem("plan") || "";
+  const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+  const maxPhotos = isPro ? 8 : 4;
+
   const handleFileUpload = (index, files) => {
   };
   const handleEditPhoto = (index, newFile) => {
@@ -36,17 +40,20 @@ const PhotoUploadForm = () => {
         <UploadArea
           uploadedCount={uploadedPhotos.length}
           onFileUpload={handleFileUpload}
+          maxPhotos={maxPhotos}
         />
 
         <div className="mt-6">
           <PhotoGrid
             uploadedPhotos={uploadedPhotos}
             onEditPhoto={handleEditPhoto}
+            maxPhotos={maxPhotos}
           />
         </div>
 
         <p className="text-[12px] text-gray-400 mt-4">
-          {uploadedPhotos.length}/4 photos uploaded
+          {uploadedPhotos.length}/{maxPhotos} photos uploaded
+          {!isPro && <span className="ml-2 text-[#655CBC]">Upgrade to Pro for up to 8 photos</span>}
         </p>
       </div>
     </section>
