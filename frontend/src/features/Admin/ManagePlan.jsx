@@ -174,12 +174,12 @@ const ManagePlan = () => {
             {!isCancelled && (
               <div className="px-6 py-5 border-t border-gray-100">
                 {cancelStep === 0 && (
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between bg-red-50 border border-red-100 rounded-xl p-4">
                     <div>
                       <p className="text-sm font-semibold text-gray-900">Want to make changes?</p>
                       <p className="text-xs text-gray-400 mt-0.5">You can pause or cancel your plan anytime</p>
                     </div>
-                    <button onClick={() => setCancelStep(1)} className="px-4 py-2 text-xs font-semibold text-red-500 border border-red-200 rounded-full hover:bg-red-50 transition">
+                    <button onClick={() => setCancelStep(1)} className="px-5 py-2.5 text-sm font-bold text-white bg-red-500 rounded-full hover:bg-red-600 shadow-sm transition">
                       Cancel plan
                     </button>
                   </div>
