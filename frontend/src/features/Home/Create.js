@@ -137,17 +137,56 @@ export const Create = () => {
             </div>
           </div>
 
-          {/* Right side — Phone mockup matching actual profile */}
-          <div className="relative flex-shrink-0 hidden lg:block" style={{ width: 440, height: 580 }}>
-            {/* Phone frame */}
+          {/* Right side — Two phone mockups like reference */}
+          <div className="relative flex-shrink-0 hidden lg:block" style={{ width: 520, height: 580, perspective: '1200px' }}>
+
+            {/* Phone 1 — Back left, full profile hero */}
             <div
-              className="absolute top-0 left-1/2 rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
+              className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
               style={{
-                width: 280,
-                height: 540,
-                transform: 'translateX(-50%) rotateY(-6deg) rotateX(2deg)',
+                width: 250,
+                height: 480,
+                top: 20,
+                left: 0,
+                transform: 'rotateY(12deg) rotateX(-2deg) rotateZ(-3deg)',
                 transformStyle: 'preserve-3d',
-                boxShadow: '20px 30px 60px rgba(0,0,0,0.35), -5px -5px 30px rgba(101,92,188,0.2)',
+                boxShadow: '15px 25px 50px rgba(0,0,0,0.4)',
+                zIndex: 1,
+              }}
+            >
+              <div className="h-full" style={{ background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 50%, #AA7FFF 100%)' }}>
+                <div className="relative h-[55%]">
+                  <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+                </div>
+                <div className="bg-white px-5 -mt-8 relative rounded-t-3xl pt-6 pb-4">
+                  <h3 className="text-xl font-black text-gray-900" style={{ fontFamily: 'Georgia, serif' }}>Sarah Reel</h3>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-0.5">Dog Walker / Sitter</p>
+                  <p className="text-[9px] text-gray-600 mt-2 leading-relaxed">Hi! I'm Sarah. Being a pet owner myself I know the importance of leaving your furry friends in good hands.</p>
+                  <p className="text-[9px] text-gray-500 mt-2 flex items-center gap-1">📍 New York City, NY (10024)</p>
+                  <div className="flex gap-2 mt-3">
+                    {['#1877F2', '#E1306C', '#1DA1F2', '#FF0000', '#25D366', '#FF0000'].map((c, i) => (
+                      <div key={i} className="w-5 h-5 rounded-full flex items-center justify-center" style={{ background: c }}>
+                        <span className="text-white text-[7px] font-bold">{['f', '◎', '𝕏', '▶', '☎', '▶'][i]}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Phone 2 — Front right, profile sections */}
+            <div
+              className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
+              style={{
+                width: 260,
+                height: 500,
+                top: 30,
+                right: 0,
+                transform: 'rotateY(-8deg) rotateX(2deg) rotateZ(2deg)',
+                transformStyle: 'preserve-3d',
+                boxShadow: '-10px 25px 50px rgba(0,0,0,0.35)',
+                zIndex: 2,
               }}
             >
               <div className="overflow-y-auto h-full flex flex-col gap-1.5 p-1.5 pt-8" style={{ scrollbarWidth: 'none', background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 40%, #AA7FFF 100%)' }}>
@@ -228,32 +267,27 @@ export const Create = () => {
               </div>
             </div>
 
-            {/* Floating elements — Linktree style */}
-            <div className="absolute -left-6 top-16 bg-white rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 z-10 hero-notif-1">
-              <div className="w-10 h-10 rounded-full flex items-center justify-center text-lg" style={{ background: '#C8F169' }}>🎉</div>
+            {/* Floating notification badges */}
+            <div className="absolute left-[180px] top-10 bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-1">
+              <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm" style={{ background: '#C8F169' }}>🎉</div>
               <div>
-                <p className="text-xs font-bold text-gray-900">New request!</p>
-                <p className="text-[10px] text-gray-600">Emily requested Dog Walking</p>
+                <p className="text-[10px] font-bold text-gray-900">New request!</p>
+                <p className="text-[8px] text-gray-500">Emily requested Dog Walking</p>
               </div>
             </div>
 
-            <div className="absolute -right-6 top-52 bg-white rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 z-10 hero-notif-2">
-              <div className="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center text-lg">⭐</div>
+            <div className="absolute right-[40px] top-[280px] bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-2">
+              <div className="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center text-sm">⭐</div>
               <div>
-                <p className="text-xs font-bold text-gray-900">5-star review</p>
-                <p className="text-[10px] text-gray-600">"Sarah is amazing!"</p>
+                <p className="text-[10px] font-bold text-gray-900">5-star review</p>
+                <p className="text-[8px] text-gray-500">"Sarah is amazing!"</p>
               </div>
             </div>
 
-            <div className="absolute -left-4 bottom-10 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2.5 shadow-lg z-10 hero-notif-3">
-              <p className="text-[10px] text-gray-600 font-semibold">This month</p>
-              <p className="text-sm font-bold text-gray-900">24 requests <span style={{ color: '#43623D' }}>↑ 18%</span></p>
+            <div className="absolute left-[100px] bottom-8 bg-white/95 backdrop-blur-sm rounded-xl px-3 py-2 shadow-lg z-10 hero-notif-3">
+              <p className="text-[8px] text-gray-500 font-semibold">This month</p>
+              <p className="text-xs font-bold text-gray-900">24 requests <span style={{ color: '#43623D' }}>↑ 18%</span></p>
             </div>
-
-            {/* Decorative pet emoji floaters */}
-            <div className="absolute right-0 top-8 text-3xl hero-notif-1" style={{ animationDelay: '0.5s' }}>🐕</div>
-            <div className="absolute -left-10 bottom-32 text-2xl hero-notif-2" style={{ animationDelay: '1s' }}>🐾</div>
-            <div className="absolute right-8 bottom-4 text-2xl hero-notif-3" style={{ animationDelay: '1.5s' }}>🦴</div>
           </div>
         </div>
       </div>
