@@ -70,8 +70,8 @@ const LivePreview = ({ profileData }) => {
 
   return (
     <div className="hidden xl:block w-[320px] flex-shrink-0 ml-auto -mt-20">
-      <div className="sticky top-2">
-        <p className="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Live Preview</p>
+      <div className="sticky top-2 flex flex-col items-center">
+        <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Live Preview</p>
         <div className="flex items-center gap-2 mb-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
           <span className="text-[11px] text-gray-500 font-mono truncate flex-1">
             petreach.io/{profileData?.firstName?.toLowerCase() || "yourname"}
@@ -111,10 +111,10 @@ const LivePreview = ({ profileData }) => {
                   {profileData?.firstName || "Your"} {profileData?.lastName || "Name"}
                 </h3>
                 {profileData?.bio && (
-                  <p className="text-[8px] text-gray-500 mt-1 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
+                  <p className="text-[8px] text-gray-700 mt-1 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
                 )}
                 {profileData?.city && (
-                  <p className="text-[7px] text-gray-400 mt-0.5">📍 {profileData.city}, {profileData.state}</p>
+                  <p className="text-[7px] text-gray-600 mt-0.5">📍 {profileData.city}, {profileData.state}</p>
                 )}
               </div>
 
@@ -129,9 +129,9 @@ const LivePreview = ({ profileData }) => {
               {/* Social pills */}
               {(social.instagram || social.facebook || social.tiktok) && (
                 <div className="flex justify-center gap-1 mt-2 px-3">
-                  {social.facebook && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"><img src="/images/profile/facebook.png" alt="" className="w-2.5 h-2.5" />Facebook</span>}
-                  {social.instagram && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"><img src="/images/profile/instagram.png" alt="" className="w-2.5 h-2.5" />Instagram</span>}
-                  {social.tiktok && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"><img src="/images/profile/tiktok.png" alt="" className="w-2.5 h-2.5" />TikTok</span>}
+                  {social.facebook && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700"><img src="/images/profile/facebook.png" alt="" className="w-2.5 h-2.5" />Facebook</span>}
+                  {social.instagram && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700"><img src="/images/profile/instagram.png" alt="" className="w-2.5 h-2.5" />Instagram</span>}
+                  {social.tiktok && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700"><img src="/images/profile/tiktok.png" alt="" className="w-2.5 h-2.5" />TikTok</span>}
                 </div>
               )}
 
@@ -159,7 +159,7 @@ const LivePreview = ({ profileData }) => {
                     <p className="text-[7px] text-white font-bold uppercase tracking-wider mb-1.5">Clients Say</p>
                     {testimonials.filter(t => t?.testimonial?.trim()).map((t, i) => (
                       <div key={i} className="bg-white rounded-md px-2 py-1.5 mb-1 last:mb-0">
-                        <p className="text-[7px] text-gray-600 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
+                        <p className="text-[7px] text-gray-800 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
                         <p className="text-[7px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
                       </div>
                     ))}
