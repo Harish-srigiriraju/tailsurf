@@ -1,11 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { FiCheck, FiX } from "react-icons/fi";
 import { toastr } from '../../utils/toastr';
+import HCaptcha from "@hcaptcha/react-hcaptcha";
+
+const HCAPTCHA_SITE_KEY = process.env.REACT_APP_HCAPTCHA_SITE_KEY || "10000000-ffff-ffff-ffff-000000000001";
 
 const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend, formValues }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -23,6 +28,7 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
     if (!name.trim()) return toastr.error('Name is required');
     if (!email.trim() || !validateEmail(email)) return toastr.error('Enter a valid email');
     if (!message.trim()) return toastr.error('Message is required');
+    if (!captchaToken) return toastr.error('Please complete the captcha');
     setSending(true);
     await handleSend();
     setSending(false);
@@ -36,7 +42,6 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
 
         {!success ? (
           <>
-            {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
               <h3 className="font-bold text-gray-900 text-[15px]">{adminName}'s Contact Form</h3>
               <button onClick={onClose} className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 hover:bg-gray-200 hover:text-gray-600 transition">
@@ -44,7 +49,6 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
               </button>
             </div>
 
-            {/* Form */}
             <form className="p-6 space-y-4" onSubmit={handleSubmit}>
               <input
                 type="text"
@@ -67,10 +71,21 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
               </div>
               <div>
                 <label className="text-[12px] font-medium text-gray-500 block mb-1">Message</label>
-                <textarea name="message" rows="3" value={formData.message} onChange={handleChange} placeholder="Hi! I'd love to book a dog walking session..."
+                <textarea name="message" rows="3" value={formData.message} onChange={handleChange} placeholder="Hi! I'd love to request a dog walking session..."
                   className="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#43623D] focus:ring-1 focus:ring-[#43623D]/20 transition resize-none placeholder:text-gray-300" />
               </div>
-              <button type="submit" disabled={sending}
+
+              <div className="flex justify-center">
+                <HCaptcha
+                  sitekey={HCAPTCHA_SITE_KEY}
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken(null)}
+                  ref={captchaRef}
+                  size="compact"
+                />
+              </div>
+
+              <button type="submit" disabled={sending || !captchaToken}
                 className="w-full py-3.5 text-white text-sm font-semibold rounded-xl transition-all duration-200 hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2"
                 style={{ background: '#43623D' }}>
                 {sending ? (

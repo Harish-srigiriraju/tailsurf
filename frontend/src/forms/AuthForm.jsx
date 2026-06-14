@@ -12,6 +12,10 @@ import { InputPP } from "../features/Custom/InputPP";
 import { Button } from "../ui/ui/Button";
 import GoogleLoginButton from "./GoogleAuth";
 import { AuthToggle } from "../ui/ui/AuthToggleUi";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { useRef } from "react";
+
+const HCAPTCHA_SITE_KEY = process.env.REACT_APP_HCAPTCHA_SITE_KEY || "10000000-ffff-ffff-ffff-000000000001";
 
 export const AuthForm = () => {
   const actbtn = useSelector((state) => state.auth.btnType);
@@ -21,6 +25,8 @@ export const AuthForm = () => {
   const [activeBtn, setActiveBtn] = useState(actbtn);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -55,6 +61,10 @@ export const AuthForm = () => {
   const handleSignup = async () => {
     if (honeypot) { return; }
     if (!validate()) return;
+    if (!captchaToken) {
+      toastr.error("Please complete the captcha verification");
+      return;
+    }
     if (!form.couponCode.trim()) {
       toastr.error("A coupon code is required to sign up during beta");
       return;
@@ -164,6 +174,17 @@ export const AuthForm = () => {
               <span className="font-semibold">6 months free Pro — Founding Sitter!</span>
             </div>
           )}
+        </div>
+      )}
+
+      {activeBtn === 1 && (
+        <div className="mt-4">
+          <HCaptcha
+            sitekey={HCAPTCHA_SITE_KEY}
+            onVerify={(token) => setCaptchaToken(token)}
+            onExpire={() => setCaptchaToken(null)}
+            ref={captchaRef}
+          />
         </div>
       )}
 
