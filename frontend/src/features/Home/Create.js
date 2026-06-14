@@ -140,53 +140,17 @@ export const Create = () => {
           {/* Right side — Two phone mockups like reference */}
           <div className="relative flex-shrink-0 hidden lg:block" style={{ width: 520, height: 580, perspective: '1200px' }}>
 
-            {/* Phone 1 — Back left, full profile hero */}
+            {/* Single phone — profile sections */}
             <div
               className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
               style={{
-                width: 250,
-                height: 480,
-                top: 20,
-                left: 0,
-                transform: 'rotateY(12deg) rotateX(-2deg) rotateZ(-3deg)',
+                width: 280,
+                height: 540,
+                top: 10,
+                left: '50%',
+                transform: 'translateX(-50%) rotateY(-6deg) rotateX(2deg)',
                 transformStyle: 'preserve-3d',
-                boxShadow: '15px 25px 50px rgba(0,0,0,0.4)',
-                zIndex: 1,
-              }}
-            >
-              <div className="h-full" style={{ background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 50%, #AA7FFF 100%)' }}>
-                <div className="relative h-[55%]">
-                  <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
-                </div>
-                <div className="bg-white px-5 -mt-8 relative rounded-t-3xl pt-6 pb-4">
-                  <h3 className="text-xl font-black text-gray-900" style={{ fontFamily: 'Georgia, serif' }}>Sarah Reel</h3>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-0.5">Dog Walker / Sitter</p>
-                  <p className="text-[9px] text-gray-600 mt-2 leading-relaxed">Hi! I'm Sarah. Being a pet owner myself I know the importance of leaving your furry friends in good hands.</p>
-                  <p className="text-[9px] text-gray-500 mt-2 flex items-center gap-1">📍 New York City, NY (10024)</p>
-                  <div className="flex gap-2 mt-3">
-                    {['#1877F2', '#E1306C', '#1DA1F2', '#FF0000', '#25D366', '#FF0000'].map((c, i) => (
-                      <div key={i} className="w-5 h-5 rounded-full flex items-center justify-center" style={{ background: c }}>
-                        <span className="text-white text-[7px] font-bold">{['f', '◎', '𝕏', '▶', '☎', '▶'][i]}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Phone 2 — Front right, profile sections */}
-            <div
-              className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
-              style={{
-                width: 260,
-                height: 500,
-                top: 30,
-                right: 0,
-                transform: 'rotateY(-8deg) rotateX(2deg) rotateZ(2deg)',
-                transformStyle: 'preserve-3d',
-                boxShadow: '-10px 25px 50px rgba(0,0,0,0.35)',
-                zIndex: 2,
+                boxShadow: '20px 30px 60px rgba(0,0,0,0.35), -5px -5px 30px rgba(101,92,188,0.2)',
               }}
             >
               <div className="overflow-y-auto h-full flex flex-col gap-1.5 p-1.5 pt-8" style={{ scrollbarWidth: 'none', background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 40%, #AA7FFF 100%)' }}>
