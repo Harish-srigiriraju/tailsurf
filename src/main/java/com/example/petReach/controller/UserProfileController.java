@@ -35,4 +35,13 @@ public class UserProfileController {
     public void deleteUser(@PathVariable Long id) {
         userProfileService.deleteUser(id);
     }
+
+    // Cancel pro plan — downgrade to free
+    @PostMapping("/{id}/cancel-plan")
+    public UserProfile cancelPlan(@PathVariable Long id) {
+        UserProfile user = userProfileService.findByIdUserProfile(id);
+        user.setPlanType("free");
+        user.setIsFoundingSitter(false);
+        return userProfileService.updateUser(id, user);
+    }
 }

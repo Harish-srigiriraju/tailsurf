@@ -8,6 +8,7 @@ import CreateToastr from '../utils/toastr';
 import Create from '../features/Create/Index';
 import SettingsPage from '../features/Admin/Admin';
 import Analytics from '../features/Admin/Analytics';
+import ManagePlan from '../features/Admin/ManagePlan';
 import HomeLanding from '../pages/HomeLanding';
 import BookingDetails from '../features/Bookings/AddBookingNew/BookingDetails';
 import BookingInvoice from '../features/Bookings/AddBookingNew/BookingInvoice';
@@ -47,6 +48,7 @@ export function MainRoutes() {
         <Route path='/dashboard/analytics' element={<PrivateRoute><Analytics /></PrivateRoute>} />
         <Route path='/dashboard/bookings' element={<PrivateRoute><ManageBookings /></PrivateRoute>} />
         <Route path='/dashboard/availability' element={<PrivateRoute><Availability /></PrivateRoute>} />
+        <Route path='/dashboard/plan' element={<PrivateRoute><ManagePlan /></PrivateRoute>} />
         <Route path='/admin/analytics' element={<PrivateRoute><Analytics /></PrivateRoute>} />
         <Route path='/admin/bookings' element={<PrivateRoute><ManageBookings /></PrivateRoute>} />
         <Route path='/admin/availability' element={<PrivateRoute><Availability /></PrivateRoute>} />

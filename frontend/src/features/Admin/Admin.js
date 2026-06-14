@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiHome, FiUser, FiEye, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight } from "react-icons/fi";
+import { FiHome, FiUser, FiEye, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
@@ -23,6 +23,7 @@ const navGroups = [
   {
     items: [
       { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics", iconBg: "#9B59B6", iconColor: "#fff" },
+      { icon: <FiCreditCard />, label: "Manage Plan", to: "/dashboard/plan", iconBg: "#E8945A", iconColor: "#fff" },
     ]
   },
 ];
