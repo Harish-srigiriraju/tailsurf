@@ -85,20 +85,20 @@ const UserProfile = () => {
       {loader ? (
         <LoaderUi />
       ) : (
-        <div className="relative z-10 max-w-[680px] mx-auto pt-16 pb-8 px-4 flex flex-col gap-4">
+        <div className="relative z-10 max-w-[680px] mx-auto pt-16 pb-8 px-4">
           <div className="bg-white rounded-3xl shadow-2xl overflow-visible pt-16">
             <Contact />
-          </div>
-          <div className="rounded-3xl shadow-lg overflow-hidden">
-            <Pricing />
-          </div>
-          <div className="rounded-3xl shadow-lg overflow-hidden">
-            <Testimonials />
-          </div>
-          <div className="rounded-3xl shadow-lg overflow-hidden">
-            <ImagesNew />
-          </div>
-          <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
+            <div className="px-5 pb-6 flex flex-col gap-4">
+              <div className="rounded-2xl shadow-md overflow-hidden">
+                <Pricing />
+              </div>
+              <div className="rounded-2xl shadow-md overflow-hidden">
+                <Testimonials />
+              </div>
+              <div className="rounded-2xl shadow-md overflow-hidden">
+                <ImagesNew />
+              </div>
+            </div>
             <Footer />
           </div>
         </div>
