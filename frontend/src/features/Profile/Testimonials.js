@@ -1,24 +1,10 @@
 import { useSelector } from "react-redux"
 
-const OFFSETS = [
-  { ml: "ml-0", rotate: "-0.5deg" },
-  { ml: "ml-3", rotate: "0.3deg" },
-  { ml: "ml-1", rotate: "-0.3deg" },
-  { ml: "ml-4", rotate: "0.5deg" },
-  { ml: "ml-2", rotate: "-0.4deg" },
-];
-
 const TestimonialsCard = ({ content, name, idx }) => {
   const initials = name?.charAt(0)?.toUpperCase() || "?";
-  const offset = OFFSETS[idx % OFFSETS.length];
 
   return (
-    <div
-      className={`bg-white rounded-xl px-5 py-4 shadow-sm ${offset.ml}`}
-      style={{ transform: `rotate(${offset.rotate})`, transition: "transform 0.3s" }}
-      onMouseEnter={(e) => { e.currentTarget.style.transform = "rotate(0deg) scale(1.01)"; }}
-      onMouseLeave={(e) => { e.currentTarget.style.transform = `rotate(${offset.rotate})`; }}
-    >
+    <div className="bg-white rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-all">
       <div className="flex gap-0.5 mb-2">
         {[1,2,3,4,5].map(i => <span key={i} className="text-sm text-amber-400">★</span>)}
       </div>

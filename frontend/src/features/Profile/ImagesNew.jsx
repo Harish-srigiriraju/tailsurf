@@ -3,26 +3,10 @@ import { useSelector } from "react-redux";
 import { fetchImgs } from "../../services/userProfileService";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-const POLAROID_STYLES = [
-  { pt: 2, pr: 2, pb: 8, pl: 2 },
-  { pt: 3, pr: 2, pb: 6, pl: 3 },
-  { pt: 2, pr: 3, pb: 10, pl: 2 },
-  { pt: 4, pr: 2, pb: 5, pl: 4 },
-  { pt: 2, pr: 4, pb: 8, pl: 2 },
-  { pt: 3, pr: 3, pb: 7, pl: 3 },
-  { pt: 2, pr: 2, pb: 12, pl: 2 },
-  { pt: 5, pr: 2, pb: 6, pl: 5 },
-];
-
 const PolaroidCard = ({ img, idx }) => {
-  const s = POLAROID_STYLES[idx % POLAROID_STYLES.length];
-
   return (
     <div className="flex-shrink-0 group" style={{ width: 145 }}>
-      <div
-        className="bg-white shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200"
-        style={{ padding: `${s.pt * 4}px ${s.pr * 4}px ${s.pb * 4}px ${s.pl * 4}px` }}
-      >
+      <div className="bg-white p-1.5 pb-5 shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200">
         <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-44 object-cover" />
       </div>
     </div>
