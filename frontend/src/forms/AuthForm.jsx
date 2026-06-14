@@ -53,6 +53,14 @@ export const AuthForm = () => {
 
   const handleSignup = async () => {
     if (!validate()) return;
+    if (!form.couponCode.trim()) {
+      toastr.error("A coupon code is required to sign up during beta");
+      return;
+    }
+    if (form.couponCode.trim() !== "PETSITTER10") {
+      toastr.error("Invalid coupon code. Contact us for beta access.");
+      return;
+    }
     if (!agreedToTerms) {
       toastr.error("Please agree to the Terms of Service and Privacy Policy");
       return;
@@ -132,8 +140,8 @@ export const AuthForm = () => {
       {activeBtn === 1 && (
         <div className="mt-3">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-gray-500 text-sm font-medium">Have a coupon code?</span>
-            <span className="text-[10px] font-semibold text-[#655CBC] bg-purple-50 px-2 py-0.5 rounded-full">BETA</span>
+            <span className="text-gray-500 text-sm font-medium">Coupon code <span className="text-red-400">*</span></span>
+            <span className="text-[10px] font-semibold text-[#655CBC] bg-purple-50 px-2 py-0.5 rounded-full">BETA — Invite Only</span>
           </div>
           <input
             type="text"
