@@ -166,10 +166,10 @@ export const Create = () => {
                     <div className="flex-1 py-1.5 text-[6px] font-bold rounded-lg text-white text-center" style={{ background: '#3B5AE6' }}>Contact Sarah</div>
                     <div className="w-6 rounded-lg bg-[#3B5AE6]/10 flex items-center justify-center text-[7px] text-[#3B5AE6]">✈</div>
                   </div>
-                  <div className="flex justify-center gap-1 mt-1 px-2">
-                    <span className="text-[4px] px-1.5 py-0.5 rounded-full bg-[#E1306C] text-white font-bold">Instagram</span>
-                    <span className="text-[4px] px-1.5 py-0.5 rounded-full bg-[#1877F2] text-white font-bold">Facebook</span>
-                    <span className="text-[4px] px-1.5 py-0.5 rounded-full bg-black text-white font-bold">TikTok</span>
+                  <div className="flex justify-center gap-1.5 mt-1.5 px-2">
+                    <span className="text-[5px] px-2 py-1 rounded-full bg-[#1877F2] text-white font-bold flex items-center gap-0.5"><span className="text-[7px]">f</span> Facebook</span>
+                    <span className="text-[5px] px-2 py-1 rounded-full text-white font-bold flex items-center gap-0.5" style={{ background: 'linear-gradient(135deg, #F58529, #DD2A7B, #8134AF)' }}><span className="text-[7px]">◎</span> Instagram</span>
+                    <span className="text-[5px] px-2 py-1 rounded-full bg-black text-white font-bold flex items-center gap-0.5"><span className="text-[7px]">♪</span> TikTok</span>
                   </div>
                 </div>
 
@@ -225,11 +225,6 @@ export const Create = () => {
                   </div>
                 </div>
 
-                {/* Footer */}
-                <div className="rounded-xl bg-white px-2 py-1.5 text-center mb-1">
-                  <p className="text-[5px] font-black tracking-wide"><span style={{color:'#655CBC'}}>Pet</span><span style={{color:'#FF6600'}}>reach</span></p>
-                  <div className="mt-0.5 px-2 py-0.5 text-[4px] font-bold rounded-full text-white mx-auto w-fit" style={{ background: '#3B5AE6' }}>Start your page</div>
-                </div>
               </div>
             </div>
 
