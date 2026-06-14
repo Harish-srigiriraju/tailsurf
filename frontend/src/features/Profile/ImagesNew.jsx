@@ -3,6 +3,44 @@ import { useSelector } from "react-redux";
 import { fetchImgs } from "../../services/userProfileService";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
+const POLAROID_STYLES = [
+  { rotate: "-2deg", y: 6 },
+  { rotate: "1.5deg", y: -4 },
+  { rotate: "-1deg", y: 8 },
+  { rotate: "2.5deg", y: -6 },
+  { rotate: "-1.5deg", y: 3 },
+  { rotate: "1deg", y: -8 },
+  { rotate: "-2.5deg", y: 5 },
+  { rotate: "2deg", y: -3 },
+];
+
+const PolaroidCard = ({ img, idx }) => {
+  const style = POLAROID_STYLES[idx % POLAROID_STYLES.length];
+
+  return (
+    <div
+      className="flex-shrink-0 group"
+      style={{
+        width: 140,
+        transform: `rotate(${style.rotate}) translateY(${style.y}px)`,
+        transition: "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "rotate(0deg) translateY(-4px) scale(1.05)";
+        e.currentTarget.style.zIndex = "10";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = `rotate(${style.rotate}) translateY(${style.y}px)`;
+        e.currentTarget.style.zIndex = "1";
+      }}
+    >
+      <div className="bg-white p-1.5 pb-6 shadow-md group-hover:shadow-xl transition-shadow">
+        <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-40 object-cover" />
+      </div>
+    </div>
+  );
+};
+
 const ImageGrid = () => {
   const [extImgs, setExtImgs] = useState([]);
   const scrollRef = useRef(null);
@@ -26,7 +64,7 @@ const ImageGrid = () => {
   }, [photoKeys]);
 
   const scroll = (dir) => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 180, behavior: "smooth" });
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 170, behavior: "smooth" });
   };
 
   if (extImgs.length === 0) return null;
@@ -47,18 +85,12 @@ const ImageGrid = () => {
 
       <div
         ref={scrollRef}
-        className="flex gap-2 overflow-x-auto pb-2 scroll-smooth"
+        className="flex gap-4 overflow-x-auto pb-4 scroll-smooth items-center pt-3 px-1"
         style={{ scrollbarWidth: "none" }}
       >
         <style>{`div::-webkit-scrollbar { display: none; }`}</style>
         {extImgs.map((img, idx) => (
-          <div
-            key={idx}
-            className="flex-shrink-0 rounded-lg overflow-hidden hover:opacity-90 transition-all"
-            style={{ width: 130 }}
-          >
-            <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-52 object-cover" />
-          </div>
+          <PolaroidCard key={idx} img={img} idx={idx} />
         ))}
       </div>
     </div>
