@@ -232,7 +232,7 @@ export const Create = () => {
             </div>
 
             {/* Floating notification badges */}
-            <div className="absolute left-[180px] top-10 bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-1">
+            <div className="absolute left-0 top-10 bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-1">
               <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm" style={{ background: '#C8F169' }}>🎉</div>
               <div>
                 <p className="text-[10px] font-bold text-gray-900">New request!</p>
