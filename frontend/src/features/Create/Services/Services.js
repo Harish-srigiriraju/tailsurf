@@ -43,6 +43,14 @@ const ServicesPricingForm = () => {
       toastr.error('Please fill all fields');
       return;
     }
+    if (!isEditing && services.length >= 5) {
+      toastr.error("Maximum 5 services allowed");
+      return;
+    }
+    if (!isEditing && services.some(s => s.serviceName.toLowerCase() === serviceName.toLowerCase())) {
+      toastr.error("This service already exists");
+      return;
+    }
     dispatch(setIsFreshEdit(false));
     const updatedService = { serviceName, price, priceType: selectedUnit };
 

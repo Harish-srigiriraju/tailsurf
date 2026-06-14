@@ -34,6 +34,10 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   };
 
   const handleFileUpload = async (file) => {
+    if (file.size > 1024 * 1024) {
+      toastr.error("Photo must be smaller than 1MB");
+      return;
+    }
     if (uploadedPhotos.length >= maxPhotos) {
       toastr.error("Upgrade to Pro for unlimited photo uploads!");
       return;

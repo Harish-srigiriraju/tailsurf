@@ -10,6 +10,7 @@ export const validateTabFields = (tabIndex, profileData) => {
       if (!profileData.firstName) errors.push("First name is required.");
       if (!profileData.lastName) errors.push("Last name is required.");
       if (!profileData.email) errors.push("Email is required.");
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profileData.email.trim())) errors.push("Enter a valid email address.");
     
 if (!profileData.phone.trim()) {
   errors.push("Contact number is required");
@@ -22,7 +23,7 @@ if (!profileData.phone.trim()) {
       if (!profileData.zipCode) {
   errors.push("Zip Code is required.");
 } else if (!zipCodeRegex.test(profileData.zipCode.trim())) {
-  errors.push("Enter a valid Zip Code (e.g., 12345).");
+  errors.push("Enter a valid ZIP code (e.g., 12345 or 12345-6789).");
 }
     }
   

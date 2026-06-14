@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setProfilePic } from "../../../store/slice/formSlice";
 import { fetchImgs, uploadUserPhotos } from "../../../services/userProfileService";
 import { FaUserCircle } from "react-icons/fa";
+import { toastr } from "../../../utils/toastr";
 
 export default function ProfilePictureUpload() {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -50,6 +51,7 @@ export default function ProfilePictureUpload() {
       }
     } catch (err) {
       console.error("Upload error:", err);
+      toastr.error("Failed to upload profile picture. Please try again.");
     }
   };
 

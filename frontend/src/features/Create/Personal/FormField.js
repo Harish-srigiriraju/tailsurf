@@ -18,7 +18,7 @@ export default function FormField({
   const handleChange = (e) => {
     let inputValue = e.target.value;
     if (multiline) {
-      const words = inputValue.trim().split(/\s+/);
+      const words = inputValue.trim().split(/\s+/).filter(Boolean);
       if (words.length <= wordLimit) {
         onChange(e);
       } else {

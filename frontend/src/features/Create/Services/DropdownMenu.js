@@ -13,7 +13,7 @@ const DropdownMenu = ({ options, onSelect }) => {
           onClick={() => onSelect(option)}
           role="option"
         >
-          {option==='THIRTY_MIN'?'30 Minutes':option==='Hourly'?' Hour':option}
+          {option==='THIRTY_MIN'?'30 Minutes':option==='Hourly'?'Hour':option}
         </li>
       ))}
     </ul>

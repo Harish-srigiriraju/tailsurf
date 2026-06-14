@@ -296,7 +296,22 @@ export default function Create() {
                     ? "text-[#655CBC] bg-[#f8f6ff]"
                     : "text-gray-400 hover:text-gray-700 hover:bg-gray-50"}
                 `}
-                onClick={() => setCurrentTab(idx)}
+                onClick={() => {
+                  if (idx <= currentTab || idx === currentTab + 1) {
+                    if (idx > currentTab) {
+                      const form = document.querySelector("form");
+                      const errors = validateTabFields(currentTab, profileData);
+                      if (form && form.checkValidity() && errors.length === 0) {
+                        setCurrentTab(idx);
+                      } else {
+                        if (form) form.reportValidity();
+                        errors.forEach((err) => toastr.error(err));
+                      }
+                    } else {
+                      setCurrentTab(idx);
+                    }
+                  }
+                }}
               >
                 {name}
               </button>
