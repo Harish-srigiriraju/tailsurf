@@ -24,13 +24,20 @@ const Avatar = ({ imgURL }) => {
   );
 };
 
+const SOCIAL_STYLES = {
+  Facebook: { bg: "bg-[#1877F2]/10", hover: "hover:bg-[#1877F2]", text: "text-[#1877F2]" },
+  Instagram: { bg: "bg-[#E1306C]/10", hover: "hover:bg-gradient-to-r hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF]", text: "text-[#E1306C]" },
+  TikTok: { bg: "bg-[#010101]/10", hover: "hover:bg-[#010101]", text: "text-[#010101]" },
+};
+
 const SocialPill = ({ link, imgURL, label }) => {
   if (!link) return null;
+  const s = SOCIAL_STYLES[label] || { bg: "bg-gray-100", hover: "hover:bg-gray-800", text: "text-gray-600" };
   return (
     <a href={link} target="_blank" rel="noopener noreferrer"
-      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 hover:scale-105 transition-all">
-      <img src={imgURL} alt="" className="w-3.5 h-3.5" />
-      <span className="text-[11px] font-semibold text-gray-600">{label}</span>
+      className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${s.hover} hover:text-white hover:scale-105 hover:shadow-md transition-all duration-200`}>
+      <img src={imgURL} alt="" className="w-4 h-4 group-hover:brightness-200 transition" />
+      <span className={`text-[11px] font-semibold ${s.text} group-hover:text-white transition`}>{label}</span>
     </a>
   );
 };
