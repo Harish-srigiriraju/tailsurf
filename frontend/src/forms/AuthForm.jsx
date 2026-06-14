@@ -172,7 +172,7 @@ export const AuthForm = () => {
           {form.couponCode === "PETSITTER10" && (
             <div className="flex items-center gap-2 mt-2 text-green-600 text-sm">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
-              <span className="font-semibold">6 months free Pro — Founding Sitter!</span>
+              <span className="font-semibold">6 months free Pro — Day One Sitter!</span>
             </div>
           )}
         </div>

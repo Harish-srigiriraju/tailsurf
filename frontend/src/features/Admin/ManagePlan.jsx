@@ -75,7 +75,7 @@ const ManagePlan = () => {
                     {isPro ? 'Pro Plan' : 'Free Plan'}
                   </h2>
                   <p className={`text-sm ${isPro ? 'text-white/60' : 'text-gray-500'}`}>
-                    {isFounding ? `Founding Sitter — Pro free until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : 'Dec 2026'}` :
+                    {isFounding ? `Day One Sitter — Pro free until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : 'Dec 2026'}` :
                      isPro ? '$29/month' : 'Forever free'}
                   </p>
                 </div>
@@ -92,7 +92,7 @@ const ManagePlan = () => {
             {isPro && (
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {[
-                  { icon: <FiZap />, label: "Plan", value: isFounding ? "Founding" : "Pro" },
+                  { icon: <FiZap />, label: "Plan", value: isFounding ? "Day One" : "Pro" },
                   { icon: <FiStar />, label: "Features", value: "8 / 8" },
                   { icon: <FiShield />, label: "Status", value: isCancelled ? "Ending" : "Active" },
                 ].map((s, i) => (
@@ -155,7 +155,7 @@ const ManagePlan = () => {
             </div>
             <div className="px-6 py-4 space-y-3">
               {[
-                { label: "Plan", value: isFounding ? `Founding Sitter — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Dec 2026'}` : "Pro — $29/month" },
+                { label: "Plan", value: isFounding ? `Day One Sitter — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Dec 2026'}` : "Pro — $29/month" },
                 { label: "Status", value: isCancelled ? `Active until ${new Date(expiresAt).toLocaleDateString()}` : "Active", color: isCancelled ? "text-yellow-600" : "text-green-600" },
                 { label: "Support", value: "Contact us", link: "mailto:harish.wb@gmail.com" },
               ].map((row, i) => (

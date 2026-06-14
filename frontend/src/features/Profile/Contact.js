@@ -68,11 +68,11 @@ const Contact = () => {
         {profileData?.isFoundingSitter && (
           <div className="relative mb-2 group">
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold shadow-sm cursor-default" style={{ background: 'linear-gradient(135deg, #f5e6ff 0%, #fff0e6 100%)', color: '#8859A5' }}>
-              <span>🐾</span> Founding Sitter
+              <span>🐾</span> Day One Sitter
               <span className="ml-0.5 w-3.5 h-3.5 rounded-full bg-[#8859A5]/20 text-[#8859A5] text-[8px] flex items-center justify-center font-bold">i</span>
             </span>
             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-900 text-white text-[9px] leading-relaxed px-3 py-2 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-20">
-              One of the first pet sitters to join Petreach. Founding Sitters helped shape the platform and received early access to Pro features.
+              One of the first pet sitters to join Petreach. Day One Sitters helped shape the platform and received early access to Pro features.
               <div className="absolute top-full left-1/2 -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
             </div>
           </div>

@@ -124,7 +124,7 @@ const Analytics = () => {
         <div className="mb-6 flex items-center gap-3 px-5 py-4 rounded-2xl" style={{ background: '#43623D' }}>
           <span className="text-2xl">⭐</span>
           <div>
-            <p className="text-sm font-bold text-white">Founding Sitter</p>
+            <p className="text-sm font-bold text-white">Day One Sitter</p>
             <p className="text-xs text-white/60">Pro plan active — thank you for being an early supporter!</p>
           </div>
         </div>

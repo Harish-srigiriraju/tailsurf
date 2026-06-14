@@ -42,10 +42,10 @@ const ProfileSuccess = () => {
       <div className="mb-10"><Logo /></div>
 
       <div className="max-w-lg w-full text-center">
-        {/* Founding Sitter Badge */}
+        {/* Day One Sitter Badge */}
         {isFoundingSitter && (
           <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold" style={{ background: '#43623D', color: '#C8F169' }}>
-            <span>&#11088;</span> Founding Sitter
+            <span>&#11088;</span> Day One Sitter
           </div>
         )}
 
@@ -55,7 +55,7 @@ const ProfileSuccess = () => {
         </div>
 
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          {isFoundingSitter ? "Welcome, Founding Sitter!" : "Your profile is live!"}
+          {isFoundingSitter ? "Welcome, Day One Sitter!" : "Your profile is live!"}
         </h1>
         <p className="text-[14px] text-gray-400 mb-8">
           {isFoundingSitter
@@ -67,11 +67,11 @@ const ProfileSuccess = () => {
         {/* Founding sitter perks */}
         {isFoundingSitter && (
           <div className="rounded-xl border-2 p-5 mb-6 text-left" style={{ borderColor: '#43623D', background: 'rgba(67,98,61,0.04)' }}>
-            <h3 className="text-[13px] font-bold mb-3" style={{ color: '#43623D' }}>Your founding sitter perks</h3>
+            <h3 className="text-[13px] font-bold mb-3" style={{ color: '#43623D' }}>Your Day One Sitter perks</h3>
             <div className="space-y-2">
               {[
                 { icon: "&#9889;", text: "6 months Pro — free" },
-                { icon: "&#11088;", text: "Founding Sitter badge on your profile" },
+                { icon: "&#11088;", text: "Day One Sitter badge on your profile" },
                 { icon: "&#128640;", text: "Featured on our launch page" },
                 { icon: "&#128172;", text: "Direct line to the founders for feedback" },
               ].map((perk, i) => (
