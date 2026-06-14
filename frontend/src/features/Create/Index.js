@@ -91,11 +91,16 @@ const LivePreview = ({ profileData }) => {
 
             {/* Contact card */}
             <div className="bg-white rounded-xl relative pb-2.5 overflow-visible pt-7">
-              <div className="w-11 h-11 rounded-full bg-white p-0.5 mx-auto -mt-12 relative z-10 shadow-lg overflow-hidden">
-                {profilePicUrl ? (
-                  <img src={profilePicUrl} alt="" className="w-full h-full rounded-full object-cover" />
-                ) : (
-                  <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-sm">🐾</div>
+              <div className="relative flex justify-center">
+                <div className="w-11 h-11 rounded-full mx-auto -mt-12 relative z-10 shadow-lg overflow-hidden">
+                  {profilePicUrl ? (
+                    <img src={profilePicUrl} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-gray-100 flex items-center justify-center text-sm">🐾</div>
+                  )}
+                </div>
+                {editData?.isFoundingSitter && (
+                  <span className="absolute right-2 bottom-0 text-[4px] font-bold px-1 py-0.5 rounded-full" style={{ background: '#C8F169', color: '#2a3e26' }}>🐾 Day One</span>
                 )}
               </div>
               <div className="text-center px-2 mt-1">
@@ -106,7 +111,7 @@ const LivePreview = ({ profileData }) => {
                 {profileData?.city && <p className="text-[5px] text-gray-500 mt-0.5">📍 {profileData.city}, {profileData.state}</p>}
               </div>
               <div className="flex items-stretch gap-1 px-2 mt-1.5">
-                <div className="flex-1 py-1 text-[6px] font-bold rounded-lg text-white text-center" style={{ background: '#3B5AE6' }}>Contact</div>
+                <div className="flex-1 py-1.5 text-[6px] font-bold rounded-lg text-white text-center" style={{ background: '#3B5AE6' }}>Contact</div>
                 <div className="w-6 rounded-lg bg-[#3B5AE6]/10 flex items-center justify-center text-[7px] text-[#3B5AE6]">✈</div>
               </div>
               {(social.instagram || social.facebook || social.tiktok) && (
@@ -121,15 +126,18 @@ const LivePreview = ({ profileData }) => {
             {/* Services */}
             {services.length > 0 && (
               <div className="rounded-xl border border-gray-200 overflow-hidden" style={{ background: 'linear-gradient(180deg, #d5c8e8 0%, #e8b4c8 50%, #d5c8e8 100%)' }}>
-                <div className="px-2 py-2">
-                  <p className="text-[5px] text-gray-800 font-bold uppercase tracking-wider mb-1">Services</p>
-                  {services.slice(0, 3).map((s, i) => (
+                <div className="px-2 py-3">
+                  <p className="text-[5px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Services</p>
+                  {services.slice(0, 5).map((s, i) => (
                     <div key={i} className="bg-white rounded-lg px-2 py-1.5 mb-1 last:mb-0 flex items-center justify-between">
-                      <div>
-                        <span className="text-[7px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
-                        <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
+                      <div className="flex items-center gap-1">
+                        <span className="text-[9px]">{s.serviceName?.toLowerCase().includes('walk') ? '🐕' : s.serviceName?.toLowerCase().includes('board') ? '🏠' : s.serviceName?.toLowerCase().includes('overnight') ? '🌙' : s.serviceName?.toLowerCase().includes('drop') ? '🏡' : s.serviceName?.toLowerCase().includes('groom') ? '✂️' : '🐾'}</span>
+                        <div>
+                          <span className="text-[7px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
+                          <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
+                        </div>
                       </div>
-                      <span className="text-[5px] font-bold px-1.5 py-0.5 rounded-full text-white" style={{ background: '#3B5AE6' }}>Request</span>
+                      <span className="text-[4px] font-bold px-1.5 py-0.5 rounded-full text-white" style={{ background: '#3B5AE6' }}>Request</span>
                     </div>
                   ))}
                 </div>
@@ -139,8 +147,8 @@ const LivePreview = ({ profileData }) => {
             {/* Testimonials */}
             {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
               <div className="rounded-xl border border-[#8859A5]/20 overflow-hidden bg-[#f3eef8]">
-                <div className="px-2 py-2">
-                  <p className="text-[5px] text-gray-800 font-bold uppercase tracking-wider mb-1">Testimonials</p>
+                <div className="px-2 py-3">
+                  <p className="text-[5px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Testimonials</p>
                   {testimonials.filter(t => t?.testimonial?.trim()).map((t, i) => (
                     <div key={i} className="bg-white rounded-lg px-2 py-1.5 mb-1 last:mb-0">
                       <div className="flex gap-0.5 mb-0.5">{[1,2,3,4,5].map(s => <span key={s} className="text-[4px] text-amber-400">★</span>)}</div>
