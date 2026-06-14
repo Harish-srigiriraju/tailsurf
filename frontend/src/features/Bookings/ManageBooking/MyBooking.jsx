@@ -197,24 +197,26 @@ const MyBooking = ({ onDateSelect }) => {
                 {bookingCount}
               </span>
             </div>
-            <button
-              onClick={async () => {
-                await fetchSlotsData();
-                setOpenCreateModal(true);
-                setIsEditMode(false);
-                setEditBooking(null);
-              }}
-              className="flex items-center gap-1.5 px-4 py-2 bg-[#43623D] text-white text-[12px] font-semibold rounded-full hover:opacity-90 transition-all"
-            >
-              <CiCirclePlus className="text-sm" />
-              Add Booking
-            </button>
+            {new Date(onDateSelect) >= new Date(new Date().toLocaleDateString("en-CA")) && (
+              <button
+                onClick={async () => {
+                  await fetchSlotsData();
+                  setOpenCreateModal(true);
+                  setIsEditMode(false);
+                  setEditBooking(null);
+                }}
+                className="flex items-center gap-1.5 px-4 py-2 bg-[#43623D] text-white text-[12px] font-semibold rounded-full hover:opacity-90 transition-all"
+              >
+                <CiCirclePlus className="text-sm" />
+                Add Booking
+              </button>
+            )}
           </div>
           {bookingCount === 0 && (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <span className="text-3xl mb-3">📅</span>
               <p className="text-sm font-semibold text-gray-800">No bookings on this date</p>
-              <p className="text-xs text-gray-400 mt-1">Click "Add Booking" to schedule one</p>
+              <p className="text-xs text-gray-400 mt-1">{new Date(onDateSelect) >= new Date(new Date().toLocaleDateString("en-CA")) ? 'Click "Add Booking" to schedule one' : "Past date — view only"}</p>
             </div>
           )}
           {scheduledBookings?.map((booking, key) => (
