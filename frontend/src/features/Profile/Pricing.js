@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setSelectedDate, setSlotTime } from "../../store/slice/bookingSlice";
 
-const PricingCard = ({ pricing }) => {
+const PricingCard = ({ pricing, isPro }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const handleNavigate = () => {
@@ -17,13 +17,23 @@ const PricingCard = ({ pricing }) => {
 
   return (
     <div
-      onClick={handleNavigate}
-      className="bg-white rounded-2xl px-5 py-4 flex items-center justify-between cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all border border-gray-100"
+      onClick={isPro ? handleNavigate : undefined}
+      className={`bg-white rounded-2xl px-5 py-4 flex items-center justify-between border border-gray-100 transition-all ${isPro ? "cursor-pointer hover:shadow-md hover:scale-[1.01]" : ""}`}
     >
       <h3 className="text-sm font-semibold text-gray-800 truncate mr-3">{pricing.serviceName}</h3>
-      <span className="flex-shrink-0 text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: '#43623D' }}>
-        ${pricing.price} / {formatPrice(pricing.priceType)}
-      </span>
+      <div className="flex items-center gap-2 flex-shrink-0">
+        <span className="text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: '#43623D' }}>
+          ${pricing.price} / {formatPrice(pricing.priceType)}
+        </span>
+        {isPro && (
+          <button
+            onClick={handleNavigate}
+            className="text-[11px] font-bold px-4 py-1.5 rounded-full bg-[#C8F169] text-[#2a3e26] hover:scale-105 transition-all shadow-sm"
+          >
+            Book
+          </button>
+        )}
+      </div>
     </div>
   );
 };
@@ -32,6 +42,9 @@ const Pricing = () => {
   const profileData = useSelector((state) => state.homeNew?.profileData || {});
   const { serviceCatalog = [] } = profileData;
 
+  const plan = profileData?.planType || "";
+  const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
   return (
@@ -39,7 +52,7 @@ const Pricing = () => {
       <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">Services</h2>
       <div className="space-y-3">
         {serviceCatalog.map((pricing, idx) => (
-          <PricingCard key={idx} pricing={pricing} />
+          <PricingCard key={idx} pricing={pricing} isPro={isPro} />
         ))}
       </div>
     </section>
