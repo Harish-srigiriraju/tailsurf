@@ -29,6 +29,7 @@ const MyBooking = ({ onDateSelect }) => {
   const [priceValMap, setPriceValMap] = useState({});
   const [bookingCount, setBookingCount] = useState(0);
    const [formData, setFormData] = useState({});
+  const [creating, setCreating] = useState(false);
 
 
   const userID = sessionStorage.getItem("userId");
@@ -53,6 +54,7 @@ const MyBooking = ({ onDateSelect }) => {
 
       setPriceValMap(priceValObj);
     } catch (err) {
+      toastr.error("Failed to load bookings");
     }
   };
 
@@ -102,15 +104,7 @@ const MyBooking = ({ onDateSelect }) => {
       (booking) => booking.status === "APPOINTED" && booking.client !== null
     ).length;
 
-    const cancelledCount = scheduledBookings.filter(
-      (booking) => booking.status === "CANCELLED" && booking.client !== null
-    ).length;
-
-    const unavailableCount = scheduledBookings.filter(
-      (booking) => booking.status === "UNAVAILABLE" && booking.client !== null
-    ).length;
-
-    setBookingCount(appointedCount + cancelledCount + unavailableCount);
+    setBookingCount(appointedCount);
   }, [scheduledBookings]);
 
   const handleCreate = async (slotID, data) => {
@@ -119,7 +113,7 @@ const MyBooking = ({ onDateSelect }) => {
       serviceType: data.serviceType,
         "startTime": (data.pricingType==='Day' || data.pricingType==="Night")  ?formData?.startTime: `${onDateSelect}T${formData?.startTime}`,
   "endTime":    (data.pricingType==='Day'||data.pricingType==="Night") ?formData.endTime:`${onDateSelect}T${formData?.endTime}`,
-  
+
       status: "APPOINTED",
       client: {
         name: data.name,
@@ -156,6 +150,7 @@ const MyBooking = ({ onDateSelect }) => {
   }
 }
 
+    setCreating(true);
     try {
       if (isEditMode && editBooking?.id) {
         await updateSlotBooking(editBooking.id, bookingData);
@@ -169,6 +164,8 @@ const MyBooking = ({ onDateSelect }) => {
       fetchBookings();
     } catch (err) {
       toastr.error("Booking failed");
+    } finally {
+      setCreating(false);
     }
 
     setOpenCreateModal(false);

@@ -15,7 +15,7 @@ const initialState = {
   specialInstruction: null,
   slotTime:[],
   selectedDate:null,
-  timezone:'America/New_York'
+  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
 };
 
 export const bookingSlice = createSlice({

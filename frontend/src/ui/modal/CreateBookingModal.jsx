@@ -33,6 +33,7 @@ export const CreateBookingModal = ({
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [sendFormData, setSendFormData] = getformData;
   const [currentPriceType, setCurrentPriceType] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const isSameDate = (d1, d2) =>
     d1.getFullYear() === d2.getFullYear() &&
@@ -201,7 +202,7 @@ export const CreateBookingModal = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleCreate = () => {
+  const handleCreate = async () => {
     if (!validate()) return;
 
     const start = currentPriceType === "Day" || currentPriceType === "Night"
@@ -212,11 +213,16 @@ export const CreateBookingModal = ({
       ? new Date(selectedDate).setHours(23, 0, 0, 0)
       : formData.endTime;
 
-    onCreate(selectedSlot || editData, {
-      ...formData,
-      startTime: typeof start === "string" ? start : new Date(start).toISOString(),
-      endTime: typeof end === "string" ? end : new Date(end).toISOString(),
-    });
+    setLoading(true);
+    try {
+      await onCreate(selectedSlot || editData, {
+        ...formData,
+        startTime: typeof start === "string" ? start : new Date(start).toISOString(),
+        endTime: typeof end === "string" ? end : new Date(end).toISOString(),
+      });
+    } finally {
+      setLoading(false);
+    }
 
     setFormData(initialFormState);
     setErrors({});
@@ -305,8 +311,8 @@ export const CreateBookingModal = ({
           <button onClick={onClose} className="px-5 py-2.5 text-sm font-semibold text-gray-600 bg-gray-100 rounded-full hover:bg-gray-200 transition-all">
             Cancel
           </button>
-          <button onClick={handleCreate} className="px-6 py-2.5 text-sm font-semibold text-white bg-[#43623D] rounded-full shadow-sm hover:opacity-90 hover:shadow-md transition-all">
-            {isEdit ? "Update Booking" : "Create Booking"}
+          <button onClick={handleCreate} disabled={loading} className={`px-6 py-2.5 text-sm font-semibold text-white bg-[#43623D] rounded-full shadow-sm hover:opacity-90 hover:shadow-md transition-all ${loading ? "opacity-50 cursor-not-allowed" : ""}`}>
+            {loading ? "Creating..." : isEdit ? "Update Booking" : "Create Booking"}
           </button>
         </div>
       </div>

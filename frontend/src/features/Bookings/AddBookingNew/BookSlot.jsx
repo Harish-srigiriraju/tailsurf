@@ -11,6 +11,7 @@ import {
 } from "../../../store/slice/bookingSlice";
 
 import { formatHeader } from "../../../utils/formators";
+import { toastr } from "../../../utils/toastr";
 import { CustomCalendar } from "./Calender";
 import { TimeSlotViewer } from "./TimeSlotViewer";
 
@@ -34,6 +35,7 @@ const BookSlot = ({ hideRightBlock }) => {
         setAvailability(response);
       } catch (err) {
         console.error("Error fetching slots:", err);
+        toastr.error("Failed to load available dates");
       }
     };
     fetchAvailableDates();
@@ -49,6 +51,7 @@ const BookSlot = ({ hideRightBlock }) => {
 
   const handleDateChange = (dateStr) => {
     dispatch(setSelectedDate(dateStr));
+    sessionStorage.setItem("bookingSelectedDate", dateStr);
 
     const filtered = availability.filter((slot) => {
       const slotDate = new Date(slot.startTime).toLocaleDateString("en-CA");
@@ -66,9 +69,12 @@ const BookSlot = ({ hideRightBlock }) => {
         (selectedPriceType === "Day" || selectedPriceType === "Night") &&
         additionalStatus === "ONLY_DAY_AND_NIGHT"
       ) {
-        dispatch(setBookingForm({ date: dateStr }));
-        sessionStorage.setItem("timeId", slot.id);
-        navigate("/booking/details");
+        const confirmed = window.confirm(`Book ${selectedPriceType.toLowerCase()} slot for ${dateStr}?`);
+        if (confirmed) {
+          dispatch(setBookingForm({ date: dateStr }));
+          sessionStorage.setItem("timeId", slot.id);
+          navigate("/booking/details");
+        }
         return;
       }
 
@@ -87,6 +93,13 @@ const BookSlot = ({ hideRightBlock }) => {
 
     dispatch(setSlotTime(generatedSlots));
   };
+
+  useEffect(() => {
+    const savedDate = sessionStorage.getItem("bookingSelectedDate");
+    if (savedDate && !selectedDate && availability.length > 0) {
+      handleDateChange(savedDate);
+    }
+  }, [availability]);
 
   const generateTimeChunks = (start, end, intervalMins) => {
     const chunks = [];
