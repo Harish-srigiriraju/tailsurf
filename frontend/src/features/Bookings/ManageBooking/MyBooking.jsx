@@ -210,6 +210,13 @@ const MyBooking = ({ onDateSelect }) => {
               Add Booking
             </button>
           </div>
+          {(!scheduledBookings || scheduledBookings.length === 0) && (
+            <div className="flex flex-col items-center justify-center py-12 text-center">
+              <span className="text-3xl mb-3">📅</span>
+              <p className="text-sm font-semibold text-gray-800">No bookings on this date</p>
+              <p className="text-xs text-gray-400 mt-1">Click "Add Booking" to schedule one</p>
+            </div>
+          )}
           {scheduledBookings?.map((booking, key) => (
             <BookingsCard
               key={key}
