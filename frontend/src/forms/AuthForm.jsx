@@ -102,6 +102,7 @@ export const AuthForm = () => {
       dispatch(setIsNewUser(isNew));
       sessionStorage.setItem("isNewUser", isNew);
       sessionStorage.setItem("userName", form.firstName || userType?.firstName);
+      if (userType?.planType) sessionStorage.setItem("plan", userType.planType);
 
       // New users go through username claim flow; existing users go to profile
       if (isNew) {

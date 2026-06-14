@@ -75,7 +75,7 @@ const ManagePlan = () => {
                     {isPro ? 'Pro Plan' : 'Free Plan'}
                   </h2>
                   <p className={`text-sm ${isPro ? 'text-white/60' : 'text-gray-500'}`}>
-                    {isFounding ? 'Founding Sitter — 6 months free' :
+                    {isFounding ? `Founding Sitter — Pro free until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : 'Dec 2026'}` :
                      isPro ? '$29/month' : 'Forever free'}
                   </p>
                 </div>
@@ -155,7 +155,7 @@ const ManagePlan = () => {
             </div>
             <div className="px-6 py-4 space-y-3">
               {[
-                { label: "Plan", value: isFounding ? "Founding Sitter (Free trial)" : "Pro — $29/month" },
+                { label: "Plan", value: isFounding ? `Founding Sitter — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Dec 2026'}` : "Pro — $29/month" },
                 { label: "Status", value: isCancelled ? `Active until ${new Date(expiresAt).toLocaleDateString()}` : "Active", color: isCancelled ? "text-yellow-600" : "text-green-600" },
                 { label: "Support", value: "Contact us", link: "mailto:harish.wb@gmail.com" },
               ].map((row, i) => (
