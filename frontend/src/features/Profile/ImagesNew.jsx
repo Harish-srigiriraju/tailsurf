@@ -76,12 +76,12 @@ const ImageGrid = () => {
   return (
     <div className="bg-[url('./images/background-pet.png')] bg-cover px-3 sm:px-6 py-10 sm:py-[68px]">
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Gallery</h2>
+        <h2 className="text-xs font-bold text-[#3C2D4D] uppercase tracking-widest">Gallery</h2>
         <div className="flex gap-1.5">
-          <button onClick={() => scroll(-1)} className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-all">
+          <button onClick={() => scroll(-1)} className="w-7 h-7 rounded-full bg-white/80 shadow flex items-center justify-center text-[#3C2D4D] hover:bg-[#3C2D4D] hover:text-white transition-all">
             <FiChevronLeft className="text-xs" />
           </button>
-          <button onClick={() => scroll(1)} className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-all">
+          <button onClick={() => scroll(1)} className="w-7 h-7 rounded-full bg-white/80 shadow flex items-center justify-center text-[#3C2D4D] hover:bg-[#3C2D4D] hover:text-white transition-all">
             <FiChevronRight className="text-xs" />
           </button>
         </div>
