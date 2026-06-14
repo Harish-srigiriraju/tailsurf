@@ -7,7 +7,7 @@ const PolaroidCard = ({ img, idx }) => {
   return (
     <div className="flex-shrink-0 group" style={{ width: 145 }}>
       <div className="bg-white p-1.5 pb-5 shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200">
-        <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-44 object-cover" />
+        <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-[264px] object-cover" />
       </div>
     </div>
   );
