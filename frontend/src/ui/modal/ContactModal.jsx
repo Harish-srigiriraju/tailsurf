@@ -5,8 +5,8 @@ import HCaptcha from "@hcaptcha/react-hcaptcha";
 
 const HCAPTCHA_SITE_KEY = process.env.REACT_APP_HCAPTCHA_SITE_KEY || "10000000-ffff-ffff-ffff-000000000001";
 
-const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend, formValues }) => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend, formValues, defaultMessage = '' }) => {
+  const [formData, setFormData] = useState({ name: '', email: '', message: defaultMessage });
   const [sending, setSending] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
