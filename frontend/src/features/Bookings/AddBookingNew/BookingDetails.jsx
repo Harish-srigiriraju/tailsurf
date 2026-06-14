@@ -11,12 +11,17 @@ import { BookingFormData } from "../../../forms/BookingFormData";
 const BookingDetails = () => {
   const navigate = useNavigate();
   const bookingDetails = useSelector((state) => state.bookingForm);
+  const serviceType = sessionStorage.getItem("serviceType");
 
   useEffect(() => {
+    if (!serviceType) {
+      navigate(-1);
+      return;
+    }
     if (!bookingDetails?.date) {
       navigate("/booking/slot");
     }
-  }, [bookingDetails, navigate]);
+  }, [bookingDetails, navigate, serviceType]);
 
   return (
     <main className="flex flex-col bg-white">

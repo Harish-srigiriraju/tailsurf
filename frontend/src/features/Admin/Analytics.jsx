@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { DashboardLayout } from "./Admin";
+import { ProGate } from "../../ui/ui/ProGate";
 import { FiEye, FiCalendar, FiDollarSign, FiTrendingUp, FiShare2 } from "react-icons/fi";
 import { analyticsService } from "../../services/analyticsService";
 
@@ -109,6 +110,7 @@ const Analytics = () => {
 
   return (
     <DashboardLayout title="Analytics" subtitle="Track your profile performance and bookings">
+      <ProGate feature="Analytics">
       {/* Stat cards — colored backgrounds */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard icon={<FiEye className="text-lg" />} label="Profile Views" value={data?.profileViews || 0} color="#fff" bg="#1DD1A1" loading={loading} />
@@ -187,6 +189,7 @@ const Analytics = () => {
           </div>
         )}
       </div>
+    </ProGate>
     </DashboardLayout>
   );
 };

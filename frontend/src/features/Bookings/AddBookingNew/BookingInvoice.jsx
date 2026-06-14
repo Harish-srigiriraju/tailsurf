@@ -24,8 +24,12 @@ const BookingInvoice = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (!serviceType) {
+      navigate(-1);
+      return;
+    }
     if (!bookingDetails?.date) navigate("/booking/slot");
-  }, [bookingDetails, navigate]);
+  }, [bookingDetails, navigate, serviceType]);
 
   useEffect(() => {
     if (serviceType) setServiceDetails(JSON.parse(serviceType));

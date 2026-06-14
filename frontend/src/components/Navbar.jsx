@@ -12,9 +12,12 @@ export default function Navbar() {
   const path = location.pathname;
 
   const isBookingPage = path.startsWith("/booking");
+  const isProfilePage = path.startsWith("/profile/") && !path.startsWith("/profile/create") && !path.startsWith("/profile/edit");
   const userId = sessionStorage.getItem("userId");
+  const userName = sessionStorage.getItem("userName");
   const profileId = path.match(/-(\d+)$/)?.[1];
-  const isOwner = isBookingPage ? (userId && userId === profileId) : true;
+  const isSitter = !!(is_Logged_in && userName);
+  const isOwner = (isBookingPage || isProfilePage) ? (userId && userId === profileId) : true;
 
   const hideCompletely =
     path === '/' ||
@@ -40,7 +43,7 @@ export default function Navbar() {
           <Logo size="md" />
 
           <div className="flex items-center gap-2">
-            {is_Logged_in && isOwner ? (
+            {is_Logged_in && isSitter && isOwner ? (
               <>
                 <Link
                   to="/dashboard"
@@ -75,7 +78,7 @@ export default function Navbar() {
                   Sign up
                 </Link>
               </>
-            ) : (
+            ) : is_Logged_in && isSitter ? (
               <>
                 <Link
                   to="/dashboard"
@@ -90,7 +93,14 @@ export default function Navbar() {
                   Log out
                 </button>
               </>
-            )}
+            ) : is_Logged_in ? (
+              <button
+                onClick={handleLogout}
+                className="text-[13px] font-medium px-4 py-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-500 transition-all"
+              >
+                Log out
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

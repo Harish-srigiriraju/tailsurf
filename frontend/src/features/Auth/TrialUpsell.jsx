@@ -44,8 +44,8 @@ const TrialUpsell = () => {
     <div className="min-h-screen bg-white flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between px-6 sm:px-12 py-6 border-b border-gray-100">
-        <Link to="/dashboard" className="flex items-center gap-1.5 text-gray-400 hover:text-gray-700 text-sm font-medium transition">
-          <FiArrowLeft className="text-sm" /> Dashboard
+        <Link to="/" className="flex items-center gap-1.5 text-gray-400 hover:text-gray-700 text-sm font-medium transition">
+          <FiArrowLeft className="text-sm" /> Home
         </Link>
         <Logo size="md" linkTo={null} />
         <div className="w-20" />

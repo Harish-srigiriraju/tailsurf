@@ -181,6 +181,8 @@ const Admin = () => {
   const userName = sessionStorage.getItem("userName") || "there";
   const userId = sessionStorage.getItem("userId") || "";
   const profileUrl = `petreach.io/${userName.toLowerCase()}-${userId}`;
+  const currentPlan = sessionStorage.getItem("plan") || "";
+  const isPro = currentPlan === "pro_trial" || currentPlan === "pro" || currentPlan === "pro_beta_founding";
 
   const [profile, setProfile] = React.useState(null);
   React.useEffect(() => {
@@ -287,7 +289,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "Manage Bookings", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6",
+            title: "Manage Bookings", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
                 <div className="grid grid-cols-5 gap-0.5 mb-1">
@@ -300,7 +302,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "Set Availability", desc: "Tell clients when you're free", to: "/dashboard/availability", bg: "#E8945A",
+            title: "Set Availability", desc: "Tell clients when you're free", to: "/dashboard/availability", bg: "#E8945A", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform rotate-1 group-hover:rotate-0 transition-transform duration-300">
                 {['Mon','Tue','Wed'].map(d => (
@@ -313,7 +315,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "View Analytics", desc: "Track views, bookings, and revenue", to: "/dashboard/analytics", bg: "#C8F169",
+            title: "View Analytics", desc: "Track views, bookings, and revenue", to: "/dashboard/analytics", bg: "#C8F169", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">
                 <div className="flex items-end gap-0.5 h-10 px-1">
@@ -326,7 +328,10 @@ const Admin = () => {
             ),
           },
         ].map((tool) => (
-          <Link key={tool.title} to={tool.to} className="rounded-2xl overflow-hidden border-2 border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group bg-white">
+          <Link key={tool.title} to={tool.to} className="rounded-2xl overflow-hidden border-2 border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group bg-white relative">
+            {tool.proOnly && !isPro && (
+              <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#3B5AE6] shadow-sm">PRO</span>
+            )}
             <div className="h-32 flex items-center justify-center" style={{ background: tool.bg }}>
               {tool.mockup}
             </div>
