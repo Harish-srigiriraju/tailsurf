@@ -87,107 +87,90 @@ const LivePreview = ({ profileData }) => {
         </div>
         {/* Phone frame */}
         <div className="mx-auto w-[280px] rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl" style={{ height: 560 }}>
-          <div className="overflow-y-auto h-full bg-[#f0eeee]" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          <div className="overflow-y-auto h-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 40%, #AA7FFF 100%)' }}>
 
-            {/* Abstract art header */}
-            <div className="h-20 relative" style={{
-              background: 'linear-gradient(135deg, #0c2461 0%, #1a3c5e 30%, #c0392b 55%, #e67e22 75%, #0c2461 100%)'
-            }} />
-
-            {/* White card body */}
-            <div className="bg-white mx-2 -mt-4 rounded-xl relative pb-3">
-              {/* Avatar */}
-              <div className="w-14 h-14 rounded-full bg-white p-0.5 mx-auto -mt-7 relative z-10 shadow-lg overflow-hidden">
+            {/* Contact card */}
+            <div className="bg-white mx-2 mt-12 rounded-xl relative pb-3">
+              <div className="w-12 h-12 rounded-full bg-white p-0.5 mx-auto -mt-6 relative z-10 shadow-lg overflow-hidden">
                 {profilePicUrl ? (
                   <img src={profilePicUrl} alt="" className="w-full h-full rounded-full object-cover" />
                 ) : (
-                  <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-lg">🐾</div>
+                  <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-sm">🐾</div>
                 )}
               </div>
-
-              {/* Name + bio */}
-              <div className="text-center px-3 mt-2">
-                <h3 className="text-[12px] font-bold text-gray-900 truncate">
+              <div className="text-center px-3 mt-1.5">
+                <h3 className="text-[11px] font-bold text-gray-900 truncate">
                   {profileData?.firstName || "Your"} {profileData?.lastName || "Name"}
                 </h3>
                 {profileData?.bio && (
-                  <p className="text-[8px] text-gray-700 mt-1 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
+                  <p className="text-[7px] text-gray-600 mt-1 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
                 )}
                 {profileData?.city && (
-                  <p className="text-[7px] text-gray-600 mt-0.5">📍 {profileData.city}, {profileData.state}</p>
+                  <p className="text-[6px] text-gray-500 mt-0.5">📍 {profileData.city}, {profileData.state}</p>
                 )}
               </div>
-
-              {/* Contact + share */}
-              <div className="flex items-center gap-1.5 px-3 mt-2">
-                <div className="flex-1 py-1.5 text-[8px] font-bold rounded-full text-white text-center" style={{ background: '#43623D' }}>
-                  Contact
-                </div>
-                <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-[8px] text-gray-500">✈</div>
+              <div className="flex items-stretch gap-1 px-3 mt-2">
+                <div className="flex-1 py-1.5 text-[7px] font-bold rounded-lg text-white text-center" style={{ background: '#3B5AE6' }}>Contact</div>
+                <div className="w-7 rounded-lg bg-[#3B5AE6]/10 flex items-center justify-center text-[8px] text-[#3B5AE6]">✈</div>
               </div>
-
-              {/* Social pills */}
               {(social.instagram || social.facebook || social.tiktok) && (
-                <div className="flex justify-center gap-1 mt-2 px-3">
-                  {social.facebook && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700"><img src="/images/profile/facebook.png" alt="" className="w-2.5 h-2.5" />Facebook</span>}
-                  {social.instagram && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700"><img src="/images/profile/instagram.png" alt="" className="w-2.5 h-2.5" />Instagram</span>}
-                  {social.tiktok && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700"><img src="/images/profile/tiktok.png" alt="" className="w-2.5 h-2.5" />TikTok</span>}
+                <div className="flex justify-center gap-1 mt-1.5 px-3">
+                  {social.facebook && <span className="text-[5px] px-1.5 py-0.5 rounded-full bg-[#1877F2] text-white font-bold">Facebook</span>}
+                  {social.instagram && <span className="text-[5px] px-1.5 py-0.5 rounded-full bg-[#E1306C] text-white font-bold">Instagram</span>}
+                  {social.tiktok && <span className="text-[5px] px-1.5 py-0.5 rounded-full bg-black text-white font-bold">TikTok</span>}
                 </div>
               )}
-
-              {/* Services card */}
-              {services.length > 0 && (
-                <div className="mx-2 mt-3 rounded-lg overflow-hidden" style={{ background: '#655CBC' }}>
-                  <div className="px-2 py-2">
-                    <p className="text-[7px] text-white font-bold uppercase tracking-wider mb-1.5">Services</p>
-                    {services.slice(0, 3).map((s, i) => (
-                      <div key={i} className="bg-white rounded-md px-2 py-1.5 mb-1 last:mb-0 flex justify-between items-center">
-                        <span className="text-[8px] font-semibold text-gray-800 truncate mr-2">{s.serviceName}</span>
-                        <span className="text-[7px] font-bold text-white px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: '#43623D' }}>
-                          ${s.price}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Testimonials card */}
-              {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
-                <div className="mx-2 mt-2 rounded-lg overflow-hidden" style={{ background: '#3B5AE6' }}>
-                  <div className="px-2 py-2">
-                    <p className="text-[7px] text-white font-bold uppercase tracking-wider mb-1.5">Clients Say</p>
-                    {testimonials.filter(t => t?.testimonial?.trim()).map((t, i) => (
-                      <div key={i} className="bg-white rounded-md px-2 py-1.5 mb-1 last:mb-0">
-                        <p className="text-[7px] text-gray-800 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
-                        <p className="text-[7px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Gallery */}
-              {galleryUrls.length > 0 && (
-                <div className="mx-2 mt-2 rounded-lg px-2 py-2 bg-[url('./images/background-pet.png')] bg-cover">
-                  <p className="text-[7px] text-[#3C2D4D] uppercase font-bold tracking-wider mb-1">Gallery</p>
-                  <div className="flex gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-                    {galleryUrls.map((url, i) => (
-                      <div key={i} className="flex-shrink-0 w-12 h-12 rounded overflow-hidden bg-white shadow-sm" style={{ transform: `rotate(${i % 2 === 0 ? '-2' : '2'}deg)` }}>
-                        <img src={url} alt="" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Footer */}
-              <div className="mt-2 pt-2 border-t border-gray-100 text-center">
-                <p className="text-[6px] text-gray-300">&copy; 2026 Petreach</p>
-              </div>
             </div>
 
-            <div className="h-3" />
+            {/* Services */}
+            {services.length > 0 && (
+              <div className="mx-2 mt-2 rounded-xl overflow-hidden" style={{ background: 'linear-gradient(180deg, #d5c8e8 0%, #e8b4c8 50%, #d5c8e8 100%)' }}>
+                <div className="px-2 py-2">
+                  <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1">Services</p>
+                  {services.slice(0, 3).map((s, i) => (
+                    <div key={i} className="bg-white rounded-lg px-2 py-1.5 mb-1 last:mb-0">
+                      <span className="text-[8px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
+                      <span className="text-[6px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Testimonials */}
+            {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
+              <div className="mx-2 mt-2 rounded-xl overflow-hidden bg-[#f3eef8]">
+                <div className="px-2 py-2">
+                  <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1">Testimonials</p>
+                  {testimonials.filter(t => t?.testimonial?.trim()).map((t, i) => (
+                    <div key={i} className="bg-white rounded-lg px-2 py-1.5 mb-1 last:mb-0">
+                      <div className="flex gap-0.5 mb-0.5">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
+                      <p className="text-[6px] text-gray-700 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
+                      <p className="text-[6px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Gallery */}
+            {galleryUrls.length > 0 && (
+              <div className="mx-2 mt-2 rounded-xl bg-white px-2 py-2">
+                <p className="text-[6px] text-gray-800 uppercase font-bold tracking-wider mb-1">Gallery</p>
+                <div className="flex gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+                  {galleryUrls.map((url, i) => (
+                    <div key={i} className="flex-shrink-0 bg-white p-0.5 pb-1.5 shadow-sm">
+                      <img src={url} alt="" className="w-10 h-12 object-cover" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Footer */}
+            <div className="mx-2 mt-2 mb-3 rounded-xl bg-white px-2 py-2 text-center">
+              <p className="text-[5px] text-gray-400">Petreach</p>
+            </div>
           </div>
         </div>
 
