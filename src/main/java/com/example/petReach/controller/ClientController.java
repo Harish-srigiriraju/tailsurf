@@ -3,6 +3,8 @@ package com.example.petReach.controller;
 import com.example.petReach.entity.Client;
 import com.example.petReach.entity.ScheduleSlot;
 import com.example.petReach.service.ScheduleServiceImpl;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,8 +27,17 @@ public class ClientController {
 
     // Book a slot and create a client
     @PostMapping("/book/{slotId}")
-    public ScheduleSlot bookSlot(@PathVariable Long slotId, @RequestBody Client client) {
-        return scheduleService.bookSlot(slotId, client);
+    public ResponseEntity<?> bookSlot(@PathVariable Long slotId, @RequestBody Client client) {
+        try {
+            ScheduleSlot booked = scheduleService.bookSlot(slotId, client);
+            return ResponseEntity.ok(booked);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(404).body(e.getMessage());
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(409).body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Booking failed: " + e.getMessage());
+        }
     }
 
 }

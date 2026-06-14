@@ -48,8 +48,10 @@ public class ScheduleController {
             );
 
             return ResponseEntity.ok(responseDto);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(400).body(null);
         } catch (Exception e) {
-            return ResponseEntity.status(400).build();
+            return ResponseEntity.status(500).body(null);
         }
     }
 
@@ -59,8 +61,10 @@ public class ScheduleController {
         try {
             ScheduleSlot updatedSlot = scheduleService.updateSlot(id, updated);
             return ResponseEntity.ok(updatedSlot);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(404).build();
         } catch (Exception e) {
-            return ResponseEntity.status(400).build();  // Error while updating slot
+            return ResponseEntity.status(500).build();
         }
     }
 

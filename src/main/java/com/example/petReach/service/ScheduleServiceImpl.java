@@ -11,6 +11,7 @@ import com.example.petReach.repository.ScheduleSlotRepository;
 import com.example.petReach.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -40,6 +41,12 @@ public class ScheduleServiceImpl implements ScheduleService {
     public ScheduleSlot createAvailableSlot(Long userId, ScheduleSlotWithClientResponseDto slotDto) {
         UserProfile user = userRepo.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found"));
 
+        if (slotDto.getStartTime() != null && slotDto.getEndTime() != null) {
+            if (!slotDto.getEndTime().isAfter(slotDto.getStartTime())) {
+                throw new IllegalArgumentException("End time must be after start time");
+            }
+        }
+
         ScheduleSlot slot = new ScheduleSlot();
         slot.setStartTime(slotDto.getStartTime());
         slot.setEndTime(slotDto.getEndTime());
@@ -66,9 +73,14 @@ public class ScheduleServiceImpl implements ScheduleService {
         return slotRepo.save(slot);
     }
 
+    @Transactional
     @Override
     public ScheduleSlot bookSlot(Long slotId, Client clientData) {
-        ScheduleSlot slot = slotRepo.findById(slotId).orElseThrow(() -> new EntityNotFoundException("Slot not found"));
+        ScheduleSlot slot = slotRepo.findByIdWithLock(slotId).orElseThrow(() -> new EntityNotFoundException("Slot not found"));
+
+        if (slot.getStartTime().isBefore(LocalDateTime.now())) {
+            throw new IllegalStateException("Cannot book a slot in the past");
+        }
 
         if (slot.getStatus() != SlotStatus.AVAILABLE) {
             throw new IllegalStateException("Slot not available for booking.");

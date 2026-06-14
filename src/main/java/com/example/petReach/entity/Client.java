@@ -25,6 +25,6 @@ public class Client {
     private String petType;
     private String address;
     private String serviceLocation;
-    private String SpecialInstruction;
+    private String specialInstruction;
 
 }
