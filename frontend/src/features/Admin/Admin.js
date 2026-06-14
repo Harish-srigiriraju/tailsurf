@@ -99,12 +99,22 @@ const DashboardSidebar = () => {
           </div>
         </div>
 
-        {/* Upgrade button — matching Beacons green */}
-        <Link to="/register/trial" className="block mt-3 mx-2">
-          <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#3B5AE6] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
-            <span>👑</span> UPGRADE
-          </button>
-        </Link>
+        {/* Upgrade button — hidden for Pro users */}
+        {(() => {
+          const plan = sessionStorage.getItem("plan") || "";
+          const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+          return !isPro ? (
+            <Link to="/register/trial" className="block mt-3 mx-2">
+              <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#3B5AE6] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
+                <span>👑</span> UPGRADE
+              </button>
+            </Link>
+          ) : (
+            <div className="mt-3 mx-2 py-2 rounded-lg text-[12px] font-bold text-[#43623D] bg-[#e8f0e6] flex items-center justify-center gap-1.5">
+              <span>👑</span> PRO PLAN
+            </div>
+          );
+        })()}
 
         {/* Logout */}
         <button

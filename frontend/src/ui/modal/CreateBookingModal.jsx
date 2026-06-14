@@ -170,8 +170,6 @@ export const CreateBookingModal = ({
     }
   };
 
-
-
   const validate = () => {
     const requiredFields = [
       "name",
@@ -182,7 +180,6 @@ export const CreateBookingModal = ({
       "price",
       "address",
     ];
-
 
     if (currentPriceType !== "Day"&& currentPriceType!=="Night") {
       requiredFields.push("startTime", "endTime");
@@ -207,7 +204,7 @@ export const CreateBookingModal = ({
   const handleCreate = () => {
     if (!validate()) return;
 
-    const start = currentPriceType === "Day" || currentPriceType === "Night" 
+    const start = currentPriceType === "Day" || currentPriceType === "Night"
       ? new Date(selectedDate).setHours(0, 0, 0, 0)
       : formData.startTime;
 
@@ -241,44 +238,48 @@ export const CreateBookingModal = ({
     }));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="fixed inset-0 bg-black opacity-40" aria-hidden="true" />
-      <div className="bg-white rounded-lg shadow-sm p-6 w-full max-w-3xl relative z-50">
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-[15px] font-semibold">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+      <div className="fixed inset-0 bg-black/40" onClick={onClose} />
+      <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 w-full max-w-2xl relative z-50">
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-lg font-bold text-gray-900">
             {isEdit ? "Edit Booking" : "Create Booking"}
           </h1>
-          <IoMdClose className="text-[15px] cursor-pointer" onClick={onClose} />
+          <button onClick={onClose} className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition">
+            <IoMdClose className="text-sm" />
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <InputField label="Pet Owner" name="name" value={formData.name} onChange={handleChange} error={errors.name} />
-          <InputField label="Email" name="email" value={formData.email} onChange={handleChange} error={errors.email} />
+          <InputField label="Pet Owner" name="name" value={formData.name} onChange={handleChange} error={errors.name} placeholder="Owner's full name" />
+          <InputField label="Email" name="email" value={formData.email} onChange={handleChange} error={errors.email} placeholder="owner@email.com" />
 
-          <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <InputField label="Pet Name" name="petName" value={formData.petName} onChange={handleChange} error={errors.petName} />
-            <InputField label="Pet Type" name="petType" value={formData.petType} onChange={handleChange} error={errors.petType} />
-            <div>
-              <label className="block font-medium">Service Type <span className="text-red-700 text-sm">*</span></label>
-              <select
-                name="serviceType"
-                value={formData.serviceType}
-                onChange={handleChange}
-                className="w-full border text-base border-gray-200 px-2 py-1 rounded mt-1"
-              >
-                <option value="">Select a Service</option>
-                {serviceOptions.map((service, index) => (
-                  <option key={index} value={service.serviceName}>
-                    {service.serviceName}
-                  </option>
-                ))}
-              </select>
-              {errors.serviceType && <p className="text-red-500 text-sm mt-1">{errors.serviceType}</p>}
-            </div>
+          <InputField label="Pet Name" name="petName" value={formData.petName} onChange={handleChange} error={errors.petName} placeholder="Buddy" />
+          <InputField label="Pet Type" name="petType" value={formData.petType} onChange={handleChange} error={errors.petType} placeholder="Dog, Cat, etc." />
+
+          <div>
+            <label className="text-sm font-semibold text-gray-700">Service Type <span className="text-red-400">*</span></label>
+            <select
+              name="serviceType"
+              value={formData.serviceType}
+              onChange={handleChange}
+              className="w-full mt-1 px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
+            >
+              <option value="">Select a Service</option>
+              {serviceOptions.map((service, index) => (
+                <option key={index} value={service.serviceName}>
+                  {service.serviceName}
+                </option>
+              ))}
+            </select>
+            {errors.serviceType && <p className="text-red-400 text-xs mt-1">{errors.serviceType}</p>}
           </div>
 
-          <InputField label="Price ($)" name="price" type="number" value={formData.price} onChange={handleChange} error={errors.price} disabled />
-          <InputField label="Address" name="address" value={formData.address} onChange={handleChange} error={errors.address} />
+          <InputField label="Price ($)" name="price" type="number" value={formData.price} onChange={handleChange} error={errors.price} disabled placeholder="Auto-filled" />
+
+          <div className="md:col-span-2">
+            <InputField label="Address" name="address" value={formData.address} onChange={handleChange} error={errors.address} placeholder="Service location" />
+          </div>
 
           {(currentPriceType !== "Day" && currentPriceType!=="Night") && (
             <>
@@ -288,22 +289,23 @@ export const CreateBookingModal = ({
           )}
 
           <div className="md:col-span-2">
-            <label className="block font-medium">Notes</label>
+            <label className="text-sm font-semibold text-gray-700">Notes</label>
             <textarea
               name="specialInstruction"
               value={formData.specialInstruction}
               onChange={handleChange}
-              className="w-full border text-base border-gray-200 p-2 rounded mt-1"
-              rows="1"
+              placeholder="Any special instructions..."
+              className="w-full mt-1 px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all resize-none"
+              rows="2"
             />
           </div>
         </div>
 
-        <div className="flex justify-end mt-6 space-x-3">
-          <button onClick={onClose} className="text-[13px] px-5 py-2 bg-gray-100 text-gray-500 rounded-full shadow hover:bg-gray-200 hover:text-gray-700 transition-all duration-300">
+        <div className="flex justify-end mt-6 gap-3">
+          <button onClick={onClose} className="px-5 py-2.5 text-sm font-semibold text-gray-600 bg-gray-100 rounded-full hover:bg-gray-200 transition-all">
             Cancel
           </button>
-          <button onClick={handleCreate} className="text-[13px] px-5 py-2 bg-[#43623D] text-white rounded-full shadow-sm hover:opacity-90 transition-all duration-300">
+          <button onClick={handleCreate} className="px-6 py-2.5 text-sm font-semibold text-white bg-[#43623D] rounded-full shadow-sm hover:opacity-90 hover:shadow-md transition-all">
             {isEdit ? "Update Booking" : "Create Booking"}
           </button>
         </div>
@@ -312,36 +314,36 @@ export const CreateBookingModal = ({
   );
 };
 
-const InputField = ({ label, name, value, onChange, error, type = "text", disabled = false }) => (
+const InputField = ({ label, name, value, onChange, error, type = "text", disabled = false, placeholder = "" }) => (
   <div>
-    <label className="block font-medium">{label}  <span className="text-red-800">*</span> </label>
+    <label className="text-sm font-semibold text-gray-700">{label} <span className="text-red-400">*</span></label>
     <input
       type={type}
       name={name}
       value={value}
-      placeholder={`Enter ${label}`}
+      placeholder={placeholder}
       onChange={onChange}
       disabled={disabled}
-      className={`w-full border text-base border-gray-200 px-2 py-1 rounded mt-1 ${disabled ? "bg-gray-100" : ""}`}
+      className={`w-full mt-1 px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all ${disabled ? "bg-gray-50 text-gray-500" : ""}`}
     />
-    {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+    {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
   </div>
 );
 
 const SelectField = ({ label, name, value, onChange, options, error }) => (
   <div>
-    <label className="block font-medium">{label}  <span className="text-red-800">*</span> </label>
+    <label className="text-sm font-semibold text-gray-700">{label} <span className="text-red-400">*</span></label>
     <select
       name={name}
       value={value}
       onChange={onChange}
-      className="w-full border text-base border-gray-200 px-2 py-1 rounded mt-1"
+      className="w-full mt-1 px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
     >
       <option value="">Select {label}</option>
       {options.map((opt, idx) => (
         <option key={idx} value={opt.value}>{opt.label}</option>
       ))}
     </select>
-    {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+    {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
   </div>
 );
