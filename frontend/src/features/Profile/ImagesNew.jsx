@@ -51,9 +51,12 @@ const PolaroidCard = ({ img, idx }) => {
 const ImageGrid = () => {
   const [extImgs, setExtImgs] = useState([]);
   const scrollRef = useRef(null);
-  const profileData = useSelector((state) => state.homeNew?.profileData?.photoGallery ?? []);
+  const profileData = useSelector((state) => state.homeNew?.profileData?.photoGallery);
+  const photoKeys = JSON.stringify(profileData ?? []);
 
   useEffect(() => {
+    const profileData = JSON.parse(photoKeys);
+    if (!profileData.length) return;
     const fetchAllImages = async () => {
       const urls = [];
       for (const key of profileData) {
@@ -65,7 +68,7 @@ const ImageGrid = () => {
       setExtImgs(urls);
     };
     fetchAllImages();
-  }, [profileData]);
+  }, [photoKeys]);
 
   const scroll = (dir) => {
     if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 180, behavior: "smooth" });
