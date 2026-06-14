@@ -83,7 +83,12 @@ export const AuthForm = () => {
       toastr.success("Sign-up successful, please login");
       if (response) setActiveBtn(0);
     } catch (err) {
-      toastr.error(err.response?.data || "Signup failed");
+      const errMsg = err.response?.data || "";
+      if (errMsg.toLowerCase().includes("email already")) {
+        toastr.error("You already have an account with this email. Please sign in instead.");
+      } else {
+        toastr.error(errMsg || "Signup failed");
+      }
     } finally {
       setLoading(false);
     }
