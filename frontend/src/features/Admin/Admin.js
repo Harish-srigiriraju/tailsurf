@@ -121,6 +121,24 @@ const DashboardSidebar = () => {
 
 // Dashboard wrapper — used by all admin pages
 export const DashboardLayout = ({ children, title, subtitle }) => {
+  const [isMobile, setIsMobile] = React.useState(window.innerWidth < 1024);
+  React.useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 1024);
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+
+  if (isMobile) {
+    return (
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6 text-center">
+        <span className="text-4xl mb-4">🖥️</span>
+        <h1 className="text-lg font-bold text-gray-900 mb-2">Desktop Only</h1>
+        <p className="text-sm text-gray-500 mb-6">The dashboard is optimized for desktop. Please use a computer to access your dashboard.</p>
+        <a href="/" className="text-sm font-semibold text-[#43623D] hover:underline">Go to homepage</a>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white" style={{ fontFamily: 'Inter, -apple-system, sans-serif' }}>
       <DashboardSidebar />

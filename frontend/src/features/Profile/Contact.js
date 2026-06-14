@@ -54,7 +54,7 @@ const Contact = () => {
 
   return (
     <div className="w-full pt-2">
-      <div className="px-6 pb-6 flex flex-col items-center text-center">
+      <div className="px-4 sm:px-6 pb-6 flex flex-col items-center text-center">
         <Avatar imgURL={profileData?.profilePhoto} />
 
         <h1 className="text-xl font-bold text-gray-900 mt-3">

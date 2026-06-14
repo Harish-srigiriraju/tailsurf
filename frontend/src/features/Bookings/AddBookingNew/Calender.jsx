@@ -78,7 +78,7 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
   };
 
   return (
-    <div className="w-full max-w-md px-10 py-7 mx-10 rounded-xl  ">
+    <div className="w-full max-w-md px-3 sm:px-10 py-5 sm:py-7 mx-auto sm:mx-10 rounded-xl">
       <div className="flex justify-between items-center mb-4">
         <button onClick={() => changeMonth(-1)}>
           <FaChevronLeft className="text-gray-600" />

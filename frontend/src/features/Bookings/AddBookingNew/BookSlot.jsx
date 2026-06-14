@@ -104,13 +104,13 @@ const BookSlot = ({ hideRightBlock }) => {
   };
 
   return (
-    <div className="flex">
+    <div className="flex flex-col md:flex-row">
       {/* Calendar */}
       <div
-        className={`$${hideRightBlock ? "w-full" : "w-1/2"} p-7 ml-5 bg border rounded-xl`}
+        className={`${hideRightBlock ? "w-full" : "w-full md:w-1/2"} p-4 sm:p-7 ml-0 sm:ml-5 bg border rounded-xl`}
       >
         <h1 className="pb-5 text-gray-900 font-semibold text-[14px]">Select Available Date</h1>
-        <p className="text-gray-400 w-[60%] pb-5">
+        <p className="text-gray-400 w-full sm:w-[60%] pb-5">
           Choose a date highlighted on the calendar to book your pet sitting appointment.
         </p>
         <div className="border rounded-lg py-5 w-full">
@@ -124,7 +124,7 @@ const BookSlot = ({ hideRightBlock }) => {
 
       {/* Time Slots */}
       <div
-        className={`${hideRightBlock || ["Day", "Night"].includes(selectedPriceType) ? "hidden" : "w-1/2"} p-7 ml-5 bg border rounded-xl`}
+        className={`${hideRightBlock || ["Day", "Night"].includes(selectedPriceType) ? "hidden" : "w-full md:w-1/2"} p-4 sm:p-7 ml-0 sm:ml-5 mt-4 md:mt-0 bg border rounded-xl`}
       >
         <h1 className="pb-5 text-gray-900 font-semibold text-[14px]">Select Time Slot</h1>
         <p className={`${!selectedDate && "hidden"} text-gray-400 w-[60%] pb-5`}>

@@ -34,12 +34,12 @@ export const ShareAnywhere = () => {
           </div>
 
           {/* Right — stacked platform cards */}
-          <div className="relative flex-shrink-0 w-full max-w-sm lg:max-w-md">
+          <div className="relative flex-shrink-0 w-full max-w-[320px] sm:max-w-sm lg:max-w-md mx-auto lg:mx-0">
             <div className="relative">
               {platforms.map((p, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-4 bg-white rounded-2xl px-5 py-4 shadow-lg mb-3 transition-all duration-300 hover:translate-x-2 hover:shadow-xl cursor-default"
+                  className="flex items-center gap-3 sm:gap-4 bg-white rounded-2xl px-4 sm:px-5 py-3 sm:py-4 shadow-lg mb-3 transition-all duration-300 hover:translate-x-2 hover:shadow-xl cursor-default"
                   style={{
                     transform: `translateX(${i * 8}px)`,
                   }}
