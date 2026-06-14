@@ -72,7 +72,7 @@ const ImageGrid = () => {
   return (
     <div className="bg-white px-5 py-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xs font-bold text-[#3B5AE6] uppercase tracking-widest">Gallery</h2>
+        <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest">Gallery</h2>
         <div className="flex gap-1.5">
           <button onClick={() => scroll(-1)} className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-[#3B5AE6] hover:text-white transition-all">
             <FiChevronLeft className="text-xs" />

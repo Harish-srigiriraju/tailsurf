@@ -69,7 +69,7 @@ const Contact = () => {
           <h1 className="text-lg font-bold text-gray-900 leading-tight">
             {profileData?.firstName} {profileData?.lastName}
           </h1>
-          <p className="text-[10px] font-bold text-[#3B5AE6] uppercase tracking-wider mt-0.5">
+          <p className="text-[10px] font-bold text-gray-800 uppercase tracking-wider mt-0.5">
             {profileData?.serviceCatalog?.length > 0
               ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
               : "PET SITTER"}
@@ -108,7 +108,7 @@ const Contact = () => {
       {/* Bio */}
       {profileData?.bio && (
         <div className="mt-4 bg-gray-50 rounded-xl border border-gray-100 px-4 py-3">
-          <p className="text-[10px] font-bold text-[#3B5AE6] uppercase tracking-widest mb-1.5">About</p>
+          <p className="text-[10px] font-bold text-gray-800 uppercase tracking-widest mb-1.5">About</p>
           <p className="text-xs text-gray-600 leading-relaxed">{profileData.bio}</p>
         </div>
       )}

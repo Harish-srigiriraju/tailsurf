@@ -45,7 +45,7 @@ const Testimonials = () => {
 
   return (
     <div className="bg-[#f3eef8] px-5 py-6 overflow-hidden">
-      <h2 className="text-xs font-bold text-[#3B5AE6] uppercase tracking-widest mb-4">Testimonials</h2>
+      <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest mb-4">Testimonials</h2>
       <div className="space-y-3">
         {valid.map((item, index) => (
           <TestimonialsCard key={index} name={item?.customerName} content={item?.testimonial} idx={index} />

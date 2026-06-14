@@ -49,7 +49,7 @@ const Pricing = () => {
 
   return (
     <section className="px-5 py-6">
-      <h2 className="text-xs font-bold text-[#3B5AE6] uppercase tracking-widest mb-4">Services</h2>
+      <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest mb-4">Services</h2>
       <div className="space-y-2.5">
         {serviceCatalog.map((pricing, idx) => (
           <PricingCard key={idx} pricing={pricing} isPro={isPro} />
