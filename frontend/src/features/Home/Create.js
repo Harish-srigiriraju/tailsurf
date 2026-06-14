@@ -46,7 +46,7 @@ export const Create = () => {
                   <Link to='/profile/create'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Create Profile</button></Link>
                 ) : (
                   <>
-                    <Link to='/dashboard'><button className="text-[14px] font-medium text-gray-700 px-5 py-2.5 rounded-full hover:bg-gray-100 transition">Dashboard</button></Link>
+                    <Link to='/dashboard'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full border-2 border-[#3B5AE6] text-[#3B5AE6] hover:bg-[#3B5AE6] hover:text-white transition">Dashboard</button></Link>
                     <Link to='/profile'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Profile</button></Link>
                   </>
                 )}
