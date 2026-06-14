@@ -58,7 +58,7 @@ const DashboardSidebar = () => {
                   to={item.to}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 mb-1 group ${
                     isActive
-                      ? "bg-gray-50 text-gray-900"
+                      ? "bg-[#e8f0e6] text-[#43623D] font-bold shadow-sm"
                       : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                   }`}
                 >

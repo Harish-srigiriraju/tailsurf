@@ -5,7 +5,8 @@ import { DashboardLayout } from "../features/Admin/Admin";
 import { ProGate } from "../ui/ui/ProGate";
 
 const ManageBookings = () => {
-  const [selectedDate, setSelectedDate] = useState(null);
+  const todayStr = new Date().toLocaleDateString("en-CA");
+  const [selectedDate, setSelectedDate] = useState(todayStr);
 
   const handleDateSelect = (date) => {
     setSelectedDate(date);
@@ -15,7 +16,7 @@ const ManageBookings = () => {
     <DashboardLayout title="Manage Bookings" subtitle="View and manage your upcoming and past bookings">
       <ProGate feature="Manage Bookings">
         <section className="flex flex-col lg:flex-row gap-6">
-          <BasicCalendar onDateSelect={handleDateSelect} />
+          <BasicCalendar onDateSelect={handleDateSelect} defaultSelectedDate={todayStr} />
           <div className="flex-1">
             <MyBooking onDateSelect={selectedDate} />
           </div>
