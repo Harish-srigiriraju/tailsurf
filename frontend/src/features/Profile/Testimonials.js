@@ -1,14 +1,26 @@
-import { useRef } from "react"
 import { useSelector } from "react-redux"
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+
+const OFFSETS = [
+  { ml: "ml-0", rotate: "-1deg" },
+  { ml: "ml-4", rotate: "0.5deg" },
+  { ml: "ml-1", rotate: "-0.5deg" },
+  { ml: "ml-6", rotate: "0.8deg" },
+  { ml: "ml-2", rotate: "-0.8deg" },
+];
 
 const TestimonialsCard = ({ content, name, idx }) => {
   const initials = name?.charAt(0)?.toUpperCase() || "?";
   const bgColors = ["#43623D", "#3B5AE6", "#8859A5", "#E8945A", "#1a5276"];
   const bg = bgColors[idx % bgColors.length];
+  const offset = OFFSETS[idx % OFFSETS.length];
 
   return (
-    <div className="flex-shrink-0 bg-white rounded-xl px-5 py-4 shadow-sm border border-white/50 w-[260px]">
+    <div
+      className={`bg-white rounded-xl px-5 py-4 shadow-sm border border-white/50 ${offset.ml}`}
+      style={{ transform: `rotate(${offset.rotate})`, transition: "transform 0.3s" }}
+      onMouseEnter={(e) => { e.currentTarget.style.transform = "rotate(0deg) scale(1.02)"; }}
+      onMouseLeave={(e) => { e.currentTarget.style.transform = `rotate(${offset.rotate})`; }}
+    >
       <div className="flex gap-0.5 mb-2">
         {[1,2,3,4,5].map(i => <span key={i} className="text-sm" style={{ color: '#3B5AE6' }}>★</span>)}
       </div>
@@ -32,36 +44,13 @@ const TestimonialsCard = ({ content, name, idx }) => {
 const Testimonials = () => {
   const profileData = useSelector((state) => state.homeNew?.profileData || {});
   const { testimonials = [] } = profileData;
-  const scrollRef = useRef(null);
-
   const valid = testimonials?.filter(t => t?.testimonial?.trim()) || [];
   if (valid.length === 0) return null;
 
-  const scroll = (dir) => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 280, behavior: "smooth" });
-  };
-
   return (
     <div className="bg-[#3B5AE6] px-6 py-10 overflow-hidden">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xs font-bold text-white uppercase tracking-widest">What Clients Say</h2>
-        {valid.length > 1 && (
-          <div className="flex gap-1.5">
-            <button onClick={() => scroll(-1)} className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/40 transition-all">
-              <FiChevronLeft className="text-xs" />
-            </button>
-            <button onClick={() => scroll(1)} className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/40 transition-all">
-              <FiChevronRight className="text-xs" />
-            </button>
-          </div>
-        )}
-      </div>
-      <div
-        ref={scrollRef}
-        className="flex gap-3 overflow-x-auto pb-2 scroll-smooth"
-        style={{ scrollbarWidth: "none" }}
-      >
-        <style>{`div::-webkit-scrollbar { display: none; }`}</style>
+      <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">What Clients Say</h2>
+      <div className="space-y-3">
         {valid.map((item, index) => (
           <TestimonialsCard key={index} name={item?.customerName} content={item?.testimonial} idx={index} />
         ))}

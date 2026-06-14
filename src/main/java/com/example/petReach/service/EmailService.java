@@ -23,12 +23,18 @@ public class EmailService {
             "See petreach.io/terms for full Terms of Service.\n" +
             "© " + java.time.Year.now().getValue() + " PETREACH LLC. All rights reserved.";
 
+    /** Sanitize email fields to prevent header injection */
+    private String sanitizeEmailField(String input) {
+        if (input == null) return "";
+        return input.replaceAll("[\\r\\n]", " ").trim();
+    }
+
     public void sendEmail(String to, String subject, String body) {
         try {
             SimpleMailMessage mail = new SimpleMailMessage();
-            mail.setTo(to);
-            mail.setSubject(subject);
-            mail.setText(body + LEGAL_FOOTER);
+            mail.setTo(sanitizeEmailField(to));
+            mail.setSubject(sanitizeEmailField(subject));
+            mail.setText(sanitizeEmailField(body) + LEGAL_FOOTER);
             javaMailSender.send(mail);
         } catch (Exception e) {
             log.error("Exception while sendEmail ", e);

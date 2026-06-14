@@ -1,5 +1,6 @@
 package com.example.petReach.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,16 +22,21 @@ public class UserProfile {
 //    private String userName;
     private String lastName;
     private String email;
+    @JsonIgnore
     private String password;
     private String phone;
     private String city;
     private String state;
     private String zipCode;
     private String bio;
+    @JsonIgnore
     private String couponCode;
     private Boolean isFoundingSitter = false;
+    @JsonIgnore
     private String planType = "free";
+    @JsonIgnore
     private Boolean planCancelled = false;
+    @JsonIgnore
     private LocalDate planExpiresAt;
     private Integer profileViews = 0;
 
@@ -50,5 +56,6 @@ public class UserProfile {
     @ElementCollection
     private Map<String, String> availability;
 
+    @JsonIgnore
     private List<String> roles;
 }

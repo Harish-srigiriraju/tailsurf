@@ -89,7 +89,13 @@ public class S3Service {
     }
 
     public String uploadFile(MultipartFile file) throws IOException {
-        String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        // Sanitize original filename to prevent path traversal
+        String originalName = file.getOriginalFilename();
+        if (originalName == null) originalName = "upload";
+        String safeName = originalName
+                .replaceAll("[/\\\\]", "")
+                .replaceAll("[^a-zA-Z0-9._-]", "_");
+        String fileName = UUID.randomUUID() + "_" + safeName;
 
         ObjectMetadata metadata = new ObjectMetadata();
         metadata.setContentType(file.getContentType());

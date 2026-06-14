@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @RestController
@@ -30,18 +31,58 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
 
+    // Login attempt tracking for account lockout
+    private static final ConcurrentHashMap<String, long[]> loginAttempts = new ConcurrentHashMap<>();
+    private static final int MAX_ATTEMPTS = 5;
+    private static final long LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
+
+    private boolean isLockedOut(String email) {
+        long[] info = loginAttempts.get(email);
+        if (info == null) return false;
+        if (info[0] >= MAX_ATTEMPTS && System.currentTimeMillis() - info[1] < LOCKOUT_MS) return true;
+        if (System.currentTimeMillis() - info[1] >= LOCKOUT_MS) {
+            loginAttempts.remove(email);
+            return false;
+        }
+        return false;
+    }
+
+    private void recordFailedLogin(String email) {
+        loginAttempts.compute(email, (k, v) -> {
+            if (v == null) return new long[]{1, System.currentTimeMillis()};
+            v[0]++;
+            v[1] = System.currentTimeMillis();
+            return v;
+        });
+    }
+
+    private void clearFailedLogins(String email) {
+        loginAttempts.remove(email);
+    }
+
+    /** Sanitize user input to prevent XSS */
+    private String sanitize(String input) {
+        if (input == null) return null;
+        return input.replaceAll("[<>\"'/]", "").trim();
+    }
+
     // SIGNUP
     @PostMapping("/signup")
     public ResponseEntity<String> signup(@RequestBody UserProfile user) {
         try {
+            // Password minimum requirements
+            if (user.getPassword() == null || user.getPassword().length() < 8) {
+                return ResponseEntity.badRequest().body("Password must be at least 8 characters");
+            }
+
             if (userProfileService.existsByEmail(user.getEmail())) {
                 return new ResponseEntity<>("Email already in use", HttpStatus.BAD_REQUEST);
             }
 
             UserProfile newUser = new UserProfile();
-            newUser.setFirstName(user.getFirstName());
-            newUser.setLastName(user.getLastName());
-            newUser.setEmail(user.getEmail());
+            newUser.setFirstName(sanitize(user.getFirstName()));
+            newUser.setLastName(sanitize(user.getLastName()));
+            newUser.setEmail(sanitize(user.getEmail()));
             newUser.setPassword(passwordEncoder.encode(user.getPassword()));
             newUser.setRoles(List.of("ADMIN"));
 
@@ -50,7 +91,7 @@ public class AuthController {
                 newUser.setCouponCode("PETSITTER10");
                 newUser.setIsFoundingSitter(true);
                 newUser.setPlanType("pro_beta_founding");
-                log.info("Founding sitter signup: {}", user.getEmail());
+                log.info("Founding sitter signup: {}", sanitize(user.getEmail()));
             }
 
             userProfileService.saveUser(newUser);
@@ -66,22 +107,35 @@ public class AuthController {
     public ResponseEntity<LoginResponse> login(@RequestBody UserProfile user) {
         LoginResponse lr = new LoginResponse();
         try {
+            String email = user.getEmail();
+
+            // Check account lockout
+            if (isLockedOut(email)) {
+                lr.setMessage("Account temporarily locked. Try again in 15 minutes.");
+                return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(lr);
+            }
+
             // Load user by email
-            UserDetails userDetails = userProfileDetailsService.loadUserByUsername(user.getEmail());
-            UserProfile userProfile = userProfileService.getUserProfile(user.getEmail());
-            // Check if the password matches (assuming BCrypt is used for password encoding)
+            UserDetails userDetails = userProfileDetailsService.loadUserByUsername(email);
+            UserProfile userProfile = userProfileService.getUserProfile(email);
+            // Check if the password matches (BCrypt is used for password encoding)
             if (passwordEncoder.matches(user.getPassword(), userDetails.getPassword())) {
                 // If the password matches, generate JWT token
+                clearFailedLogins(email);
                 String jwt = jwtUtil.generateToken(userDetails.getUsername());
                 lr.setJwtToken(jwt);
                 lr.setUserId(userProfile.getId());
                 return ResponseEntity.ok(lr);
             } else {
                 // If password doesn't match
+                recordFailedLogin(email);
                 throw new BadCredentialsException("Incorrect username or password");
             }
         } catch (Exception e) {
             log.error("Login failed: ", e);
+            if (user.getEmail() != null) {
+                recordFailedLogin(user.getEmail());
+            }
             lr.setMessage("Incorrect username or password");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(lr);
         }
