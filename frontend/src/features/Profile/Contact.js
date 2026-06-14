@@ -107,9 +107,9 @@ const Contact = () => {
 
       {/* Bio */}
       {profileData?.bio && (
-        <div className="mt-4 bg-gray-50 rounded-xl border border-gray-100 px-4 py-3">
-          <p className="text-[10px] font-bold text-gray-800 uppercase tracking-widest mb-1.5">About</p>
-          <p className="text-xs text-gray-600 leading-relaxed">{profileData.bio}</p>
+        <div className="mt-4 bg-[#fef7f1] rounded-xl border border-[#E8945A]/20 px-5 py-4">
+          <p className="text-[10px] font-bold text-[#E8945A] uppercase tracking-widest mb-2">About</p>
+          <p className="text-sm text-gray-700 leading-relaxed">{profileData.bio}</p>
         </div>
       )}
 
