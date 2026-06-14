@@ -15,11 +15,11 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-28 h-28 sm:w-32 sm:h-32 overflow-hidden flex-shrink-0">
+    <div className="w-28 h-28 rounded-full bg-white p-1.5 shadow-xl overflow-hidden flex-shrink-0">
       {extImg ? (
-        <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
+        <img src={extImg} alt="Profile" className="w-full h-full object-cover rounded-full" />
       ) : (
-        <div className="w-full h-full bg-gray-100 flex items-center justify-center text-3xl">🐾</div>
+        <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-3xl">🐾</div>
       )}
     </div>
   );
@@ -61,60 +61,61 @@ const Contact = () => {
   };
 
   return (
-    <div className="w-full pt-6 pb-4 px-5">
-      {/* Profile header — photo left, info right */}
-      <div className="flex items-start gap-4">
+    <div className="w-full pb-4 px-5">
+      {/* Avatar overlapping top */}
+      <div className="flex justify-center -mt-16">
         <Avatar imgURL={profileData?.profilePhoto} />
-        <div className="flex-1 min-w-0 pt-1">
-          <h1 className="text-lg font-bold text-gray-900 leading-tight">
-            {profileData?.firstName} {profileData?.lastName}
-          </h1>
-          <p className="text-[10px] font-bold text-gray-800 uppercase tracking-wider mt-0.5">
-            {profileData?.serviceCatalog?.length > 0
-              ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
-              : "PET SITTER"}
-          </p>
-          {profileData?.city && (
-            <p className="mt-1.5 text-[11px] text-gray-500 flex items-center gap-1">
-              <span>📍</span> {profileData.city}, {profileData.state}
-            </p>
-          )}
-
-          {/* Social pills */}
-          <div className="flex items-center gap-2 mt-3">
-            <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
-            <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
-            <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
-          </div>
-        </div>
       </div>
 
-      {/* Bio */}
+      {/* Name + subtitle centered */}
+      <div className="text-center mt-3">
+        <h1 className="text-xl font-bold text-gray-900">
+          {profileData?.firstName} {profileData?.lastName}
+        </h1>
+        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mt-0.5">
+          {profileData?.serviceCatalog?.length > 0
+            ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
+            : "PET SITTER"}
+        </p>
+        {profileData?.city && (
+          <p className="mt-1.5 text-[11px] text-gray-400">
+            📍 {profileData.city}, {profileData.state}
+          </p>
+        )}
+      </div>
+
+      {/* Bio centered */}
       {profileData?.bio && (
-        <div className="mt-4 bg-[#fef7f1] rounded-xl border border-[#E8945A]/20 px-5 py-4">
-          <p className="text-[10px] font-bold text-[#E8945A] uppercase tracking-widest mb-2">About</p>
-          <p className="text-sm text-gray-700 leading-relaxed">{profileData.bio}</p>
-        </div>
+        <p className="text-sm text-gray-600 text-center mt-3 leading-relaxed max-w-md mx-auto">
+          {profileData.bio}
+        </p>
       )}
 
-      {/* CTA below about */}
-      <div className="flex items-center gap-2 mt-4 max-w-xs">
+      {/* CTA + share */}
+      <div className="flex items-center gap-2 mt-5 px-2">
         <button
           onClick={() => setModalOpen(true)}
-          className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
+          className="flex-1 py-3 text-sm font-bold rounded-xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all"
           style={{ background: '#43623D' }}
         >
-          ✉️ Contact {profileData?.firstName}
+          Contact {profileData?.firstName}
         </button>
         <button
           onClick={() => {
             navigator.clipboard.writeText(window.location.href);
             toastr.success("Link copied!");
           }}
-          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 hover:scale-105 transition-all"
+          className="w-12 h-12 rounded-xl bg-[#43623D]/10 flex items-center justify-center text-[#43623D] hover:bg-[#43623D]/20 hover:scale-105 transition-all"
         >
-          <FiSend className="text-sm" />
+          <FiSend className="text-base" />
         </button>
+      </div>
+
+      {/* Social pills */}
+      <div className="flex justify-center gap-2 mt-4">
+        <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+        <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+        <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
       </div>
 
       {isModalOpen && (
