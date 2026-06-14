@@ -1,0 +1,80 @@
+package com.example.petReach.config;
+
+import jakarta.servlet.*;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+
+@Component
+public class RateLimitFilter implements Filter {
+
+    private final Map<String, RateInfo> requestCounts = new ConcurrentHashMap<>();
+    private static final int MAX_REQUESTS_PER_MINUTE = 30;
+    private static final int MAX_AUTH_REQUESTS_PER_MINUTE = 5;
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
+
+        String clientIp = getClientIp(req);
+        String path = req.getRequestURI();
+
+        int limit = MAX_REQUESTS_PER_MINUTE;
+        if (path.startsWith("/auth/login") || path.startsWith("/auth/signup")) {
+            limit = MAX_AUTH_REQUESTS_PER_MINUTE;
+        } else if (path.startsWith("/api/email") || path.startsWith("/client/book") || path.startsWith("/client/cancel")) {
+            limit = 10;
+        }
+
+        String key = clientIp + ":" + getPathGroup(path);
+        RateInfo info = requestCounts.compute(key, (k, v) -> {
+            long now = System.currentTimeMillis();
+            if (v == null || now - v.windowStart > 60_000) {
+                return new RateInfo(now, new AtomicInteger(1));
+            }
+            v.count.incrementAndGet();
+            return v;
+        });
+
+        if (info.count.get() > limit) {
+            res.setStatus(429);
+            res.setContentType("application/json");
+            res.getWriter().write("{\"error\":\"Too many requests. Please try again later.\"}");
+            return;
+        }
+
+        chain.doFilter(request, response);
+    }
+
+    private String getClientIp(HttpServletRequest request) {
+        String xff = request.getHeader("X-Forwarded-For");
+        if (xff != null && !xff.isEmpty()) {
+            return xff.split(",")[0].trim();
+        }
+        return request.getRemoteAddr();
+    }
+
+    private String getPathGroup(String path) {
+        if (path.startsWith("/auth")) return "/auth";
+        if (path.startsWith("/api/email")) return "/email";
+        if (path.startsWith("/client/book")) return "/book";
+        if (path.startsWith("/client/cancel")) return "/cancel";
+        return "/general";
+    }
+
+    private static class RateInfo {
+        long windowStart;
+        AtomicInteger count;
+        RateInfo(long windowStart, AtomicInteger count) {
+            this.windowStart = windowStart;
+            this.count = count;
+        }
+    }
+}

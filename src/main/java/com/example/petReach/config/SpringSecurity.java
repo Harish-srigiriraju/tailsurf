@@ -33,9 +33,14 @@ public class SpringSecurity {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/users/**").authenticated()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .anyRequest().permitAll()
+                        // Public endpoints
+                        .requestMatchers("/auth/login", "/auth/signup", "/auth/google/**").permitAll()
+                        .requestMatchers("/api/email/contact/**").permitAll()
+                        .requestMatchers("/client/slots/**", "/client/book/**", "/client/cancel/**").permitAll()
+                        .requestMatchers("/user/**").permitAll()
+                        .requestMatchers("/api/users/{id}/check-plan").permitAll()
+                        // Everything else requires authentication
+                        .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

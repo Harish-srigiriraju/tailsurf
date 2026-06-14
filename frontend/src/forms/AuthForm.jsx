@@ -20,6 +20,7 @@ export const AuthForm = () => {
   const [loading, setLoading] = useState(false);
   const [activeBtn, setActiveBtn] = useState(actbtn);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -52,6 +53,7 @@ export const AuthForm = () => {
   };
 
   const handleSignup = async () => {
+    if (honeypot) { return; }
     if (!validate()) return;
     if (!form.couponCode.trim()) {
       toastr.error("A coupon code is required to sign up during beta");
@@ -117,6 +119,18 @@ export const AuthForm = () => {
       </p>
 
       {/* Google Auth — disabled during beta */}
+
+      {activeBtn === 1 && (
+        <input
+          type="text"
+          name="website"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      )}
 
       {activeBtn === 1 && (
         <div className="flex items-center gap-4">

@@ -5,6 +5,7 @@ import { toastr } from '../../utils/toastr';
 const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend, formValues }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -17,6 +18,7 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (honeypot) return;
     const { name, email, message } = formData;
     if (!name.trim()) return toastr.error('Name is required');
     if (!email.trim() || !validateEmail(email)) return toastr.error('Enter a valid email');
@@ -44,6 +46,15 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
 
             {/* Form */}
             <form className="p-6 space-y-4" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
               <div>
                 <label className="text-[12px] font-medium text-gray-500 block mb-1">Your name</label>
                 <input name="name" type="text" value={formData.name} onChange={handleChange} placeholder="Jane Smith"

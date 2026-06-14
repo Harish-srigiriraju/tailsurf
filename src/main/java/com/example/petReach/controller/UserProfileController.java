@@ -19,11 +19,11 @@ public class UserProfileController {
 
     private final UserProfileService userProfileService;
 
-    // ✅ Get all users
-    @GetMapping
-    public List<UserProfile> getAllUsers() {
-        return userProfileService.getAllUsers();
-    }
+    // Disabled — exposes entire user database. Re-enable with proper admin auth if needed.
+    // @GetMapping
+    // public List<UserProfile> getAllUsers() {
+    //     return userProfileService.getAllUsers();
+    // }
 
 
     // ✅ Update user by ID

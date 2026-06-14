@@ -9,10 +9,14 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/images")
 public class ImageController {
+
+    private static final Set<String> ALLOWED_TYPES = Set.of("image/jpeg", "image/png", "image/webp", "image/gif");
+    private static final long MAX_SIZE = 10 * 1024 * 1024; // 10MB
 
     private final S3Service s3Service;
 
@@ -22,6 +26,16 @@ public class ImageController {
 
     @PostMapping("/upload")
     public ResponseEntity<?> uploadImage(@RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().body("No file provided");
+        }
+        if (file.getSize() > MAX_SIZE) {
+            return ResponseEntity.badRequest().body("File too large. Maximum 10MB.");
+        }
+        String contentType = file.getContentType();
+        if (contentType == null || !ALLOWED_TYPES.contains(contentType)) {
+            return ResponseEntity.badRequest().body("Invalid file type. Only JPEG, PNG, WebP, and GIF allowed.");
+        }
         try {
             String imageUrl = s3Service.uploadFile(file);
             Map<String, String> response = new HashMap<>();
@@ -29,7 +43,7 @@ public class ImageController {
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Collections.singletonMap("error", e.getMessage()));
+                    .body(Collections.singletonMap("error", "Failed to upload image"));
         }
     }
     // GET /api/images/{fileName} returns pre-signed URL for that file

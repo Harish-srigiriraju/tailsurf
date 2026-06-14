@@ -33,6 +33,7 @@ export const BookingFormData = () => {
   const [errors, setErrors] = useState({});
   const [serviceValues, setServiceValues] = useState([]);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [hp, setHp] = useState("");
   const slotId = sessionStorage.getItem("timeId");
   const serviceDetails = sessionStorage.getItem("serviceType");
 
@@ -69,6 +70,7 @@ export const BookingFormData = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (hp) { return; }
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -117,6 +119,15 @@ export const BookingFormData = () => {
         </div>
       </div>
       <form className="w-full space-y-5">
+        <input
+          type="text"
+          name="website"
+          value={hp}
+          onChange={(e) => setHp(e.target.value)}
+          style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+          tabIndex={-1}
+          autoComplete="off"
+        />
         <InputPP
           hideHyt="h-3"
           label="Your Name"
