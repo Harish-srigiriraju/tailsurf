@@ -11,6 +11,7 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
   const [availableDates, setAvailableDates] = useState(new Set());
   const [priceType, setPriceType] = useState('')
   const [selectedDate, setSelectedDate] = useState(null);
+  const [nextAvailable, setNextAvailable] = useState(null);
 
   const dispatch = useDispatch()
   const serviceDetails = sessionStorage.getItem('serviceType');
@@ -32,9 +33,13 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         const localDate = new Date(slot.startTime).toLocaleDateString("en-CA");
         dates.add(localDate);
       }
-
     })
     setAvailableDates(dates);
+
+    // Find next available date from today
+    const today = new Date().toLocaleDateString("en-CA");
+    const sorted = [...dates].filter(d => d >= today).sort();
+    setNextAvailable(sorted.length > 0 ? sorted[0] : null);
   }, [availableDatesData, priceType]);
 
   const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
@@ -72,10 +77,33 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
   };
 
   const today = new Date().toLocaleDateString("en-CA");
+  const isPast = (dateStr) => dateStr < today;
+
+  const formatNextDate = (dateStr) => {
+    if (!dateStr) return "";
+    const d = new Date(dateStr + "T12:00:00");
+    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  };
 
   return (
     <div className="w-full max-w-sm mx-auto">
-      <div className="flex justify-between items-center mb-5">
+      {/* Legend */}
+      <div className="flex items-center gap-4 mb-4">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded bg-[#e8f0e6] border border-[#43623D]/30" />
+          <span className="text-[10px] text-gray-500">Available</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded bg-gray-100 border border-gray-200" />
+          <span className="text-[10px] text-gray-500">Unavailable</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded bg-[#43623D]" />
+          <span className="text-[10px] text-gray-500">Selected</span>
+        </div>
+      </div>
+
+      <div className="flex justify-between items-center mb-4">
         <button onClick={() => changeMonth(-1)} className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition">
           <FaChevronLeft className="text-gray-400 text-xs" />
         </button>
@@ -99,20 +127,23 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
           const isAvailable = availableDates.has(dateStr);
           const isSelected = selectedDate === dateStr;
           const isToday = dateStr === today;
+          const past = isPast(dateStr);
 
           return (
             <button
               key={index}
-              className={`w-9 h-9 rounded-lg text-[12px] font-medium transition-all duration-150 mx-auto
+              className={`w-9 h-9 rounded-lg text-[12px] font-medium transition-all duration-150 mx-auto relative
                 ${isSelected
                   ? 'bg-[#43623D] text-white shadow-sm'
                   : isAvailable && isSpecial
                   ? 'bg-[#e8f0e6] text-[#43623D] font-bold hover:bg-[#43623D] hover:text-white hover:scale-105'
+                  : past
+                  ? 'text-gray-300 cursor-not-allowed line-through'
                   : isToday
-                  ? 'ring-1 ring-gray-300 text-gray-700'
-                  : 'text-gray-400 cursor-not-allowed'}
+                  ? 'ring-1 ring-[#43623D] text-gray-700 font-bold'
+                  : 'text-gray-400 bg-gray-50 cursor-not-allowed'}
               `}
-              disabled={!isAvailable && isSpecial}
+              disabled={(!isAvailable && isSpecial) || past}
               onClick={() => handleClick(dateStr)}
             >
               {day}
@@ -120,6 +151,33 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
           );
         })}
       </div>
+
+      {/* Next available hint */}
+      {nextAvailable && !selectedDate && (
+        <div className="mt-4 bg-[#e8f0e6] rounded-xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-bold text-[#43623D] uppercase tracking-wider">Next available</p>
+            <p className="text-sm font-semibold text-gray-900 mt-0.5">{formatNextDate(nextAvailable)}</p>
+          </div>
+          <button
+            onClick={() => {
+              const d = new Date(nextAvailable + "T12:00:00");
+              setCurrentDate(d);
+              handleClick(nextAvailable);
+            }}
+            className="px-3 py-1.5 text-[11px] font-bold text-white bg-[#43623D] rounded-full hover:opacity-90 transition"
+          >
+            Select
+          </button>
+        </div>
+      )}
+
+      {availableDates.size === 0 && availableDatesData.length > 0 && (
+        <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
+          <p className="text-xs font-semibold text-orange-700">No available dates this month</p>
+          <p className="text-[10px] text-orange-500 mt-0.5">Try checking the next month →</p>
+        </div>
+      )}
     </div>
   );
 };
