@@ -28,6 +28,8 @@ public class ScheduleSlot {
     private Long userProfileId;  // <-- Just storing user profile ID
 
     private Long clientId;        // <-- Just storing client ID
+
+    private String bookingSource; // "customer" or "manual"
 }
 
 

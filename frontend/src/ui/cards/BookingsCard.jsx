@@ -28,6 +28,9 @@ const BookingsCard = ({ booking, onCancel, onEdit, priceVal }) => {
               <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${isConfirmed ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
                 {isConfirmed ? 'Confirmed' : 'Cancelled'}
               </span>
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${booking.bookingSource === 'customer' ? 'bg-blue-50 text-blue-600' : 'bg-orange-50 text-orange-600'}`}>
+                {booking.bookingSource === 'customer' ? 'Customer' : 'Manual'}
+              </span>
             </div>
             <p className="text-[12px] text-gray-400 mt-0.5">{booking?.client?.petType} — {booking?.client?.petName}</p>
             <p className="flex items-center gap-1 text-[12px] text-gray-400 mt-1">

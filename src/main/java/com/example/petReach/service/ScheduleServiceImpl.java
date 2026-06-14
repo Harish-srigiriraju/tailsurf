@@ -60,6 +60,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                 Client savedClient = clientRepo.save(clientData);
                 slot.setClientId(savedClient.getId());
             }
+            slot.setBookingSource("manual");
         }
 
         return slotRepo.save(slot);
@@ -82,6 +83,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
 
         slot.setStatus(SlotStatus.APPOINTED);
+        slot.setBookingSource("customer");
         return slotRepo.save(slot);
     }
 
@@ -173,7 +175,8 @@ public class ScheduleServiceImpl implements ScheduleService {
                     slot.getPricingType(),
                     slot.getNote(),
                     slot.getUserProfileId(),
-                    client
+                    client,
+                    slot.getBookingSource()
             );
         }).collect(Collectors.toList());
     }

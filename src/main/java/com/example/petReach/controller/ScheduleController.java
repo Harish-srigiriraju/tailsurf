@@ -43,7 +43,8 @@ public class ScheduleController {
                     createdSlot.getPricingType(),
                     createdSlot.getNote(),
                     createdSlot.getUserProfileId(),
-                    client
+                    client,
+                    createdSlot.getBookingSource()
             );
 
             return ResponseEntity.ok(responseDto);

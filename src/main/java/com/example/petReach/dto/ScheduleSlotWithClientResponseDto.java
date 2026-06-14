@@ -26,4 +26,5 @@ public class ScheduleSlotWithClientResponseDto {
     private String note;
     private Long userProfileId;
     private Client client; // full client object here
+    private String bookingSource; // "customer" or "manual"
 }
