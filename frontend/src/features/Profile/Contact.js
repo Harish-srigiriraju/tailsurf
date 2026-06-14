@@ -96,7 +96,7 @@ const Contact = () => {
         <button
           onClick={() => setModalOpen(true)}
           className="flex-1 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:opacity-95 transition-all"
-          style={{ background: '#43623D' }}
+          style={{ background: '#3B5AE6' }}
         >
           Contact
         </button>
@@ -105,7 +105,7 @@ const Contact = () => {
             navigator.clipboard.writeText(window.location.href);
             toastr.success("Link copied!");
           }}
-          className="w-16 rounded-2xl bg-[#43623D]/10 flex items-center justify-center text-[#43623D] hover:bg-[#43623D]/20 transition-all"
+          className="w-16 rounded-2xl bg-[#3B5AE6]/10 flex items-center justify-center text-[#3B5AE6] hover:bg-[#3B5AE6]/20 transition-all"
         >
           <FiSend className="text-lg" />
         </button>
