@@ -102,19 +102,7 @@ const BookSlot = ({ hideRightBlock }) => {
 
   return (
     <div className="max-w-4xl mx-auto">
-      {/* Hero header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#655CBC]/10 rounded-full mb-4">
-          <span className="text-sm">🐾</span>
-          <span className="text-xs font-bold text-[#655CBC] uppercase tracking-wider">Book a Session</span>
-        </div>
-        <h1 className="text-2xl font-extrabold text-gray-900">Pick a date & time</h1>
-        <p className="text-sm text-gray-500 mt-2 max-w-md mx-auto">
-          Select an available date and time slot that works for you and your furry friend.
-        </p>
-      </div>
-
-      <div className="flex flex-col md:flex-row gap-4">
+      <div className="flex flex-col md:flex-row gap-4 mt-4">
         {/* Calendar card */}
         <div className={`${hideRightBlock ? "w-full" : "w-full md:w-1/2"} bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm`}>
           <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2">
