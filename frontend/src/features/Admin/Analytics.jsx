@@ -189,6 +189,10 @@ const Analytics = () => {
           </div>
         )}
       </div>
+      {/* Disclaimer */}
+      <p className="text-gray-400 text-[10px] text-center mt-6">
+        Analytics are approximate and may not reflect exact visitor counts.
+      </p>
     </ProGate>
     </DashboardLayout>
   );

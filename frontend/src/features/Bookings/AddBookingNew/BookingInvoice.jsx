@@ -56,7 +56,7 @@ const BookingInvoice = () => {
       ) : (
         <>
           <div className="flex items-center justify-between">
-            <h2 className="text-gray-900 font-semibold text-[14px]">Booking Invoice</h2>
+            <h2 className="text-gray-900 font-semibold text-[14px]">{userName}'s Booking Invoice</h2>
             <button className="text-sm font-semibold px-5 py-2 bg-[#DCFCE7] text-[#43623D] rounded-full">
               {bookingSuccess ? "Confirmed" : "Pending"}
             </button>
@@ -68,10 +68,13 @@ const BookingInvoice = () => {
             <div className="w-full flex gap-3 mt-5 bg-[#43623D]/10 border border-[#43623D]/20 p-5 rounded-xl">
               <HiOutlineMail className="text-[15px] text-[#43623D]" />
               <div>
-                <h2 className="text-[#43623D] text-lg">Booking Confirmed</h2>
+                <h2 className="text-[#43623D] text-lg">Booking Request Sent</h2>
                 <h3 className="text-[#43623D] text-lg">
-                  Email has been sent to both you and Pet Sitter
+                  Your booking request has been sent to {userName}
                 </h3>
+                <p className="text-[#43623D]/70 text-xs mt-1">
+                  This booking is directly with {userName}. Petreach is a software tool and is not a party to this arrangement.
+                </p>
               </div>
             </div>
           )}
@@ -155,9 +158,14 @@ const BookingInvoice = () => {
 
           {bookingSuccess && (
             <h2 className="text-[#98989F] text-center mt-4">
-              Thank you for your booking! You will receive a confirmation email shortly.
+              Thank you for your booking with {userName}! You will receive a confirmation email shortly.
             </h2>
           )}
+
+          {/* Invoice footer */}
+          <p className="text-gray-300 text-[10px] text-center mt-6 pt-4 border-t border-gray-100">
+            Invoice generated using Petreach (petreach.io) — a business tool for pet sitters
+          </p>
         </>
       )}
     </section>

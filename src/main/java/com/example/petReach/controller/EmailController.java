@@ -63,9 +63,10 @@ public class EmailController {
             UserProfile up = new UserProfile();
             up = userProfileService.findByIdUserProfile(id);
         try {
-            String subject = "You have a new Message from "+req.name;
-            String message = req.message()+" my contact detail"+req.email;
-            emailService.sendEmail(up.getEmail(), subject, req.message());
+            String sitterName = up.getFirstName() != null ? up.getFirstName() : "your profile";
+            String subject = sitterName + " — New message from " + req.name();
+            String message = "Message from " + req.name() + " (" + req.email() + "):\n\n" + req.message();
+            emailService.sendEmail(up.getEmail(), subject, message);
             return ResponseEntity.ok("Mail sent successfully to %s".formatted(req.email()));
         } catch (Exception ex) {
             log.error("Failed to send mail", ex);

@@ -10,7 +10,8 @@ const Footer = () => {
           Create your own Petreach
         </button>
       </Link>
-      <p className="text-gray-400 text-[10px] mt-4">&copy; {year} Petreach. All Rights Reserved.</p>
+      <p className="text-gray-400 text-[10px] mt-3">Profile powered by Petreach — a website tool for pet sitters</p>
+      <p className="text-gray-300 text-[9px] mt-1">&copy; {year} Petreach. All Rights Reserved.</p>
     </div>
   );
 };

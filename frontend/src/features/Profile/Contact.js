@@ -85,7 +85,7 @@ const Contact = () => {
             className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
             style={{ background: '#43623D' }}
           >
-            Contact
+            Contact {profileData?.firstName}
           </button>
           <button
             onClick={() => {
