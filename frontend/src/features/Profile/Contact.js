@@ -77,11 +77,6 @@ const Contact = () => {
             <span>🐾</span> Founding Pet Sitter
           </span>
         )}
-        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mt-0.5">
-          {profileData?.serviceCatalog?.length > 0
-            ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
-            : "PET SITTER"}
-        </p>
         {profileData?.city && (
           <p className="mt-1.5 text-[11px] font-semibold text-gray-700">
             📍 {profileData.city}, {profileData.state}
