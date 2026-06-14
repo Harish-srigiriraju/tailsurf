@@ -62,21 +62,28 @@ const Contact = () => {
 
   return (
     <div className="w-full pb-4 px-5">
-      {/* Avatar overlapping top */}
-      <div className="flex justify-center -mt-16">
+      {/* Avatar + badge row */}
+      <div className="flex items-end justify-center gap-3 -mt-16">
         <Avatar imgURL={profileData?.profilePhoto} />
+        {profileData?.isFoundingSitter && (
+          <div className="relative mb-2 group">
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold shadow-sm cursor-default" style={{ background: 'linear-gradient(135deg, #f5e6ff 0%, #fff0e6 100%)', color: '#8859A5' }}>
+              <span>🐾</span> Founding Sitter
+              <span className="ml-0.5 w-3.5 h-3.5 rounded-full bg-[#8859A5]/20 text-[#8859A5] text-[8px] flex items-center justify-center font-bold">i</span>
+            </span>
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-900 text-white text-[9px] leading-relaxed px-3 py-2 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-20">
+              One of the first pet sitters to join Petreach. Founding Sitters helped shape the platform and received early access to Pro features.
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Name + subtitle centered */}
+      {/* Name centered */}
       <div className="text-center mt-3">
         <h1 className="text-xl font-bold text-gray-900">
           {profileData?.firstName} {profileData?.lastName}
         </h1>
-        {profileData?.isFoundingSitter && (
-          <span className="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full text-[10px] font-bold" style={{ background: 'linear-gradient(135deg, #f5e6ff 0%, #fff0e6 100%)', color: '#8859A5' }}>
-            <span>🐾</span> Founding Pet Sitter
-          </span>
-        )}
         {profileData?.city && (
           <p className="mt-1.5 text-[11px] font-semibold text-gray-700">
             📍 {profileData.city}, {profileData.state}
