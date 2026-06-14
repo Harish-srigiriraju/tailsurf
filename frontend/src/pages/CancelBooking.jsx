@@ -35,7 +35,7 @@ const CancelBooking = () => {
         {status === "confirming" && (
           <div className="mt-8">
             <span className="text-4xl mb-4 block">📅</span>
-            <h1 className="text-lg font-bold text-gray-900 mt-3">Cancel your booking?</h1>
+            <h1 className="text-lg font-bold text-gray-900 mt-3">Cancel your request?</h1>
             <p className="text-sm text-gray-500 mt-2 mb-6">
               This will cancel your appointment with the pet sitter. They will be notified via email.
             </p>
@@ -44,16 +44,16 @@ const CancelBooking = () => {
                 onClick={handleCancel}
                 className="px-5 py-2.5 text-sm font-bold text-white bg-red-500 rounded-full hover:bg-red-600 transition"
               >
-                Yes, cancel booking
+                Yes, cancel request
               </button>
               <Link to="/">
                 <button className="px-5 py-2.5 text-sm font-semibold text-gray-600 bg-gray-100 rounded-full hover:bg-gray-200 transition">
-                  Keep booking
+                  Keep request
                 </button>
               </Link>
             </div>
             <p className="text-[10px] text-gray-400 mt-6">
-              This booking is directly with the pet sitter. Petreach is a software tool and is not a party to this arrangement.
+              This request is directly with the pet sitter. Petreach is a software tool and is not a party to this arrangement.
             </p>
           </div>
         )}
@@ -61,16 +61,16 @@ const CancelBooking = () => {
         {status === "loading" && (
           <div className="mt-8">
             <span className="text-3xl animate-spin inline-block">⏳</span>
-            <p className="text-sm text-gray-500 mt-3">Cancelling your booking...</p>
+            <p className="text-sm text-gray-500 mt-3">Cancelling your request...</p>
           </div>
         )}
 
         {status === "cancelled" && (
           <div className="mt-8">
             <span className="text-4xl mb-4 block">✅</span>
-            <h1 className="text-lg font-bold text-gray-900 mt-3">Booking cancelled</h1>
+            <h1 className="text-lg font-bold text-gray-900 mt-3">Request cancelled</h1>
             <p className="text-sm text-gray-500 mt-2">
-              Your booking has been cancelled. Both you and the pet sitter will receive a confirmation email.
+              Your request has been cancelled. Both you and the pet sitter will receive a confirmation email.
             </p>
             <Link to="/" className="text-sm text-[#43623D] font-semibold hover:underline mt-4 inline-block">
               Go to Petreach
@@ -82,7 +82,7 @@ const CancelBooking = () => {
           <div className="mt-8">
             <span className="text-4xl mb-4 block">ℹ️</span>
             <h1 className="text-lg font-bold text-gray-900 mt-3">Already cancelled</h1>
-            <p className="text-sm text-gray-500 mt-2">This booking was already cancelled.</p>
+            <p className="text-sm text-gray-500 mt-2">This request was already cancelled.</p>
             <Link to="/" className="text-sm text-[#43623D] font-semibold hover:underline mt-4 inline-block">
               Go to Petreach
             </Link>

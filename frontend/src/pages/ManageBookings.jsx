@@ -13,8 +13,8 @@ const ManageBookings = () => {
   };
 
   return (
-    <DashboardLayout title="Manage Bookings" subtitle="View and manage your upcoming and past bookings">
-      <ProGate feature="Manage Bookings">
+    <DashboardLayout title="Manage Requests" subtitle="View and manage your upcoming and past requests">
+      <ProGate feature="Manage Requests">
         <section className="flex flex-col lg:flex-row gap-6">
           <BasicCalendar onDateSelect={handleDateSelect} defaultSelectedDate={todayStr} />
           <div className="flex-1">

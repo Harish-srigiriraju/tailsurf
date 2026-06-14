@@ -99,7 +99,7 @@ export const Create = () => {
             </h1>
 
             <p className="text-white/70 text-lg mt-6 max-w-lg mx-auto lg:mx-0">
-              Create your free link in minutes. Bookings, invoicing, and a profile all in one place.
+              Create your free link in minutes. Requests, invoicing, and a profile all in one place.
             </p>
 
             {/* Claim input */}
@@ -181,7 +181,7 @@ export const Create = () => {
                   </div>
                 ))}
                 <button className="w-full rounded-2xl py-3.5 text-sm font-bold mt-1" style={{ background: '#C8F169', color: '#2a3e26' }}>
-                  Book Now
+                  Request Now
                 </button>
               </div>
             </div>
@@ -190,7 +190,7 @@ export const Create = () => {
             <div className="absolute -left-8 top-20 bg-white rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 z-10 hero-notif-1">
               <div className="w-10 h-10 rounded-full flex items-center justify-center text-lg" style={{ background: '#C8F169' }}>🎉</div>
               <div>
-                <p className="text-xs font-bold text-gray-900">New booking!</p>
+                <p className="text-xs font-bold text-gray-900">New request!</p>
                 <p className="text-[10px] text-gray-600">Emily booked Dog Walking</p>
               </div>
             </div>
@@ -205,7 +205,7 @@ export const Create = () => {
 
             <div className="absolute -left-2 bottom-6 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2.5 shadow-lg z-10 hero-notif-3">
               <p className="text-[10px] text-gray-600 font-semibold">This month</p>
-              <p className="text-sm font-bold text-gray-900">24 bookings <span style={{ color: '#43623D' }}>↑ 18%</span></p>
+              <p className="text-sm font-bold text-gray-900">24 requests <span style={{ color: '#43623D' }}>↑ 18%</span></p>
             </div>
           </div>
         </div>

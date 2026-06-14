@@ -31,13 +31,13 @@ export const Other = () => {
     {
       name: "Luna M.",
       role: "Dog Walker, Austin TX",
-      description: "I set up my profile in 10 minutes and got my first booking the same week. Clients love how easy it is to schedule.",
+      description: "I set up my profile in 10 minutes and got my first request the same week. Clients love how easy it is to schedule.",
       image: "./images/home/testimonial1.jpg",
     },
     {
       name: "Marcus T.",
       role: "Pet Sitter, Brooklyn NY",
-      description: "I doubled my bookings in the first month. Having a real website gave me the credibility I was missing.",
+      description: "I doubled my requests in the first month. Having a real website gave me the credibility I was missing.",
       image: "./images/home/testimonial2.jpg",
     },
     {

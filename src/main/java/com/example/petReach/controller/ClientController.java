@@ -80,13 +80,13 @@ public class ClientController {
                 String dateStr = slot.getStartTime() != null ? slot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
 
                 emailService.sendEmail(client.getEmail(),
-                    sitterName + " — Booking cancelled",
-                    "Your booking with " + sitterName + " has been cancelled.\n\nService: " + serviceType + "\nDate: " + dateStr);
+                    sitterName + " — Request cancelled",
+                    "Your request with " + sitterName + " has been cancelled.\n\nService: " + serviceType + "\nDate: " + dateStr);
 
                 if (sitter.getEmail() != null) {
                     emailService.sendEmail(sitter.getEmail(),
-                        sitterName + " — Booking cancelled by " + client.getName(),
-                        "A booking has been cancelled by the pet owner.\n\nClient: " + client.getName() + "\nEmail: " + client.getEmail() + "\nService: " + serviceType + "\nDate: " + dateStr + "\n\nThe time slot is now available.");
+                        sitterName + " — Request cancelled by " + client.getName(),
+                        "A request has been cancelled by the pet owner.\n\nClient: " + client.getName() + "\nEmail: " + client.getEmail() + "\nService: " + serviceType + "\nDate: " + dateStr + "\n\nThe time slot is now available.");
                 }
             }
 
@@ -131,8 +131,8 @@ public class ClientController {
                 String dateStr = slot.getStartTime() != null ? slot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
 
                 // Email to client
-                String clientSubject = sitterName + " — Booking cancelled";
-                String clientBody = "Your booking with " + sitterName + " has been cancelled.\n\n"
+                String clientSubject = sitterName + " — Request cancelled";
+                String clientBody = "Your request with " + sitterName + " has been cancelled.\n\n"
                         + "Service: " + serviceType + "\n"
                         + "Date: " + dateStr + "\n\n"
                         + "Please contact " + sitterName + " directly for questions.";
@@ -140,8 +140,8 @@ public class ClientController {
 
                 // Email to sitter
                 if (sitter.getEmail() != null) {
-                    String sitterSubject = sitterName + " — Booking cancelled by " + client.getName();
-                    String sitterBody = "A booking has been cancelled by the pet owner.\n\n"
+                    String sitterSubject = sitterName + " — Request cancelled by " + client.getName();
+                    String sitterBody = "A request has been cancelled by the pet owner.\n\n"
                             + "Client: " + client.getName() + "\n"
                             + "Email: " + client.getEmail() + "\n"
                             + "Service: " + serviceType + "\n"

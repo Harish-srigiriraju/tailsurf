@@ -116,25 +116,25 @@ public class ScheduleServiceImpl implements ScheduleService {
 
                 // Email to sitter
                 if (sitter.getEmail() != null) {
-                    String sitterSubject = sitterName + " — New booking request from " + clientName;
-                    String sitterBody = "You have a new booking request!\n\n"
+                    String sitterSubject = sitterName + " — New request from " + clientName;
+                    String sitterBody = "You have a new request!\n\n"
                             + "Client: " + clientName + "\n"
                             + "Email: " + bookedClient.getEmail() + "\n"
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
-                            + "Manage your bookings at petreach.io";
+                            + "Manage your requests at petreach.io";
                     emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
                 }
 
                 // Email to client
                 if (bookedClient.getEmail() != null) {
-                    String clientSubject = "Booking request sent to " + sitterName;
-                    String clientBody = "Your booking request has been sent to " + sitterName + ".\n\n"
+                    String clientSubject = "Request sent to " + sitterName;
+                    String clientBody = "Your request has been sent to " + sitterName + ".\n\n"
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
                             + "Need to cancel? Use this link:\n"
                             + "https://petreach.io/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
-                            + "This booking is directly with " + sitterName + ". Petreach is a software tool and is not a party to this arrangement.";
+                            + "This request is directly with " + sitterName + ". Petreach is a software tool and is not a party to this arrangement.";
                     emailService.sendEmail(bookedClient.getEmail(), clientSubject, clientBody);
                 }
             }
@@ -207,8 +207,8 @@ public class ScheduleServiceImpl implements ScheduleService {
                     String serviceType = savedSlot.getServiceType() != null ? savedSlot.getServiceType() : "Not specified";
                     String dateStr = savedSlot.getStartTime() != null ? savedSlot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
 
-                    String subject = sitterName + " — Booking cancelled";
-                    String body = "Your booking with " + sitterName + " has been cancelled.\n\n"
+                    String subject = sitterName + " — Request cancelled";
+                    String body = "Your request with " + sitterName + " has been cancelled.\n\n"
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
                             + "Please contact " + sitterName + " directly for questions.";

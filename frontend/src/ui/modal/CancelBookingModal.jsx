@@ -7,10 +7,10 @@ const CancelBookingModal = ({ isOpen, onClose, onConfirm }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <div className="bg-white rounded-xl shadow-sm w-full max-w-md p-6 relative">
         <h2 className="text-[14px] font-semibold text-gray-800 mb-2">
-          Cancel Booking
+          Cancel Request
         </h2>
         <p className="text-gray-600 mb-6">
-          Are you sure you want to cancel this booking? This action cannot be undone.
+          Are you sure you want to cancel this request? This action cannot be undone.
         </p>
 
         <div className="flex justify-end gap-3">

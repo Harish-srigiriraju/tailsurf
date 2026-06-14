@@ -16,7 +16,7 @@ const navGroups = [
     items: [
       { icon: <FiEye />, label: "View Profile", to: "/profile", iconBg: "#FF6B6B", iconColor: "#fff" },
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
-      { icon: <FiCalendar />, label: "Manage Bookings", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
+      { icon: <FiCalendar />, label: "Manage Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
       { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
     ]
   },
@@ -289,7 +289,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "Manage Bookings", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6", proOnly: true,
+            title: "Manage Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
                 <div className="grid grid-cols-5 gap-0.5 mb-1">
@@ -315,7 +315,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "View Analytics", desc: "Track views, bookings, and revenue", to: "/dashboard/analytics", bg: "#C8F169", proOnly: true,
+            title: "View Analytics", desc: "Track views, requests, and revenue", to: "/dashboard/analytics", bg: "#C8F169", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">
                 <div className="flex items-end gap-0.5 h-10 px-1">
@@ -392,7 +392,7 @@ const Admin = () => {
           <div className="px-5 grid grid-cols-3 gap-3 mb-4">
             {[
               { label: "Views", value: "0", icon: <FiEye className="text-sm" />, bg: "#1DD1A1", color: "#fff" },
-              { label: "Bookings", value: "0", icon: <FiCalendar className="text-sm" />, bg: "#9B59B6", color: "#fff" },
+              { label: "Requests", value: "0", icon: <FiCalendar className="text-sm" />, bg: "#9B59B6", color: "#fff" },
               { label: "Revenue", value: "$0", icon: <FiBarChart2 className="text-sm" />, bg: "#54A0FF", color: "#fff" },
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl p-3 text-center" style={{ background: stat.bg }}>
@@ -409,7 +409,7 @@ const Admin = () => {
             <div className="bg-gray-50 rounded-xl py-8 flex flex-col items-center justify-center text-center">
               <div className="text-3xl mb-3">📊</div>
               <p className="text-sm font-medium text-gray-600">No activity yet</p>
-              <p className="text-xs text-gray-500 mt-1 max-w-[200px]">Share your link to start getting views and bookings</p>
+              <p className="text-xs text-gray-500 mt-1 max-w-[200px]">Share your link to start getting views and requests</p>
             </div>
           </div>
         </div>

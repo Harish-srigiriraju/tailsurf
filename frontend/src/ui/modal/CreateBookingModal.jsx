@@ -249,7 +249,7 @@ export const CreateBookingModal = ({
       <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 w-full max-w-2xl relative z-50">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-lg font-bold text-gray-900">
-            {isEdit ? "Edit Booking" : "Create Booking"}
+            {isEdit ? "Edit Request" : "Create Request"}
           </h1>
           <button onClick={onClose} className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition">
             <IoMdClose className="text-sm" />
@@ -312,7 +312,7 @@ export const CreateBookingModal = ({
             Cancel
           </button>
           <button onClick={handleCreate} disabled={loading} className={`px-6 py-2.5 text-sm font-semibold text-white bg-[#43623D] rounded-full shadow-sm hover:opacity-90 hover:shadow-md transition-all ${loading ? "opacity-50 cursor-not-allowed" : ""}`}>
-            {loading ? "Creating..." : isEdit ? "Update Booking" : "Create Booking"}
+            {loading ? "Creating..." : isEdit ? "Update Request" : "Create Request"}
           </button>
         </div>
       </div>

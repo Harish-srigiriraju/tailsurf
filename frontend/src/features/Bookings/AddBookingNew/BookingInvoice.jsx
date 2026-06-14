@@ -54,7 +54,7 @@ const BookingInvoice = () => {
   };
 
   const handleCancel = async () => {
-    const confirmed = window.confirm("Are you sure you want to cancel this booking?");
+    const confirmed = window.confirm("Are you sure you want to cancel this request?");
     if (!confirmed) return;
 
     setCancelLoader(true);
@@ -77,7 +77,7 @@ const BookingInvoice = () => {
       ) : (
         <>
           <div className="flex items-center justify-between">
-            <h2 className="text-gray-900 font-semibold text-[14px]">{userName}'s Booking Invoice</h2>
+            <h2 className="text-gray-900 font-semibold text-[14px]">{userName}'s Request Summary</h2>
             <button className={`text-sm font-semibold px-5 py-2 rounded-full ${
               cancelled ? "bg-red-100 text-red-600" : "bg-[#DCFCE7] text-[#43623D]"
             }`}>
@@ -91,12 +91,12 @@ const BookingInvoice = () => {
             <div className="w-full flex gap-3 mt-5 bg-[#43623D]/10 border border-[#43623D]/20 p-5 rounded-xl">
               <HiOutlineMail className="text-[15px] text-[#43623D]" />
               <div>
-                <h2 className="text-[#43623D] text-lg">Booking Request Sent</h2>
+                <h2 className="text-[#43623D] text-lg">Request Sent</h2>
                 <h3 className="text-[#43623D] text-lg">
-                  Your booking request has been sent to {userName}
+                  Your request has been sent to {userName}
                 </h3>
                 <p className="text-[#43623D]/70 text-xs mt-1">
-                  This booking is directly with {userName}. Petreach is a software tool and is not a party to this arrangement.
+                  This request is directly with {userName}. Petreach is a software tool and is not a party to this arrangement.
                 </p>
               </div>
             </div>
@@ -175,13 +175,13 @@ const BookingInvoice = () => {
               onClick={handleBooking}
             >
               <FiCheckCircle className="text-[14px]" />
-              Confirm Booking
+              Confirm Request
             </button>
           )}
 
           {bookingSuccess && !cancelled && (
             <h2 className="text-[#98989F] text-center mt-4">
-              Thank you for your booking with {userName}! You will receive a confirmation email shortly.
+              Thank you for your request with {userName}! You will receive a confirmation email shortly.
             </h2>
           )}
 
@@ -192,7 +192,7 @@ const BookingInvoice = () => {
               onClick={handleCancel}
               disabled={cancelLoader}
             >
-              {cancelLoader ? "Cancelling..." : "Cancel Booking"}
+              {cancelLoader ? "Cancelling..." : "Cancel Request"}
             </button>
           )}
 
@@ -200,9 +200,9 @@ const BookingInvoice = () => {
           {cancelled && (
             <div className="w-full flex gap-3 mt-5 bg-red-50 border border-red-200 p-5 rounded-xl">
               <div>
-                <h2 className="text-red-600 text-lg">Booking Cancelled</h2>
+                <h2 className="text-red-600 text-lg">Request Cancelled</h2>
                 <h3 className="text-red-600 text-lg">
-                  Your booking with {userName} has been cancelled.
+                  Your request with {userName} has been cancelled.
                 </h3>
                 <p className="text-red-400 text-xs mt-1">
                   You will receive a confirmation email shortly. Please contact {userName} directly for any questions.

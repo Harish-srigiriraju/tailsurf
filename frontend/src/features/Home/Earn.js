@@ -39,12 +39,12 @@ const features = [
     ),
   },
   {
-    title: "Get booked instantly",
-    desc: "Clients pick an open slot and book directly — no more back-and-forth texting. Your calendar syncs automatically so you never get double-booked.",
+    title: "Get requested instantly",
+    desc: "Clients pick an open slot and send a request directly — no more back-and-forth texting. Your calendar syncs automatically so you never get double-booked.",
     bg: "#43623D",
     textColor: "#ffffff",
     descColor: "rgba(255,255,255,0.7)",
-    cta: "Set up bookings",
+    cta: "Set up requests",
     mockup: (
       <div className="relative w-48 mx-auto">
         <div className="bg-white rounded-2xl shadow-xl p-4 transform -rotate-1">
@@ -67,7 +67,7 @@ const features = [
           </div>
         </div>
         <div className="absolute -left-3 bottom-2 bg-white rounded-xl shadow-lg px-3 py-2 transform -rotate-3">
-          <span className="text-[8px] font-bold text-green-600">✓ Booked!</span>
+          <span className="text-[8px] font-bold text-green-600">✓ Requested!</span>
         </div>
       </div>
     ),

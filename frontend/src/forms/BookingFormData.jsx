@@ -102,10 +102,10 @@ export const BookingFormData = () => {
   return (
     <section className="w-full px-5 py-7 border rounded-xl">
       <h3 className="text-[#2B2B2D] text-lg font-medium">
-        Complete Your Booking
+        Complete Your Request
       </h3>
       <p className="text-[#9398A2]">
-        Fill in your details to confirm your booking.
+        Fill in your details to send your request.
       </p>
       <div className="flex items-center gap-3 text-[#6F7681] py-5">
         <Link to="/booking/slot">
@@ -223,7 +223,7 @@ export const BookingFormData = () => {
           />
           <span className="text-xs text-gray-500 leading-relaxed">
             I understand that Petreach is a software tool only and does not provide, guarantee, or insure any pet care services.
-            The booking is directly with the pet sitter, not Petreach. I have independently evaluated this pet sitter and accept
+            The request is directly with the pet sitter, not Petreach. I have independently evaluated this pet sitter and accept
             all responsibility for this arrangement. I agree to Petreach's{" "}
             <a href="/terms" target="_blank" className="text-[#655CBC] hover:underline">Terms of Service</a> and{" "}
             <a href="/privacy" target="_blank" className="text-[#655CBC] hover:underline">Privacy Policy</a>.
