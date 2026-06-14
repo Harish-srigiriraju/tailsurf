@@ -22,7 +22,7 @@ const PricingCard = ({ pricing, isPro }) => {
     >
       <h3 className="text-sm font-semibold text-gray-800 truncate mr-3">{pricing.serviceName}</h3>
       <div className="flex items-center gap-2 flex-shrink-0">
-        <span className="text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: '#E8945A' }}>
+        <span className="text-xs font-semibold text-gray-500">
           ${pricing.price} / {formatPrice(pricing.priceType)}
         </span>
         {isPro && (
