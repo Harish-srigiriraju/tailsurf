@@ -129,9 +129,9 @@ const LivePreview = ({ profileData }) => {
               {/* Social pills */}
               {(social.instagram || social.facebook || social.tiktok) && (
                 <div className="flex justify-center gap-1 mt-2 px-3">
-                  {social.facebook && <span className="text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">Facebook</span>}
-                  {social.instagram && <span className="text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">Instagram</span>}
-                  {social.tiktok && <span className="text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">TikTok</span>}
+                  {social.facebook && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"><img src="/images/profile/facebook.png" alt="" className="w-2.5 h-2.5" />Facebook</span>}
+                  {social.instagram && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"><img src="/images/profile/instagram.png" alt="" className="w-2.5 h-2.5" />Instagram</span>}
+                  {social.tiktok && <span className="flex items-center gap-0.5 text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500"><img src="/images/profile/tiktok.png" alt="" className="w-2.5 h-2.5" />TikTok</span>}
                 </div>
               )}
 
@@ -157,7 +157,7 @@ const LivePreview = ({ profileData }) => {
                 <div className="mx-2 mt-2 rounded-lg overflow-hidden" style={{ background: '#3B5AE6' }}>
                   <div className="px-2 py-2">
                     <p className="text-[7px] text-white font-bold uppercase tracking-wider mb-1.5">Clients Say</p>
-                    {testimonials.filter(t => t?.testimonial?.trim()).slice(0, 2).map((t, i) => (
+                    {testimonials.filter(t => t?.testimonial?.trim()).map((t, i) => (
                       <div key={i} className="bg-white rounded-md px-2 py-1.5 mb-1 last:mb-0">
                         <p className="text-[7px] text-gray-600 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
                         <p className="text-[7px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
@@ -169,8 +169,8 @@ const LivePreview = ({ profileData }) => {
 
               {/* Gallery */}
               {galleryUrls.length > 0 && (
-                <div className="px-2 mt-2 pb-1">
-                  <p className="text-[7px] text-gray-400 uppercase font-bold tracking-wider mb-1">Gallery</p>
+                <div className="mx-2 mt-2 rounded-lg px-2 py-2 bg-[url('./images/background-pet.png')] bg-cover">
+                  <p className="text-[7px] text-[#3C2D4D] uppercase font-bold tracking-wider mb-1">Gallery</p>
                   <div className="flex gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
                     {galleryUrls.map((url, i) => (
                       <div key={i} className="flex-shrink-0 w-12 h-12 rounded overflow-hidden bg-white shadow-sm" style={{ transform: `rotate(${i % 2 === 0 ? '-2' : '2'}deg)` }}>
