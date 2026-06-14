@@ -49,7 +49,7 @@ export const Other = () => {
     {
       name: "James R.",
       role: "Dog Boarder, Denver CO",
-      description: "The calendar is a game changer — clients book open slots on their own. No more texting back and forth.",
+      description: "The calendar is a game changer — clients request open slots on their own. No more texting back and forth.",
       image: "./images/home/testimonial4.jpg",
     },
   ];

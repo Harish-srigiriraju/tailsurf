@@ -13,7 +13,7 @@ export const SampleProfile = () => {
             <span style={{ color: '#43623D' }}>will see</span>
           </h2>
           <p className="text-gray-500 text-lg mt-5 max-w-2xl mx-auto leading-relaxed">
-            A beautiful profile at petreach.io/yourname with your services, pricing, photo gallery, testimonials, and booking calendar.
+            A beautiful profile at petreach.io/yourname with your services, pricing, photo gallery, testimonials, and request calendar.
           </p>
         </div>
 

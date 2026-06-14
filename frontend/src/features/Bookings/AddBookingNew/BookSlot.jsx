@@ -69,7 +69,7 @@ const BookSlot = ({ hideRightBlock }) => {
         (selectedPriceType === "Day" || selectedPriceType === "Night") &&
         additionalStatus === "ONLY_DAY_AND_NIGHT"
       ) {
-        const confirmed = window.confirm(`Book ${selectedPriceType.toLowerCase()} slot for ${dateStr}?`);
+        const confirmed = window.confirm(`Request ${selectedPriceType.toLowerCase()} slot for ${dateStr}?`);
         if (confirmed) {
           dispatch(setBookingForm({ date: dateStr }));
           sessionStorage.setItem("timeId", slot.id);

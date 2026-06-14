@@ -146,7 +146,7 @@ public class ClientController {
                             + "Email: " + client.getEmail() + "\n"
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
-                            + "The time slot is now available for other bookings.";
+                            + "The time slot is now available for other requests.";
                     emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
                 }
             }

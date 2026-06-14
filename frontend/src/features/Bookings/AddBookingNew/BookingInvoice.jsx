@@ -45,7 +45,7 @@ const BookingInvoice = () => {
     try {
       await issueInvoice(previewInvoice?.id);
       setBookingSuccess(true);
-      toastr.success("Congratulations! Booking Successful");
+      toastr.success("Congratulations! Request Successful");
     } catch (err) {
       console.error("Error booking service", err);
     } finally {
@@ -61,10 +61,10 @@ const BookingInvoice = () => {
     try {
       await cancelClientBooking(slotId, bookingDetails?.email);
       setCancelled(true);
-      toastr.success("Booking cancelled");
+      toastr.success("Request cancelled");
     } catch (err) {
       console.error("Error cancelling booking", err);
-      toastr.error("Failed to cancel booking");
+      toastr.error("Failed to cancel request");
     } finally {
       setCancelLoader(false);
     }

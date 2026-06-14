@@ -20,9 +20,9 @@ const TrialUpsell = () => {
     { text: "Photo gallery (up to 5)", included: true },
     { text: "Social media links", included: true },
     { text: "Contact form with email alerts", included: true },
-    { text: "Online booking calendar", included: false },
+    { text: "Online request calendar", included: false },
     { text: "One-click invoicing", included: false },
-    { text: "Booking management", included: false },
+    { text: "Request management", included: false },
     { text: "Profile analytics", included: false },
     { text: "Priority support", included: false },
   ];
@@ -33,9 +33,9 @@ const TrialUpsell = () => {
     { text: "Unlimited photo gallery", included: true },
     { text: "Social media links", included: true },
     { text: "Contact form with email alerts", included: true },
-    { text: "Online booking calendar", included: true },
+    { text: "Online request calendar", included: true },
     { text: "One-click invoicing", included: true },
-    { text: "Booking management", included: true },
+    { text: "Request management", included: true },
     { text: "Profile analytics", included: true },
     { text: "Priority support", included: true },
   ];

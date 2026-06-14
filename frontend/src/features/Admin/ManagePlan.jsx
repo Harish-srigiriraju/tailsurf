@@ -48,7 +48,7 @@ const ManagePlan = () => {
     { text: "Services & pricing list", free: true, pro: true, icon: "💰" },
     { text: "Contact form with email alerts", free: true, pro: true, icon: "📬" },
     { text: "Unlimited photo gallery", free: false, pro: true, icon: "📸" },
-    { text: "Online booking calendar", free: false, pro: true, icon: "📅" },
+    { text: "Online request calendar", free: false, pro: true, icon: "📅" },
     { text: "One-click invoicing", free: false, pro: true, icon: "🧾" },
     { text: "Profile analytics", free: false, pro: true, icon: "📊" },
     { text: "Priority support", free: false, pro: true, icon: "⚡" },
@@ -191,7 +191,7 @@ const ManagePlan = () => {
                       <span className="text-2xl">⏸️</span>
                       <div>
                         <p className="text-sm font-bold text-gray-900">How about pausing instead?</p>
-                        <p className="text-xs text-gray-500 mt-0.5">Take a break without losing your data, bookings, or profile setup.</p>
+                        <p className="text-xs text-gray-500 mt-0.5">Take a break without losing your data, requests, or profile setup.</p>
                       </div>
                     </div>
                     <div className="flex gap-3 mt-4">
@@ -252,7 +252,7 @@ const ManagePlan = () => {
                       Your Pro features will remain active until the end of your billing period. After that:
                     </p>
                     <ul className="text-xs text-red-600 mb-4 space-y-1 ml-4 list-disc">
-                      <li>Booking calendar will be disabled</li>
+                      <li>Request calendar will be disabled</li>
                       <li>Photos limited to 4</li>
                       <li>Analytics and invoicing removed</li>
                       <li>Your profile stays live on the Free plan</li>

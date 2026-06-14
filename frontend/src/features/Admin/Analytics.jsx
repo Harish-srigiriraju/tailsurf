@@ -109,14 +109,14 @@ const Analytics = () => {
   }
 
   return (
-    <DashboardLayout title="Analytics" subtitle="Track your profile performance and bookings">
+    <DashboardLayout title="Analytics" subtitle="Track your profile performance and requests">
       <ProGate feature="Analytics">
       {/* Stat cards — colored backgrounds */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard icon={<FiEye className="text-lg" />} label="Profile Views" value={data?.profileViews || 0} color="#fff" bg="#1DD1A1" loading={loading} />
-        <StatCard icon={<FiCalendar className="text-lg" />} label="Total Bookings" value={data?.totalBookings || 0} color="#fff" bg="#9B59B6" loading={loading} />
+        <StatCard icon={<FiCalendar className="text-lg" />} label="Total Requests" value={data?.totalBookings || 0} color="#fff" bg="#9B59B6" loading={loading} />
         <StatCard icon={<FiDollarSign className="text-lg" />} label="Revenue" value={`$${(data?.totalRevenue || 0).toLocaleString()}`} color="#fff" bg="#54A0FF" loading={loading} />
-        <StatCard icon={<FiTrendingUp className="text-lg" />} label="This Month" value={data?.thisMonthBookings || 0} color="#fff" bg="#FF9F43" loading={loading} />
+        <StatCard icon={<FiTrendingUp className="text-lg" />} label="This Month" value={data?.thisMonthRequests || data?.thisMonthBookings || 0} color="#fff" bg="#FF9F43" loading={loading} />
       </div>
 
       {/* Founding sitter badge */}
@@ -137,7 +137,7 @@ const Analytics = () => {
             <FiShare2 className="text-2xl text-[#43623D]" />
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-2">Share your Petreach to get started</h3>
-          <p className="text-sm text-gray-600 mb-5 max-w-sm mx-auto">Once you share your link, you'll see profile views, bookings, and revenue here.</p>
+          <p className="text-sm text-gray-600 mb-5 max-w-sm mx-auto">Once you share your link, you'll see profile views, requests, and revenue here.</p>
           <div className="flex items-center justify-center gap-3">
             <div className="flex items-center bg-gray-50 rounded-full px-4 py-2.5">
               <span className="text-sm font-mono text-gray-500 truncate max-w-[200px]">{profileUrl}</span>
@@ -157,12 +157,12 @@ const Analytics = () => {
           { label: 'Jan', value: 0, color: '#43623D' }, { label: 'Feb', value: 0, color: '#43623D' },
           { label: 'Mar', value: 0, color: '#43623D' }, { label: 'Apr', value: 0, color: '#43623D' },
           { label: 'May', value: 0, color: '#43623D' }, { label: 'Jun', value: 0, color: '#C8F169' },
-        ]} title="Bookings — Last 6 Months" loading={loading} emptyText="No bookings yet" />
+        ]} title="Requests — Last 6 Months" loading={loading} emptyText="No requests yet" />
       </div>
 
-      {/* Recent bookings */}
+      {/* Recent requests */}
       <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-md p-6">
-        <h3 className="text-[14px] font-bold text-gray-900 mb-3">Recent Bookings</h3>
+        <h3 className="text-[14px] font-bold text-gray-900 mb-3">Recent Requests</h3>
         {loading ? (
           <div className="space-y-3">
             {[1,2,3].map(i => (
@@ -179,8 +179,8 @@ const Analytics = () => {
         ) : (
           <div className="text-center py-10">
             <div className="text-4xl mb-3">📅</div>
-            <p className="text-sm font-medium text-gray-600">No bookings yet</p>
-            <p className="text-xs text-gray-500 mt-1">When clients book you, their appointments will show up here</p>
+            <p className="text-sm font-medium text-gray-600">No requests yet</p>
+            <p className="text-xs text-gray-500 mt-1">When clients request you, their appointments will show up here</p>
             <Link to="/dashboard/availability">
               <button className="mt-4 px-5 py-2 rounded-full text-sm font-semibold border border-gray-200 text-gray-600 hover:bg-gray-50 transition">
                 Set your availability

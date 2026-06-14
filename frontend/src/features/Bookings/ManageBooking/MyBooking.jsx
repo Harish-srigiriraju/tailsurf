@@ -54,7 +54,7 @@ const MyBooking = ({ onDateSelect }) => {
 
       setPriceValMap(priceValObj);
     } catch (err) {
-      toastr.error("Failed to load bookings");
+      toastr.error("Failed to load requests");
     }
   };
 
@@ -154,16 +154,16 @@ const MyBooking = ({ onDateSelect }) => {
     try {
       if (isEditMode && editBooking?.id) {
         await updateSlotBooking(editBooking.id, bookingData);
-        toastr.success("Successfully updated booking");
+        toastr.success("Successfully updated request");
       } else {
         const response =  await scheduleSlots(userID, bookingNewData);
         const priceData = await creatPreviewInvoice(response.id, userID);
         setPriceValMap((prev) => ({ ...prev, [slotID?.id]: priceData }));
-        toastr.success("Successfully created booking");
+        toastr.success("Successfully created request");
       }
       fetchBookings();
     } catch (err) {
-      toastr.error("Booking failed");
+      toastr.error("Request failed");
     } finally {
       setCreating(false);
     }
@@ -180,7 +180,7 @@ const MyBooking = ({ onDateSelect }) => {
     });
    
     if (response) {
-      toastr.success("Booking Cancelled Successfully");
+      toastr.success("Request Cancelled Successfully");
     }
     const responseSlot = await fetchSlotsDetails(userID, onDateSelect);
     setScheduledBookings(responseSlot);
@@ -189,7 +189,7 @@ const MyBooking = ({ onDateSelect }) => {
     await fetchSlotsData();
 
   } catch (err) {
-    toastr.error("Booking Cancel Failed");
+    toastr.error("Request Cancel Failed");
   }
 
   setShowDeleteModal(false);

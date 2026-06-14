@@ -297,7 +297,7 @@ const Admin = () => {
                     <div key={n} className={`text-center text-[6px] py-1 rounded ${n === 12 ? 'text-white font-bold' : 'bg-gray-50 text-gray-600'}`} style={n === 12 ? {background: '#C8F169', color: '#2a3e26'} : {}}>{n}</div>
                   ))}
                 </div>
-                <div className="bg-green-50 rounded px-1.5 py-1"><span className="text-[6px] text-green-600 font-bold">✓ 2 booked</span></div>
+                <div className="bg-green-50 rounded px-1.5 py-1"><span className="text-[6px] text-green-600 font-bold">✓ 2 requested</span></div>
               </div>
             ),
           },
