@@ -7,40 +7,25 @@ const NotFound404 = () => {
   const path = location.pathname.replace(/\//g, '');
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6">
-      <div className="text-center max-w-md">
-        {/* Icon */}
-        <div className="text-6xl mb-6">🐾</div>
-
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          The page you're looking for doesn't exist.
-        </h1>
-
-        <p className="text-gray-400 text-sm mb-8">
-          Want <span className="font-semibold text-gray-600">petreach.io/{path || 'yourname'}</span> to be yours?
+    <div className="min-h-screen bg-white flex items-center justify-center px-6">
+      <div className="text-center max-w-sm py-12">
+        <span className="text-3xl">🐾</span>
+        <h1 className="text-lg font-bold text-gray-900 mt-3">Page not found</h1>
+        <p className="text-gray-400 text-xs mt-1 mb-5">
+          <span className="font-semibold text-gray-600">petreach.io/{path || 'yourname'}</span> is available!
         </p>
-
-        {/* CTA — claim this username */}
         <Link to={`/register?username=${encodeURIComponent(path)}`}>
-          <button className="px-8 py-3.5 text-white text-sm font-semibold rounded-full shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200" style={{ background: '#43623D' }}>
-            Create your Petreach now
+          <button className="px-6 py-2.5 text-white text-xs font-bold rounded-full shadow hover:scale-105 transition-all" style={{ background: '#43623D' }}>
+            Claim this name
           </button>
         </Link>
-
-        <div className="flex items-center gap-3 my-6">
-          <div className="flex-1 h-px bg-gray-100" />
-          <span className="text-gray-300 text-xs">or</span>
-          <div className="flex-1 h-px bg-gray-100" />
-        </div>
-
-        <Link to="/" className="text-sm text-gray-400 hover:text-gray-600 transition">
-          Go to homepage
+        <span className="text-gray-300 text-[10px] mx-3">or</span>
+        <Link to="/" className="text-xs text-gray-400 hover:text-gray-600 transition underline">
+          go home
         </Link>
-      </div>
-
-      {/* Bottom branding */}
-      <div className="absolute bottom-8">
-        <Logo size="sm" />
+        <div className="mt-8">
+          <Logo size="sm" />
+        </div>
       </div>
     </div>
   );
