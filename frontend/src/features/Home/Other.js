@@ -1,4 +1,4 @@
-const colors = ['#43623D', '#3B5AE6', '#655CBC', '#E8945A'];
+const colors = ['#43623D', '#3B5AE6', '#655CBC', '#FF6600'];
 
 const TestimonialCard = ({ name, role, description, image, color }) => {
   return (
