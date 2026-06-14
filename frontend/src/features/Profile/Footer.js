@@ -6,8 +6,8 @@ const Footer = () => {
   return (
     <div className="px-5 py-8 flex flex-col items-center justify-center text-center bg-white">
       <Logo size="sm" />
-      <Link to="/register" className="block w-full mt-4">
-        <button className="w-full py-4 text-base font-bold rounded-2xl text-white bg-gray-900 shadow-lg hover:bg-gray-800 hover:shadow-xl hover:scale-[1.01] transition-all">
+      <Link to="/register" className="mt-4">
+        <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#3B5AE6' }}>
           Start your page
         </button>
       </Link>
