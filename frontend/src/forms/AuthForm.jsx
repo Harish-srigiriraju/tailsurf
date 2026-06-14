@@ -116,17 +116,7 @@ export const AuthForm = () => {
         {activeBtn === 0 ? "Log in to your Petreach" : "Sign up to get started — it's free"}
       </p>
 
-      {/* Google Auth — sign-in only during beta */}
-      {activeBtn === 0 && (
-        <>
-          <GoogleLoginButton isSignUp={false} />
-          <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px bg-gray-200" />
-            <span className="text-gray-400 text-xs uppercase">or</span>
-            <div className="flex-1 h-px bg-gray-200" />
-          </div>
-        </>
-      )}
+      {/* Google Auth — disabled during beta */}
 
       {activeBtn === 1 && (
         <div className="flex items-center gap-4">
