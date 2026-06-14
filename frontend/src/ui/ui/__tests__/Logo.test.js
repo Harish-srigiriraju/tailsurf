@@ -5,7 +5,8 @@ import { Logo } from '../Logo';
 describe('Logo Component', () => {
   test('renders Petreach text', () => {
     renderWithProviders(<Logo />);
-    expect(screen.getByText('Petreach')).toBeInTheDocument();
+    expect(screen.getByText('Pet')).toBeInTheDocument();
+    expect(screen.getByText('reach')).toBeInTheDocument();
   });
 
   test('renders dog icon image', () => {
@@ -15,7 +16,7 @@ describe('Logo Component', () => {
 
   test('links to home by default', () => {
     renderWithProviders(<Logo />);
-    const link = screen.getByText('Petreach').closest('a');
+    const link = screen.getByAltText('Petreach').closest('a');
     expect(link).toHaveAttribute('href', '/');
   });
 

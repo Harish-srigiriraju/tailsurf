@@ -50,8 +50,10 @@ describe('Navbar Component', () => {
     expect(screen.getByText('Sign up')).toBeInTheDocument();
   });
 
-  test('shows dashboard/logout for logged in users', () => {
+  test('shows dashboard/logout for logged in sitter who owns the profile', () => {
     sessionStorage.setItem('jwt_token', 'test');
+    sessionStorage.setItem('userName', 'TestUser');
+    sessionStorage.setItem('userId', '1');
     mockUseLocation.mockReturnValue({ pathname: '/profile/test-1' });
     renderWithProviders(<Navbar />);
     expect(screen.getByText('Dashboard')).toBeInTheDocument();

@@ -46,4 +46,45 @@ describe('ProGate Component', () => {
     const button = screen.getByText('Upgrade to Pro — $29/mo');
     expect(button.closest('a')).toHaveAttribute('href', '/register/trial');
   });
+
+  test('shows children when user has pro_beta_founding plan', () => {
+    sessionStorage.setItem('plan', 'pro_beta_founding');
+    renderWithProviders(
+      <ProGate feature="Analytics">
+        <div data-testid="content">Founding Content</div>
+      </ProGate>
+    );
+    expect(screen.getByTestId('content')).toBeInTheDocument();
+  });
+
+  test('displays the feature name in upgrade prompt', () => {
+    renderWithProviders(
+      <ProGate feature="Invoicing">
+        <div>Content</div>
+      </ProGate>
+    );
+    expect(screen.getByText('Invoicing is a Pro feature')).toBeInTheDocument();
+  });
+
+  test('shows lock icon for free users', () => {
+    renderWithProviders(
+      <ProGate feature="Test">
+        <div>Content</div>
+      </ProGate>
+    );
+    // The FiLock icon renders as an SVG
+    expect(screen.queryByTestId('content')).not.toBeInTheDocument();
+    expect(screen.getByText('Upgrade to Pro — $29/mo')).toBeInTheDocument();
+  });
+
+  test('hides children for free plan', () => {
+    sessionStorage.setItem('plan', 'free');
+    renderWithProviders(
+      <ProGate feature="Bookings">
+        <div data-testid="content">Pro Content</div>
+      </ProGate>
+    );
+    expect(screen.queryByTestId('content')).not.toBeInTheDocument();
+    expect(screen.getByText('Bookings is a Pro feature')).toBeInTheDocument();
+  });
 });

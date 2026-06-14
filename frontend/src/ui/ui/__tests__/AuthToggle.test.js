@@ -12,15 +12,15 @@ describe('AuthToggle Component', () => {
   test('highlights active button (Sign In)', () => {
     const { container } = renderWithProviders(<AuthToggle activeBtn={0} setActiveBtn={() => {}} />);
     const buttons = container.querySelectorAll('button');
-    expect(buttons[0].className).toContain('bg-white');
-    expect(buttons[1].className).not.toContain('bg-white');
+    expect(buttons[0].className).toContain('bg-[#3B5AE6]');
+    expect(buttons[1].className).not.toContain('bg-[#3B5AE6]');
   });
 
   test('highlights active button (Sign Up)', () => {
     const { container } = renderWithProviders(<AuthToggle activeBtn={1} setActiveBtn={() => {}} />);
     const buttons = container.querySelectorAll('button');
-    expect(buttons[0].className).not.toContain('bg-white');
-    expect(buttons[1].className).toContain('bg-white');
+    expect(buttons[0].className).not.toContain('bg-[#3B5AE6]');
+    expect(buttons[1].className).toContain('bg-[#3B5AE6]');
   });
 
   test('calls setActiveBtn when clicked', () => {
