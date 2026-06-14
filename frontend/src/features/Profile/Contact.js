@@ -65,52 +65,52 @@ const Contact = () => {
       {/* Profile header — photo left, info right */}
       <div className="flex items-start gap-4">
         <Avatar imgURL={profileData?.profilePhoto} />
-        <div className="flex-1 min-w-0 pt-2">
-          <h1 className="text-xl font-bold text-gray-900">
+        <div className="flex-1 min-w-0 pt-1">
+          <h1 className="text-lg font-bold text-gray-900 leading-tight">
             {profileData?.firstName} {profileData?.lastName}
           </h1>
-          <p className="text-[11px] font-bold text-[#8859A5] uppercase tracking-wider mt-0.5">
+          <p className="text-[10px] font-bold text-[#8859A5] uppercase tracking-wider mt-0.5">
             {profileData?.serviceCatalog?.length > 0
-              ? profileData.serviceCatalog.slice(0, 3).map(s => s.serviceName?.substring(0, 20)).join(" / ").toUpperCase()
+              ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
               : "PET SITTER"}
           </p>
-          <p className="text-xs text-gray-600 mt-2 leading-relaxed line-clamp-3">
-            {profileData?.bio}
-          </p>
           {profileData?.city && (
-            <p className="mt-2 text-xs font-semibold text-gray-700 flex items-center gap-1">
-              <span>📍</span> {profileData.city}, {profileData.state} ({profileData.zipCode})
+            <p className="mt-1.5 text-[11px] text-gray-500 flex items-center gap-1">
+              <span>📍</span> {profileData.city}, {profileData.state}
             </p>
           )}
+
+          {/* Action buttons inline */}
+          <div className="flex items-center gap-2 mt-3">
+            <button
+              onClick={() => setModalOpen(true)}
+              className="px-5 py-1.5 text-xs font-bold rounded-full text-white hover:opacity-90 transition-all"
+              style={{ background: '#8859A5' }}
+            >
+              Contact
+            </button>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(window.location.href);
+                toastr.success("Link copied!");
+              }}
+              className="w-8 h-8 rounded-full bg-[#8859A5]/10 flex items-center justify-center text-[#8859A5] hover:bg-[#8859A5]/20 hover:scale-105 transition-all"
+            >
+              <FiSend className="text-xs" />
+            </button>
+            <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+            <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+            <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
+          </div>
         </div>
       </div>
 
-      {/* Action buttons */}
-      <div className="flex items-center gap-2 mt-5">
-        <button
-          onClick={() => setModalOpen(true)}
-          className="px-6 py-2 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
-          style={{ background: '#8859A5' }}
-        >
-          Contact {profileData?.firstName}
-        </button>
-        <button
-          onClick={() => {
-            navigator.clipboard.writeText(window.location.href);
-            toastr.success("Link copied!");
-          }}
-          className="w-10 h-10 rounded-full bg-[#8859A5]/10 flex items-center justify-center text-[#8859A5] hover:bg-[#8859A5]/20 hover:scale-105 transition-all"
-        >
-          <FiSend className="text-sm" />
-        </button>
-      </div>
-
-      {/* Social pills */}
-      <div className="flex flex-wrap gap-2 mt-4">
-        <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
-        <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
-        <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
-      </div>
+      {/* Bio */}
+      {profileData?.bio && (
+        <p className="text-xs text-gray-600 mt-4 leading-relaxed">
+          {profileData.bio}
+        </p>
+      )}
 
       {isModalOpen && (
         <ContactModal
