@@ -70,7 +70,17 @@ const LivePreview = ({ profileData }) => {
   return (
     <div className="hidden xl:block w-[320px] flex-shrink-0">
       <div className="sticky top-24">
-        <p className="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-3 text-center">Live Preview</p>
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-xs text-gray-400 uppercase tracking-wider font-semibold">Live Preview</p>
+          <a
+            href={`/profile/${profileData?.firstName?.toLowerCase() || "yourname"}-${sessionStorage.getItem("userId") || ""}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1.5 bg-gray-900 text-white text-[10px] font-semibold rounded-lg hover:bg-gray-800 transition"
+          >
+            VIEW
+          </a>
+        </div>
         {/* Phone frame */}
         <div className="mx-auto w-[280px] rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl" style={{ height: 560 }}>
           <div className="overflow-y-auto h-full bg-[#f0eeee]" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
@@ -177,25 +187,6 @@ const LivePreview = ({ profileData }) => {
           </div>
         </div>
 
-        {/* Profile link */}
-        <div className="mt-4 bg-white rounded-xl border border-gray-200 p-3">
-          <p className="text-[10px] text-gray-400 uppercase font-semibold tracking-wider mb-2">Your Profile Link</p>
-          <div className="flex items-center gap-2">
-            <div className="flex-1 flex items-center bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
-              <span className="text-[11px] text-gray-500 font-mono truncate">
-                petreach.io/{profileData?.firstName?.toLowerCase() || "yourname"}
-              </span>
-            </div>
-            <a
-              href={`/profile/${profileData?.firstName?.toLowerCase() || "yourname"}-${sessionStorage.getItem("userId") || ""}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 px-3 py-2 bg-gray-900 text-white text-[10px] font-semibold rounded-lg hover:bg-gray-800 transition"
-            >
-              VIEW
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   );
