@@ -20,7 +20,7 @@ const Privacy = () => {
         <div className="prose prose-gray max-w-none text-gray-600 text-[15px] leading-relaxed space-y-8">
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">1. Introduction</h2>
-            <p>Petreach Inc. ("Petreach", "we", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and SaaS platform at petreach.io ("Service").</p>
+            <p>PETREACH LLC ("Petreach", "we", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and SaaS platform at petreach.io ("Service").</p>
             <p>By using the Service, you consent to the practices described in this policy. If you do not agree, please do not use the Service.</p>
           </section>
 

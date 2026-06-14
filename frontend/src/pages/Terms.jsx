@@ -19,7 +19,7 @@ const Terms = () => {
         <div className="prose prose-gray max-w-none text-gray-600 text-[15px] leading-relaxed space-y-8">
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">1. Agreement to Terms</h2>
-            <p>By accessing or using Petreach ("Service"), operated by Petreach Inc. ("Company", "we", "us"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to all of these Terms, you must not access or use the Service. These Terms constitute a legally binding agreement between you and Petreach Inc.</p>
+            <p>By accessing or using Petreach ("Service"), operated by PETREACH LLC ("Company", "we", "us"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to all of these Terms, you must not access or use the Service. These Terms constitute a legally binding agreement between you and PETREACH LLC</p>
             <p>We reserve the right to modify these Terms at any time. We will notify you of material changes via email or through the Service at least 30 days before they take effect. Your continued use of the Service after the effective date of any changes constitutes your acceptance of the updated Terms. If you do not agree to the modified Terms, you must stop using the Service and cancel your account.</p>
           </section>
 
@@ -125,8 +125,8 @@ const Terms = () => {
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">10. Intellectual Property</h2>
-            <p>The Service, including its design, features, source code, algorithms, graphics, logos, trademarks, and branding, is the exclusive property of Petreach Inc. and is protected by copyright, trademark, trade secret, and other intellectual property laws. You may not copy, modify, distribute, sell, lease, reverse engineer, decompile, or create derivative works of the Service without our prior written consent.</p>
-            <p>The Petreach name, logo, and all related product and service names are trademarks of Petreach Inc. You may not use these marks without our prior written permission.</p>
+            <p>The Service, including its design, features, source code, algorithms, graphics, logos, trademarks, and branding, is the exclusive property of PETREACH LLC and is protected by copyright, trademark, trade secret, and other intellectual property laws. You may not copy, modify, distribute, sell, lease, reverse engineer, decompile, or create derivative works of the Service without our prior written consent.</p>
+            <p>The Petreach name, logo, and all related product and service names are trademarks of PETREACH LLC You may not use these marks without our prior written permission.</p>
           </section>
 
           <section>
@@ -165,7 +165,7 @@ const Terms = () => {
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">13. Indemnification</h2>
-            <p>You agree to indemnify, defend, and hold harmless Petreach Inc., its officers, directors, employees, agents, affiliates, successors, and assigns from and against any and all claims, demands, actions, damages, losses, costs, liabilities, and expenses (including reasonable attorneys' fees) arising out of or relating to:</p>
+            <p>You agree to indemnify, defend, and hold harmless PETREACH LLC, its officers, directors, employees, agents, affiliates, successors, and assigns from and against any and all claims, demands, actions, damages, losses, costs, liabilities, and expenses (including reasonable attorneys' fees) arising out of or relating to:</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li>Your use of or inability to use the Service</li>
               <li>Your User Content or any content you submit, post, or transmit through the Service</li>
@@ -208,7 +208,7 @@ const Terms = () => {
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">17. Governing Law</h2>
-            <p>These Terms are governed by and construed in accordance with the laws of the State of Texas, United States, without regard to its conflict of law principles. For any claims not subject to arbitration, you consent to the exclusive jurisdiction and venue of the state and federal courts located in Travis County, Texas.</p>
+            <p>These Terms are governed by and construed in accordance with the laws of the State of New Jersey, United States, without regard to its conflict of law principles. For any claims not subject to arbitration, you consent to the exclusive jurisdiction and venue of the state and federal courts located in Essex County, New Jersey.</p>
           </section>
 
           <section>
@@ -225,7 +225,7 @@ const Terms = () => {
             <h2 className="text-xl font-bold text-gray-900 mb-3">20. Contact</h2>
             <p>If you have questions about these Terms, please contact us at:</p>
             <p className="mt-2">
-              <strong>Petreach Inc.</strong><br />
+              <strong>PETREACH LLC</strong><br />
               <strong>Email:</strong> support@petreach.io<br />
               <strong>Website:</strong> petreach.io
             </p>
