@@ -23,20 +23,22 @@ const PricingCard = ({ pricing, isPro, onContact }) => {
       onClick={isPro ? handleNavigate : () => onContact(pricing)}
       className="bg-white rounded-2xl px-5 py-5 border border-gray-100 cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all"
     >
-      <h3 className="text-base font-bold text-gray-900 mb-2">{pricing.serviceName}</h3>
-      <p className="text-sm text-gray-500 mb-3">
-        ${pricing.price} / {formatPrice(pricing.priceType)}
-      </p>
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          isPro ? handleNavigate() : onContact(pricing);
-        }}
-        className="text-xs font-bold px-5 py-2 rounded-full text-white hover:scale-105 transition-all shadow-sm"
-        style={{ background: isPro ? '#3B5AE6' : '#E8945A' }}
-      >
-        {isPro ? "Request" : "Contact"}
-      </button>
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="text-base font-bold text-gray-900">{pricing.serviceName}</h3>
+          <p className="text-sm text-gray-500 mt-0.5">${pricing.price} / {formatPrice(pricing.priceType)}</p>
+        </div>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            isPro ? handleNavigate() : onContact(pricing);
+          }}
+          className="text-xs font-bold px-5 py-2 rounded-full text-white hover:scale-105 transition-all shadow-sm flex-shrink-0"
+          style={{ background: isPro ? '#3B5AE6' : '#E8945A' }}
+        >
+          {isPro ? "Request" : "Contact"}
+        </button>
+      </div>
     </div>
   );
 };
