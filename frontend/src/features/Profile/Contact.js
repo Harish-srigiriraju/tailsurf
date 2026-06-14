@@ -89,7 +89,7 @@ const Contact = () => {
       <div className="flex items-center gap-2 mt-5">
         <button
           onClick={() => setModalOpen(true)}
-          className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
+          className="px-6 py-2 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
           style={{ background: '#8859A5' }}
         >
           Contact {profileData?.firstName}
