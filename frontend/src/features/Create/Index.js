@@ -34,12 +34,37 @@ const LivePreview = ({ profileData }) => {
   const photos = profileData?.photoGallery || [];
   const extractedPhotos = useSelector((state) => state.profile.extractedPhotoes) || [];
   const profilePicKey = useSelector((state) => state.form.profilePic);
-  const [profilePic, setProfilePicUrl] = useState(null);
+  const [profilePicUrl, setProfilePicUrl] = useState(null);
+  const [galleryUrls, setGalleryUrls] = useState([]);
 
   useEffect(() => {
-    const url = sessionStorage.getItem("profilePicUrl");
-    if (url) setProfilePicUrl(url);
+    const fetchPic = async () => {
+      if (!profilePicKey) return;
+      try {
+        const { fetchImgs } = await import("../../services/userProfileService");
+        const url = await fetchImgs(profilePicKey);
+        if (url) setProfilePicUrl(url);
+      } catch (e) {}
+    };
+    fetchPic();
   }, [profilePicKey]);
+
+  useEffect(() => {
+    const fetchGallery = async () => {
+      if (!photos.length && !extractedPhotos.length) return;
+      if (extractedPhotos.length > 0) { setGalleryUrls(extractedPhotos); return; }
+      try {
+        const { fetchImgs } = await import("../../services/userProfileService");
+        const urls = [];
+        for (const key of photos) {
+          try { const u = await fetchImgs(key); if (u) urls.push(u); } catch (e) {}
+        }
+        setGalleryUrls(urls);
+      } catch (e) {}
+    };
+    fetchGallery();
+  }, [photos, extractedPhotos]);
+
   const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "Hour" : type;
 
   return (
@@ -47,130 +72,116 @@ const LivePreview = ({ profileData }) => {
       <div className="sticky top-24">
         <p className="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-3 text-center">Live Preview</p>
         {/* Phone frame */}
-        <div className="mx-auto w-[280px] rounded-[36px] border-[6px] border-gray-800 bg-white overflow-hidden shadow-2xl" style={{ height: 560 }}>
-          <div className="overflow-y-auto h-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        <div className="mx-auto w-[280px] rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl" style={{ height: 560 }}>
+          <div className="overflow-y-auto h-full bg-[#f0eeee]" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
-            {/* Header — matches Contact.js green banner + white */}
-            <div style={{ background: '#43623D' }} className="px-4 py-5">
-              <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#655CBC] to-[#AA7FFF] p-0.5 flex-shrink-0">
-                  {profilePic ? (
-                    <img src={profilePic} alt="" className="w-full h-full rounded-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full rounded-full bg-white/20 flex items-center justify-center text-[13px] font-bold text-white">
-                      {profileData?.firstName ? profileData.firstName.charAt(0).toUpperCase() : "🐾"}
-                    </div>
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-white font-bold text-sm leading-tight truncate">
-                    {profileData?.firstName || "Your"} {profileData?.lastName || "Name"}
-                  </h3>
-                  <p className="text-white/60 text-[8px] font-bold mt-0.5 uppercase truncate">
-                    {services.length > 0
-                      ? services.slice(0, 2).map(s => s.serviceName?.substring(0, 20)).join(" / ")
-                      : "PET SITTER"}
-                  </p>
-                </div>
+            {/* Abstract art header */}
+            <div className="h-20 relative" style={{
+              background: 'linear-gradient(135deg, #0c2461 0%, #1a3c5e 30%, #c0392b 55%, #e67e22 75%, #0c2461 100%)'
+            }} />
+
+            {/* White card body */}
+            <div className="bg-white mx-2 -mt-4 rounded-xl relative pb-3">
+              {/* Avatar */}
+              <div className="w-14 h-14 rounded-full bg-white p-0.5 mx-auto -mt-7 relative z-10 shadow-lg overflow-hidden">
+                {profilePicUrl ? (
+                  <img src={profilePicUrl} alt="" className="w-full h-full rounded-full object-cover" />
+                ) : (
+                  <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-lg">🐾</div>
+                )}
               </div>
 
-              {profileData?.bio && (
-                <p className="text-white/70 text-[9px] mt-3 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
-              )}
+              {/* Name + bio */}
+              <div className="text-center px-3 mt-2">
+                <h3 className="text-[12px] font-bold text-gray-900 truncate">
+                  {profileData?.firstName || "Your"} {profileData?.lastName || "Name"}
+                </h3>
+                {profileData?.bio && (
+                  <p className="text-[8px] text-gray-500 mt-1 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
+                )}
+                {profileData?.city && (
+                  <p className="text-[7px] text-gray-400 mt-0.5">📍 {profileData.city}, {profileData.state}</p>
+                )}
+              </div>
 
-              {profileData?.city && (
-                <p className="text-white/40 text-[8px] mt-2">
-                  {profileData.city}{profileData.state ? `, ${profileData.state}` : ""} {profileData.zipCode ? `(${profileData.zipCode})` : ""}
-                </p>
-              )}
+              {/* Contact + share */}
+              <div className="flex items-center gap-1.5 px-3 mt-2">
+                <div className="flex-1 py-1.5 text-[8px] font-bold rounded-full text-white text-center" style={{ background: '#43623D' }}>
+                  Contact
+                </div>
+                <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-[8px] text-gray-500">✈</div>
+              </div>
 
-              {/* Social buttons */}
+              {/* Social pills */}
               {(social.instagram || social.facebook || social.tiktok) && (
-                <div className="flex gap-1.5 mt-3">
-                  {social.facebook && (
-                    <span className="flex items-center gap-1 px-2 py-1 rounded-full border border-white/20 text-white text-[7px]">
-                      <img src="/images/profile/facebook.png" alt="" className="w-2.5 h-2.5 brightness-200" /> Facebook
-                    </span>
-                  )}
-                  {social.instagram && (
-                    <span className="flex items-center gap-1 px-2 py-1 rounded-full border border-white/20 text-white text-[7px]">
-                      <img src="/images/profile/instagram.png" alt="" className="w-2.5 h-2.5 brightness-200" /> Instagram
-                    </span>
-                  )}
-                  {social.tiktok && (
-                    <span className="flex items-center gap-1 px-2 py-1 rounded-full border border-white/20 text-white text-[7px]">
-                      TikTok
-                    </span>
-                  )}
+                <div className="flex justify-center gap-1 mt-2 px-3">
+                  {social.facebook && <span className="text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">Facebook</span>}
+                  {social.instagram && <span className="text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">Instagram</span>}
+                  {social.tiktok && <span className="text-[6px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">TikTok</span>}
                 </div>
               )}
 
-              {/* Contact button */}
-              <button className="mt-3 px-4 py-1.5 text-white text-[8px] font-semibold rounded-full bg-gradient-to-r from-[#43623D] to-[#43623D]">
-                Contact {profileData?.firstName || "Sitter"}
-              </button>
-            </div>
-
-            {/* Services — matches Pricing.js gradient */}
-            {services.length > 0 && (
-              <div className="bg-gradient-to-r from-[#e8f0e6] to-[#d4e8cf] px-3 py-3 space-y-1.5">
-                {services.map((s, i) => (
-                  <div key={i} className="bg-white rounded-lg px-3 py-2 flex justify-between items-center gap-2 overflow-hidden">
-                    <span className="text-[#655CBC] text-[9px] font-bold truncate min-w-0">{s.serviceName}</span>
-                    <span className="text-[8px] text-[#655CBC] border border-[#655CBC] rounded-full px-2 py-0.5 whitespace-nowrap flex-shrink-0">
-                      ${s.price} / {formatPrice(s.priceType)}
-                    </span>
+              {/* Services card */}
+              {services.length > 0 && (
+                <div className="mx-2 mt-3 rounded-lg overflow-hidden" style={{ background: '#655CBC' }}>
+                  <div className="px-2 py-2">
+                    <p className="text-[7px] text-white font-bold uppercase tracking-wider mb-1.5">Services</p>
+                    {services.slice(0, 3).map((s, i) => (
+                      <div key={i} className="bg-white rounded-md px-2 py-1.5 mb-1 last:mb-0 flex justify-between items-center">
+                        <span className="text-[8px] font-semibold text-gray-800 truncate mr-2">{s.serviceName}</span>
+                        <span className="text-[7px] font-bold text-white px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: '#43623D' }}>
+                          ${s.price}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
-
-            {/* Testimonials — matches Testimonials.js light purple */}
-            {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
-              <div className="bg-[#f8f8f8] px-3 py-3">
-                <p className="text-[#655CBC] text-[9px] font-semibold mb-2">Testimonials</p>
-                {testimonials.filter(t => t?.testimonial?.trim()).map((t, i) => (
-                  <div key={i} className="bg-white rounded-lg px-3 py-2 mb-1.5 last:mb-0 overflow-hidden">
-                    <p className="text-[8px] text-[#1A1A1A] leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{t.testimonial}</p>
-                    <p className="text-[8px] text-[#1A1A1A] font-bold mt-1 truncate">{t.customerName}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Gallery — horizontal scroll */}
-            {(photos.length > 0 || extractedPhotos.length > 0) && (
-              <div className="px-3 py-3">
-                <p className="text-[9px] text-gray-400 uppercase font-semibold mb-2">Gallery ({(extractedPhotos.length > 0 ? extractedPhotos : photos).length} photos)</p>
-                <div className="flex gap-1 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
-                  {(extractedPhotos.length > 0 ? extractedPhotos : photos).map((photo, i) => (
-                    <div key={i} className="flex-shrink-0 w-16 h-16 rounded-md overflow-hidden bg-gray-100">
-                      {photo?.preview ? (
-                        <img src={photo.preview} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
-                      ) : typeof photo === 'string' && (photo.startsWith('http') || photo.startsWith('blob')) ? (
-                        <img src={photo} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-lg bg-gray-50">📷</div>
-                      )}
-                    </div>
-                  ))}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Footer — matches Footer.js dark purple */}
-            <div className="bg-[#655CBC] px-3 py-2 text-center">
-              <p className="text-white/50 text-[7px]">&copy; 2026 Petreach</p>
+              {/* Testimonials card */}
+              {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
+                <div className="mx-2 mt-2 rounded-lg overflow-hidden" style={{ background: '#3B5AE6' }}>
+                  <div className="px-2 py-2">
+                    <p className="text-[7px] text-white font-bold uppercase tracking-wider mb-1.5">Clients Say</p>
+                    {testimonials.filter(t => t?.testimonial?.trim()).slice(0, 2).map((t, i) => (
+                      <div key={i} className="bg-white rounded-md px-2 py-1.5 mb-1 last:mb-0">
+                        <p className="text-[7px] text-gray-600 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
+                        <p className="text-[7px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Gallery */}
+              {galleryUrls.length > 0 && (
+                <div className="px-2 mt-2 pb-1">
+                  <p className="text-[7px] text-gray-400 uppercase font-bold tracking-wider mb-1">Gallery</p>
+                  <div className="flex gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+                    {galleryUrls.map((url, i) => (
+                      <div key={i} className="flex-shrink-0 w-12 h-12 rounded overflow-hidden bg-white shadow-sm" style={{ transform: `rotate(${i % 2 === 0 ? '-2' : '2'}deg)` }}>
+                        <img src={url} alt="" className="w-full h-full object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Footer */}
+              <div className="mt-2 pt-2 border-t border-gray-100 text-center">
+                <p className="text-[6px] text-gray-300">&copy; 2026 Petreach</p>
+              </div>
             </div>
+
+            <div className="h-3" />
           </div>
         </div>
 
-        {/* Profile link — like Linktree's "Selected Domain" */}
+        {/* Profile link */}
         <div className="mt-4 bg-white rounded-xl border border-gray-200 p-3">
           <p className="text-[10px] text-gray-400 uppercase font-semibold tracking-wider mb-2">Your Profile Link</p>
           <div className="flex items-center gap-2">
             <div className="flex-1 flex items-center bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" className="flex-shrink-0 mr-1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span className="text-[11px] text-gray-500 font-mono truncate">
                 petreach.io/{profileData?.firstName?.toLowerCase() || "yourname"}
               </span>
