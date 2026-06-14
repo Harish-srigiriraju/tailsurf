@@ -91,28 +91,28 @@ const Contact = () => {
         </p>
       )}
 
-      {/* CTA + share */}
-      <div className="flex items-center gap-2 mt-5 px-2">
+      {/* CTA + share — matching reference exactly */}
+      <div className="flex items-stretch gap-3 mt-6 px-4">
         <button
           onClick={() => setModalOpen(true)}
-          className="flex-1 py-3 text-sm font-bold rounded-xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all"
+          className="flex-1 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:opacity-95 transition-all"
           style={{ background: '#43623D' }}
         >
-          Contact {profileData?.firstName}
+          Contact
         </button>
         <button
           onClick={() => {
             navigator.clipboard.writeText(window.location.href);
             toastr.success("Link copied!");
           }}
-          className="w-12 h-12 rounded-xl bg-[#43623D]/10 flex items-center justify-center text-[#43623D] hover:bg-[#43623D]/20 hover:scale-105 transition-all"
+          className="w-16 rounded-2xl bg-[#43623D]/10 flex items-center justify-center text-[#43623D] hover:bg-[#43623D]/20 transition-all"
         >
-          <FiSend className="text-base" />
+          <FiSend className="text-lg" />
         </button>
       </div>
 
       {/* Social pills */}
-      <div className="flex justify-center gap-2 mt-4">
+      <div className="flex justify-center gap-2 mt-5">
         <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
         <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
         <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
