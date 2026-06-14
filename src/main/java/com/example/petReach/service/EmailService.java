@@ -13,12 +13,22 @@ public class EmailService {
     @Autowired
     private JavaMailSender javaMailSender;
 
+    private static final String LEGAL_FOOTER = "\n\n---\n" +
+            "IMPORTANT: This email was sent via Petreach (petreach.io), a software tool " +
+            "used by pet sitters to manage their business. Petreach is NOT a party to any " +
+            "pet care arrangement and does not provide, guarantee, insure, or endorse any " +
+            "pet care services. Any agreement is solely between you and the pet sitter. " +
+            "By engaging this pet sitter, you acknowledge that you have independently " +
+            "evaluated their qualifications and accept all responsibility. " +
+            "See petreach.io/terms for full Terms of Service.\n" +
+            "© " + java.time.Year.now().getValue() + " PETREACH LLC. All rights reserved.";
+
     public void sendEmail(String to, String subject, String body) {
         try {
             SimpleMailMessage mail = new SimpleMailMessage();
             mail.setTo(to);
             mail.setSubject(subject);
-            mail.setText(body);
+            mail.setText(body + LEGAL_FOOTER);
             javaMailSender.send(mail);
         } catch (Exception e) {
             log.error("Exception while sendEmail ", e);

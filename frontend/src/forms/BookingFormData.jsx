@@ -32,6 +32,7 @@ export const BookingFormData = () => {
 
   const [errors, setErrors] = useState({});
   const [serviceValues, setServiceValues] = useState([]);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const slotId = sessionStorage.getItem("timeId");
   const serviceDetails = sessionStorage.getItem("serviceType");
 
@@ -212,10 +213,32 @@ export const BookingFormData = () => {
         <p className="text-[#9297A2] py-2">
           Optional: Include any specific details about your pet's needs.
         </p>
+
+        <label className="flex items-start gap-3 py-3 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.target.checked)}
+            className="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#43623D] focus:ring-[#43623D] cursor-pointer flex-shrink-0"
+          />
+          <span className="text-xs text-gray-500 leading-relaxed">
+            I understand that Petreach is a software tool only and does not provide, guarantee, or insure any pet care services.
+            The booking is directly with the pet sitter, not Petreach. I have independently evaluated this pet sitter and accept
+            all responsibility for this arrangement. I agree to Petreach's{" "}
+            <a href="/terms" target="_blank" className="text-[#655CBC] hover:underline">Terms of Service</a> and{" "}
+            <a href="/privacy" target="_blank" className="text-[#655CBC] hover:underline">Privacy Policy</a>.
+          </span>
+        </label>
+
         <button
           type="submit"
           onClick={handleSubmit}
-          className="w-full text-base bg-[#C8F169] hover:opacity-90 text-[#2a3e26] font-semibold px-4 py-3 rounded-full shadow-md transition-all duration-300"
+          disabled={!agreedToTerms}
+          className={`w-full text-base font-semibold px-4 py-3 rounded-full shadow-md transition-all duration-300 ${
+            agreedToTerms
+              ? "bg-[#C8F169] hover:opacity-90 text-[#2a3e26]"
+              : "bg-gray-200 text-gray-400 cursor-not-allowed"
+          }`}
         >
           Next
         </button>
