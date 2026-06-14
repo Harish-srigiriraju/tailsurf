@@ -72,6 +72,11 @@ const Contact = () => {
         <h1 className="text-xl font-bold text-gray-900">
           {profileData?.firstName} {profileData?.lastName}
         </h1>
+        {profileData?.isFoundingSitter && (
+          <span className="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full text-[10px] font-bold" style={{ background: 'linear-gradient(135deg, #f5e6ff 0%, #fff0e6 100%)', color: '#8859A5' }}>
+            <span>🐾</span> Founding Pet Sitter
+          </span>
+        )}
         <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mt-0.5">
           {profileData?.serviceCatalog?.length > 0
             ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
