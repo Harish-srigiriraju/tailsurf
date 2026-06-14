@@ -15,7 +15,7 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-28 h-28 rounded-full bg-white p-1.5 flex justify-center items-center overflow-hidden mx-auto -mt-16 relative z-10 shadow-xl">
+    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 flex justify-center items-center overflow-hidden flex-shrink-0" style={{ border: '3px solid #8859A5' }}>
       {extImg ? (
         <img src={extImg} alt="Profile" className="w-full h-full object-cover rounded-full" />
       ) : (
@@ -36,7 +36,7 @@ const SocialPill = ({ link, label }) => {
   const s = SOCIAL_CONFIG[label] || { icon: null, bg: "bg-gray-100", hover: "hover:bg-gray-800", text: "text-gray-600" };
   return (
     <a href={link} target="_blank" rel="noopener noreferrer"
-      className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${s.hover} hover:text-white hover:scale-105 hover:shadow-md transition-all duration-200`}>
+      className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-full ${s.bg} ${s.hover} hover:text-white hover:scale-105 hover:shadow-md transition-all duration-200`}>
       <span className={`text-sm ${s.text} group-hover:text-white transition`}>{s.icon}</span>
       <span className={`text-[11px] font-semibold ${s.text} group-hover:text-white transition`}>{label}</span>
     </a>
@@ -61,48 +61,55 @@ const Contact = () => {
   };
 
   return (
-    <div className="w-full pt-2">
-      <div className="px-4 sm:px-6 pb-6 flex flex-col items-center text-center">
+    <div className="w-full pt-6 pb-4 px-5">
+      {/* Profile header — photo left, info right */}
+      <div className="flex items-start gap-4">
         <Avatar imgURL={profileData?.profilePhoto} />
-
-        <h1 className="text-xl font-bold text-gray-900 mt-3">
-          {profileData?.firstName} {profileData?.lastName}
-        </h1>
-
-        <p className="text-sm text-gray-700 mt-2 max-w-sm leading-relaxed">
-          {profileData?.bio}
-        </p>
-
-        {profileData?.city && (
-          <p className="mt-2 text-xs font-semibold text-gray-700">
-            📍 {profileData.city}, {profileData.state}
+        <div className="flex-1 min-w-0 pt-2">
+          <h1 className="text-xl font-bold text-gray-900">
+            {profileData?.firstName} {profileData?.lastName}
+          </h1>
+          <p className="text-[11px] font-bold text-[#8859A5] uppercase tracking-wider mt-0.5">
+            {profileData?.serviceCatalog?.length > 0
+              ? profileData.serviceCatalog.slice(0, 3).map(s => s.serviceName?.substring(0, 20)).join(" / ").toUpperCase()
+              : "PET SITTER"}
           </p>
-        )}
-
-        <div className="flex items-center gap-2 mt-5 w-full max-w-xs">
-          <button
-            onClick={() => setModalOpen(true)}
-            className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
-            style={{ background: '#43623D' }}
-          >
-            Contact {profileData?.firstName}
-          </button>
-          <button
-            onClick={() => {
-              navigator.clipboard.writeText(window.location.href);
-              toastr.success("Link copied!");
-            }}
-            className="w-10 h-10 rounded-full bg-[#e8f0f7] flex items-center justify-center text-[#2471a3] hover:bg-[#d4e4f0] hover:scale-105 transition-all"
-          >
-            <FiSend className="text-sm" />
-          </button>
+          <p className="text-xs text-gray-600 mt-2 leading-relaxed line-clamp-3">
+            {profileData?.bio}
+          </p>
+          {profileData?.city && (
+            <p className="mt-2 text-xs font-semibold text-gray-700 flex items-center gap-1">
+              <span>📍</span> {profileData.city}, {profileData.state} ({profileData.zipCode})
+            </p>
+          )}
         </div>
+      </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mt-4">
-          <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
-          <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
-          <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
-        </div>
+      {/* Action buttons */}
+      <div className="flex items-center gap-2 mt-5">
+        <button
+          onClick={() => setModalOpen(true)}
+          className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
+          style={{ background: '#8859A5' }}
+        >
+          Contact {profileData?.firstName}
+        </button>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(window.location.href);
+            toastr.success("Link copied!");
+          }}
+          className="w-10 h-10 rounded-full bg-[#8859A5]/10 flex items-center justify-center text-[#8859A5] hover:bg-[#8859A5]/20 hover:scale-105 transition-all"
+        >
+          <FiSend className="text-sm" />
+        </button>
+      </div>
+
+      {/* Social pills */}
+      <div className="flex flex-wrap gap-2 mt-4">
+        <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+        <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+        <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
       </div>
 
       {isModalOpen && (
