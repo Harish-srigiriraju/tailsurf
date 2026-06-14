@@ -5,6 +5,7 @@ import { toastr } from "../../utils/toastr";
 import { fetchImgs } from "../../services/userProfileService";
 import ContactModal from "../../ui/modal/ContactModal";
 import { FiSend } from "react-icons/fi";
+import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 
 const Avatar = ({ imgURL }) => {
   const [extImg, setExtImg] = useState(null);
@@ -24,19 +25,19 @@ const Avatar = ({ imgURL }) => {
   );
 };
 
-const SOCIAL_STYLES = {
-  Facebook: { bg: "bg-[#1877F2]/10", hover: "hover:bg-[#1877F2]", text: "text-[#1877F2]" },
-  Instagram: { bg: "bg-[#E1306C]/10", hover: "hover:bg-gradient-to-r hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF]", text: "text-[#E1306C]" },
-  TikTok: { bg: "bg-[#010101]/10", hover: "hover:bg-[#010101]", text: "text-[#010101]" },
+const SOCIAL_CONFIG = {
+  Facebook: { icon: <FaFacebookF />, bg: "bg-[#1877F2]/10", hover: "hover:bg-[#1877F2]", text: "text-[#1877F2]" },
+  Instagram: { icon: <FaInstagram />, bg: "bg-[#E1306C]/10", hover: "hover:bg-gradient-to-r hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF]", text: "text-[#E1306C]" },
+  TikTok: { icon: <FaTiktok />, bg: "bg-[#010101]/10", hover: "hover:bg-[#010101]", text: "text-[#010101]" },
 };
 
-const SocialPill = ({ link, imgURL, label }) => {
+const SocialPill = ({ link, label }) => {
   if (!link) return null;
-  const s = SOCIAL_STYLES[label] || { bg: "bg-gray-100", hover: "hover:bg-gray-800", text: "text-gray-600" };
+  const s = SOCIAL_CONFIG[label] || { icon: null, bg: "bg-gray-100", hover: "hover:bg-gray-800", text: "text-gray-600" };
   return (
     <a href={link} target="_blank" rel="noopener noreferrer"
       className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${s.hover} hover:text-white hover:scale-105 hover:shadow-md transition-all duration-200`}>
-      <img src={imgURL} alt="" className="w-4 h-4 group-hover:brightness-200 transition" />
+      <span className={`text-sm ${s.text} group-hover:text-white transition`}>{s.icon}</span>
       <span className={`text-[11px] font-semibold ${s.text} group-hover:text-white transition`}>{label}</span>
     </a>
   );
@@ -98,9 +99,9 @@ const Contact = () => {
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 mt-4">
-          <SocialPill link={profileData?.socialMediaUrls?.facebook} imgURL="/images/profile/facebook.png" label="Facebook" />
-          <SocialPill link={profileData?.socialMediaUrls?.instagram} imgURL="/images/profile/instagram.png" label="Instagram" />
-          <SocialPill link={profileData?.socialMediaUrls?.tiktok} imgURL="/images/profile/tiktok.png" label="TikTok" />
+          <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+          <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+          <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
         </div>
       </div>
 
