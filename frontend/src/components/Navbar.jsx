@@ -11,6 +11,11 @@ export default function Navbar() {
   const location = useLocation();
   const path = location.pathname;
 
+  const isBookingPage = path.startsWith("/booking");
+  const userId = sessionStorage.getItem("userId");
+  const profileId = path.match(/-(\d+)$/)?.[1];
+  const isOwner = isBookingPage ? (userId && userId === profileId) : true;
+
   const hideCompletely =
     path === '/' ||
     path.startsWith('/register') ||
@@ -35,7 +40,7 @@ export default function Navbar() {
           <Logo size="md" />
 
           <div className="flex items-center gap-2">
-            {is_Logged_in ? (
+            {is_Logged_in && isOwner ? (
               <>
                 <Link
                   to="/dashboard"
@@ -50,7 +55,14 @@ export default function Navbar() {
                   Log out
                 </button>
               </>
-            ) : (
+            ) : isBookingPage ? (
+              <button
+                onClick={() => navigate(-1)}
+                className="text-[13px] font-medium px-4 py-2 text-gray-500 hover:text-gray-800 transition"
+              >
+                ← Back to profile
+              </button>
+            ) : !is_Logged_in ? (
               <>
                 <Link to="/register" className="text-[13px] font-medium px-4 py-2 text-gray-600 hover:text-gray-900 transition">
                   Log in
@@ -62,6 +74,21 @@ export default function Navbar() {
                 >
                   Sign up
                 </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/dashboard"
+                  className="text-[13px] font-semibold px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-[#43623D] hover:text-[#43623D] transition-all"
+                >
+                  Dashboard
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="text-[13px] font-medium px-4 py-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-red-500 transition-all"
+                >
+                  Log out
+                </button>
               </>
             )}
           </div>
