@@ -107,9 +107,10 @@ const Contact = () => {
 
       {/* Bio */}
       {profileData?.bio && (
-        <p className="text-xs text-gray-600 mt-4 leading-relaxed">
-          {profileData.bio}
-        </p>
+        <div className="mt-4 bg-gray-50 rounded-xl border border-gray-100 px-4 py-3">
+          <p className="text-[10px] font-bold text-[#3B5AE6] uppercase tracking-widest mb-1.5">About</p>
+          <p className="text-xs text-gray-600 leading-relaxed">{profileData.bio}</p>
+        </div>
       )}
 
       {isModalOpen && (
