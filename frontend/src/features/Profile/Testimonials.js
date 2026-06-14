@@ -51,7 +51,7 @@ const Testimonials = () => {
   if (valid.length === 0) return null;
 
   return (
-    <div className="bg-[#3B5AE6] px-6 py-10 min-h-[320px] overflow-hidden">
+    <div className="bg-[#3B5AE6] px-6 py-10 overflow-hidden">
       <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">What Clients Say</h2>
       <div className="space-y-3">
         {valid.map((item, index) => (

@@ -126,7 +126,7 @@ const ImageGrid = () => {
   if (extImgs.length === 0) return null;
 
   return (
-    <div className="bg-[url('./images/background-pet.png')] bg-cover px-6 py-10 relative overflow-hidden min-h-[320px]">
+    <div className="bg-[url('./images/background-pet.png')] bg-cover px-6 py-10 relative overflow-hidden">
       {DOODLES.map((d, i) => (
         <span
           key={i}
