@@ -34,10 +34,6 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   };
 
   const handleFileUpload = async (file) => {
-    if (file.size > 1024 * 1024) {
-      toastr.error("Photo must be smaller than 1MB");
-      return;
-    }
     if (uploadedPhotos.length >= maxPhotos) {
       toastr.error("Upgrade to Pro for unlimited photo uploads!");
       return;
@@ -77,7 +73,7 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
           <p className="mt-5 leading-6 text-center text-[#655CBC]/70">
             Click to upload or drag and drop
             <br />
-            PNG, JPG or GIF (max. 1MB)
+            PNG, JPG or GIF
           </p>
           <div className="flex gap-6 self-stretch mt-3">
             <p className="grow text-gray-600">
