@@ -7,7 +7,9 @@ import { FiCheck, FiX, FiZap, FiStar, FiShield } from "react-icons/fi";
 const ManagePlan = () => {
   const userId = sessionStorage.getItem("userId");
   const [profile, setProfile] = useState(null);
-  const [showCancel, setShowCancel] = useState(false);
+  const [cancelStep, setCancelStep] = useState(0); // 0=hidden, 1=pause offer, 2=reason, 3=confirm
+  const [cancelReason, setCancelReason] = useState("");
+  const [cancelNote, setCancelNote] = useState("");
 
   useEffect(() => {
     const fetch = async () => {
@@ -170,22 +172,96 @@ const ManagePlan = () => {
 
             {/* Cancel section */}
             {!isCancelled && (
-              <div className="px-6 py-4 border-t border-gray-100">
-                {!showCancel ? (
-                  <button onClick={() => setShowCancel(true)} className="text-xs text-gray-400 hover:text-red-500 transition">
-                    Cancel plan
-                  </button>
-                ) : (
-                  <div className="bg-red-50 border border-red-100 rounded-xl p-4">
-                    <p className="text-sm font-semibold text-red-800 mb-1">Cancel your plan?</p>
-                    <p className="text-xs text-red-600 mb-4">
-                      Pro features stay active until end of billing period. After that you'll move to Free.
-                    </p>
-                    <div className="flex gap-3">
-                      <button onClick={handleCancel} className="px-4 py-2 text-xs font-semibold text-white bg-red-500 rounded-full hover:bg-red-600 transition">
-                        Yes, cancel
+              <div className="px-6 py-5 border-t border-gray-100">
+                {cancelStep === 0 && (
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">Want to make changes?</p>
+                      <p className="text-xs text-gray-400 mt-0.5">You can pause or cancel your plan anytime</p>
+                    </div>
+                    <button onClick={() => setCancelStep(1)} className="px-4 py-2 text-xs font-semibold text-red-500 border border-red-200 rounded-full hover:bg-red-50 transition">
+                      Cancel plan
+                    </button>
+                  </div>
+                )}
+
+                {cancelStep === 1 && (
+                  <div className="bg-[#f8f6ff] border border-[#655CBC]/20 rounded-xl p-5">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-2xl">⏸️</span>
+                      <div>
+                        <p className="text-sm font-bold text-gray-900">How about pausing instead?</p>
+                        <p className="text-xs text-gray-500 mt-0.5">Take a break without losing your data, bookings, or profile setup.</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-3 mt-4">
+                      <button onClick={() => { toastr.success("Plan paused! We'll check back in 30 days."); setCancelStep(0); }} className="px-5 py-2.5 text-xs font-bold text-white bg-[#655CBC] rounded-full hover:opacity-90 transition">
+                        Pause my plan
                       </button>
-                      <button onClick={() => setShowCancel(false)} className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition">
+                      <button onClick={() => setCancelStep(2)} className="px-5 py-2.5 text-xs font-semibold text-gray-500 hover:text-red-500 transition">
+                        No, I want to cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {cancelStep === 2 && (
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                    <p className="text-sm font-bold text-gray-900 mb-1">We're sorry to see you go 😢</p>
+                    <p className="text-xs text-gray-500 mb-4">Help us improve — why are you cancelling?</p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {["Too expensive", "Not enough features", "Switching to another tool", "Not getting clients", "Just taking a break", "Other"].map((r) => (
+                        <button
+                          key={r}
+                          onClick={() => setCancelReason(r)}
+                          className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-all ${
+                            cancelReason === r
+                              ? "bg-red-500 text-white border-red-500"
+                              : "border-gray-200 text-gray-600 hover:border-gray-400"
+                          }`}
+                        >
+                          {r}
+                        </button>
+                      ))}
+                    </div>
+                    <textarea
+                      value={cancelNote}
+                      onChange={(e) => setCancelNote(e.target.value)}
+                      placeholder="Anything else you'd like us to know? (optional)"
+                      className="w-full px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all resize-none"
+                      rows="2"
+                    />
+                    <div className="flex gap-3 mt-4">
+                      <button
+                        onClick={() => { if (!cancelReason) { toastr.error("Please select a reason"); return; } setCancelStep(3); }}
+                        className="px-5 py-2.5 text-xs font-semibold text-red-500 border border-red-200 rounded-full hover:bg-red-50 transition"
+                      >
+                        Continue to cancel
+                      </button>
+                      <button onClick={() => { setCancelStep(0); setCancelReason(""); setCancelNote(""); }} className="px-5 py-2.5 text-xs font-semibold text-gray-500 hover:text-gray-700 transition">
+                        Never mind
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {cancelStep === 3 && (
+                  <div className="bg-red-50 border border-red-200 rounded-xl p-5">
+                    <p className="text-sm font-bold text-red-800 mb-1">Final confirmation</p>
+                    <p className="text-xs text-red-600 mb-1">
+                      Your Pro features will remain active until the end of your billing period. After that:
+                    </p>
+                    <ul className="text-xs text-red-600 mb-4 space-y-1 ml-4 list-disc">
+                      <li>Booking calendar will be disabled</li>
+                      <li>Photos limited to 4</li>
+                      <li>Analytics and invoicing removed</li>
+                      <li>Your profile stays live on the Free plan</li>
+                    </ul>
+                    <div className="flex gap-3">
+                      <button onClick={handleCancel} className="px-5 py-2.5 text-xs font-bold text-white bg-red-500 rounded-full hover:bg-red-600 transition">
+                        Cancel my plan
+                      </button>
+                      <button onClick={() => { setCancelStep(0); setCancelReason(""); setCancelNote(""); }} className="px-5 py-2.5 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition">
                         Keep my plan
                       </button>
                     </div>
