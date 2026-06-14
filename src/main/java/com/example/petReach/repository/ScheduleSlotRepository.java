@@ -20,4 +20,5 @@ public interface ScheduleSlotRepository extends JpaRepository<ScheduleSlot, Long
     @Query("SELECT s FROM ScheduleSlot s WHERE s.id = :id")
     Optional<ScheduleSlot> findByIdWithLock(@Param("id") Long id);
 
+    ScheduleSlot findByCancelToken(String cancelToken);
 }

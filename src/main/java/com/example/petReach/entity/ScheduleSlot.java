@@ -30,6 +30,8 @@ public class ScheduleSlot {
     private Long clientId;        // <-- Just storing client ID
 
     private String bookingSource; // "customer" or "manual"
+
+    private String cancelToken; // unique token for pet owner to cancel booking
 }
 
 

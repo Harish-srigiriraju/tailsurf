@@ -24,6 +24,7 @@ import NotFoundDashboard from '../ui/cards/NotFoundDashboard';
 import ProfileSuccess from '../features/Create/ProfileSuccess';
 import Terms from '../pages/Terms';
 import Privacy from '../pages/Privacy';
+import CancelBooking from '../pages/CancelBooking';
 
 export function MainRoutes() {
 
@@ -56,6 +57,7 @@ export function MainRoutes() {
         <Route path='/booking/slot' element={<BookingMain /> } />
         <Route path='/booking/details' element={<BookingDetails />} />
         <Route path='/booking/invoice' element={<BookingInvoice />} />
+        <Route path='/booking/cancel/:token' element={<CancelBooking />} />
 
         <Route path='/terms' element={<Terms />} />
         <Route path='/privacy' element={<Privacy />} />

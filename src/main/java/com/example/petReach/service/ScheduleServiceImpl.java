@@ -10,6 +10,7 @@ import com.example.petReach.repository.ScheduleService;
 import com.example.petReach.repository.ScheduleSlotRepository;
 import com.example.petReach.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,16 +26,19 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 public class ScheduleServiceImpl implements ScheduleService {
 
     private final ScheduleSlotRepository slotRepo;
     private final UserRepository userRepo;
     private final ClientRepository clientRepo;
+    private final EmailService emailService;
 
-    public ScheduleServiceImpl(ScheduleSlotRepository slotRepo, UserRepository userRepo, ClientRepository clientRepo) {
+    public ScheduleServiceImpl(ScheduleSlotRepository slotRepo, UserRepository userRepo, ClientRepository clientRepo, EmailService emailService) {
         this.slotRepo = slotRepo;
         this.userRepo = userRepo;
         this.clientRepo = clientRepo;
+        this.emailService = emailService;
     }
 
     @Override
@@ -96,7 +100,49 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         slot.setStatus(SlotStatus.APPOINTED);
         slot.setBookingSource("customer");
-        return slotRepo.save(slot);
+        slot.setCancelToken(java.util.UUID.randomUUID().toString());
+        ScheduleSlot savedSlot = slotRepo.save(slot);
+
+        // Send booking notification emails
+        try {
+            UserProfile sitter = userRepo.findById(savedSlot.getUserProfileId()).orElse(null);
+            Client bookedClient = clientRepo.findById(savedSlot.getClientId()).orElse(null);
+
+            if (sitter != null && bookedClient != null) {
+                String sitterName = sitter.getFirstName() + (sitter.getLastName() != null ? " " + sitter.getLastName() : "");
+                String clientName = bookedClient.getName();
+                String serviceType = savedSlot.getServiceType() != null ? savedSlot.getServiceType() : "Not specified";
+                String dateStr = savedSlot.getStartTime() != null ? savedSlot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
+
+                // Email to sitter
+                if (sitter.getEmail() != null) {
+                    String sitterSubject = sitterName + " — New booking request from " + clientName;
+                    String sitterBody = "You have a new booking request!\n\n"
+                            + "Client: " + clientName + "\n"
+                            + "Email: " + bookedClient.getEmail() + "\n"
+                            + "Service: " + serviceType + "\n"
+                            + "Date: " + dateStr + "\n\n"
+                            + "Manage your bookings at petreach.io";
+                    emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
+                }
+
+                // Email to client
+                if (bookedClient.getEmail() != null) {
+                    String clientSubject = "Booking request sent to " + sitterName;
+                    String clientBody = "Your booking request has been sent to " + sitterName + ".\n\n"
+                            + "Service: " + serviceType + "\n"
+                            + "Date: " + dateStr + "\n\n"
+                            + "Need to cancel? Use this link:\n"
+                            + "https://petreach.io/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
+                            + "This booking is directly with " + sitterName + ". Petreach is a software tool and is not a party to this arrangement.";
+                    emailService.sendEmail(bookedClient.getEmail(), clientSubject, clientBody);
+                }
+            }
+        } catch (Exception e) {
+            log.error("Failed to send booking notification emails", e);
+        }
+
+        return savedSlot;
     }
 
     @Override
@@ -112,7 +158,11 @@ public class ScheduleServiceImpl implements ScheduleService {
             existing.setEndTime(updatedSlot.getEndTime());
         }
 
+        boolean statusChangedToCancelled = false;
         if (updatedSlot.getStatus() != null && !updatedSlot.getStatus().equals(existing.getStatus())) {
+            if (updatedSlot.getStatus() == SlotStatus.CANCELLED && existing.getStatus() != SlotStatus.CANCELLED) {
+                statusChangedToCancelled = true;
+            }
             existing.setStatus(updatedSlot.getStatus());
         }
 
@@ -144,7 +194,32 @@ public class ScheduleServiceImpl implements ScheduleService {
             existing.setClientId(updatedSlot.getClientId());
         }
 
-        return slotRepo.save(existing);
+        ScheduleSlot savedSlot = slotRepo.save(existing);
+
+        // Send cancellation email if status changed to CANCELLED
+        if (statusChangedToCancelled && savedSlot.getClientId() != null) {
+            try {
+                UserProfile sitter = userRepo.findById(savedSlot.getUserProfileId()).orElse(null);
+                Client client = clientRepo.findById(savedSlot.getClientId()).orElse(null);
+
+                if (sitter != null && client != null && client.getEmail() != null) {
+                    String sitterName = sitter.getFirstName() + (sitter.getLastName() != null ? " " + sitter.getLastName() : "");
+                    String serviceType = savedSlot.getServiceType() != null ? savedSlot.getServiceType() : "Not specified";
+                    String dateStr = savedSlot.getStartTime() != null ? savedSlot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
+
+                    String subject = sitterName + " — Booking cancelled";
+                    String body = "Your booking with " + sitterName + " has been cancelled.\n\n"
+                            + "Service: " + serviceType + "\n"
+                            + "Date: " + dateStr + "\n\n"
+                            + "Please contact " + sitterName + " directly for questions.";
+                    emailService.sendEmail(client.getEmail(), subject, body);
+                }
+            } catch (Exception e) {
+                log.error("Failed to send cancellation notification email", e);
+            }
+        }
+
+        return savedSlot;
     }
 
     @Override

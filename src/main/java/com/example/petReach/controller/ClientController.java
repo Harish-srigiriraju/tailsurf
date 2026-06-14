@@ -2,11 +2,18 @@ package com.example.petReach.controller;
 
 import com.example.petReach.entity.Client;
 import com.example.petReach.entity.ScheduleSlot;
+import com.example.petReach.entity.SlotStatus;
+import com.example.petReach.entity.UserProfile;
+import com.example.petReach.repository.ClientRepository;
+import com.example.petReach.repository.ScheduleSlotRepository;
+import com.example.petReach.repository.UserRepository;
+import com.example.petReach.service.EmailService;
 import com.example.petReach.service.ScheduleServiceImpl;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @RestController
@@ -14,9 +21,17 @@ import java.util.List;
 public class ClientController {
 
     private final ScheduleServiceImpl scheduleService;
+    private final ScheduleSlotRepository slotRepo;
+    private final ClientRepository clientRepo;
+    private final UserRepository userRepo;
+    private final EmailService emailService;
 
-    public ClientController(ScheduleServiceImpl scheduleService) {
+    public ClientController(ScheduleServiceImpl scheduleService, ScheduleSlotRepository slotRepo, ClientRepository clientRepo, UserRepository userRepo, EmailService emailService) {
         this.scheduleService = scheduleService;
+        this.slotRepo = slotRepo;
+        this.clientRepo = clientRepo;
+        this.userRepo = userRepo;
+        this.emailService = emailService;
     }
 
     // Get available slots for unregistered client
@@ -37,6 +52,110 @@ public class ClientController {
             return ResponseEntity.status(409).body(e.getMessage());
         } catch (Exception e) {
             return ResponseEntity.status(500).body("Booking failed: " + e.getMessage());
+        }
+    }
+
+    // Cancel a booking by token (from email link — no auth needed)
+    @GetMapping("/cancel/token/{token}")
+    public ResponseEntity<?> cancelByToken(@PathVariable String token) {
+        try {
+            ScheduleSlot slot = slotRepo.findByCancelToken(token);
+            if (slot == null) {
+                return ResponseEntity.status(404).body("Invalid or expired cancellation link");
+            }
+            if (slot.getStatus() == SlotStatus.CANCELLED) {
+                return ResponseEntity.ok("Booking was already cancelled");
+            }
+
+            slot.setStatus(SlotStatus.CANCELLED);
+            slot.setCancelToken(null);
+            slotRepo.save(slot);
+
+            Client client = slot.getClientId() != null ? clientRepo.findById(slot.getClientId()).orElse(null) : null;
+            UserProfile sitter = userRepo.findById(slot.getUserProfileId()).orElse(null);
+
+            if (sitter != null && client != null) {
+                String sitterName = sitter.getFirstName() + (sitter.getLastName() != null ? " " + sitter.getLastName() : "");
+                String serviceType = slot.getServiceType() != null ? slot.getServiceType() : "Not specified";
+                String dateStr = slot.getStartTime() != null ? slot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
+
+                emailService.sendEmail(client.getEmail(),
+                    sitterName + " — Booking cancelled",
+                    "Your booking with " + sitterName + " has been cancelled.\n\nService: " + serviceType + "\nDate: " + dateStr);
+
+                if (sitter.getEmail() != null) {
+                    emailService.sendEmail(sitter.getEmail(),
+                        sitterName + " — Booking cancelled by " + client.getName(),
+                        "A booking has been cancelled by the pet owner.\n\nClient: " + client.getName() + "\nEmail: " + client.getEmail() + "\nService: " + serviceType + "\nDate: " + dateStr + "\n\nThe time slot is now available.");
+                }
+            }
+
+            return ResponseEntity.ok("Booking cancelled successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Cancellation failed: " + e.getMessage());
+        }
+    }
+
+    // Cancel a booking by email verification (from app)
+    @PostMapping("/cancel/{slotId}")
+    public ResponseEntity<?> cancelBooking(@PathVariable Long slotId, @RequestParam String email) {
+        try {
+            ScheduleSlot slot = slotRepo.findById(slotId)
+                    .orElseThrow(() -> new EntityNotFoundException("Booking not found"));
+
+            if (slot.getClientId() == null) {
+                return ResponseEntity.status(400).body("No client associated with this booking");
+            }
+
+            Client client = clientRepo.findById(slot.getClientId())
+                    .orElseThrow(() -> new EntityNotFoundException("Client not found"));
+
+            // Verify the email matches the booking's client email
+            if (!email.equalsIgnoreCase(client.getEmail())) {
+                return ResponseEntity.status(403).body("Email does not match the booking");
+            }
+
+            if (slot.getStatus() == SlotStatus.CANCELLED) {
+                return ResponseEntity.status(409).body("Booking is already cancelled");
+            }
+
+            // Cancel the booking
+            slot.setStatus(SlotStatus.CANCELLED);
+            slotRepo.save(slot);
+
+            // Send cancellation emails to both parties
+            UserProfile sitter = userRepo.findById(slot.getUserProfileId()).orElse(null);
+            if (sitter != null) {
+                String sitterName = sitter.getFirstName() + (sitter.getLastName() != null ? " " + sitter.getLastName() : "");
+                String serviceType = slot.getServiceType() != null ? slot.getServiceType() : "Not specified";
+                String dateStr = slot.getStartTime() != null ? slot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
+
+                // Email to client
+                String clientSubject = sitterName + " — Booking cancelled";
+                String clientBody = "Your booking with " + sitterName + " has been cancelled.\n\n"
+                        + "Service: " + serviceType + "\n"
+                        + "Date: " + dateStr + "\n\n"
+                        + "Please contact " + sitterName + " directly for questions.";
+                emailService.sendEmail(client.getEmail(), clientSubject, clientBody);
+
+                // Email to sitter
+                if (sitter.getEmail() != null) {
+                    String sitterSubject = sitterName + " — Booking cancelled by " + client.getName();
+                    String sitterBody = "A booking has been cancelled by the pet owner.\n\n"
+                            + "Client: " + client.getName() + "\n"
+                            + "Email: " + client.getEmail() + "\n"
+                            + "Service: " + serviceType + "\n"
+                            + "Date: " + dateStr + "\n\n"
+                            + "The time slot is now available for other bookings.";
+                    emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
+                }
+            }
+
+            return ResponseEntity.ok("Booking cancelled successfully");
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(404).body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Cancellation failed: " + e.getMessage());
         }
     }
 

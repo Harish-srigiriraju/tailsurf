@@ -8,6 +8,7 @@ import { FiCheckCircle } from "react-icons/fi";
 import { HiOutlineMail } from "react-icons/hi";
 import { formatHeader } from "../../../utils/formators";
 import { issueInvoice } from "../../../services/booking/invoice/issueInvoiceService";
+import { cancelClientBooking } from "../../../services/booking/createClientBooking";
 import { LoaderUi } from "../../../ui/ui/Loader";
 import { toastr } from "../../../utils/toastr";
 
@@ -15,9 +16,12 @@ const BookingInvoice = () => {
   const [bookingSuccess, setBookingSuccess] = useState(false);
   const [loader, setLoader] = useState(false);
   const [serviceDetails, setServiceDetails] = useState([]);
+  const [cancelled, setCancelled] = useState(false);
+  const [cancelLoader, setCancelLoader] = useState(false);
 
   const serviceType = sessionStorage.getItem("serviceType");
   const userName = sessionStorage.getItem("userName");
+  const slotId = sessionStorage.getItem("timeId");
 
   const bookingDetails = useSelector((state) => state.bookingForm);
   const previewInvoice = useSelector((state) => state.inVoice.invoicePreviewVal);
@@ -49,6 +53,23 @@ const BookingInvoice = () => {
     }
   };
 
+  const handleCancel = async () => {
+    const confirmed = window.confirm("Are you sure you want to cancel this booking?");
+    if (!confirmed) return;
+
+    setCancelLoader(true);
+    try {
+      await cancelClientBooking(slotId, bookingDetails?.email);
+      setCancelled(true);
+      toastr.success("Booking cancelled");
+    } catch (err) {
+      console.error("Error cancelling booking", err);
+      toastr.error("Failed to cancel booking");
+    } finally {
+      setCancelLoader(false);
+    }
+  };
+
   return (
     <section className="mx-20 my-5 p-8 border rounded-lg">
       {loader ? (
@@ -57,14 +78,16 @@ const BookingInvoice = () => {
         <>
           <div className="flex items-center justify-between">
             <h2 className="text-gray-900 font-semibold text-[14px]">{userName}'s Booking Invoice</h2>
-            <button className="text-sm font-semibold px-5 py-2 bg-[#DCFCE7] text-[#43623D] rounded-full">
-              {bookingSuccess ? "Confirmed" : "Pending"}
+            <button className={`text-sm font-semibold px-5 py-2 rounded-full ${
+              cancelled ? "bg-red-100 text-red-600" : "bg-[#DCFCE7] text-[#43623D]"
+            }`}>
+              {cancelled ? "Cancelled" : bookingSuccess ? "Confirmed" : "Pending"}
             </button>
           </div>
 
           <p className="text-gray-400 text-lg">Invoice #{previewInvoice?.invoiceNumber}</p>
 
-          {bookingSuccess && (
+          {bookingSuccess && !cancelled && (
             <div className="w-full flex gap-3 mt-5 bg-[#43623D]/10 border border-[#43623D]/20 p-5 rounded-xl">
               <HiOutlineMail className="text-[15px] text-[#43623D]" />
               <div>
@@ -156,10 +179,36 @@ const BookingInvoice = () => {
             </button>
           )}
 
-          {bookingSuccess && (
+          {bookingSuccess && !cancelled && (
             <h2 className="text-[#98989F] text-center mt-4">
               Thank you for your booking with {userName}! You will receive a confirmation email shortly.
             </h2>
+          )}
+
+          {/* Cancel Booking Button */}
+          {bookingSuccess && !cancelled && (
+            <button
+              className="w-full flex items-center justify-center gap-2 mt-4 font-inter font-semibold bg-white text-red-500 border border-red-300 py-3 rounded-full shadow-sm transition-all duration-200 hover:bg-red-50 hover:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-300"
+              onClick={handleCancel}
+              disabled={cancelLoader}
+            >
+              {cancelLoader ? "Cancelling..." : "Cancel Booking"}
+            </button>
+          )}
+
+          {/* Cancelled state */}
+          {cancelled && (
+            <div className="w-full flex gap-3 mt-5 bg-red-50 border border-red-200 p-5 rounded-xl">
+              <div>
+                <h2 className="text-red-600 text-lg">Booking Cancelled</h2>
+                <h3 className="text-red-600 text-lg">
+                  Your booking with {userName} has been cancelled.
+                </h3>
+                <p className="text-red-400 text-xs mt-1">
+                  You will receive a confirmation email shortly. Please contact {userName} directly for any questions.
+                </p>
+              </div>
+            </div>
           )}
 
           {/* Invoice footer */}
