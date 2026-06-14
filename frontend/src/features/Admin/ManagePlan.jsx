@@ -247,14 +247,18 @@ const ManagePlan = () => {
 
                 {cancelStep === 3 && (
                   <div className="bg-red-50 border border-red-200 rounded-xl p-5">
-                    <p className="text-sm font-bold text-red-800 mb-1">Final confirmation</p>
+                    <p className="text-sm font-bold text-red-800 mb-1">Are you sure you want to leave?</p>
+                    <p className="text-xs text-red-700 mb-3 leading-relaxed">
+                      Your customers will no longer be able to view your availability and send requests directly — they'll have to contact you manually, which increases friction and could cost you clients.
+                    </p>
                     <p className="text-xs text-red-600 mb-1">
-                      Your Pro features will remain active until the end of your billing period. After that:
+                      After your billing period ends:
                     </p>
                     <ul className="text-xs text-red-600 mb-4 space-y-1 ml-4 list-disc">
-                      <li>Request calendar will be disabled</li>
-                      <li>Photos limited to 4</li>
+                      <li>Customers can't check your calendar or send requests</li>
+                      <li>Photo gallery limited to 4</li>
                       <li>Analytics and invoicing removed</li>
+                      <li>No email notifications for new inquiries</li>
                       <li>Your profile stays live on the Free plan</li>
                     </ul>
                     <div className="flex gap-3">
