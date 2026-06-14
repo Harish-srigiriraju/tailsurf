@@ -6,7 +6,7 @@ const Footer = () => {
     <div className="px-5 py-6 flex flex-col items-center justify-center text-center bg-[#f3eef8]">
       <p className="text-gray-500 text-sm font-medium mb-3">Want your own page like this?</p>
       <Link to="/register">
-        <button className="px-6 py-2.5 font-bold rounded-full text-white text-sm shadow-md hover:shadow-lg hover:scale-105 transition-all" style={{ background: '#E8945A' }}>
+        <button className="px-6 py-2.5 font-bold rounded-full text-white text-sm shadow-md hover:shadow-lg hover:scale-105 transition-all" style={{ background: '#3B5AE6' }}>
           Create your own Petreach
         </button>
       </Link>
