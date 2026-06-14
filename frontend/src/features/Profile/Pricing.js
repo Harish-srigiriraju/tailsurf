@@ -6,6 +6,33 @@ import { sendEmail } from "../../services/sendEmailsService";
 import { toastr } from "../../utils/toastr";
 import ContactModal from "../../ui/modal/ContactModal";
 
+const SERVICE_ICONS = {
+  "dog walking": "🐕",
+  "pet sitting": "🐾",
+  "pet boarding": "🏠",
+  "dog boarding": "🏠",
+  "drop-in visits": "🏡",
+  "drop in visits": "🏡",
+  "pet taxi": "🚗",
+  "house sitting": "🏡",
+  "overnight stay": "🌙",
+  "overnight house stay": "🌙",
+  "house + pet sitting": "🏠",
+  "grooming": "✂️",
+  "dog grooming": "✂️",
+  "cat sitting": "🐱",
+  "training": "🎾",
+  "dog training": "🎾",
+};
+
+const getServiceIcon = (name) => {
+  const lower = name?.toLowerCase() || "";
+  for (const [key, icon] of Object.entries(SERVICE_ICONS)) {
+    if (lower.includes(key)) return icon;
+  }
+  return "🐾";
+};
+
 const PricingCard = ({ pricing, isPro, onContact }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -24,9 +51,12 @@ const PricingCard = ({ pricing, isPro, onContact }) => {
       className="bg-white rounded-2xl px-5 py-5 border border-gray-100 cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all"
     >
       <div className="flex items-center justify-between">
-        <div>
+        <div className="flex items-center gap-3">
+          <span className="text-2xl">{getServiceIcon(pricing.serviceName)}</span>
+          <div>
           <h3 className="text-base font-bold text-gray-900">{pricing.serviceName}</h3>
           <p className="text-sm text-gray-500 mt-0.5">${pricing.price} / {formatPrice(pricing.priceType)}</p>
+          </div>
         </div>
         <button
           onClick={(e) => {
