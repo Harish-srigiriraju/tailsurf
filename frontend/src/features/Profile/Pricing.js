@@ -42,8 +42,8 @@ const Pricing = () => {
   const profileData = useSelector((state) => state.homeNew?.profileData || {});
   const { serviceCatalog = [] } = profileData;
 
-  const plan = profileData?.planType || "";
-  const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+  const plan = profileData?.planType || sessionStorage.getItem("plan") || "";
+  const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding" || profileData?.isFoundingSitter;
 
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
