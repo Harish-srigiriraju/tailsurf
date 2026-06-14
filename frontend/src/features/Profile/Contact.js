@@ -62,6 +62,26 @@ const Contact = () => {
 
   return (
     <div className="w-full pt-6 pb-4 px-5">
+      {/* CTA at top */}
+      <div className="flex items-center gap-2 mb-5">
+        <button
+          onClick={() => setModalOpen(true)}
+          className="flex-1 py-3 text-sm font-bold rounded-xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all"
+          style={{ background: '#43623D' }}
+        >
+          ✉️ Contact {profileData?.firstName}
+        </button>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(window.location.href);
+            toastr.success("Link copied!");
+          }}
+          className="w-11 h-11 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 hover:scale-105 transition-all"
+        >
+          <FiSend className="text-sm" />
+        </button>
+      </div>
+
       {/* Profile header — photo left, info right */}
       <div className="flex items-start gap-4">
         <Avatar imgURL={profileData?.profilePhoto} />
@@ -80,24 +100,8 @@ const Contact = () => {
             </p>
           )}
 
-          {/* Action buttons inline */}
+          {/* Social pills */}
           <div className="flex items-center gap-2 mt-3">
-            <button
-              onClick={() => setModalOpen(true)}
-              className="px-5 py-1.5 text-xs font-bold rounded-full text-white hover:opacity-90 transition-all"
-              style={{ background: '#E8945A' }}
-            >
-              Contact
-            </button>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(window.location.href);
-                toastr.success("Link copied!");
-              }}
-              className="w-8 h-8 rounded-full bg-[#E8945A]/10 flex items-center justify-center text-[#E8945A] hover:bg-[#E8945A]/20 hover:scale-105 transition-all"
-            >
-              <FiSend className="text-xs" />
-            </button>
             <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
             <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
             <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
