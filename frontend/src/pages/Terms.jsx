@@ -193,37 +193,56 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">15. Dispute Resolution and Arbitration</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">15. Software Accuracy and Uptime</h2>
+            <p><strong>No Guaranteed Uptime:</strong> Petreach does not guarantee that the Service will be available at all times or that it will be uninterrupted, timely, secure, or error-free. The Service may be temporarily unavailable due to maintenance, updates, server failures, or circumstances beyond our control. Petreach shall not be liable for any losses, missed bookings, scheduling errors, or business interruptions resulting from Service downtime or unavailability.</p>
+            <p><strong>Scheduling and Booking Accuracy:</strong> While Petreach provides calendar and booking management tools, WE DO NOT GUARANTEE THE ACCURACY, RELIABILITY, OR COMPLETENESS OF ANY SCHEDULING, BOOKING, AVAILABILITY, OR CALENDAR DATA. Software bugs, synchronization delays, timezone discrepancies, or user errors may cause booking conflicts, double-bookings, missed appointments, or incorrect time displays. Pet Sitters are solely responsible for verifying and managing their own schedules. Petreach shall not be liable for any consequences arising from scheduling inaccuracies.</p>
+            <p><strong>Data Integrity:</strong> While we take reasonable measures to protect your data, we do not guarantee that data stored on the Service will be preserved indefinitely or will not be lost. You are responsible for maintaining independent backups of important business information, client records, and financial data.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">16. Force Majeure</h2>
+            <p>Petreach shall not be liable for any failure or delay in performing any obligation under these Terms if such failure or delay is caused by circumstances beyond our reasonable control, including but not limited to: acts of God, natural disasters, earthquakes, floods, hurricanes, fires, epidemics, pandemics, public health emergencies, government orders, sanctions, embargoes, war, terrorism, riots, civil unrest, labor disputes, strikes, power outages, internet or telecommunications failures, cyberattacks, distributed denial-of-service attacks, third-party service provider failures (including hosting, cloud services, payment processors, and email providers), changes in law or regulation, or any other event beyond our reasonable control ("Force Majeure Event").</p>
+            <p>During a Force Majeure Event, our obligations under these Terms will be suspended for the duration of the event. If a Force Majeure Event continues for more than 60 days, either party may terminate these Terms upon written notice.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">17. User-Generated Content Disclaimer</h2>
+            <p>Profiles, testimonials, service descriptions, photos, and all other content displayed on Pet Sitter profile pages are created and published solely by the Pet Sitters themselves. Petreach does not review, verify, edit, endorse, or approve any user-generated content. Petreach is not responsible for the accuracy, completeness, truthfulness, or legality of any user-generated content, including but not limited to testimonials, reviews, qualifications, certifications, insurance claims, or pricing information.</p>
+            <p>Pet Owners should independently verify all information presented on Pet Sitter profiles before engaging any services. The presence of a profile on Petreach does not constitute an endorsement, recommendation, or verification by Petreach.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">18. Dispute Resolution and Arbitration</h2>
             <p><strong>Mandatory Arbitration:</strong> Any dispute, claim, or controversy arising out of or relating to these Terms or the Service shall be resolved through binding individual arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, rather than in court, except that either party may bring claims in small claims court if eligible.</p>
             <p><strong>Class Action Waiver:</strong> YOU AND PETREACH AGREE THAT EACH PARTY MAY BRING CLAIMS AGAINST THE OTHER ONLY IN YOUR OR ITS INDIVIDUAL CAPACITY, AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS, CONSOLIDATED, OR REPRESENTATIVE ACTION. The arbitrator may not consolidate more than one person's claims and may not preside over any form of representative or class proceeding.</p>
             <p><strong>Opt-Out:</strong> You may opt out of the arbitration and class action waiver provisions by sending written notice to support@petreach.io within 30 days of first accepting these Terms.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">16. Termination</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">19. Termination</h2>
             <p>We may suspend or terminate your account immediately, without prior notice or liability, for any reason, including but not limited to violation of these Terms, suspected fraud, or conduct we deem harmful to other users or the Service.</p>
             <p>Upon termination: (a) your right to use the Service ceases immediately; (b) your profile and public content will be removed; (c) we may retain your data as required by law or for legitimate business purposes including fraud prevention and financial record-keeping; (d) any outstanding subscription fees remain due.</p>
             <p>You may delete your account at any time by contacting support@petreach.io. Account deletion does not entitle you to any refund of subscription fees.</p>
-            <p>The following sections survive termination: Sections 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, and 17.</p>
+            <p>The following sections survive termination: Sections 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, and 20.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">17. Governing Law</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">20. Governing Law</h2>
             <p>These Terms are governed by and construed in accordance with the laws of the State of New Jersey, United States, without regard to its conflict of law principles. For any claims not subject to arbitration, you consent to the exclusive jurisdiction and venue of the state and federal courts located in Essex County, New Jersey.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">18. Severability</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">21. Severability</h2>
             <p>If any provision of these Terms is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">19. Entire Agreement</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">22. Entire Agreement</h2>
             <p>These Terms, together with the Privacy Policy and any other legal notices or policies published by Petreach on the Service, constitute the entire agreement between you and Petreach regarding your use of the Service. These Terms supersede all prior agreements, representations, and understandings.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">20. Contact</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">23. Contact</h2>
             <p>If you have questions about these Terms, please contact us at:</p>
             <p className="mt-2">
               <strong>PETREACH LLC</strong><br />

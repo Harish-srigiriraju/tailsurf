@@ -30,7 +30,7 @@ const PricingCard = ({ pricing, isPro }) => {
             onClick={handleNavigate}
             className="text-[11px] font-bold px-4 py-1.5 rounded-full bg-[#C8F169] text-[#2a3e26] hover:scale-105 transition-all shadow-sm"
           >
-            Book
+            Request
           </button>
         )}
       </div>
