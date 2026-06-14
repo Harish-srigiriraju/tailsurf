@@ -39,8 +39,8 @@ const features = [
     ),
   },
   {
-    title: "Get requested instantly",
-    desc: "Clients pick an open slot and send a request directly — no more back-and-forth texting. Your calendar syncs automatically so you never get double-booked.",
+    title: "Receive client requests",
+    desc: "Clients pick an open slot and send you a request directly — no more back-and-forth texting. Your calendar syncs automatically so you never get double-booked.",
     bg: "#43623D",
     textColor: "#ffffff",
     descColor: "rgba(255,255,255,0.7)",
