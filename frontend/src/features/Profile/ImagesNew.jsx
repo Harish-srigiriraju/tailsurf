@@ -3,28 +3,25 @@ import { useSelector } from "react-redux";
 import { fetchImgs } from "../../services/userProfileService";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-const BORDER_COLORS = [
-  "#fff9c4",
-  "#e1f5fe",
-  "#fce4ec",
-  "#e8f5e9",
-  "#f3e5f5",
-  "#fff3e0",
-  "#e0f7fa",
-  "#ffe0b2",
+const POLAROID_STYLES = [
+  { pt: 2, pr: 2, pb: 8, pl: 2 },
+  { pt: 3, pr: 2, pb: 6, pl: 3 },
+  { pt: 2, pr: 3, pb: 10, pl: 2 },
+  { pt: 4, pr: 2, pb: 5, pl: 4 },
+  { pt: 2, pr: 4, pb: 8, pl: 2 },
+  { pt: 3, pr: 3, pb: 7, pl: 3 },
+  { pt: 2, pr: 2, pb: 12, pl: 2 },
+  { pt: 5, pr: 2, pb: 6, pl: 5 },
 ];
 
 const PolaroidCard = ({ img, idx }) => {
-  const borderColor = BORDER_COLORS[idx % BORDER_COLORS.length];
+  const s = POLAROID_STYLES[idx % POLAROID_STYLES.length];
 
   return (
-    <div
-      className="flex-shrink-0 group"
-      style={{ width: 140 }}
-    >
+    <div className="flex-shrink-0 group" style={{ width: 145 }}>
       <div
-        className="p-2 pb-5 shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200"
-        style={{ background: borderColor }}
+        className="bg-white shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200"
+        style={{ padding: `${s.pt * 4}px ${s.pr * 4}px ${s.pb * 4}px ${s.pl * 4}px` }}
       >
         <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-44 object-cover" />
       </div>

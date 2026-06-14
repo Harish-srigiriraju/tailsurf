@@ -62,26 +62,6 @@ const Contact = () => {
 
   return (
     <div className="w-full pt-6 pb-4 px-5">
-      {/* CTA at top */}
-      <div className="flex items-center gap-2 mb-5">
-        <button
-          onClick={() => setModalOpen(true)}
-          className="flex-1 py-3 text-sm font-bold rounded-xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all"
-          style={{ background: '#43623D' }}
-        >
-          ✉️ Contact {profileData?.firstName}
-        </button>
-        <button
-          onClick={() => {
-            navigator.clipboard.writeText(window.location.href);
-            toastr.success("Link copied!");
-          }}
-          className="w-11 h-11 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 hover:scale-105 transition-all"
-        >
-          <FiSend className="text-sm" />
-        </button>
-      </div>
-
       {/* Profile header — photo left, info right */}
       <div className="flex items-start gap-4">
         <Avatar imgURL={profileData?.profilePhoto} />
@@ -116,6 +96,26 @@ const Contact = () => {
           <p className="text-sm text-gray-700 leading-relaxed">{profileData.bio}</p>
         </div>
       )}
+
+      {/* CTA below about */}
+      <div className="flex items-center gap-2 mt-4 max-w-xs">
+        <button
+          onClick={() => setModalOpen(true)}
+          className="flex-1 py-2.5 text-sm font-bold rounded-full text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
+          style={{ background: '#43623D' }}
+        >
+          ✉️ Contact {profileData?.firstName}
+        </button>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(window.location.href);
+            toastr.success("Link copied!");
+          }}
+          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 hover:scale-105 transition-all"
+        >
+          <FiSend className="text-sm" />
+        </button>
+      </div>
 
       {isModalOpen && (
         <ContactModal
