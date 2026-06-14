@@ -15,7 +15,7 @@ export const ShareAnywhere = () => {
   const redirectPath = useUserRedirect();
 
   return (
-    <div className="w-full py-20 lg:py-28 px-6 sm:px-10" style={{ background: '#F5A623' }}>
+    <div className="w-full py-20 lg:py-28 px-6 sm:px-10" style={{ background: '#FF6600' }}>
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           {/* Left text */}
