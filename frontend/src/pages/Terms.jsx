@@ -194,8 +194,8 @@ const Terms = () => {
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">15. Software Accuracy and Uptime</h2>
-            <p><strong>No Guaranteed Uptime:</strong> Petreach does not guarantee that the Service will be available at all times or that it will be uninterrupted, timely, secure, or error-free. The Service may be temporarily unavailable due to maintenance, updates, server failures, or circumstances beyond our control. Petreach shall not be liable for any losses, missed bookings, scheduling errors, or business interruptions resulting from Service downtime or unavailability.</p>
-            <p><strong>Scheduling and Booking Accuracy:</strong> While Petreach provides calendar and booking management tools, WE DO NOT GUARANTEE THE ACCURACY, RELIABILITY, OR COMPLETENESS OF ANY SCHEDULING, BOOKING, AVAILABILITY, OR CALENDAR DATA. Software bugs, synchronization delays, timezone discrepancies, or user errors may cause booking conflicts, double-bookings, missed appointments, or incorrect time displays. Pet Sitters are solely responsible for verifying and managing their own schedules. Petreach shall not be liable for any consequences arising from scheduling inaccuracies.</p>
+            <p><strong>No Guaranteed Uptime:</strong> Petreach does not guarantee that the Service will be available at all times or that it will be uninterrupted, timely, secure, or error-free. The Service may be temporarily unavailable due to maintenance, updates, server failures, or circumstances beyond our control. Petreach shall not be liable for any losses, missed requests, scheduling errors, or business interruptions resulting from Service downtime or unavailability.</p>
+            <p><strong>Scheduling and Request Accuracy:</strong> While Petreach provides calendar and request management tools, WE DO NOT GUARANTEE THE ACCURACY, RELIABILITY, OR COMPLETENESS OF ANY SCHEDULING, REQUEST, AVAILABILITY, OR CALENDAR DATA. Software bugs, synchronization delays, timezone discrepancies, or user errors may cause scheduling conflicts, double-bookings, missed appointments, or incorrect time displays. Pet Sitters are solely responsible for verifying and managing their own schedules. Petreach shall not be liable for any consequences arising from scheduling inaccuracies.</p>
             <p><strong>Data Integrity:</strong> While we take reasonable measures to protect your data, we do not guarantee that data stored on the Service will be preserved indefinitely or will not be lost. You are responsible for maintaining independent backups of important business information, client records, and financial data.</p>
           </section>
 
@@ -223,26 +223,46 @@ const Terms = () => {
             <p>We may suspend or terminate your account immediately, without prior notice or liability, for any reason, including but not limited to violation of these Terms, suspected fraud, or conduct we deem harmful to other users or the Service.</p>
             <p>Upon termination: (a) your right to use the Service ceases immediately; (b) your profile and public content will be removed; (c) we may retain your data as required by law or for legitimate business purposes including fraud prevention and financial record-keeping; (d) any outstanding subscription fees remain due.</p>
             <p>You may delete your account at any time by contacting support@petreach.io. Account deletion does not entitle you to any refund of subscription fees.</p>
-            <p>The following sections survive termination: Sections 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, and 20.</p>
+            <p>The following sections survive termination: Sections 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 20, 21, 22, and 23.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">20. Governing Law</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">20. Copyright and DMCA Policy</h2>
+            <p>Petreach respects the intellectual property rights of others. If you believe that content on the Service infringes your copyright, you may submit a Digital Millennium Copyright Act (DMCA) takedown notice to our designated agent:</p>
+            <p className="mt-2"><strong>DMCA Agent:</strong> PETREACH LLC<br /><strong>Email:</strong> dmca@petreach.io</p>
+            <p className="mt-2">Your notice must include: (a) a description of the copyrighted work; (b) the URL of the infringing content; (c) your contact information; (d) a statement of good faith belief; (e) a statement under penalty of perjury that the information is accurate; and (f) your physical or electronic signature.</p>
+            <p><strong>Repeat Infringers:</strong> Petreach will terminate the accounts of users who are determined to be repeat copyright infringers.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">21. Third-Party Links, Services, and Transactions</h2>
+            <p>Pet Sitter profiles may contain links to third-party websites, social media accounts, payment processors, or other external services. <strong>Petreach does not control, endorse, sponsor, or assume responsibility for any third-party content, products, services, or websites.</strong> Your use of third-party services is subject to their own terms and privacy policies.</p>
+            <p><strong>Transactions:</strong> Any transaction, payment, or exchange of services between a Pet Sitter and Pet Owner — whether arranged through links on a Petreach profile or otherwise — is solely between those parties. PETREACH IS NOT THE SELLER, BUYER, BROKER, OR AGENT IN ANY SUCH TRANSACTION. Petreach does not process, hold, or transfer any funds between users. Pet Sitters are solely responsible for collecting their own payments.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">22. No Obligation to Monitor</h2>
+            <p>Petreach has no obligation to monitor, review, screen, or verify the accuracy, legality, quality, or appropriateness of any user-generated content, including but not limited to profile information, service descriptions, pricing, testimonials, photos, qualifications, certifications, or insurance claims. The presence of content on the Service does not imply that Petreach has reviewed or approved such content.</p>
+            <p>Petreach reserves the right, but has no obligation, to remove or disable access to any content that violates these Terms or that we determine, in our sole discretion, to be harmful, offensive, or objectionable.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">23. Governing Law</h2>
             <p>These Terms are governed by and construed in accordance with the laws of the State of New Jersey, United States, without regard to its conflict of law principles. For any claims not subject to arbitration, you consent to the exclusive jurisdiction and venue of the state and federal courts located in Essex County, New Jersey.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">21. Severability</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">24. Severability</h2>
             <p>If any provision of these Terms is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">22. Entire Agreement</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">25. Entire Agreement</h2>
             <p>These Terms, together with the Privacy Policy and any other legal notices or policies published by Petreach on the Service, constitute the entire agreement between you and Petreach regarding your use of the Service. These Terms supersede all prior agreements, representations, and understandings.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">23. Contact</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">26. Contact</h2>
             <p>If you have questions about these Terms, please contact us at:</p>
             <p className="mt-2">
               <strong>PETREACH LLC</strong><br />

@@ -50,8 +50,8 @@ const Privacy = () => {
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li>Provide, operate, and maintain the Service</li>
               <li>Create and display your public pet sitter profile</li>
-              <li>Process bookings, invoices, and payments</li>
-              <li>Send transactional emails (booking confirmations, invoices, account updates)</li>
+              <li>Process requests, invoices, and payments</li>
+              <li>Send transactional emails (request confirmations, invoices, account updates)</li>
               <li>Send marketing communications (with your consent; you can opt out anytime)</li>
               <li>Improve and personalize the Service</li>
               <li>Detect, prevent, and address fraud and security issues</li>
@@ -112,17 +112,24 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">10. Third-Party Links</h2>
-            <p>The Service may contain links to third-party websites (e.g., Instagram, Facebook, Rover). We are not responsible for the privacy practices of these external sites. We encourage you to review their privacy policies.</p>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">10. Data Controller and Processor Roles</h2>
+            <p><strong>Petreach as Controller:</strong> When we collect data for our own purposes — such as account management, analytics, product improvement, and Service operation — Petreach acts as the data controller.</p>
+            <p><strong>Petreach as Processor:</strong> When Pet Sitters use Petreach tools to collect information from Pet Owners (through contact forms, request calendars, or profile interactions), Petreach acts as a data processor on behalf of the Pet Sitter. The Pet Sitter is the data controller for that information and is responsible for handling it in compliance with applicable privacy laws.</p>
+            <p>If you are a Pet Owner who has submitted information through a Pet Sitter's Petreach profile, please contact the Pet Sitter directly regarding how they handle your personal information.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">11. Changes to This Policy</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">11. Third-Party Links</h2>
+            <p>The Service may contain links to third-party websites (e.g., Instagram, Facebook, TikTok). We are not responsible for the privacy practices of these external sites. We encourage you to review their privacy policies.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">12. Changes to This Policy</h2>
             <p>We may update this Privacy Policy from time to time. We will notify you of material changes by email or through the Service. The "Last updated" date at the top reflects the most recent revision.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">12. Contact Us</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">13. Contact Us</h2>
             <p>If you have questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
             <p className="mt-2">
               <strong>Email:</strong> support@petreach.io<br />
