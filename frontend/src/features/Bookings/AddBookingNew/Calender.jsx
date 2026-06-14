@@ -152,8 +152,8 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         })}
       </div>
 
-      {/* Next available hint */}
-      {nextAvailable && !selectedDate && (
+      {/* Next available hint — always show if there's a future date */}
+      {nextAvailable && (
         <div className="mt-4 bg-[#e8f0e6] rounded-xl px-4 py-3 flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold text-[#43623D] uppercase tracking-wider">Next available</p>
@@ -172,10 +172,17 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         </div>
       )}
 
-      {availableDates.size === 0 && availableDatesData.length > 0 && (
+      {!nextAvailable && availableDatesData.length > 0 && (
         <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
-          <p className="text-xs font-semibold text-orange-700">No available dates this month</p>
-          <p className="text-[10px] text-orange-500 mt-0.5">Try checking the next month →</p>
+          <p className="text-xs font-semibold text-orange-700">No available dates found</p>
+          <p className="text-[10px] text-orange-500 mt-0.5">The pet sitter hasn't set their availability yet</p>
+        </div>
+      )}
+
+      {availableDatesData.length === 0 && (
+        <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
+          <p className="text-xs font-semibold text-orange-700">Availability not set up</p>
+          <p className="text-[10px] text-orange-500 mt-0.5">Contact the pet sitter directly to book</p>
         </div>
       )}
     </div>
