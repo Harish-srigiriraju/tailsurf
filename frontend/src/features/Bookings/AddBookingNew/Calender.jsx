@@ -90,16 +90,16 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
       {/* Legend */}
       <div className="flex items-center gap-4 mb-4">
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded bg-[#e8f0e6] border border-[#43623D]/30" />
-          <span className="text-[10px] text-gray-500">Available</span>
+          <div className="w-4 h-4 rounded bg-[#43623D]" />
+          <span className="text-[11px] font-semibold text-gray-700">Available</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded bg-gray-100 border border-gray-200" />
-          <span className="text-[10px] text-gray-500">Unavailable</span>
+          <div className="w-4 h-4 rounded bg-gray-200 relative"><span className="absolute inset-0 flex items-center justify-center text-gray-400 text-[8px]">✕</span></div>
+          <span className="text-[11px] font-semibold text-gray-700">Unavailable</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded bg-[#43623D]" />
-          <span className="text-[10px] text-gray-500">Selected</span>
+          <div className="w-4 h-4 rounded ring-2 ring-[#43623D] bg-white" />
+          <span className="text-[11px] font-semibold text-gray-700">Today</span>
         </div>
       </div>
 
