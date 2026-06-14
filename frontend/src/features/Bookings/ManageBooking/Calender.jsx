@@ -40,8 +40,6 @@ export const BasicCalendar = ({ onDateSelect = () => {}, defaultSelectedDate = n
   };
 
   const handleDateClick = (day) => {
-    const date = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-    if (date < today) return; // Prevent past date selection
     const dateStr = getDateStr(day);
     setSelectedDate(dateStr);
     onDateSelect(dateStr);
@@ -78,10 +76,9 @@ export const BasicCalendar = ({ onDateSelect = () => {}, defaultSelectedDate = n
             <button
               key={index}
               onClick={() => handleDateClick(day)}
-              disabled={isPast}
               className={`w-9 h-9 rounded-lg text-[12px] font-medium transition-all duration-150
-                ${isPast ? "text-gray-300 cursor-not-allowed" :
-                  isSelected ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100"}`}
+                ${isSelected ? "bg-gray-900 text-white" :
+                  isPast ? "text-gray-400 hover:bg-gray-50" : "text-gray-700 hover:bg-gray-100"}`}
             >
               {day}
             </button>
