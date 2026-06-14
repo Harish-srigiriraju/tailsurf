@@ -28,10 +28,11 @@ import { DashboardLayout } from "../Admin/Admin";
 
 // Live phone preview — mirrors actual profile page design
 const LivePreview = ({ profileData }) => {
-  const services = profileData?.services || [];
-  const testimonials = profileData?.testimonials || [];
-  const social = profileData?.socialMediaUrls || {};
-  const photos = profileData?.photoGallery || [];
+  const editData = useSelector((state) => state.profile?.updateNewData);
+  const services = profileData?.services?.length > 0 ? profileData.services : (editData?.serviceCatalog || []);
+  const testimonials = profileData?.testimonials?.length > 0 ? profileData.testimonials : (editData?.testimonials || []);
+  const social = profileData?.socialMediaUrls || editData?.socialMediaUrls || {};
+  const photos = profileData?.photoGallery?.length > 0 ? profileData.photoGallery : (editData?.photoGallery || []);
   const extractedPhotos = useSelector((state) => state.profile.extractedPhotoes) || [];
   const profilePicKey = useSelector((state) => state.form.profilePic);
   const [profilePicUrl, setProfilePicUrl] = useState(null);
@@ -68,8 +69,8 @@ const LivePreview = ({ profileData }) => {
   const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "Hour" : type;
 
   return (
-    <div className="hidden xl:block w-[340px] flex-shrink-0 -mt-24 ml-6">
-      <div className="sticky top-4">
+    <div className="hidden xl:block w-[320px] flex-shrink-0">
+      <div className="sticky top-6">
         <p className="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Live Preview</p>
         <div className="flex items-center gap-2 mb-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
           <span className="text-[11px] text-gray-500 font-mono truncate flex-1">
@@ -283,7 +284,7 @@ export default function Create() {
       )}
 
         {/* Tab bar — scrollable on mobile */}
-        <div className="overflow-x-auto mb-6 max-w-2xl">
+        <div className="overflow-x-auto mb-6">
           <div className="flex items-center gap-1 px-1 py-1 bg-white border border-gray-200 rounded-full min-w-max">
             {tabNames.map((name, idx) => (
               <button
