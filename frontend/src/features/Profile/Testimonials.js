@@ -1,7 +1,10 @@
 import { useSelector } from "react-redux"
 
+const AVATAR_COLORS = ["#3B5AE6", "#43623D", "#E8945A", "#8859A5", "#1a5276", "#e55039", "#1DD1A1"];
+
 const TestimonialsCard = ({ content, name, idx }) => {
   const initials = name?.charAt(0)?.toUpperCase() || "?";
+  const avatarColor = AVATAR_COLORS[idx % AVATAR_COLORS.length];
 
   return (
     <div className="bg-white rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-all">
@@ -10,7 +13,7 @@ const TestimonialsCard = ({ content, name, idx }) => {
       </div>
       <p className="text-sm text-gray-700 leading-relaxed mb-3">"{content}"</p>
       <div className="flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: '#E8945A' }}>
+        <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: avatarColor }}>
           {initials}
         </div>
         <div>
