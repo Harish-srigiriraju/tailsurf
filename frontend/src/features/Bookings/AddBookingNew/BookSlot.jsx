@@ -1,7 +1,7 @@
-// src/pages/BookSlot.jsx
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { FiCalendar, FiClock } from "react-icons/fi";
 
 import { getAvailableSlots } from "../../../services/booking/checkSlotsService";
 import {
@@ -62,7 +62,6 @@ const BookSlot = ({ hideRightBlock }) => {
       const endDate = new Date(slot.endTime);
       const additionalStatus = slot.additionalStatus;
 
-      // Day/Night booking: direct confirmation
       if (
         (selectedPriceType === "Day" || selectedPriceType === "Night") &&
         additionalStatus === "ONLY_DAY_AND_NIGHT"
@@ -73,14 +72,12 @@ const BookSlot = ({ hideRightBlock }) => {
         return;
       }
 
-      // Hourly slots
       if (selectedPriceType === "Hourly" && additionalStatus === "ONLY_HOURLY") {
         generateTimeChunks(startDate, endDate, 60).forEach((chunk) => {
           generatedSlots.push({ ...chunk, id: slot.id, timeZone: slot.timeZone });
         });
       }
 
-      // 30-Minute slots
       if (selectedPriceType === "THIRTY_MIN" && additionalStatus === "ONLY_HOURLY") {
         generateTimeChunks(startDate, endDate, 30).forEach((chunk) => {
           generatedSlots.push({ ...chunk, id: slot.id, timeZone: slot.timeZone });
@@ -104,33 +101,64 @@ const BookSlot = ({ hideRightBlock }) => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row">
-      {/* Calendar */}
-      <div
-        className={`${hideRightBlock ? "w-full" : "w-full md:w-1/2"} p-4 sm:p-7 ml-0 sm:ml-5 bg border rounded-xl`}
-      >
-        <h1 className="pb-5 text-gray-900 font-semibold text-[14px]">Select Available Date</h1>
-        <p className="text-gray-400 w-full sm:w-[60%] pb-5">
-          Choose a date highlighted on the calendar to book your pet sitting appointment.
-        </p>
-        <div className="border rounded-lg py-5 w-full">
-          <CustomCalendar
-            onDateSelect={handleDateChange}
-            availableDatesData={availability}
-          />
+    <div className="max-w-4xl mx-auto">
+      {/* Hero header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#655CBC]/10 rounded-full mb-4">
+          <span className="text-sm">🐾</span>
+          <span className="text-xs font-bold text-[#655CBC] uppercase tracking-wider">Book a Session</span>
         </div>
-        <p className="text-gray-400 pt-2">Highlighted dates show pet sitter availability.</p>
+        <h1 className="text-2xl font-extrabold text-gray-900">Pick a date & time</h1>
+        <p className="text-sm text-gray-500 mt-2 max-w-md mx-auto">
+          Select an available date and time slot that works for you and your furry friend.
+        </p>
       </div>
 
-      {/* Time Slots */}
-      <div
-        className={`${hideRightBlock || ["Day", "Night"].includes(selectedPriceType) ? "hidden" : "w-full md:w-1/2"} p-4 sm:p-7 ml-0 sm:ml-5 mt-4 md:mt-0 bg border rounded-xl`}
-      >
-        <h1 className="pb-5 text-gray-900 font-semibold text-[14px]">Select Time Slot</h1>
-        <p className={`${!selectedDate && "hidden"} text-gray-400 w-[60%] pb-5`}>
-          Choose an available time on {formatHeader(selectedDate)}
-        </p>
-        <TimeSlotViewer selectedDate={selectedDate} slots={timeSlots} />
+      <div className="flex flex-col md:flex-row gap-4">
+        {/* Calendar card */}
+        <div className={`${hideRightBlock ? "w-full" : "w-full md:w-1/2"} bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm`}>
+          <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-[#655CBC]/10 flex items-center justify-center">
+              <FiCalendar className="text-[#655CBC] text-sm" />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-gray-900">Select Date</h2>
+              <p className="text-[10px] text-gray-400">Green dates are available</p>
+            </div>
+          </div>
+          <div className="p-5">
+            <CustomCalendar
+              onDateSelect={handleDateChange}
+              availableDatesData={availability}
+            />
+          </div>
+        </div>
+
+        {/* Time slots card */}
+        <div className={`${hideRightBlock || ["Day", "Night"].includes(selectedPriceType) ? "hidden" : "w-full md:w-1/2"} bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm`}>
+          <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-[#E8945A]/10 flex items-center justify-center">
+              <FiClock className="text-[#E8945A] text-sm" />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-gray-900">Select Time</h2>
+              <p className="text-[10px] text-gray-400">
+                {selectedDate ? formatHeader(selectedDate) : "Pick a date first"}
+              </p>
+            </div>
+          </div>
+          <div className="p-5">
+            {!selectedDate ? (
+              <div className="flex flex-col items-center justify-center py-10 text-center">
+                <span className="text-3xl mb-3">⏰</span>
+                <p className="text-sm font-semibold text-gray-800">Select a date first</p>
+                <p className="text-xs text-gray-400 mt-1">Available time slots will appear here</p>
+              </div>
+            ) : (
+              <TimeSlotViewer selectedDate={selectedDate} slots={timeSlots} />
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
