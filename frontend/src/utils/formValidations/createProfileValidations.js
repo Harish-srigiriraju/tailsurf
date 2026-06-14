@@ -42,9 +42,6 @@ if (!profileData.phone.trim()) {
   
     if (tabIndex === 4) {
       const { instagram, facebook, tiktok } = profileData.socialMediaUrls || {};
-      if (!instagram?.trim() && !facebook?.trim() && !tiktok?.trim()) {
-        errors.push("Provide at least one social media profile.");
-      }
       if (instagram?.trim() && !/^https?:\/\/(www\.)?instagram\.com\/.+/i.test(instagram))
         errors.push("Instagram link must be a valid instagram.com URL");
       if (facebook?.trim() && !/^https?:\/\/(www\.)?facebook\.com\/.+/i.test(facebook))
