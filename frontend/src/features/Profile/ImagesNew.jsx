@@ -57,7 +57,7 @@ const ImageGrid = () => {
             className="flex-shrink-0 rounded-lg overflow-hidden hover:opacity-90 transition-all"
             style={{ width: 130 }}
           >
-            <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-40 object-cover" />
+            <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-52 object-cover" />
           </div>
         ))}
       </div>
