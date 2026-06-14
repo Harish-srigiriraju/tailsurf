@@ -26,19 +26,19 @@ const Avatar = ({ imgURL }) => {
 };
 
 const SOCIAL_CONFIG = {
-  Facebook: { icon: <FaFacebookF />, bg: "bg-[#1877F2]/10", hover: "hover:bg-[#1877F2]", text: "text-[#1877F2]" },
-  Instagram: { icon: <FaInstagram />, bg: "bg-[#E1306C]/10", hover: "hover:bg-gradient-to-r hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF]", text: "text-[#E1306C]" },
-  TikTok: { icon: <FaTiktok />, bg: "bg-[#010101]/10", hover: "hover:bg-[#010101]", text: "text-[#010101]" },
+  Facebook: { icon: <FaFacebookF />, bg: "bg-[#1877F2]", hoverBg: "hover:bg-[#1460c8]" },
+  Instagram: { icon: <FaInstagram />, bg: "bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]", hoverBg: "hover:opacity-80" },
+  TikTok: { icon: <FaTiktok />, bg: "bg-[#010101]", hoverBg: "hover:bg-[#333]" },
 };
 
 const SocialPill = ({ link, label }) => {
   if (!link) return null;
-  const s = SOCIAL_CONFIG[label] || { icon: null, bg: "bg-gray-100", hover: "hover:bg-gray-800", text: "text-gray-600" };
+  const s = SOCIAL_CONFIG[label] || { icon: null, bg: "bg-gray-600", hoverBg: "hover:bg-gray-500" };
   return (
     <a href={link} target="_blank" rel="noopener noreferrer"
-      className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-full ${s.bg} ${s.hover} hover:text-white hover:scale-105 hover:shadow-md transition-all duration-200`}>
-      <span className={`text-sm ${s.text} group-hover:text-white transition`}>{s.icon}</span>
-      <span className={`text-[11px] font-semibold ${s.text} group-hover:text-white transition`}>{label}</span>
+      className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${s.hoverBg} hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200`}>
+      <span className="text-sm text-white">{s.icon}</span>
+      <span className="text-[11px] font-semibold text-white">{label}</span>
     </a>
   );
 };
@@ -78,7 +78,7 @@ const Contact = () => {
             : "PET SITTER"}
         </p>
         {profileData?.city && (
-          <p className="mt-1.5 text-[11px] text-gray-400">
+          <p className="mt-1.5 text-[11px] font-semibold text-gray-700">
             📍 {profileData.city}, {profileData.state}
           </p>
         )}
