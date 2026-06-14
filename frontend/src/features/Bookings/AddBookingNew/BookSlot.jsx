@@ -14,6 +14,8 @@ import { formatHeader } from "../../../utils/formators";
 import { toastr } from "../../../utils/toastr";
 import { CustomCalendar } from "./Calender";
 import { TimeSlotViewer } from "./TimeSlotViewer";
+import ContactModal from "../../../ui/modal/ContactModal";
+import { sendEmail } from "../../../services/sendEmailsService";
 
 const BookSlot = ({ hideRightBlock }) => {
   const navigate = useNavigate();
@@ -21,6 +23,9 @@ const BookSlot = ({ hideRightBlock }) => {
 
   const [availability, setAvailability] = useState([]);
   const [serviceList, setServiceList] = useState([]);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactFormData, setContactFormData] = useState(null);
+  const [messageSent, setMessageSent] = useState(false);
 
   const userId = sessionStorage.getItem("userId");
   const serviceType = sessionStorage.getItem("serviceType");
@@ -113,6 +118,29 @@ const BookSlot = ({ hideRightBlock }) => {
     return chunks;
   };
 
+  const sitterName = sessionStorage.getItem("userName") || "";
+  const sitterId = sessionStorage.getItem("userId") || "";
+
+  const handleContactSitter = () => {
+    setMessageSent(false);
+    setContactOpen(true);
+  };
+
+  const handleSendEmail = async () => {
+    try {
+      const response = await sendEmail(sitterId, {
+        name: contactFormData.name,
+        email: contactFormData.email,
+        message: contactFormData.message,
+      });
+      toastr.success(response);
+      setMessageSent(true);
+      setTimeout(() => setContactOpen(false), 3000);
+    } catch (err) {
+      toastr.error("Something went wrong");
+    }
+  };
+
   return (
     <div className="max-w-4xl mx-auto">
       <div className="flex flex-col md:flex-row gap-4 mt-4">
@@ -131,6 +159,7 @@ const BookSlot = ({ hideRightBlock }) => {
             <CustomCalendar
               onDateSelect={handleDateChange}
               availableDatesData={availability}
+              onContact={handleContactSitter}
             />
           </div>
         </div>
@@ -161,6 +190,18 @@ const BookSlot = ({ hideRightBlock }) => {
           </div>
         </div>
       </div>
+
+      {contactOpen && (
+        <ContactModal
+          isOpen={contactOpen}
+          onClose={() => setContactOpen(false)}
+          adminName={sitterName}
+          handleSend={handleSendEmail}
+          formValues={(val) => setContactFormData(val)}
+          success={messageSent}
+          defaultMessage={serviceList?.serviceName ? `Hi! I'm interested in your ${serviceList.serviceName} service. Are you available?` : ""}
+        />
+      )}
     </div>
   );
 };
