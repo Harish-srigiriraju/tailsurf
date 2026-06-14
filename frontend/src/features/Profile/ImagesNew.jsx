@@ -74,7 +74,7 @@ const ImageGrid = () => {
   if (extImgs.length === 0) return null;
 
   return (
-    <div className="px-3 sm:px-6 py-10 sm:py-[68px]">
+    <div className="bg-[url('./images/background-pet.png')] bg-cover px-3 sm:px-6 py-10 sm:py-[68px]">
       <div className="flex items-center justify-between mb-5">
         <h2 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Gallery</h2>
         <div className="flex gap-1.5">
