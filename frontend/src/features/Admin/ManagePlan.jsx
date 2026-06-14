@@ -22,6 +22,8 @@ const ManagePlan = () => {
   const plan = profile?.planType || sessionStorage.getItem("plan") || "free";
   const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
   const isFounding = profile?.isFoundingSitter || plan === "pro_beta_founding";
+  const isCancelled = profile?.planCancelled;
+  const expiresAt = profile?.planExpiresAt;
 
   const handleCancel = async () => {
     try {
@@ -65,8 +67,11 @@ const ManagePlan = () => {
                    isPro ? '$29/month' : 'Forever free'}
                 </p>
               </div>
-              <span className={`ml-auto text-xs font-bold px-3 py-1 rounded-full ${isPro ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
-                {isPro ? 'Active' : 'Current'}
+              <span className={`ml-auto text-xs font-bold px-3 py-1 rounded-full ${
+                isCancelled ? 'bg-yellow-50 text-yellow-700' :
+                isPro ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'
+              }`}>
+                {isCancelled ? 'Cancelling' : isPro ? 'Active' : 'Current'}
               </span>
             </div>
 
@@ -97,7 +102,14 @@ const ManagePlan = () => {
             </div>
 
             {/* Actions */}
-            {isPro ? (
+            {isPro && isCancelled ? (
+              <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+                <p className="text-sm font-semibold text-yellow-800 mb-1">Plan cancellation scheduled</p>
+                <p className="text-xs text-yellow-700">
+                  Your Pro features remain active until <span className="font-bold">{new Date(expiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>. After that you'll be moved to the Free plan.
+                </p>
+              </div>
+            ) : isPro ? (
               <div>
                 {!showCancel ? (
                   <button
@@ -110,7 +122,7 @@ const ManagePlan = () => {
                   <div className="bg-red-50 border border-red-200 rounded-xl p-4">
                     <p className="text-sm font-semibold text-red-800 mb-1">Are you sure?</p>
                     <p className="text-xs text-red-600 mb-4">
-                      You'll lose access to bookings, invoicing, analytics, and unlimited photos. Your profile will remain active on the Free plan.
+                      Your Pro features will remain active until the end of your billing period. After that, you'll be downgraded to the Free plan.
                     </p>
                     <div className="flex gap-3">
                       <button
@@ -151,7 +163,9 @@ const ManagePlan = () => {
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Status</span>
-                <span className="font-semibold text-green-600">Active</span>
+                <span className={`font-semibold ${isCancelled ? 'text-yellow-600' : 'text-green-600'}`}>
+                  {isCancelled ? `Active until ${new Date(expiresAt).toLocaleDateString()}` : 'Active'}
+                </span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Support</span>

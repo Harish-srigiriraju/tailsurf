@@ -186,10 +186,17 @@ const Admin = () => {
   React.useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const { getuserProfileDetails } = await import("../../services/userProfileService");
-        const data = await getuserProfileDetails(userId);
+        const res = await fetch(`/api/users/${userId}/check-plan`);
+        const data = await res.json();
         setProfile(data);
-      } catch (e) {}
+        if (data.planType) sessionStorage.setItem("plan", data.planType);
+      } catch (e) {
+        try {
+          const { getuserProfileDetails } = await import("../../services/userProfileService");
+          const data = await getuserProfileDetails(userId);
+          setProfile(data);
+        } catch (e2) {}
+      }
     };
     if (userId) fetchProfile();
   }, [userId]);

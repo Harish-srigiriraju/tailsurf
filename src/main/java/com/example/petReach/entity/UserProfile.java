@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -29,6 +30,8 @@ public class UserProfile {
     private String couponCode;
     private Boolean isFoundingSitter = false;
     private String planType = "free";
+    private Boolean planCancelled = false;
+    private LocalDate planExpiresAt;
     private Integer profileViews = 0;
 
     @ElementCollection
