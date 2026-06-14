@@ -34,7 +34,7 @@ const ManagePlan = () => {
         sessionStorage.setItem("plan", "free");
         toastr.success("Plan cancellation scheduled.");
         setProfile(prev => ({ ...prev, planCancelled: true, planExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] }));
-        setShowCancel(false);
+        setCancelStep(0);
       } else {
         toastr.error("Failed to cancel plan. Please contact support.");
       }
