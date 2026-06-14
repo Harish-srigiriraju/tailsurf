@@ -283,8 +283,8 @@ export default function Create() {
       )}
 
         {/* Tab bar — scrollable on mobile */}
-        <div className="w-full overflow-x-auto mb-6">
-          <div className="flex items-center gap-1 px-1 py-1 bg-white border-2 border-gray-200 rounded-full min-w-max shadow-sm">
+        <div className="overflow-x-auto mb-6 max-w-2xl">
+          <div className="flex items-center gap-1 px-1 py-1 bg-white border border-gray-200 rounded-full min-w-max">
             {tabNames.map((name, idx) => (
               <button
                 key={idx}
