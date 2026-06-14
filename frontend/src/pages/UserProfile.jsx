@@ -69,20 +69,22 @@ const UserProfile = () => {
       {loader ? (
         <LoaderUi />
       ) : (
-        <div className="relative z-10 max-w-[680px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-8 px-0 sm:px-4">
+        <div className="relative z-10 max-w-[680px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-8 px-0 sm:px-4 flex flex-col gap-4">
+          {/* Contact card */}
           <div className="bg-white rounded-none sm:rounded-3xl shadow-2xl overflow-visible pt-16">
             <Contact />
-            <div className="px-3 sm:px-5 pb-6 flex flex-col gap-4">
-              <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden bg-white">
-                <Pricing />
-              </div>
-              <div className="rounded-2xl border border-[#8859A5]/20 shadow-sm overflow-hidden">
-                <Testimonials />
-              </div>
-              <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden bg-white">
-                <ImagesNew />
-              </div>
-            </div>
+          </div>
+          {/* Content cards */}
+          <div className="rounded-none sm:rounded-2xl border border-gray-200 shadow-sm overflow-hidden bg-white">
+            <Pricing />
+          </div>
+          <div className="rounded-none sm:rounded-2xl border border-[#8859A5]/20 shadow-sm overflow-hidden">
+            <Testimonials />
+          </div>
+          <div className="rounded-none sm:rounded-2xl border border-gray-200 shadow-sm overflow-hidden bg-white">
+            <ImagesNew />
+          </div>
+          <div className="bg-white rounded-none sm:rounded-2xl shadow-sm overflow-hidden">
             <Footer />
           </div>
         </div>
