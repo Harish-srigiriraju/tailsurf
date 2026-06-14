@@ -175,14 +175,26 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
       {!nextAvailable && availableDatesData.length > 0 && (
         <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
           <p className="text-xs font-semibold text-orange-700">No available dates found</p>
-          <p className="text-[10px] text-orange-500 mt-0.5">The pet sitter hasn't set their availability yet</p>
+          <p className="text-[10px] text-orange-500 mt-1">The pet sitter hasn't set availability for this service yet</p>
+          <a
+            href={`/profile/${sessionStorage.getItem("userName")?.toLowerCase() || ""}-${sessionStorage.getItem("userId") || ""}`}
+            className="inline-block mt-3 px-4 py-2 text-xs font-bold text-white bg-[#43623D] rounded-full hover:opacity-90 transition"
+          >
+            Contact pet sitter directly
+          </a>
         </div>
       )}
 
       {availableDatesData.length === 0 && (
         <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
           <p className="text-xs font-semibold text-orange-700">Availability not set up</p>
-          <p className="text-[10px] text-orange-500 mt-0.5">Contact the pet sitter directly to book</p>
+          <p className="text-[10px] text-orange-500 mt-1">This pet sitter hasn't configured their calendar yet</p>
+          <a
+            href={`/profile/${sessionStorage.getItem("userName")?.toLowerCase() || ""}-${sessionStorage.getItem("userId") || ""}`}
+            className="inline-block mt-3 px-4 py-2 text-xs font-bold text-white bg-[#43623D] rounded-full hover:opacity-90 transition"
+          >
+            Contact pet sitter directly
+          </a>
         </div>
       )}
     </div>
