@@ -16,7 +16,7 @@ export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
         <img src={dogIcon} alt="Petreach" className={`${s.icon} object-contain brightness-200`} />
       </div>
       <span className={`${s.text} font-black tracking-wide`} style={{ fontFamily: "'DM Sans', Inter, sans-serif" }}>
-        <span style={{ color: '#655CBC' }}>Pet</span><span style={{ color: '#E8945A' }}>reach</span>
+        <span style={{ color: '#655CBC' }}>Pet</span><span style={{ color: '#FF6600' }}>reach</span>
       </span>
     </div>
   );
