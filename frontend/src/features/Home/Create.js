@@ -43,18 +43,18 @@ export const Create = () => {
             {isUserLoggedIn ? (
               <>
                 {is_New_User === 'true' ? (
-                  <Link to='/profile/create'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#1a1a1a] text-white hover:bg-black transition">Create Profile</button></Link>
+                  <Link to='/profile/create'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Create Profile</button></Link>
                 ) : (
                   <>
                     <Link to='/dashboard'><button className="text-[14px] font-medium text-gray-700 px-5 py-2.5 rounded-full hover:bg-gray-100 transition">Dashboard</button></Link>
-                    <Link to='/profile'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#1a1a1a] text-white hover:bg-black transition">Profile</button></Link>
+                    <Link to='/profile'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Profile</button></Link>
                   </>
                 )}
               </>
             ) : (
               <>
                 <Link to="/register"><button className="text-[14px] font-medium text-gray-700 px-5 py-2.5 rounded-full hover:bg-gray-100 transition" onClick={() => dispatch(setBtnType(0))}>Log in</button></Link>
-                <Link to="/register"><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#1a1a1a] text-white hover:bg-black transition" onClick={() => dispatch(setBtnType(1))}>Sign up free</button></Link>
+                <Link to="/register"><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition" onClick={() => dispatch(setBtnType(1))}>Sign up free</button></Link>
               </>
             )}
           </div>
@@ -72,18 +72,18 @@ export const Create = () => {
         {isUserLoggedIn ? (
           <div className="flex flex-col gap-3">
             {is_New_User === 'true' ? (
-              <Link to='/profile/create' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-gray-900 transition w-full">Create Profile</button></Link>
+              <Link to='/profile/create' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#3B5AE6] transition w-full">Create Profile</button></Link>
             ) : (
               <>
                 <Link to='/admin' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-gray-700 text-base border border-gray-200 rounded-full px-6 py-2.5 hover:bg-gray-50 transition w-full">Dashboard</button></Link>
-                <Link to='/profile' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-gray-900 transition w-full">Profile</button></Link>
+                <Link to='/profile' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#3B5AE6] transition w-full">Profile</button></Link>
               </>
             )}
           </div>
         ) : (
           <>
             <Link to="/register"><button onClick={() => { setMenuOpen(false); dispatch(setBtnType(0)); }} className="flex items-center gap-2 text-gray-700 text-base border border-gray-200 rounded-full px-6 py-2.5 hover:bg-gray-50 transition w-full"><FaSignInAlt /> Log In</button></Link>
-            <Link to="/register"><button onClick={() => { setMenuOpen(false); dispatch(setBtnType(1)); }} className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-gray-900 transition w-full"><FaUserPlus /> Sign Up</button></Link>
+            <Link to="/register"><button onClick={() => { setMenuOpen(false); dispatch(setBtnType(1)); }} className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#3B5AE6] transition w-full"><FaUserPlus /> Sign Up</button></Link>
           </>
         )}
       </div>
