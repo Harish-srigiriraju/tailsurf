@@ -48,7 +48,7 @@ const Pricing = () => {
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
   return (
-    <section className="px-5 py-8" style={{ background: 'linear-gradient(180deg, #f3eef8 0%, #fce4ec 50%, #f3eef8 100%)' }}>
+    <section className="px-5 py-8" style={{ background: 'linear-gradient(180deg, #d5c8e8 0%, #e8b4c8 50%, #d5c8e8 100%)' }}>
       <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest mb-4">Services</h2>
       <div className="space-y-2.5">
         {serviceCatalog.map((pricing, idx) => (
