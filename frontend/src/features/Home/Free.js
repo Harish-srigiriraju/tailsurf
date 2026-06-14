@@ -5,7 +5,7 @@ import { FiCheck, FiX } from "react-icons/fi";
 const freeTier = {
   name: "Free",
   price: "0",
-  subtitle: "Forever free",
+  subtitle: "Forever free · No credit card required",
   cta: "Start Free",
   highlighted: false,
   features: [
@@ -25,7 +25,7 @@ const freeTier = {
 const proTier = {
   name: "Pro",
   price: "29",
-  subtitle: "Everything you need to grow",
+  subtitle: "Everything you need to grow · Cancel anytime",
   cta: "Start Pro — 30 day free trial",
   highlighted: true,
   features: [
@@ -145,9 +145,6 @@ export const Free = () => {
           </div>
         </div>
 
-        <p className="text-center text-gray-400 text-sm mt-8">
-          No credit card required. Cancel anytime.
-        </p>
       </div>
     </div>
   );
