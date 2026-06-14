@@ -18,6 +18,7 @@ import { scheduleSlots } from "../../../services/booking/manageBookings/schedule
 
 const MyBooking = ({ onDateSelect }) => {
   const [scheduledBookings, setScheduledBookings] = useState([]);
+  const [nextBooking, setNextBooking] = useState(null);
   const [openCreateModal, setOpenCreateModal] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editBooking, setEditBooking] = useState(null);
@@ -60,6 +61,20 @@ const MyBooking = ({ onDateSelect }) => {
       fetchBookings();
     }
   }, [userID, onDateSelect]);
+
+  useEffect(() => {
+    const fetchNext = async () => {
+      try {
+        const allSlots = await getScheduledSlots(userID);
+        const now = new Date();
+        const upcoming = allSlots
+          .filter(s => s.clientId && s.status === "APPOINTED" && new Date(s.startTime) > now)
+          .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+        setNextBooking(upcoming.length > 0 ? upcoming[0] : null);
+      } catch (e) {}
+    };
+    if (userID) fetchNext();
+  }, [userID, scheduledBookings]);
 
   const fetchStoreData = async () => {
     try {
@@ -213,10 +228,28 @@ const MyBooking = ({ onDateSelect }) => {
             )}
           </div>
           {bookingCount === 0 && (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
+            <div className="flex flex-col items-center justify-center py-10 text-center">
               <span className="text-3xl mb-3">📅</span>
               <p className="text-sm font-semibold text-gray-800">No bookings on this date</p>
               <p className="text-xs text-gray-400 mt-1">{new Date(onDateSelect) >= new Date(new Date().toLocaleDateString("en-CA")) ? 'Click "Add Booking" to schedule one' : "Past date — view only"}</p>
+
+              {nextBooking && (
+                <div className="mt-6 w-full max-w-sm bg-[#f8f6ff] border border-[#655CBC]/20 rounded-xl p-4 text-left">
+                  <p className="text-[10px] font-bold text-[#655CBC] uppercase tracking-wider mb-2">Next Upcoming</p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">{nextBooking.serviceType || "Booking"}</p>
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        {new Date(nextBooking.startTime).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+                        {nextBooking.pricingType !== "Day" && nextBooking.pricingType !== "Night" && (
+                          <> · {new Date(nextBooking.startTime).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</>
+                        )}
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-bold text-green-600 bg-green-50 px-2.5 py-1 rounded-full">Confirmed</span>
+                  </div>
+                </div>
+              )}
             </div>
           )}
           {scheduledBookings?.map((booking, key) => (
