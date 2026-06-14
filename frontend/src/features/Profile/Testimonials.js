@@ -24,7 +24,7 @@ const TestimonialsCard = ({ content, name, idx }) => {
       </div>
       <p className="text-sm text-gray-700 leading-relaxed mb-3">"{content}"</p>
       <div className="flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: '#8859A5' }}>
+        <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: '#E8945A' }}>
           {initials}
         </div>
         <div>
@@ -45,7 +45,7 @@ const Testimonials = () => {
 
   return (
     <div className="bg-[#f3eef8] px-5 py-6 overflow-hidden">
-      <h2 className="text-xs font-bold text-[#8859A5] uppercase tracking-widest mb-4">Testimonials</h2>
+      <h2 className="text-xs font-bold text-[#3B5AE6] uppercase tracking-widest mb-4">Testimonials</h2>
       <div className="space-y-3">
         {valid.map((item, index) => (
           <TestimonialsCard key={index} name={item?.customerName} content={item?.testimonial} idx={index} />

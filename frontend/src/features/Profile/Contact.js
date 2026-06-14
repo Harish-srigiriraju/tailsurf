@@ -69,7 +69,7 @@ const Contact = () => {
           <h1 className="text-lg font-bold text-gray-900 leading-tight">
             {profileData?.firstName} {profileData?.lastName}
           </h1>
-          <p className="text-[10px] font-bold text-[#8859A5] uppercase tracking-wider mt-0.5">
+          <p className="text-[10px] font-bold text-[#3B5AE6] uppercase tracking-wider mt-0.5">
             {profileData?.serviceCatalog?.length > 0
               ? profileData.serviceCatalog.slice(0, 2).map(s => s.serviceName?.substring(0, 15)).join(" · ")
               : "PET SITTER"}
@@ -85,7 +85,7 @@ const Contact = () => {
             <button
               onClick={() => setModalOpen(true)}
               className="px-5 py-1.5 text-xs font-bold rounded-full text-white hover:opacity-90 transition-all"
-              style={{ background: '#8859A5' }}
+              style={{ background: '#E8945A' }}
             >
               Contact
             </button>
@@ -94,7 +94,7 @@ const Contact = () => {
                 navigator.clipboard.writeText(window.location.href);
                 toastr.success("Link copied!");
               }}
-              className="w-8 h-8 rounded-full bg-[#8859A5]/10 flex items-center justify-center text-[#8859A5] hover:bg-[#8859A5]/20 hover:scale-105 transition-all"
+              className="w-8 h-8 rounded-full bg-[#E8945A]/10 flex items-center justify-center text-[#E8945A] hover:bg-[#E8945A]/20 hover:scale-105 transition-all"
             >
               <FiSend className="text-xs" />
             </button>
