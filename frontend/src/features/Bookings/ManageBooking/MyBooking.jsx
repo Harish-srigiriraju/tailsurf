@@ -210,7 +210,7 @@ const MyBooking = ({ onDateSelect }) => {
               Add Booking
             </button>
           </div>
-          {(!scheduledBookings || scheduledBookings.length === 0) && (
+          {bookingCount === 0 && (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <span className="text-3xl mb-3">📅</span>
               <p className="text-sm font-semibold text-gray-800">No bookings on this date</p>
