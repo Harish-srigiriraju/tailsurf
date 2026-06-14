@@ -21,7 +21,7 @@ const PricingCard = ({ pricing }) => {
       className="bg-white rounded-2xl px-5 py-4 flex items-center justify-between cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all border border-gray-100"
     >
       <h3 className="text-sm font-semibold text-gray-800 truncate mr-3">{pricing.serviceName}</h3>
-      <span className="flex-shrink-0 text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: '#E8945A' }}>
+      <span className="flex-shrink-0 text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: '#43623D' }}>
         ${pricing.price} / {formatPrice(pricing.priceType)}
       </span>
     </div>
@@ -35,7 +35,7 @@ const Pricing = () => {
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
   return (
-    <section className="bg-[#E8945A] px-6 py-[82px]">
+    <section className="bg-[#655CBC] px-6 py-[82px]">
       <h2 className="text-xs font-bold text-white uppercase tracking-widest mb-4">Services</h2>
       <div className="space-y-3">
         {serviceCatalog.map((pricing, idx) => (
