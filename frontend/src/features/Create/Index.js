@@ -301,9 +301,9 @@ export default function Create() {
         </div>
 
         {/* Main content: form + preview */}
-        <div className="flex gap-8">
+        <div className="flex gap-5">
           {/* Left — Form */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 max-w-2xl">
             <form onSubmit={(e) => e.preventDefault()} className="w-full">
               <div className="pb-6">
                 {currentTab === 0 && <PersonalInfoForm />}
