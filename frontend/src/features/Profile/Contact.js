@@ -15,11 +15,11 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 flex justify-center items-center overflow-hidden flex-shrink-0" style={{ border: '3px solid #8859A5' }}>
+    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 flex justify-center items-center overflow-hidden flex-shrink-0" style={{ border: '3px solid #8859A5' }}>
       {extImg ? (
-        <img src={extImg} alt="Profile" className="w-full h-full object-cover rounded-full" />
+        <img src={extImg} alt="Profile" className="w-full h-full object-cover rounded-xl" />
       ) : (
-        <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-3xl">🐾</div>
+        <div className="w-full h-full rounded-xl bg-gray-100 flex items-center justify-center text-3xl">🐾</div>
       )}
     </div>
   );
