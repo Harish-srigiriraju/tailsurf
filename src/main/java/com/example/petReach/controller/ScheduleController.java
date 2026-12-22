@@ -3,10 +3,16 @@ package com.example.petReach.controller;
 import com.example.petReach.dto.ScheduleSlotWithClientResponseDto;
 import com.example.petReach.entity.Client;
 import com.example.petReach.entity.ScheduleSlot;
+import com.example.petReach.entity.UserProfile;
 import com.example.petReach.repository.ClientRepository;
 import com.example.petReach.repository.ScheduleService;
+import com.example.petReach.repository.ScheduleSlotRepository;
+import com.example.petReach.repository.UserRepository;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -14,20 +20,34 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/schedule")
-@CrossOrigin(origins = "*")
 public class ScheduleController {
 
     private final ScheduleService scheduleService;
     private final ClientRepository clientRepository;
+    private final UserRepository userRepository;
+    private final ScheduleSlotRepository slotRepository;
 
-    public ScheduleController(ScheduleService scheduleService, ClientRepository clientRepository) {
+    public ScheduleController(ScheduleService scheduleService, ClientRepository clientRepository,
+                              UserRepository userRepository, ScheduleSlotRepository slotRepository) {
         this.scheduleService = scheduleService;
         this.clientRepository = clientRepository;
+        this.userRepository = userRepository;
+        this.slotRepository = slotRepository;
     }
 
-    /** Create a new schedule slot */
+    private Long getAuthUserId() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getName() == null) return null;
+        UserProfile user = userRepository.findByEmail(auth.getName());
+        return user != null ? user.getId() : null;
+    }
+
     @PostMapping("/{id}")
-    public ResponseEntity<ScheduleSlotWithClientResponseDto> create(@PathVariable Long id, @RequestBody ScheduleSlotWithClientResponseDto slotDto) {
+    public ResponseEntity<?> create(@PathVariable Long id, @RequestBody ScheduleSlotWithClientResponseDto slotDto) {
+        Long authId = getAuthUserId();
+        if (authId == null || !authId.equals(id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
+        }
         try {
             ScheduleSlot createdSlot = scheduleService.createAvailableSlot(id, slotDto);
             Client client = createdSlot.getClientId() != null ? clientRepository.findById(createdSlot.getClientId()).orElse(null) : null;
@@ -55,9 +75,14 @@ public class ScheduleController {
         }
     }
 
-    /** Update an existing schedule slot */
     @PutMapping("/{id}")
-    public ResponseEntity<ScheduleSlot> update(@PathVariable Long id, @RequestBody ScheduleSlot updated) {
+    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody ScheduleSlot updated) {
+        Long authId = getAuthUserId();
+        ScheduleSlot existing = slotRepository.findById(id).orElse(null);
+        if (existing == null) return ResponseEntity.status(404).build();
+        if (authId == null || !authId.equals(existing.getUserProfileId())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         try {
             ScheduleSlot updatedSlot = scheduleService.updateSlot(id, updated);
             return ResponseEntity.ok(updatedSlot);
@@ -68,41 +93,56 @@ public class ScheduleController {
         }
     }
 
-    /** Delete a schedule slot */
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        Long authId = getAuthUserId();
+        ScheduleSlot existing = slotRepository.findById(id).orElse(null);
+        if (existing == null) return ResponseEntity.status(404).build();
+        if (authId == null || !authId.equals(existing.getUserProfileId())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         try {
             scheduleService.deleteSlot(id);
-            return ResponseEntity.noContent().build();  // Successfully deleted
+            return ResponseEntity.noContent().build();
         } catch (Exception e) {
-            return ResponseEntity.status(400).build();  // Error while deleting slot
+            return ResponseEntity.status(400).build();
         }
     }
 
-    /** Get the schedule of a user by their ID */
     @GetMapping("/user/{userId}")
-    public List<ScheduleSlot> getUserSchedule(@PathVariable Long userId) {
+    public ResponseEntity<?> getUserSchedule(@PathVariable Long userId) {
+        Long authId = getAuthUserId();
+        if (authId == null || !authId.equals(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         try {
-            return scheduleService.getUserSchedule(userId);
+            return ResponseEntity.ok(scheduleService.getUserSchedule(userId));
         } catch (Exception e) {
-            return null;  // Return null or an empty list, or you could return a specific error response
+            return ResponseEntity.ok(List.of());
         }
     }
 
-    //  GET Example /schedule/user/1/by-date?date=2025-04-29T00:00:00
     @GetMapping("/user/{userId}/by-date")
-    public List<ScheduleSlotWithClientResponseDto> getUserSlotsByDate(
+    public ResponseEntity<?> getUserSlotsByDate(
             @PathVariable Long userId,
             @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime date) {
+        Long authId = getAuthUserId();
+        if (authId == null || !authId.equals(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         try {
-            return scheduleService.getUserSlotsByDate(userId, date);
+            return ResponseEntity.ok(scheduleService.getUserSlotsByDate(userId, date));
         } catch (Exception e) {
-            return List.of(); // or use ResponseEntity with proper error message
+            return ResponseEntity.ok(List.of());
         }
     }
 
     @PostMapping("/generate/{userId}")
     public ResponseEntity<String> generateSlots(@PathVariable Long userId) {
+        Long authId = getAuthUserId();
+        if (authId == null || !authId.equals(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN.value()).body("Access denied");
+        }
         try {
             scheduleService.generateSlotsFromAvailability(userId);
             return ResponseEntity.ok("Slots generated for the entire year.");

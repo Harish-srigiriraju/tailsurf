@@ -3,20 +3,19 @@ import { renderWithProviders } from '../../../test-utils';
 import { Logo } from '../Logo';
 
 describe('Logo Component', () => {
-  test('renders Petreach text', () => {
+  test('renders Tailsurf text', () => {
     renderWithProviders(<Logo />);
-    expect(screen.getByText('Pet')).toBeInTheDocument();
-    expect(screen.getByText('reach')).toBeInTheDocument();
+    expect(screen.getByText('Tailsurf')).toBeInTheDocument();
   });
 
-  test('renders dog icon image', () => {
+  test('renders tail icon image', () => {
     renderWithProviders(<Logo />);
-    expect(screen.getByAltText('Petreach')).toBeInTheDocument();
+    expect(screen.getByAltText('Tailsurf')).toBeInTheDocument();
   });
 
   test('links to home by default', () => {
     renderWithProviders(<Logo />);
-    const link = screen.getByAltText('Petreach').closest('a');
+    const link = screen.getByAltText('Tailsurf').closest('a');
     expect(link).toHaveAttribute('href', '/');
   });
 

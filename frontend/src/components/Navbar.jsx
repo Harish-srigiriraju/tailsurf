@@ -26,7 +26,12 @@ export default function Navbar() {
     path.startsWith('/admin') ||
     path === '/profile/create' ||
     path === '/profile/edit' ||
-    path === '/profile-success';
+    path === '/profile-success' ||
+    path.startsWith('/platform-admin') ||
+    path === '/terms' ||
+    path === '/privacy' ||
+    path === '/forgot-password' ||
+    path === '/reset-password';
 
   if (hideCompletely) return null;
 
@@ -47,7 +52,7 @@ export default function Navbar() {
               <>
                 <Link
                   to="/dashboard"
-                  className="text-[13px] font-semibold px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-[#43623D] hover:text-[#43623D] transition-all"
+                  className="hidden sm:inline-block text-[13px] font-semibold px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-[#43623D] hover:text-[#43623D] transition-all"
                 >
                   Dashboard
                 </Link>

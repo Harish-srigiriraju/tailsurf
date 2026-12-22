@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Petreach — Brand Book v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1F3B1F;
+    --lime: #C9F76F;
+    --blue: #3B5AE6;
+    --lilac: #DFC6E3;
+    --ink: #282832;
+    --paper: #FDFBF6;
+  }
+  html, body {
+    width: 1600px;
+    background: var(--paper);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+  }
+  .book { width: 1600px; }
+
+  .spread {
+    width: 1600px;
+    padding: 90px 100px;
+    position: relative;
+  }
+  .folio {
+    position: absolute;
+    top: 50px;
+    left: 100px;
+    right: 100px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Sans';
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  /* ———— COVER ———— */
+  .cover {
+    min-height: 1180px;
+    background: var(--lime);
+    color: var(--forest);
+    padding: 90px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover .mark {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .cover .cover-title {
+    font-family: 'DM Sans';
+    font-size: 260px;
+    font-weight: 900;
+    letter-spacing: -0.065em;
+    line-height: 0.82;
+  }
+  .cover .giant-paw {
+    position: absolute;
+    bottom: -260px;
+    right: -140px;
+    font-size: 820px;
+    opacity: 0.08;
+    line-height: 1;
+  }
+  .cover .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: 'DM Sans';
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+  }
+  .cover .meta .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .cover .meta .val { font-size: 18px; }
+
+  /* ———— SECTION HEAD ———— */
+  .sec {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 60px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid currentColor;
+  }
+  .sec .num {
+    font-family: 'DM Sans';
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    opacity: 0.55;
+  }
+  .sec h2 {
+    font-family: 'DM Sans';
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* ———— MANIFESTO ———— */
+  .manifesto {
+    font-family: 'DM Sans';
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--forest);
+    max-width: 1300px;
+  }
+  .manifesto .lime { background: var(--lime); padding: 0 14px; }
+  .manifesto .blue { color: white; background: var(--blue); padding: 0 14px; }
+
+  /* ———— PALETTE HERO ———— */
+  .palette-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 0;
+    height: 640px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .pal-tile {
+    padding: 42px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .pal-tile .top { display: flex; flex-direction: column; gap: 10px; }
+  .pal-tile .label {
+    font-family: 'DM Sans';
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 800;
+    opacity: 0.75;
+  }
+  .pal-tile .name {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+  }
+  .pal-tile .name.xl { font-size: 92px; }
+  .pal-tile .name.lg { font-size: 60px; }
+  .pal-tile .name.md { font-size: 44px; }
+  .pal-tile .mood {
+    font-family: 'DM Sans';
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.68;
+    margin-top: 14px;
+  }
+  .pal-tile .hex {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+  .pal-tile .vals {
+    font-family: 'DM Sans';
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.62;
+    font-weight: 700;
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+  .pal-tile.forest { background: var(--forest); color: var(--lime); }
+  .pal-tile.lime { background: var(--lime); color: var(--forest); }
+  .pal-tile.blue { background: var(--blue); color: var(--lime); }
+  .pal-tile.lilac { background: var(--lilac); color: var(--ink); }
+  .pal-tile.ink { background: var(--ink); color: var(--lilac); }
+
+  /* ———— TRI PANE ———— */
+  .tri {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 44px;
+  }
+  .tri-item .k {
+    font-family: 'DM Sans';
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    font-weight: 800;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 10px;
+    color: var(--forest);
+  }
+  .tri-item .v {
+    font-family: 'DM Sans';
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--forest);
+    letter-spacing: -0.015em;
+  }
+
+  /* ———— PAIRINGS ———— */
+  .pairings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .pair {
+    aspect-ratio: 4 / 5;
+    border-radius: 28px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .pair .mark {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -0.03em;
+  }
+  .pair .head {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin-top: 20px;
+  }
+  .pair .sub {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 16px;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+  .pair .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Sans';
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+  .pair .cta {
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    display: inline-block;
+    margin-top: 16px;
+  }
+  .pair.lime-forest { background: var(--lime); color: var(--forest); }
+  .pair.lime-forest .cta { background: var(--forest); color: var(--lime); }
+  .pair.blue-lime { background: var(--blue); color: var(--lime); }
+  .pair.blue-lime .cta { background: var(--lime); color: var(--forest); }
+  .pair.forest-lime { background: var(--forest); color: var(--lime); }
+  .pair.forest-lime .cta { background: var(--lime); color: var(--forest); }
+  .pair.lilac-ink { background: var(--lilac); color: var(--ink); }
+  .pair.lilac-ink .cta { background: var(--ink); color: var(--lilac); }
+
+  /* ———— TYPE SPEC ———— */
+  .type-row {
+    background: white;
+    border-radius: 24px;
+    padding: 36px 44px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 16px;
+    border: 1px solid rgba(31,59,31,0.1);
+  }
+  .type-sample { flex: 1; }
+  .type-sample .big { font-family: 'DM Sans'; font-size: 54px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--forest); margin-bottom: 8px; }
+  .type-sample .body { font-family: 'Inter'; font-size: 15px; color: #5a6e52; line-height: 1.5; font-weight: 400; }
+  .type-meta { width: 240px; }
+  .type-meta .label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.22em; color: #8a9a82; margin-bottom: 8px; }
+  .type-meta .name { font-family: 'DM Sans'; font-weight: 900; font-size: 22px; color: var(--forest); letter-spacing: -0.02em; }
+  .type-meta .note { font-size: 12px; color: #6a7a62; margin-top: 6px; line-height: 1.5; font-weight: 500; }
+
+  /* ———— VOICE ———— */
+  .voice {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .voice .big {
+    font-family: 'DM Sans';
+    font-size: 164px;
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    color: var(--forest);
+  }
+  .voice .big em { font-style: normal; background: var(--lime); padding: 0 16px; }
+  .voice-side { display: flex; flex-direction: column; gap: 22px; }
+  .voice-card {
+    background: white;
+    border-radius: 20px;
+    padding: 26px 30px;
+    border-left: 6px solid var(--forest);
+  }
+  .voice-card .k {
+    font-family: 'DM Sans';
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    font-weight: 800;
+    opacity: 0.55;
+    margin-bottom: 6px;
+  }
+  .voice-card .v {
+    font-family: 'DM Sans';
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--forest);
+    line-height: 1.28;
+  }
+  .voice-card.blue { border-color: var(--blue); }
+  .voice-card.lilac { border-color: #a97fb5; }
+
+  /* ———— COLOPHON ———— */
+  .colophon {
+    background: var(--forest);
+    color: var(--lime);
+    padding: 66px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .colophon .l .label {
+    font-family: 'DM Sans';
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .colophon .l .name {
+    font-family: 'DM Sans';
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .colophon .r {
+    font-family: 'DM Sans';
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    opacity: 0.6;
+    text-align: right;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="book">
+
+  <!-- =========== COVER =========== -->
+  <div class="cover">
+    <div class="giant-paw">🐾</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+      <div class="mark">pet<span>reach</span></div>
+      <div style="font-family:'DM Sans';font-size:11px;letter-spacing:0.3em;font-weight:800;opacity:0.65;">BRAND BOOK · 2026 · 02</div>
+    </div>
+    <div style="position:relative;z-index:2;">
+      <div style="font-family:'DM Sans';font-size:12px;letter-spacing:0.3em;font-weight:800;opacity:0.65;margin-bottom:28px;">THE IDENTITY SYSTEM</div>
+      <h1 class="cover-title">A tool<br/>built<br/>for you.</h1>
+    </div>
+    <div class="meta">
+      <div>
+        <div class="label">For</div>
+        <div class="val">Pet Sitters Who Mean Business</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="label">Volume</div>
+        <div class="val">v3 · December 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== MANIFESTO =========== -->
+  <div class="spread">
+    <div class="folio"><span>Petreach Brand Book</span><span>01 · Manifesto</span></div>
+    <div class="sec" style="color:var(--forest);">
+      <div class="num">01</div>
+      <h2>Manifesto</h2>
+    </div>
+    <p class="manifesto">We're the tool for sitters who<br/><span class="lime">take their work seriously.</span><br/>Not a pet brand. Not a hobby.<br/><span class="blue">Software that respects the craft.</span></p>
+  </div>
+
+  <!-- =========== PALETTE =========== -->
+  <div class="spread">
+    <div class="folio"><span>Petreach Brand Book</span><span>02 · Palette</span></div>
+    <div class="sec" style="color:var(--forest);">
+      <div class="num">02</div>
+      <h2>The Palette</h2>
+    </div>
+
+    <div class="palette-hero">
+
+      <div class="pal-tile lime">
+        <div class="top">
+          <div class="label">The Signal</div>
+          <div class="name xl">Electric<br/>Lime</div>
+          <div class="mood">Energy · Growth · Go</div>
+        </div>
+        <div>
+          <div class="hex">#C9F76F</div>
+          <div class="vals">R 201 · G 247 · B 111<br/>CMYK 25/0/80/0</div>
+        </div>
+      </div>
+
+      <div class="pal-tile forest">
+        <div class="top">
+          <div class="label">The Anchor</div>
+          <div class="name lg">Deep<br/>Forest</div>
+          <div class="mood">Serious · Grounded</div>
+        </div>
+        <div>
+          <div class="hex">#1F3B1F</div>
+          <div class="vals">R 31 · G 59 · B 31<br/>CMYK 76/44/85/55</div>
+        </div>
+      </div>
+
+      <div class="pal-tile blue">
+        <div class="top">
+          <div class="label">The Offer</div>
+          <div class="name lg">Royal<br/>Blue</div>
+          <div class="mood">Confident · Loud</div>
+        </div>
+        <div>
+          <div class="hex">#3B5AE6</div>
+          <div class="vals">R 59 · G 90 · B 230<br/>CMYK 85/65/0/0</div>
+        </div>
+      </div>
+
+      <div class="pal-tile" style="display:grid;grid-template-rows:1fr 1fr;padding:0;">
+        <div class="pal-tile lilac" style="padding:28px 30px;">
+          <div class="top">
+            <div class="label">The Breath</div>
+            <div class="name md">Soft<br/>Lilac</div>
+          </div>
+          <div>
+            <div class="hex">#DFC6E3</div>
+          </div>
+        </div>
+        <div class="pal-tile ink" style="padding:28px 30px;">
+          <div class="top">
+            <div class="label">The Ink</div>
+            <div class="name md">Deep<br/>Ink</div>
+          </div>
+          <div>
+            <div class="hex">#282832</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tri">
+      <div class="tri-item">
+        <div class="k">Ratio</div>
+        <div class="v">Lime 25% · Forest 30%<br/>Blue 20% · Lilac 20% · Ink 5%</div>
+      </div>
+      <div class="tri-item">
+        <div class="k">Never</div>
+        <div class="v">Pink · Teal · Beige<br/>Gradients · Serifs · Scripts</div>
+      </div>
+      <div class="tri-item">
+        <div class="k">Shape</div>
+        <div class="v">Rounded 28px pods · Pill<br/>buttons · Big type · White gaps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== PAIRINGS =========== -->
+  <div class="spread" style="background:var(--lilac);">
+    <div class="folio" style="color:var(--ink);"><span>Petreach Brand Book</span><span>03 · Pairings</span></div>
+    <div class="sec" style="color:var(--ink);">
+      <div class="num">03</div>
+      <h2>The Pairings</h2>
+    </div>
+
+    <div class="pairings">
+
+      <div class="pair lime-forest">
+        <div class="mark">🐾 pet<span style="color:var(--ink);">reach</span></div>
+        <div>
+          <div class="head">A link<br/>built for<br/>sitters.</div>
+          <div class="sub">Your profile, calendar, and invoices. One link.</div>
+          <div class="cta">Get started →</div>
+        </div>
+        <div class="foot"><span>Lime + Forest</span><span>01</span></div>
+      </div>
+
+      <div class="pair blue-lime">
+        <div class="mark" style="color:white;">🐾 pet<span style="color:var(--lime);">reach</span></div>
+        <div>
+          <div class="head">Looking<br/>for 10<br/>sitters.</div>
+          <div class="sub" style="color:white;opacity:0.9;">December cohort — free to start.</div>
+          <div class="cta">Apply →</div>
+        </div>
+        <div class="foot" style="color:white;opacity:0.7;"><span>Blue + Lime</span><span>02</span></div>
+      </div>
+
+      <div class="pair forest-lime">
+        <div class="mark">🐾 pet<span style="color:white;">reach</span></div>
+        <div>
+          <div class="head" style="font-size:112px;">27</div>
+          <div class="sub" style="color:white;font-weight:700;font-size:16px;margin-top:0;">sitters onboarded<br/>this week.</div>
+          <div class="cta">Join →</div>
+        </div>
+        <div class="foot"><span>Forest + Lime</span><span>03</span></div>
+      </div>
+
+      <div class="pair lilac-ink">
+        <div class="mark">🐾 pet<span style="color:var(--blue);">reach</span></div>
+        <div>
+          <div class="head">Winter<br/>paw care<br/>tips.</div>
+          <div class="sub">5 things sitters miss when the cold sets in.</div>
+          <div class="cta">Save →</div>
+        </div>
+        <div class="foot"><span>Lilac + Ink</span><span>04</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========== TYPE =========== -->
+  <div class="spread">
+    <div class="folio"><span>Petreach Brand Book</span><span>04 · Type</span></div>
+    <div class="sec" style="color:var(--forest);">
+      <div class="num">04</div>
+      <h2>The Type</h2>
+    </div>
+
+    <div class="type-row">
+      <div class="type-sample">
+        <div class="big">Looking for 10 pet sitters.</div>
+      </div>
+      <div class="type-meta">
+        <div class="label">Display</div>
+        <div class="name">DM Sans</div>
+        <div class="note">Weights 800–900 only. Letter-spacing -0.03em. All headlines, all sizes.</div>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-sample">
+        <div class="body">Petreach is a profile page, booking calendar, and simple invoicing — built for solo pet sitters. Free to start. No card required. No team features, no gimmicks.</div>
+      </div>
+      <div class="type-meta">
+        <div class="label">Body</div>
+        <div class="name">Inter</div>
+        <div class="note">Weights 400–600. Body copy, captions, all paragraph text.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== VOICE =========== -->
+  <div class="spread">
+    <div class="folio"><span>Petreach Brand Book</span><span>05 · Voice</span></div>
+    <div class="sec" style="color:var(--forest);">
+      <div class="num">05</div>
+      <h2>Voice & Scale</h2>
+    </div>
+
+    <div class="voice">
+      <div class="big">Bold.<br/>Short.<br/><em>Honest.</em></div>
+      <div class="voice-side">
+        <div class="voice-card">
+          <div class="k">We sound like</div>
+          <div class="v">A trusted peer who ships software.<br/>Specific. Dry. A little proud.</div>
+        </div>
+        <div class="voice-card blue">
+          <div class="k">We don't sound like</div>
+          <div class="v">A greeting card. A pet-mom account.<br/>No "furbaby", no "pawsome".</div>
+        </div>
+        <div class="voice-card lilac">
+          <div class="k">Headlines</div>
+          <div class="v">3–6 words. One idea per post.<br/>Punctuation closes the thought.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== COLOPHON =========== -->
+  <div class="colophon">
+    <div class="l">
+      <div class="label">Brand Book</div>
+      <div class="name">pet<span style="color:white;">reach</span></div>
+    </div>
+    <div class="r">
+      Derived from petreach.io and Linktree's system<br/>
+      Version 3 · Locked December 2026 · Internal use
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

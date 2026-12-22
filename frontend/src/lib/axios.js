@@ -13,4 +13,18 @@ axiosInstance.interceptors.request.use((config) => {
   return config;
 });
 
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      const isPublicPage = window.location.pathname.startsWith("/booking") || window.location.pathname.startsWith("/profile/");
+      if (!isPublicPage) {
+        sessionStorage.clear();
+        window.location.href = "/register";
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default axiosInstance;

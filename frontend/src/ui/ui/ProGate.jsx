@@ -16,7 +16,7 @@ export const ProGate = ({ children, feature = "This feature" }) => {
         {feature} is a Pro feature
       </h2>
       <p className="text-sm text-gray-600 max-w-sm mb-6">
-        Upgrade to Petreach Pro to access online request calendar, invoicing, email notifications, and more.
+        Upgrade to Tailsurf Pro to access online request calendar, invoicing, email notifications, and more.
       </p>
       <Link to="/register/trial">
         <button className="px-6 py-3 text-sm font-semibold text-white bg-[#3B5AE6] rounded-full hover:opacity-90 transition-all">

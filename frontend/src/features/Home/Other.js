@@ -37,27 +37,27 @@ export const Other = () => {
     {
       name: "Marcus T.",
       role: "Pet Sitter, Brooklyn NY",
-      description: "I doubled my requests in the first month. Having a real website gave me the credibility I was missing.",
+      description: "I doubled my requests in the first month. Having a real profile page gave me the credibility I was missing.",
       image: "./images/home/testimonial2.jpg",
     },
     {
       name: "Sarah K.",
       role: "Cat & Dog Sitter, Portland OR",
-      description: "Invoicing used to take me hours. Now I send professional invoices in one click and get paid faster.",
+      description: "I used to be shy and awkward asking for money. Now automated invoices I send to customers makes it smooth, and I get paid faster.",
       image: "./images/home/testimonial3.jpg",
     },
     {
       name: "James R.",
       role: "Dog Boarder, Denver CO",
-      description: "The calendar is a game changer — clients request open slots on their own. No more texting back and forth.",
+      description: "The calendar is a game changer. I don't have to text my customers each month announcing my availability or unnecessary travel plans.",
       image: "./images/home/testimonial4.jpg",
     },
   ];
 
   return (
-    <div className="w-full py-20 lg:py-28 px-6 sm:px-10 bg-white">
+    <div className="w-full py-12 lg:py-28 px-6 sm:px-10 bg-white">
       <div className="max-w-[1200px] mx-auto">
-        <div className="text-center mb-14">
+        <div className="text-center mb-8 lg:mb-14">
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#655CBC] mb-4">Testimonials</span>
           <h2 className="font-bold text-3xl lg:text-5xl text-gray-900 tracking-tight">
             Trusted by Pet Sitters

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { FaChevronLeft, FaChevronRight, FaTrash } from "react-icons/fa";
 import Toggle from "../../../ui/ui/Toggle";
 import { PiBedLight } from "react-icons/pi";
@@ -39,6 +39,7 @@ const getLocalDateString = (date) => {
 
 const AvailabilityManager = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [shortMonth, setShortMonth] = useState(new Date());
   const [extendedAvailableDates, setExtendedAvailableDates] = useState(
     new Set()
   );
@@ -53,6 +54,7 @@ const AvailabilityManager = () => {
   const [errors, setErrors] = useState("");
   const [showDefaultHourModal, setShowDefaultHourModal] = useState(false);
   const [editingSlot, setEditingSlot] = useState(null);
+  const [activeTab, setActiveTab] = useState("extended");
 
   const timezone = useSelector((state) => state.bookingForm.timezone);
 
@@ -127,7 +129,7 @@ const AvailabilityManager = () => {
     return slots;
   };
 
-  const HOURS = generateTimeSlots24H();
+  const HOURS = useMemo(() => generateTimeSlots24H(), []);
 
   const handleExtendedDateClick = (dateStr) => {
     setSelectedDate(dateStr);
@@ -147,6 +149,18 @@ const AvailabilityManager = () => {
       setErrors("Both from and to times are required");
       return;
     }
+    const existingSlots = availableSlots.filter(s => s.additionalStatus === "ONLY_HOURLY");
+    const newFrom = `${selectedDate}T${fromTime}:00`;
+    const newTo = `${selectedDate}T${toTime}:00`;
+    const overlapping = existingSlots.some(s => {
+      const sStart = s.startTime;
+      const sEnd = s.endTime;
+      return newFrom < sEnd && newTo > sStart;
+    });
+    if (overlapping) {
+      setErrors("This time overlaps with an existing slot");
+      return;
+    }
     try {
       const bookingData = {
         startTime: `${selectedDate}T${fromTime}:00`,
@@ -156,9 +170,7 @@ const AvailabilityManager = () => {
         timeZone: timezone,
       };
       await scheduleSlots(userID, bookingData);
-      await fetchSlots();
-
-      await getAllSlots(); // <-- this ensures calendar refresh
+      await Promise.all([fetchSlots(), getAllSlots()]);
 
       toastr.success("successfully created the Short slots");
     } catch (err) {
@@ -175,8 +187,7 @@ const AvailabilityManager = () => {
   const deleteSlotById = async (slotID) => {
     try {
       await deleteSlot(slotID);
-      await getAllSlots(); // <-- refresh all slots
-      await fetchSlots();
+      await Promise.all([getAllSlots(), fetchSlots()]);
       toastr.success("Successfully Deleted slot");
     } catch (err) {
     }
@@ -203,19 +214,46 @@ const AvailabilityManager = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      {/* Tab switcher */}
+      <div className="flex border-b border-gray-200 bg-white rounded-t-xl px-4">
+        <button
+          onClick={() => setActiveTab("extended")}
+          className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-all relative ${
+            activeTab === "extended"
+              ? "text-[#43623D]"
+              : "text-gray-400 hover:text-gray-600"
+          }`}
+        >
+          <PiBedLight className="text-base" />
+          Extended Stay
+          <span className="text-[9px] text-gray-400 font-normal">Overnight / Day</span>
+          {activeTab === "extended" && <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#43623D] rounded-full" />}
+        </button>
+        <button
+          onClick={() => setActiveTab("short")}
+          className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-all relative ${
+            activeTab === "short"
+              ? "text-[#3B5AE6]"
+              : "text-gray-400 hover:text-gray-600"
+          }`}
+        >
+          <MdPets className="text-base" />
+          Short Sessions
+          <span className="text-[9px] text-gray-400 font-normal">30min / 60min</span>
+          {activeTab === "short" && <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#3B5AE6] rounded-full" />}
+        </button>
+      </div>
+
       {/* Extended Stay Section */}
-      <section className="bg-white rounded-xl border border-gray-200 p-5">
+      <section className={`bg-white rounded-xl border border-gray-200 p-5 ${activeTab !== "extended" ? "hidden" : ""}`}>
         <div>
-          <h2 className="flex items-center gap-2 text-[14px] text-gray-900 font-semibold">
-            <PiBedLight className="text-[#43623D]" /> Extended Stay (overnight/day)
-          </h2>
-          <p className="text-[12px] text-gray-400 mt-1">
-            Boarding, Day Care, Overnight Stay, etc.
+          <p className="text-[12px] text-gray-500 mb-1">
+            Toggle dates on/off for boarding, day care, and overnight services.
           </p>
-          <p className="flex items-center gap-1.5 mt-4 text-[13px] text-gray-700">
+          <p className="flex items-center gap-1.5 mt-3 text-[13px] text-gray-700 font-medium">
             <CiCalendar className="text-sm" />
-            Select Date
+            Select a date to toggle availability
           </p>
         </div>
         <div className="flex mt-5 gap-8">
@@ -223,13 +261,11 @@ const AvailabilityManager = () => {
             <div className="bg-white rounded-xl border border-gray-200 p-5">
               <div className="flex items-center justify-between mb-4">
                 <button
-                  onClick={() =>
-                    setCurrentMonth(
-                      new Date(
-                        currentMonth.setMonth(currentMonth.getMonth() - 1)
-                      )
-                    )
-                  }
+                  onClick={() => {
+                    const d = new Date(currentMonth);
+                    if (d.getMonth() === new Date().getMonth() && d.getFullYear() === new Date().getFullYear()) return;
+                    setCurrentMonth(new Date(d.getFullYear(), d.getMonth() - 1, 1));
+                  }}
                   className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition"
                 >
                   <FaChevronLeft className="text-gray-400 text-xs" />
@@ -239,13 +275,13 @@ const AvailabilityManager = () => {
                   {currentMonth.getFullYear()}
                 </span>
                 <button
-                  onClick={() =>
-                    setCurrentMonth(
-                      new Date(
-                        currentMonth.setMonth(currentMonth.getMonth() + 1)
-                      )
-                    )
-                  }
+                  onClick={() => {
+                    const d = new Date(currentMonth);
+                    const maxMonth = new Date();
+                    maxMonth.setMonth(maxMonth.getMonth() + 6);
+                    if (d >= maxMonth) return;
+                    setCurrentMonth(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+                  }}
                   className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition"
                 >
                   <FaChevronRight className="text-gray-400 text-xs" />
@@ -305,51 +341,43 @@ const AvailabilityManager = () => {
       </section>
 
       {/* Short Sessions Section */}
-      <section className="bg-white rounded-xl border border-gray-200 p-5">
+      <section className={`bg-white rounded-xl border border-gray-200 p-5 ${activeTab !== "short" ? "hidden" : ""}`}>
         <div className="w-full flex items-start justify-between">
           <div>
-            <h2 className="text-[15px] font-bold flex items-center gap-3">
-              <MdPets className="text-[#3B5AE6]" /> Short Sessions (30min /
-              60min)
-            </h2>
-            <p className="text-gray-500">Walks, Drop-ins etc.</p>
-            <h2 className="flex items-center gap-2 pt-5 text-gray-700">
-              <CiCalendar />
-              Select Date
-            </h2>
+            <p className="text-[12px] text-gray-500 mb-1">
+              Set specific time windows for walks, drop-ins, and other short visits.
+            </p>
+            <p className="flex items-center gap-1.5 mt-3 text-[13px] text-gray-700 font-medium">
+              <CiCalendar className="text-sm" />
+              Select a date to add time slots
+            </p>
           </div>
-          <div className="flex flex-1"></div>
-         {/* <button
-  className="flex items-center gap-1.5 text-[12px] px-4 py-2 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-all"
-  onClick={() => setShowDefaultHourModal(true)}
->
-  <BsSuitcaseLg className="text-[14px]" />
-  Add Default Working Hours
-</button> */}
 
         </div>
         <div className="flex mt-6 gap-10">
           <div className="border pl-5 py-2 pr-32">
             <div className="flex items-center justify-between gap-2 text-[13px] ">
               <button
-                onClick={() =>
-                  setCurrentMonth(
-                    new Date(currentMonth.setMonth(currentMonth.getMonth() - 1))
-                  )
-                }
+                onClick={() => {
+                  const d = new Date(shortMonth);
+                  if (d.getMonth() === new Date().getMonth() && d.getFullYear() === new Date().getFullYear()) return;
+                  setShortMonth(new Date(d.getFullYear(), d.getMonth() - 1, 1));
+                }}
               >
-                <FaChevronLeft className="text-gray-500 border p-1 text-[15px]" />
+                <FaChevronLeft className="text-gray-500 border p-1 text-[15px] rounded" />
               </button>
-              {currentMonth.toLocaleString("default", { month: "long" })}{" "}
-              {currentMonth.getFullYear()}
+              {shortMonth.toLocaleString("default", { month: "long" })}{" "}
+              {shortMonth.getFullYear()}
               <button
-                onClick={() =>
-                  setCurrentMonth(
-                    new Date(currentMonth.setMonth(currentMonth.getMonth() + 1))
-                  )
-                }
+                onClick={() => {
+                  const d = new Date(shortMonth);
+                  const maxMonth = new Date();
+                  maxMonth.setMonth(maxMonth.getMonth() + 6);
+                  if (d >= maxMonth) return;
+                  setShortMonth(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+                }}
               >
-                <FaChevronRight className="text-gray-500 border p-1 text-[15px]" />
+                <FaChevronRight className="text-gray-500 border p-1 text-[15px] rounded" />
               </button>
             </div>
             <div className="grid grid-cols-7 gap-4 text-center font-medium text-gray-600 mb-4">
@@ -358,10 +386,21 @@ const AvailabilityManager = () => {
               ))}
             </div>
             <CalendarGrid
-              currentMonth={currentMonth}
+              currentMonth={shortMonth}
               overAllSlots={overAllSlots}
               getLocalDateString={getLocalDateString}
-              generateCalendarDays={generateCalendarDays}
+              generateCalendarDays={() => {
+                const sm = new Date(shortMonth.getFullYear(), shortMonth.getMonth(), 1);
+                const em = new Date(shortMonth.getFullYear(), shortMonth.getMonth() + 1, 0);
+                const sd = sm.getDay();
+                const td = em.getDate();
+                const days = [];
+                for (let i = 0; i < sd + td; i++) {
+                  if (i < sd) days.push(null);
+                  else days.push(new Date(shortMonth.getFullYear(), shortMonth.getMonth(), i - sd + 1));
+                }
+                return days;
+              }}
               onDateClick={(dateStr) => {
                 handleShortSessionClick(dateStr);
                 setSelectedDate(dateStr);

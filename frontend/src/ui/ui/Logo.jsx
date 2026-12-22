@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import dogIcon from "../../assets/dog.png";
+import tailIcon from "../../assets/tail.svg";
 
 export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
   const sizes = {
@@ -13,10 +13,18 @@ export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
   const content = (
     <div className={`flex items-center ${s.gap} ${className}`}>
       <div className={`bg-[#655CBC] rounded-xl ${s.pad} flex items-center justify-center`}>
-        <img src={dogIcon} alt="Petreach" className={`${s.icon} object-contain brightness-200`} />
+        <img src={tailIcon} alt="Tailsurf" className={`${s.icon} object-contain`} />
       </div>
-      <span className={`${s.text} font-black tracking-wide`} style={{ fontFamily: "'DM Sans', Inter, sans-serif" }}>
-        <span style={{ color: '#655CBC' }}>Pet</span><span style={{ color: '#FF6600' }}>reach</span>
+      <span
+        className={`${s.text}`}
+        style={{
+          fontFamily: "'Baloo 2', sans-serif",
+          fontWeight: 800,
+          color: "#655CBC",
+          letterSpacing: "0.5px",
+        }}
+      >
+        Tailsurf
       </span>
     </div>
   );

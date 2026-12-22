@@ -15,14 +15,16 @@ import { AuthToggle } from "../ui/ui/AuthToggleUi";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { useRef } from "react";
 
-const HCAPTCHA_SITE_KEY = process.env.REACT_APP_HCAPTCHA_SITE_KEY || "10000000-ffff-ffff-ffff-000000000001";
+const HCAPTCHA_SITE_KEY = process.env.REACT_APP_HCAPTCHA_SITE_KEY;
 
 export const AuthForm = () => {
   const actbtn = useSelector((state) => state.auth.btnType);
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", password: "", couponCode: "" });
+  const [searchParamsInit] = useSearchParams();
+  const usernameFromUrl = searchParamsInit.get("username") || "";
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", password: "", couponCode: "", username: usernameFromUrl });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const [activeBtn, setActiveBtn] = useState(actbtn);
+  const [activeBtn, setActiveBtn] = useState(usernameFromUrl ? 1 : actbtn);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
@@ -30,12 +32,11 @@ export const AuthForm = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [searchParams] = useSearchParams();
-  const claimedUsername = searchParams.get("username");
+  const claimedUsername = usernameFromUrl;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: sanitize(value) }));
+    setForm((prev) => ({ ...prev, [name]: name === "password" ? value : sanitize(value) }));
   };
 
   const validate = () => {
@@ -45,7 +46,7 @@ export const AuthForm = () => {
       password: !form.password.trim()
         ? "Password is required."
         : activeBtn === 1 && !isStrongPassword(form.password)
-        ? "Password must include 5+ characters."
+        ? "Password must be at least 8 characters."
         : null,
       ...(activeBtn === 1 && {
         firstName: required("firstName", "First name is required."),
@@ -81,6 +82,12 @@ export const AuthForm = () => {
     try {
       const response = await authService.signup(form);
       toastr.success("Sign-up successful, please login");
+      if (form.couponCode.trim() === "PETSITTER10") {
+        sessionStorage.setItem("plan", "pro_beta_founding");
+      }
+      if (form.username.trim()) {
+        sessionStorage.setItem("claimedUsername", form.username);
+      }
       if (response) setActiveBtn(0);
     } catch (err) {
       const errMsg = err.response?.data || "";
@@ -97,6 +104,11 @@ export const AuthForm = () => {
   const handleSignIn = async () => {
     if (!validate()) return;
     setLoading(true);
+    const savedUsername = sessionStorage.getItem("claimedUsername");
+    const savedPlan = sessionStorage.getItem("plan");
+    sessionStorage.clear();
+    if (savedUsername) sessionStorage.setItem("claimedUsername", savedUsername);
+    if (savedPlan) sessionStorage.setItem("plan", savedPlan);
     try {
       const response = await authService.login({ email: form.email, password: form.password });
       toastr.success("Sign-in successful");
@@ -109,12 +121,17 @@ export const AuthForm = () => {
       sessionStorage.setItem("userName", form.firstName || userType?.firstName);
       if (userType?.planType) sessionStorage.setItem("plan", userType.planType);
 
-      // New users go through username claim flow; existing users go to profile
       if (isNew) {
-        if (claimedUsername) sessionStorage.setItem("claimedUsername", claimedUsername);
-        navigate("/register/username");
+        const hasUsername = sessionStorage.getItem("claimedUsername");
+        if (hasUsername) {
+          const plan = sessionStorage.getItem("plan") || "";
+          const isAlreadyPro = plan === "pro_beta_founding" || plan === "pro_trial" || plan === "pro";
+          navigate(isAlreadyPro ? "/profile/create" : "/register/trial");
+        } else {
+          navigate("/register/username");
+        }
       } else {
-        navigate("/profile");
+        navigate("/dashboard");
       }
     } catch (err) {
       toastr.error("Username or password is incorrect");
@@ -127,11 +144,11 @@ export const AuthForm = () => {
     <div className="w-full">
       <AuthToggle activeBtn={activeBtn} setActiveBtn={setActiveBtn} />
 
-      <h2 className="font-extrabold text-3xl text-gray-900 mt-8" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+      <h2 className="font-extrabold text-2xl sm:text-3xl text-gray-900 mt-5 sm:mt-8" style={{ fontFamily: "'DM Sans', sans-serif" }}>
         {activeBtn === 0 ? "Welcome back 👋" : "Create your account"}
       </h2>
-      <p className="text-gray-500 text-sm mt-2 mb-8">
-        {activeBtn === 0 ? "Log in to your Petreach" : "Sign up to get started — it's free"}
+      <p className="text-gray-500 text-sm mt-1.5 mb-5 sm:mb-8">
+        {activeBtn === 0 ? "Log in to your Tailsurf" : "Sign up to get started — it's free"}
       </p>
 
       {/* Google Auth — disabled during beta */}
@@ -149,10 +166,28 @@ export const AuthForm = () => {
       )}
 
       {activeBtn === 1 && (
-        <div className="flex items-center gap-4">
-          <InputPP label="First Name" name="firstName" value={form.firstName} onChange={handleChange} error={errors.firstName} className="w-full text-sm py-1" />
-          <InputPP label="Last Name" name="lastName" value={form.lastName} onChange={handleChange} error={errors.lastName} className="w-full text-sm py-1" />
-        </div>
+        <>
+          <div className="flex items-center gap-4">
+            <InputPP label="First Name" name="firstName" value={form.firstName} onChange={handleChange} error={errors.firstName} className="w-full text-sm py-1" />
+            <InputPP label="Last Name" name="lastName" value={form.lastName} onChange={handleChange} error={errors.lastName} className="w-full text-sm py-1" />
+          </div>
+          <div className="mb-1">
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+              Username <span className="text-gray-400 font-normal text-xs">(your tailsurf.com link)</span>
+            </label>
+            <div className="flex items-center border-2 border-gray-200 rounded-xl px-4 py-2.5 focus-within:border-[#655CBC] focus-within:ring-1 focus-within:ring-[#655CBC]/20 transition">
+              <span className="text-gray-400 text-sm font-mono whitespace-nowrap">tailsurf.com/</span>
+              <input
+                type="text"
+                name="username"
+                value={form.username}
+                onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, '') }))}
+                placeholder="yourname"
+                className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono font-semibold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
+              />
+            </div>
+          </div>
+        </>
       )}
 
       <div className={activeBtn === 1 ? "flex flex-col gap-0" : "flex flex-col gap-0"}>
@@ -160,20 +195,25 @@ export const AuthForm = () => {
         <InputPP label="Password" type="password" name="password" value={form.password} onChange={handleChange} error={errors.password} className="w-full text-sm py-1" />
       </div>
 
+
       {activeBtn === 1 && (
         <div className="mt-3">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-gray-500 text-sm font-medium">Coupon code <span className="text-red-400">*</span></span>
-            <span className="text-[10px] font-semibold text-[#655CBC] bg-purple-50 px-2 py-0.5 rounded-full">BETA — Invite Only</span>
+          <div className="flex items-center gap-3">
+            <div className="flex-1">
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                Coupon code <span className="text-red-400">*</span>
+                <span className="text-[10px] font-semibold text-[#655CBC] bg-purple-50 px-2 py-0.5 rounded-full ml-2">BETA</span>
+              </label>
+              <input
+                type="text"
+                name="couponCode"
+                value={form.couponCode}
+                onChange={(e) => setForm(prev => ({ ...prev, couponCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') }))}
+                placeholder="Enter coupon code"
+                className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-xl text-sm outline-none focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 transition placeholder:text-gray-400 font-mono tracking-wider"
+              />
+            </div>
           </div>
-          <input
-            type="text"
-            name="couponCode"
-            value={form.couponCode}
-            onChange={(e) => setForm(prev => ({ ...prev, couponCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') }))}
-            placeholder="Enter coupon code"
-            className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#655CBC] transition placeholder:text-gray-400 font-mono tracking-wider"
-          />
           {form.couponCode === "PETSITTER10" && (
             <div className="flex items-center gap-2 mt-2 text-green-600 text-sm">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
@@ -183,41 +223,51 @@ export const AuthForm = () => {
         </div>
       )}
 
-      {activeBtn === 1 && (
-        <div className="mt-4">
-          <HCaptcha
-            sitekey={HCAPTCHA_SITE_KEY}
-            onVerify={(token) => setCaptchaToken(token)}
-            onExpire={() => setCaptchaToken(null)}
-            ref={captchaRef}
-          />
-        </div>
-      )}
-
       {activeBtn === 1 ? (
-        <label className="flex items-start gap-3 mt-4 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={agreedToTerms}
-            onChange={(e) => setAgreedToTerms(e.target.checked)}
-            className="mt-1 w-4 h-4 rounded border-gray-300 text-[#655CBC] focus:ring-[#655CBC] cursor-pointer flex-shrink-0"
-          />
-          <span className="text-gray-500 text-sm leading-relaxed">
-            I agree to Petreach's <a href="/terms" className="text-[#655CBC] hover:underline">Terms of Service</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>
-          </span>
-        </label>
+        <div className="mt-4 p-4 bg-gray-50 rounded-2xl border border-gray-200">
+          <label className="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={agreedToTerms}
+              onChange={(e) => setAgreedToTerms(e.target.checked)}
+              className="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#655CBC] focus:ring-[#655CBC] cursor-pointer flex-shrink-0"
+            />
+            <span className="text-gray-600 text-xs leading-relaxed">
+              I confirm I am <strong>at least 18 years old</strong> and agree that Tailsurf is a <strong>software tool only</strong>; I am an <strong>independent business operator</strong>; Tailsurf does <strong>not vet, screen, or guarantee</strong> any user; I will <strong>independently verify</strong> identities; and I will provide services <strong>without discrimination</strong>.
+              {" "}I agree to the <a href="/terms" className="text-[#655CBC] hover:underline">Terms</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>.
+            </span>
+          </label>
+          <div className="mt-3 flex items-center justify-between">
+            <HCaptcha
+              sitekey={HCAPTCHA_SITE_KEY}
+              onVerify={(token) => setCaptchaToken(token)}
+              onExpire={() => setCaptchaToken(null)}
+              ref={captchaRef}
+              size="compact"
+            />
+          </div>
+        </div>
       ) : (
         <p className="text-gray-400 mt-3 text-xs">
-          By signing in, you agree to Petreach's <a href="/terms" className="text-[#655CBC] hover:underline">Terms</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>
+          By signing in, you agree to Tailsurf's <a href="/terms" className="text-[#655CBC] hover:underline">Terms</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>
         </p>
       )}
 
-      <Button onClick={activeBtn === 1 ? handleSignup : handleSignIn} className="mt-5 w-full text-sm !rounded-full" disabled={loading || (activeBtn === 1 && !agreedToTerms)}>
+      <button
+        onClick={activeBtn === 1 ? handleSignup : handleSignIn}
+        disabled={loading || (activeBtn === 1 && !agreedToTerms)}
+        className="mt-5 w-full text-base font-semibold rounded-full py-3.5 transition-all duration-200 disabled:cursor-not-allowed"
+        style={{
+          background: (loading || (activeBtn === 1 && !agreedToTerms)) ? '#E5E7EB' : '#3B5AE6',
+          color: (loading || (activeBtn === 1 && !agreedToTerms)) ? '#9CA3AF' : '#FFFFFF',
+        }}
+      >
         {loading ? (activeBtn === 1 ? "Signing up..." : "Signing in...") : activeBtn === 1 ? "Sign Up" : "Continue"}
-      </Button>
+      </button>
 
       <p className="text-center text-gray-400 text-xs mt-6">
-        Need help? <a href="mailto:support@petreach.io" className="text-[#655CBC] hover:underline">Contact Support</a>
+        {activeBtn === 0 && <><a href="/forgot-password" className="text-[#655CBC] hover:underline">Forgot password?</a> · </>}
+        Need help? <a href="mailto:info.tailsurf@gmail.com" className="text-[#655CBC] hover:underline">info.tailsurf@gmail.com</a>
       </p>
     </div>
   );

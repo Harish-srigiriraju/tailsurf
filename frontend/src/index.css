@@ -2,19 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-
 @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..700&display=swap');
-/* League Spartan font utility class */
-.league-spartan {
-  font-family: 'League Spartan', sans-serif !important;
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
+
+/* Mobile viewport fix — prevents rubber banding and overscroll */
+html {
+  height: 100%;
+  overflow: hidden;
+  scroll-padding-top: 0;
+}
+
+/* Prevent mobile keyboard from pushing layout */
+@supports (height: 100dvh) {
+  html { height: 100dvh; }
+}
+
+input:focus, textarea:focus, select:focus {
+  scroll-margin-top: 0;
 }
 
 body {
   margin: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
   font-family: "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* Prevent horizontal overflow on mobile */
+*, *::before, *::after {
+  max-width: 100vw;
+}
+
+/* League Spartan font utility class */
+.league-spartan {
+  font-family: 'League Spartan', sans-serif !important;
 }
 
 /* Use Poppins font for large text (font-size > 40px) */

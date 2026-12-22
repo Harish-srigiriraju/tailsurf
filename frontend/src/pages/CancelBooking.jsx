@@ -53,7 +53,7 @@ const CancelBooking = () => {
               </Link>
             </div>
             <p className="text-[10px] text-gray-400 mt-6">
-              This request is directly with the pet sitter. Petreach is a software tool and is not a party to this arrangement.
+              This request is directly with the pet sitter. Tailsurf is a software tool and is not a party to this arrangement.
             </p>
           </div>
         )}
@@ -73,7 +73,7 @@ const CancelBooking = () => {
               Your request has been cancelled. Both you and the pet sitter will receive a confirmation email.
             </p>
             <Link to="/" className="text-sm text-[#43623D] font-semibold hover:underline mt-4 inline-block">
-              Go to Petreach
+              Go to Tailsurf
             </Link>
           </div>
         )}
@@ -84,7 +84,7 @@ const CancelBooking = () => {
             <h1 className="text-lg font-bold text-gray-900 mt-3">Already cancelled</h1>
             <p className="text-sm text-gray-500 mt-2">This request was already cancelled.</p>
             <Link to="/" className="text-sm text-[#43623D] font-semibold hover:underline mt-4 inline-block">
-              Go to Petreach
+              Go to Tailsurf
             </Link>
           </div>
         )}
@@ -95,7 +95,7 @@ const CancelBooking = () => {
             <h1 className="text-lg font-bold text-gray-900 mt-3">Something went wrong</h1>
             <p className="text-sm text-gray-500 mt-2">{message || "This cancellation link may be invalid or expired."}</p>
             <Link to="/" className="text-sm text-[#43623D] font-semibold hover:underline mt-4 inline-block">
-              Go to Petreach
+              Go to Tailsurf
             </Link>
           </div>
         )}

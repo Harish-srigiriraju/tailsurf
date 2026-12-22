@@ -22,7 +22,7 @@ const TrialUpsell = () => {
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: false },
     { text: "One-click invoicing", included: false },
-    { text: "Request management", included: false },
+    { text: "Calendar requests", included: false },
     { text: "Profile analytics", included: false },
     { text: "Priority support", included: false },
   ];
@@ -35,7 +35,7 @@ const TrialUpsell = () => {
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: true },
     { text: "One-click invoicing", included: true },
-    { text: "Request management", included: true },
+    { text: "Calendar requests", included: true },
     { text: "Profile analytics", included: true },
     { text: "Priority support", included: true },
   ];
@@ -58,7 +58,7 @@ const TrialUpsell = () => {
             Choose your plan
           </h1>
           <p className="text-gray-500 mt-3 text-base">
-            Start free or unlock the full power of Petreach with Pro.
+            Start free or unlock the full power of Tailsurf with Pro.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ const TrialUpsell = () => {
                 {freeFeatures.map((f, i) => (
                   <div key={i} className="flex items-center gap-3">
                     {f.included ? (
-                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#3B5AE6]/10 flex items-center justify-center">
                         <FiCheck className="text-[#3B5AE6] text-xs" strokeWidth={3} />
                       </div>
                     ) : (
@@ -109,7 +109,7 @@ const TrialUpsell = () => {
             <div className="flex justify-center mb-2">
               <span className="px-4 py-1 rounded-full text-xs font-bold text-white" style={{ background: '#3B5AE6' }}>RECOMMENDED</span>
             </div>
-            <div className="border-2 rounded-2xl p-6 sm:p-8 flex flex-col flex-1 relative overflow-hidden bg-white shadow-2xl shadow-blue-500/10" style={{ borderColor: '#3B5AE6' }}>
+            <div className="border-2 rounded-2xl p-6 sm:p-8 flex flex-col flex-1 relative overflow-hidden bg-white shadow-2xl shadow-[#3B5AE6]/10" style={{ borderColor: '#3B5AE6' }}>
               <div className="absolute top-0 left-0 right-0 h-1 bg-[#3B5AE6]" />
               <div className="mb-6">
                 <h3 className="text-lg font-bold text-gray-900">Pro</h3>
@@ -125,7 +125,7 @@ const TrialUpsell = () => {
             <div className="flex-1 space-y-3 mb-8">
               {proFeatures.map((f, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
+                  <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#3B5AE6]/10 flex items-center justify-center">
                     <FiCheck className="text-[#3B5AE6] text-xs" strokeWidth={3} />
                   </div>
                   <span className="text-sm text-gray-700">{f.text}</span>

@@ -13,7 +13,7 @@ import java.util.Map;
 @Component
 public class JwtUtil {
 
-    @Value("${jwt.secret:TaK+HaV^uvCHEFsEVfypW#7g9^k*Z8$V}")
+    @Value("${jwt.secret}")
     private String SECRET_KEY;
 
     private SecretKey getSigningKey() {

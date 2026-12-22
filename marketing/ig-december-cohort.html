@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petreach — December Cohort</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #43623D;
+    font-family: 'Inter', sans-serif;
+  }
+  .post {
+    width: 1080px;
+    height: 1080px;
+    background: #43623D;
+    position: relative;
+    padding: 90px 80px;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* subtle decorative background */
+  .snow {
+    position: absolute;
+    opacity: 0.04;
+    font-size: 440px;
+    bottom: -140px;
+    right: -60px;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* top row */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .logo {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .logo span { color: #C8F169; }
+  .pill {
+    background: rgba(200, 241, 105, 0.15);
+    border: 1px solid rgba(200, 241, 105, 0.35);
+    color: #C8F169;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* hero block */
+  .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 22px;
+    font-weight: 700;
+    color: #C8F169;
+    margin-bottom: 26px;
+  }
+
+  h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 128px;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+  h1 .lime { color: #C8F169; }
+
+  .sub {
+    font-size: 30px;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.78);
+    font-weight: 500;
+    max-width: 820px;
+    margin-bottom: 42px;
+  }
+
+  /* bullets */
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+  .bullet {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .bullet .dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #C8F169;
+    color: #2a3e26;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  /* bottom CTA */
+  .cta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .cta {
+    background: #C8F169;
+    color: #2a3e26;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    padding: 26px 50px;
+    border-radius: 999px;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    text-align: right;
+    font-size: 20px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .meta strong { color: #fff; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div class="post">
+  <div class="snow">❄</div>
+
+  <div class="top">
+    <div class="logo">pet<span>reach</span></div>
+    <div class="pill">❄ DEC 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">December Cohort — Now Open</div>
+    <h1>Looking for<br/><span class="lime">10 pet sitters.</span></h1>
+    <p class="sub">Holiday season is your busiest month. We're onboarding 10 solo sitters this December to look pro and get booked faster.</p>
+
+    <div class="bullets">
+      <div class="bullet"><span class="dot">✓</span> Your own petreach.io/handle profile</div>
+      <div class="bullet"><span class="dot">✓</span> Online booking + calendar built in</div>
+      <div class="bullet"><span class="dot">✓</span> Simple invoicing — no back-office tools</div>
+      <div class="bullet"><span class="dot">✓</span> Free to start · no card required</div>
+    </div>
+
+    <div class="cta-row">
+      <div class="cta">Claim your spot →</div>
+      <div class="meta"><strong>petreach.io</strong><br/>@petreach · link in bio</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

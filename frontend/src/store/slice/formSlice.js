@@ -58,7 +58,7 @@ export const formSlice = createSlice({
       const { index, url } = action.payload;
       const updated = [...state.photoGallery];
       updated[index] = url;
-      state.photoGallery = updated.slice(0, 4); // Only 4 max
+      state.photoGallery = updated;
     },
     setTestimonial: (state, action) => {
       const { index, key, value } = action.payload;

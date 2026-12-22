@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Petreach — Hello Post</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@500;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --purple: #655CBC;
+    --purple-deep: #3d378a;
+    --purple-soft: #8b82d9;
+    --forest: #43623D;
+    --lime: #C8F169;
+    --blue: #3B5AE6;
+    --orange: #FF6600;
+    --ink: #1A1A1A;
+  }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--purple);
+    font-family: 'Inter', sans-serif;
+  }
+  .post {
+    width: 1080px;
+    height: 1080px;
+    background: var(--purple);
+    padding: 70px 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+
+  /* big background paw — decorative */
+  .big-paw {
+    position: absolute;
+    bottom: -280px;
+    right: -200px;
+    width: 820px;
+    height: 820px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  /* TOP */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-mark { width: 54px; height: 54px; }
+  .logo {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 32px;
+    letter-spacing: -0.035em;
+    color: white;
+  }
+  .logo span { color: var(--lime); }
+  .pill {
+    background: var(--lime);
+    color: var(--purple-deep);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 10px rgba(255,102,0,0.6);
+  }
+
+  /* HERO */
+  .hero { position: relative; z-index: 3; }
+  .eyebrow {
+    font-family: 'DM Sans';
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'DM Sans';
+    font-size: 138px;
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: white;
+    margin-bottom: 44px;
+  }
+  h1 .hl {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--purple-deep);
+    padding: 0 16px 6px;
+    margin-left: -4px;
+    border-radius: 10px;
+  }
+
+  /* URL CLAIM BAR */
+  .url-bar {
+    background: white;
+    border-radius: 999px;
+    padding: 18px 20px 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 920px;
+    box-shadow: 0 20px 0 rgba(0,0,0,0.12);
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 3;
+  }
+  .url-bar .prefix {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 30px;
+    color: #666;
+    letter-spacing: -0.01em;
+  }
+  .url-bar .input {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 30px;
+    color: var(--purple);
+    flex: 1;
+    letter-spacing: -0.01em;
+  }
+  .url-bar .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 32px;
+    background: var(--purple);
+    margin-left: 2px;
+    vertical-align: middle;
+    border-radius: 2px;
+  }
+  .url-bar .btn {
+    background: var(--lime);
+    color: var(--purple-deep);
+    padding: 20px 36px;
+    border-radius: 999px;
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* chips */
+  .chips {
+    display: flex;
+    gap: 10px;
+    position: relative;
+    z-index: 3;
+  }
+  .chip {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: 'DM Sans';
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip .d {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--lime);
+  }
+
+  /* BOTTOM */
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 3;
+  }
+  .footer-left {
+    font-family: 'DM Sans';
+    font-size: 22px;
+    color: white;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .footer-left strong {
+    color: var(--lime);
+    font-weight: 900;
+    font-size: 24px;
+  }
+  .footer-right {
+    text-align: right;
+    font-family: 'DM Sans';
+    font-size: 17px;
+    color: white;
+    font-weight: 700;
+    opacity: 0.75;
+    line-height: 1.5;
+  }
+  .footer-right .strong {
+    font-weight: 900;
+    opacity: 1;
+    color: var(--lime);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+
+<div class="post">
+
+  <!-- decorative paw -->
+  <svg class="big-paw" viewBox="0 0 100 100">
+    <g fill="white">
+      <path d="M 50 78 C 36 78 26 68 26 56 C 26 48 32 42 42 42 L 58 42 C 68 42 74 48 74 56 C 74 68 64 78 50 78 Z"/>
+      <ellipse cx="31" cy="34" rx="7" ry="9"/>
+      <ellipse cx="44" cy="23" rx="7" ry="9"/>
+      <ellipse cx="57" cy="23" rx="7" ry="9"/>
+      <ellipse cx="70" cy="34" rx="7" ry="9"/>
+    </g>
+  </svg>
+
+  <!-- TOP -->
+  <div class="top">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100">
+        <rect x="2" y="2" width="96" height="96" rx="22" fill="white" stroke="#C8F169" stroke-width="3"/>
+        <g fill="#655CBC">
+          <path d="M 50 78 C 36 78 26 68 26 56 C 26 48 32 42 42 42 L 58 42 C 68 42 74 48 74 56 C 74 68 64 78 50 78 Z"/>
+          <ellipse cx="31" cy="34" rx="7" ry="9"/>
+          <ellipse cx="44" cy="23" rx="7" ry="9"/>
+          <ellipse cx="57" cy="23" rx="7" ry="9"/>
+          <ellipse cx="70" cy="34" rx="7" ry="9"/>
+        </g>
+      </svg>
+      <div class="logo">pet<span>reach</span></div>
+    </div>
+    <div class="pill"><span class="dot"></span>New · Beta</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">For Solo Pet Sitters</div>
+    <h1>The link<br/>in bio for<br/><span class="hl">pet sitters.</span></h1>
+
+    <div class="url-bar">
+      <span class="prefix">petreach.io/</span>
+      <span class="input">yourname<span class="cursor"></span></span>
+      <span class="btn">Claim it →</span>
+    </div>
+
+    <div class="chips">
+      <div class="chip"><span class="d"></span>Profile</div>
+      <div class="chip"><span class="d"></span>Calendar</div>
+      <div class="chip"><span class="d"></span>Invoicing</div>
+      <div class="chip"><span class="d"></span>Free to start</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom">
+    <div class="footer-left"><strong>Beta is live.</strong><br/>First cohort — no card needed.</div>
+    <div class="footer-right">
+      <div class="strong">@petreach</div>
+      petreach.io
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

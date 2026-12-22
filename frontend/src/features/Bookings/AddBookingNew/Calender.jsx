@@ -1,4 +1,4 @@
-import React, {useState,useEffect} from 'react'
+import React, {useState, useEffect, useMemo} from 'react'
 import { useDispatch } from 'react-redux';
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
@@ -18,7 +18,7 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
 
   useEffect(()=>{
     if(serviceDetails) {
-      setPriceType(JSON.parse(serviceDetails))
+      try { setPriceType(JSON.parse(serviceDetails)); } catch (e) {}
     }
   },[serviceDetails])
 
@@ -66,8 +66,11 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
   };
 
   const changeMonth = (direction) => {
-    const newDate = new Date(currentDate);
-    newDate.setMonth(currentDate.getMonth() + direction);
+    const newDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + direction, 1);
+    const now = new Date();
+    if (direction < 0 && newDate.getFullYear() === now.getFullYear() && newDate.getMonth() < now.getMonth()) return;
+    const maxMonth = new Date(now.getFullYear(), now.getMonth() + 6, 1);
+    if (direction > 0 && newDate >= maxMonth) return;
     setCurrentDate(newDate);
   };
 
@@ -76,7 +79,8 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
     onDateSelect(dateStr);
   };
 
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = useMemo(() => new Date().toLocaleDateString("en-CA"), []);
+  const calendarDays = useMemo(() => generateCalendar(), [currentDate]);
   const isPast = (dateStr) => dateStr < today;
 
   const formatNextDate = (dateStr) => {
@@ -120,7 +124,7 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         ))}
       </div>
       <div className="grid grid-cols-7 gap-1 text-center">
-        {generateCalendar().map((day, index) => {
+        {calendarDays.map((day, index) => {
           if (day === null) return <div key={index}></div>;
 
           const dateStr = getDateStr(day);
@@ -176,12 +180,6 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
           <p className="text-xs font-semibold text-orange-700">No available dates found</p>
           <p className="text-[10px] text-orange-500 mt-1">The pet sitter hasn't set availability for this service yet</p>
-          <button
-            onClick={() => onContact && onContact()}
-            className="inline-block mt-3 px-4 py-2 text-xs font-bold text-white bg-[#3B5AE6] rounded-full hover:opacity-90 transition"
-          >
-            Contact pet sitter directly
-          </button>
         </div>
       )}
 
@@ -189,12 +187,6 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
           <p className="text-xs font-semibold text-orange-700">Availability not set up</p>
           <p className="text-[10px] text-orange-500 mt-1">This pet sitter hasn't configured their calendar yet</p>
-          <button
-            onClick={() => onContact && onContact()}
-            className="inline-block mt-3 px-4 py-2 text-xs font-bold text-white bg-[#3B5AE6] rounded-full hover:opacity-90 transition"
-          >
-            Contact pet sitter directly
-          </button>
         </div>
       )}
     </div>

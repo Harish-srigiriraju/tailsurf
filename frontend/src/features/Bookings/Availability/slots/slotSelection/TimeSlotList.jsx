@@ -52,7 +52,7 @@ export function TimeSlotList({ availableSlots, deleteSlotById, onEditSlot, onAdd
                 <FiEdit2 className="text-xs" />
               </button>
               <button
-                onClick={() => deleteSlotById(slot.id)}
+                onClick={() => { if (window.confirm("Delete this time slot?")) deleteSlotById(slot.id); }}
                 className="w-7 h-7 rounded-lg hover:bg-red-50 flex items-center justify-center text-gray-400 hover:text-red-500 transition"
               >
                 <FiTrash2 className="text-xs" />

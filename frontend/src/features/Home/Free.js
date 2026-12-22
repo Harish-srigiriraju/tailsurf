@@ -16,7 +16,7 @@ const freeTier = {
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: false },
     { text: "One-click invoicing", included: false },
-    { text: "Request management", included: false },
+    { text: "Calendar requests", included: false },
     { text: "Profile analytics", included: false },
     { text: "Priority support", included: false },
   ],
@@ -36,7 +36,7 @@ const proTier = {
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: true },
     { text: "One-click invoicing", included: true },
-    { text: "Request management", included: true },
+    { text: "Calendar requests", included: true },
     { text: "Profile analytics", included: true },
     { text: "Priority support", included: true },
   ],
@@ -116,7 +116,7 @@ export const Free = () => {
   const redirectPath = useUserRedirect();
 
   return (
-    <div id="pricing" className="w-full py-20 lg:py-28 px-6 sm:px-10" style={{ background: '#FFFFFF' }}>
+    <div id="pricing" className="w-full py-12 lg:py-28 px-6 sm:px-10" style={{ background: '#FFFFFF' }}>
       <div className="max-w-[820px] mx-auto">
         <div className="text-center mb-12">
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#655CBC] mb-4">

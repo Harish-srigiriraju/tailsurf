@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Petreach — Brand System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1600px;
+    background: #FDFBF6;
+    font-family: 'Inter', sans-serif;
+    color: #1A3A2A;
+  }
+  .page { width: 1600px; padding: 80px; }
+
+  h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    margin-bottom: 14px;
+    color: #1A3A2A;
+  }
+  h1 .lime { color: #C8F169; background: #1A3A2A; padding: 0 16px; border-radius: 12px; display: inline-block; }
+  .sub {
+    font-size: 22px;
+    color: #4a5e42;
+    margin-bottom: 20px;
+    max-width: 1000px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .sub strong { color: #1A3A2A; font-weight: 700; }
+
+  .idea {
+    background: #1A3A2A;
+    color: white;
+    border-radius: 28px;
+    padding: 32px 40px;
+    margin: 30px 0 60px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .idea .tag {
+    background: #C8F169;
+    color: #1A3A2A;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .idea .text { font-size: 18px; line-height: 1.55; font-weight: 500; color: #e8f0dc; }
+  .idea .text strong { color: #C8F169; font-weight: 800; }
+
+  h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    margin: 60px 0 10px;
+    letter-spacing: -0.03em;
+    color: #1A3A2A;
+  }
+  .section-sub { font-size: 16px; color: #5a6e52; margin-bottom: 32px; max-width: 980px; font-weight: 500; }
+
+  /* AUDIT STRIP */
+  .audit { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .audit-chip {
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .audit-chip .hex {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .audit-chip .where {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.75;
+    line-height: 1.3;
+  }
+  .audit-chip .verdict {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    background: rgba(255,255,255,0.9);
+  }
+  .audit-chip .verdict.keep { color: #1A3A2A; }
+  .audit-chip .verdict.cut { color: #c04040; background: rgba(255,255,255,0.95); }
+
+  /* CORE PALETTE */
+  .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .chip {
+    border-radius: 28px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 0 rgba(26,58,42,0.06), 0 12px 32px rgba(26,58,42,0.06);
+  }
+  .swatch {
+    height: 220px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .swatch .role {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 11px;
+    font-weight: 800;
+    opacity: 0.7;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .swatch .name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .chip-meta { padding: 20px 24px; }
+  .chip-meta .hex {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+    margin-bottom: 6px;
+    color: #1A3A2A;
+  }
+  .chip-meta .use { font-size: 13px; color: #6a7a62; line-height: 1.5; font-weight: 500; }
+
+  /* TEMPLATES */
+  .templates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .tpl-wrap { display: flex; flex-direction: column; }
+  .tpl-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #4a5e42;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .tpl-label .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  .tpl {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 28px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 0 rgba(26,58,42,0.06), 0 14px 36px rgba(26,58,42,0.08);
+  }
+  .tpl .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tpl .logo {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .tpl .pill {
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tpl .mega {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+  .tpl .body { font-size: 13px; line-height: 1.45; margin-top: 12px; font-weight: 500; opacity: 0.85; }
+  .tpl .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .tpl .cta {
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  /* TPL VARIANTS */
+  .tpl.forest { background: #1A3A2A; color: white; }
+  .tpl.forest .logo { color: white; }
+  .tpl.forest .logo span { color: #C8F169; }
+  .tpl.forest .mega { color: white; }
+  .tpl.forest .mega .hl { color: #C8F169; }
+  .tpl.forest .pill { background: rgba(200,241,105,0.18); color: #C8F169; border: 1px solid rgba(200,241,105,0.4); }
+  .tpl.forest .cta { background: #C8F169; color: #1A3A2A; }
+
+  .tpl.blue { background: #3B5AE6; color: white; }
+  .tpl.blue .logo { color: white; }
+  .tpl.blue .logo span { color: #C8F169; }
+  .tpl.blue .mega { color: white; }
+  .tpl.blue .mega .hl { color: #C8F169; }
+  .tpl.blue .pill { background: rgba(255,255,255,0.18); color: white; border: 1px solid rgba(255,255,255,0.3); }
+  .tpl.blue .cta { background: #C8F169; color: #1A3A2A; }
+
+  .tpl.cream { background: #F5E9D0; color: #1A3A2A; }
+  .tpl.cream .logo span { color: #43623D; }
+  .tpl.cream .mega .hl { color: #3B5AE6; }
+  .tpl.cream .pill { background: #1A3A2A; color: #C8F169; }
+  .tpl.cream .cta { background: #1A3A2A; color: #C8F169; }
+
+  .tpl.coral { background: #E8945A; color: #1A3A2A; }
+  .tpl.coral .logo span { color: white; }
+  .tpl.coral .mega .hl { color: white; }
+  .tpl.coral .pill { background: #1A3A2A; color: #C8F169; }
+  .tpl.coral .cta { background: #1A3A2A; color: #C8F169; }
+
+  /* RULES */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rule {
+    background: white;
+    border-radius: 24px;
+    padding: 30px 34px;
+    border: 2px solid;
+  }
+  .rule.do { border-color: #1A3A2A; }
+  .rule.dont { border-color: #c04040; background: #fdf3f3; }
+  .rule h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .rule.do h3 { color: #1A3A2A; }
+  .rule.dont h3 { color: #c04040; }
+  .rule ul { list-style: none; }
+  .rule li { font-size: 15px; line-height: 1.6; padding-left: 26px; position: relative; margin-bottom: 8px; color: #2d4028; font-weight: 500; }
+  .rule li::before { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 16px; }
+  .rule.do li::before { content: "✓"; color: #1A3A2A; }
+  .rule.dont li::before { content: "✕"; color: #c04040; }
+
+  /* ROTATION PREVIEW */
+  .rotation {
+    background: white;
+    border-radius: 28px;
+    padding: 30px;
+    margin-top: 10px;
+  }
+  .rotation h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+    color: #4a5e42;
+  }
+  .rot-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .rot-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-note {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #4a5e42;
+    font-weight: 600;
+    padding-top: 20px;
+    border-top: 1px solid rgba(26,58,42,0.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>Petreach<br/>Brand System <span class="lime">v2</span></h1>
+  <p class="sub">The identity already lives on petreach.io — bold flat colors inside deep-rounded pods, lime accents, no pastels. This system <strong>codifies what's working</strong>, cuts what isn't, and gives every post a template.</p>
+
+  <div class="idea">
+    <div class="tag">The Idea</div>
+    <div class="text">Petreach isn't cute or precious. It's <strong>confident software for solo operators</strong>. The brand should feel like that — bold flat colors in big rounded pods, with lime as the throughline. Think <strong>modern SaaS confidence</strong>, not pet-mom pastels.</div>
+  </div>
+
+  <!-- AUDIT -->
+  <h2>What the platform actually uses today</h2>
+  <p class="section-sub">Audit of every color in the live site, ranked by usage. Green check = keeps. Red cross = cut from brand.</p>
+  <div class="audit">
+
+    <div class="audit-chip" style="background:#3B5AE6;color:white;">
+      <div class="verdict keep">✓</div>
+      <div class="hex">#3B5AE6</div>
+      <div class="where">Royal Blue<br/>Hero CTAs · 33 uses</div>
+    </div>
+
+    <div class="audit-chip" style="background:#43623D;color:white;">
+      <div class="verdict keep">✓</div>
+      <div class="hex">#43623D → #1A3A2A</div>
+      <div class="where">Forest Green<br/>Sections · deepen to #1A3A2A</div>
+    </div>
+
+    <div class="audit-chip" style="background:#C8F169;color:#1A3A2A;">
+      <div class="verdict keep">✓</div>
+      <div class="hex">#C8F169</div>
+      <div class="where">Lime<br/>Accent · the throughline</div>
+    </div>
+
+    <div class="audit-chip" style="background:#655CBC;color:white;">
+      <div class="verdict cut">✕</div>
+      <div class="hex">#655CBC</div>
+      <div class="where">Purple<br/>Sample bg — too playful</div>
+    </div>
+
+    <div class="audit-chip" style="background:#E8945A;color:#1A3A2A;">
+      <div class="verdict keep">✓</div>
+      <div class="hex">#E8945A</div>
+      <div class="where">Warm Coral<br/>Pro/upgrade accent only</div>
+    </div>
+
+    <div class="audit-chip" style="background:linear-gradient(135deg,#d5c8e8,#e8b4c8);color:#1A3A2A;">
+      <div class="verdict cut">✕</div>
+      <div class="hex">Pink gradient</div>
+      <div class="where">Pricing section<br/>Rebuild as cream</div>
+    </div>
+
+  </div>
+
+  <!-- CORE PALETTE -->
+  <h2>The locked-in palette — 5 colors</h2>
+  <p class="section-sub">Every social post, slide, banner, and email is built from this box. Nothing else.</p>
+  <div class="chips">
+
+    <div class="chip">
+      <div class="swatch" style="background:#1A3A2A;color:#C8F169;">
+        <div class="role">Anchor · 01</div>
+        <div class="name">Deep<br/>Forest</div>
+      </div>
+      <div class="chip-meta">
+        <div class="hex">#1A3A2A</div>
+        <div class="use">All headline text on light backgrounds. The dark pod background. More confident than the old #43623D.</div>
+      </div>
+    </div>
+
+    <div class="chip">
+      <div class="swatch" style="background:#C8F169;color:#1A3A2A;">
+        <div class="role">Signature · 02</div>
+        <div class="name">Electric<br/>Lime</div>
+      </div>
+      <div class="chip-meta">
+        <div class="hex">#C8F169</div>
+        <div class="use">The throughline. Every pod has a lime moment — a button, a word, a badge. Never a full background.</div>
+      </div>
+    </div>
+
+    <div class="chip">
+      <div class="swatch" style="background:#3B5AE6;color:white;">
+        <div class="role">Offer · 03</div>
+        <div class="name">Royal<br/>Blue</div>
+      </div>
+      <div class="chip-meta">
+        <div class="hex">#3B5AE6</div>
+        <div class="use">Recruitment, big offers, "Sign up" moments. Matches the site's hero and main CTA.</div>
+      </div>
+    </div>
+
+    <div class="chip">
+      <div class="swatch" style="background:#F5E9D0;color:#1A3A2A;border:1px solid rgba(26,58,42,0.08);">
+        <div class="role">Editorial · 04</div>
+        <div class="name">Warm<br/>Cream</div>
+      </div>
+      <div class="chip-meta">
+        <div class="hex">#F5E9D0</div>
+        <div class="use">Tips, explainers, longer-read posts. The only "soft" background. Replaces old pricing pink.</div>
+      </div>
+    </div>
+
+    <div class="chip">
+      <div class="swatch" style="background:#E8945A;color:#1A3A2A;">
+        <div class="role">Spark · 05</div>
+        <div class="name">Warm<br/>Coral</div>
+      </div>
+      <div class="chip-meta">
+        <div class="hex">#E8945A</div>
+        <div class="use">Pro features, upgrades, "new" announcements. Use sparingly — once every 7-8 posts.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TEMPLATES -->
+  <h2>Four post templates — pick by purpose</h2>
+  <p class="section-sub">Same shape language (deep-rounded pod, logo top-left, pill top-right, headline center, lime CTA footer). Only the background color changes by content type.</p>
+  <div class="templates">
+
+    <div class="tpl-wrap">
+      <div class="tpl-label"><span class="dot" style="background:#3B5AE6"></span>A · Offer</div>
+      <div class="tpl blue">
+        <div class="top-row">
+          <div class="logo">pet<span>reach</span></div>
+          <div class="pill">Dec 2026</div>
+        </div>
+        <div>
+          <div class="mega">Looking for<br/><span class="hl">10 sitters.</span></div>
+          <div class="body">December cohort — free to start, no card required.</div>
+        </div>
+        <div class="footer">
+          <div class="cta">Apply →</div>
+          <div style="opacity:0.7">petreach.io</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-wrap">
+      <div class="tpl-label"><span class="dot" style="background:#1A3A2A"></span>B · Stats</div>
+      <div class="tpl forest">
+        <div class="top-row">
+          <div class="logo">pet<span>reach</span></div>
+          <div class="pill">Week 2</div>
+        </div>
+        <div>
+          <div class="mega" style="font-size:112px;color:#C8F169;">27</div>
+          <div class="body" style="font-size:16px;font-weight:700;color:white;margin-top:2px;">sitters onboarded</div>
+        </div>
+        <div class="footer">
+          <div class="cta">Join →</div>
+          <div style="color:#a8c48a">building in public</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-wrap">
+      <div class="tpl-label"><span class="dot" style="background:#F5E9D0;border:1px solid #d4c89a"></span>C · Editorial</div>
+      <div class="tpl cream">
+        <div class="top-row">
+          <div class="logo">pet<span>reach</span></div>
+          <div class="pill">Tip · 01</div>
+        </div>
+        <div>
+          <div class="mega">Winter paw<br/><span class="hl">care tips.</span></div>
+          <div class="body">Salt, cold pavement, dry air — 5 things sitters miss.</div>
+        </div>
+        <div class="footer">
+          <div class="cta">Save →</div>
+          <div style="opacity:0.6">@petreach</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpl-wrap">
+      <div class="tpl-label"><span class="dot" style="background:#E8945A"></span>D · New feature</div>
+      <div class="tpl coral">
+        <div class="top-row">
+          <div class="logo">pet<span>reach</span></div>
+          <div class="pill">New</div>
+        </div>
+        <div>
+          <div class="mega">Invoices<br/><span class="hl">just shipped.</span></div>
+          <div class="body">One-tap invoices, straight from a booking. No more Venmo screenshots.</div>
+        </div>
+        <div class="footer">
+          <div class="cta">See →</div>
+          <div style="opacity:0.7">petreach.io</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROTATION -->
+  <h2>Grid rotation — how it looks together</h2>
+  <p class="section-sub">Mix templates so no two of the same color sit next to each other. Blue is the recruiter, Forest is the exclamation point, Cream is the breather, Coral is the surprise.</p>
+  <div class="rotation">
+    <h4>Next 12 posts — suggested rotation</h4>
+    <div class="rot-grid">
+      <div class="rot-cell" style="background:#3B5AE6;color:white;">Offer</div>
+      <div class="rot-cell" style="background:#F5E9D0;color:#1A3A2A;">Tip</div>
+      <div class="rot-cell" style="background:#1A3A2A;color:#C8F169;">Stat</div>
+      <div class="rot-cell" style="background:#F5E9D0;color:#1A3A2A;">Tip</div>
+      <div class="rot-cell" style="background:#3B5AE6;color:white;">Offer</div>
+      <div class="rot-cell" style="background:#E8945A;color:#1A3A2A;">New</div>
+      <div class="rot-cell" style="background:#F5E9D0;color:#1A3A2A;">Tip</div>
+      <div class="rot-cell" style="background:#1A3A2A;color:#C8F169;">Stat</div>
+      <div class="rot-cell" style="background:#3B5AE6;color:white;">Offer</div>
+      <div class="rot-cell" style="background:#F5E9D0;color:#1A3A2A;">Tip</div>
+      <div class="rot-cell" style="background:#E8945A;color:#1A3A2A;">New</div>
+      <div class="rot-cell" style="background:#1A3A2A;color:#C8F169;">Stat</div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <h2>The rules</h2>
+  <div class="rules">
+
+    <div class="rule do">
+      <h3>Always do</h3>
+      <ul>
+        <li>Pick one of the 4 backgrounds — Blue, Forest, Cream, or Coral</li>
+        <li>DM Sans 800–900 for every headline, Inter 400–600 for body</li>
+        <li>Deep rounded corners — 28px on cards, 999px (pill) on buttons</li>
+        <li>Logo top-left as "pet**reach**" with lime "reach"</li>
+        <li>One lime moment per post — button, badge, or highlighted word</li>
+        <li>Keep headlines short — 3-6 words max, one idea per post</li>
+      </ul>
+    </div>
+
+    <div class="rule dont">
+      <h3>Never do</h3>
+      <ul>
+        <li>No purple, pink, teal, or pastel-washed backgrounds</li>
+        <li>No gradients. Flat color only.</li>
+        <li>No script, serif, Mother's-Day, or handwritten fonts</li>
+        <li>No stock pet photography as the hero — type + color IS the hero</li>
+        <li>No Christmas red/green, Valentine's pink, or other seasonal overrides</li>
+        <li>No more than 2 Forest and 1 Coral posts per 10 — they're exclamations, not the baseline</li>
+        <li>No "Launching soon" past launch. Delete stale posts.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-note">Petreach Brand System v2 · Derived from live platform · Locked December 2026</div>
+
+</div>
+
+</body>
+</html>

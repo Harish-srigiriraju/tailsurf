@@ -34,12 +34,15 @@ const SOCIAL_CONFIG = {
 const SocialPill = ({ link, label }) => {
   if (!link) return null;
   const s = SOCIAL_CONFIG[label] || { icon: null, bg: "bg-gray-600", hoverBg: "hover:bg-gray-500" };
+  const isPlaceholder = link === '#' || link === '#!';
+  const Tag = isPlaceholder ? 'span' : 'a';
+  const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
-    <a href={link} target="_blank" rel="noopener noreferrer"
-      className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${s.hoverBg} hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200`}>
+    <Tag {...props}
+      className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${isPlaceholder ? 'opacity-90 cursor-pointer' : `${s.hoverBg} hover:shadow-lg hover:-translate-y-0.5`} transition-all duration-200`}>
       <span className="text-sm text-white">{s.icon}</span>
       <span className="text-[11px] font-semibold text-white">{label}</span>
-    </a>
+    </Tag>
   );
 };
 
@@ -72,7 +75,7 @@ const Contact = () => {
               <span className="ml-0.5 w-3 h-3 rounded-full bg-[#2a3e26]/20 text-[#2a3e26] text-[7px] flex items-center justify-center font-bold">i</span>
             </span>
             <div className="absolute bottom-full right-0 mb-2 w-48 bg-gray-900 text-white text-[9px] leading-relaxed px-3 py-2 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-20">
-              One of the first pet sitters to join Petreach. Day One Sitters helped shape the platform and received early access to Pro features.
+              One of the first pet sitters to join Tailsurf. Day One Sitters helped shape the platform and received early access to Pro features.
               <div className="absolute top-full right-4 w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
             </div>
           </div>
@@ -119,7 +122,7 @@ const Contact = () => {
       </div>
 
       {/* Social pills */}
-      <div className="flex justify-center gap-2 mt-5">
+      <div className="flex justify-center gap-1.5 sm:gap-2 mt-5 flex-wrap">
         <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
         <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
         <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />

@@ -23,11 +23,12 @@ const BookSlot = ({ hideRightBlock }) => {
 
   const [availability, setAvailability] = useState([]);
   const [serviceList, setServiceList] = useState([]);
+  const [loadingSlots, setLoadingSlots] = useState(true);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactFormData, setContactFormData] = useState(null);
   const [messageSent, setMessageSent] = useState(false);
 
-  const userId = sessionStorage.getItem("userId");
+  const userId = sessionStorage.getItem("bookingUserId") || sessionStorage.getItem("userId");
   const serviceType = sessionStorage.getItem("serviceType");
 
   const selectedDate = useSelector((state) => state.bookingForm.selectedDate);
@@ -35,12 +36,15 @@ const BookSlot = ({ hideRightBlock }) => {
 
   useEffect(() => {
     const fetchAvailableDates = async () => {
+      setLoadingSlots(true);
       try {
         const response = await getAvailableSlots(userId);
         setAvailability(response);
       } catch (err) {
         console.error("Error fetching slots:", err);
         toastr.error("Failed to load available dates");
+      } finally {
+        setLoadingSlots(false);
       }
     };
     fetchAvailableDates();
@@ -48,7 +52,7 @@ const BookSlot = ({ hideRightBlock }) => {
 
   useEffect(() => {
     if (serviceType) {
-      setServiceList(JSON.parse(serviceType));
+      try { setServiceList(JSON.parse(serviceType)); } catch (e) {}
     }
   }, [serviceType]);
 
@@ -74,12 +78,9 @@ const BookSlot = ({ hideRightBlock }) => {
         (selectedPriceType === "Day" || selectedPriceType === "Night") &&
         additionalStatus === "ONLY_DAY_AND_NIGHT"
       ) {
-        const confirmed = window.confirm(`Request ${selectedPriceType.toLowerCase()} slot for ${dateStr}?`);
-        if (confirmed) {
-          dispatch(setBookingForm({ date: dateStr }));
-          sessionStorage.setItem("timeId", slot.id);
-          navigate("/booking/details");
-        }
+        dispatch(setBookingForm({ date: dateStr }));
+        sessionStorage.setItem("timeId", slot.id);
+        navigate("/booking/details");
         return;
       }
 
@@ -150,17 +151,21 @@ const BookSlot = ({ hideRightBlock }) => {
             <div className="w-8 h-8 rounded-lg bg-[#655CBC]/10 flex items-center justify-center">
               <FiCalendar className="text-[#655CBC] text-sm" />
             </div>
-            <div>
-              <h2 className="text-sm font-bold text-gray-900">Select Date</h2>
-              <p className="text-[10px] text-gray-400">Green dates are available</p>
-            </div>
+            <h2 className="text-sm font-bold text-gray-900">Select Date</h2>
           </div>
           <div className="p-5">
-            <CustomCalendar
-              onDateSelect={handleDateChange}
-              availableDatesData={availability}
-              onContact={handleContactSitter}
-            />
+            {loadingSlots ? (
+              <div className="flex flex-col items-center justify-center py-12">
+                <div className="w-8 h-8 border-3 border-[#655CBC] border-t-transparent rounded-full animate-spin mb-3" />
+                <p className="text-xs text-gray-400">Loading availability...</p>
+              </div>
+            ) : (
+              <CustomCalendar
+                onDateSelect={handleDateChange}
+                availableDatesData={availability}
+                onContact={handleContactSitter}
+              />
+            )}
           </div>
         </div>
 

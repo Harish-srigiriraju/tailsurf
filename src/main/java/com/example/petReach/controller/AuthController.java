@@ -16,13 +16,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @RestController
 @RequestMapping("/auth")  // NEW: Changed to /auth instead of /api/users
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 public class AuthController {
 
     private final UserProfileService userProfileService;
@@ -30,6 +31,10 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
+    private final com.example.petReach.service.ActivityTracker activityTracker;
+    private final com.example.petReach.service.EmailService emailService;
+
+    private static final ConcurrentHashMap<String, String[]> resetTokens = new ConcurrentHashMap<>();
 
     // Login attempt tracking for account lockout
     private static final ConcurrentHashMap<String, long[]> loginAttempts = new ConcurrentHashMap<>();
@@ -79,6 +84,10 @@ public class AuthController {
                 return new ResponseEntity<>("Email already in use", HttpStatus.BAD_REQUEST);
             }
 
+            if (user.getCouponCode() == null || !"PETSITTER10".equalsIgnoreCase(user.getCouponCode())) {
+                return ResponseEntity.badRequest().body("A valid coupon code is required to sign up during beta");
+            }
+
             UserProfile newUser = new UserProfile();
             newUser.setFirstName(sanitize(user.getFirstName()));
             newUser.setLastName(sanitize(user.getLastName()));
@@ -95,6 +104,29 @@ public class AuthController {
             }
 
             userProfileService.saveUser(newUser);
+            activityTracker.track("SIGNUP", newUser.getId(), sanitize(user.getFirstName()), "Plan: " + (newUser.getPlanType() != null ? newUser.getPlanType() : "free"));
+
+            // Send welcome email
+            try {
+                String firstName = sanitize(user.getFirstName());
+                boolean isDayOne = "pro_beta_founding".equals(newUser.getPlanType());
+                String welcomeBody = "Hi " + firstName + "!\n\n"
+                        + "Welcome to Petreach! 🐾\n\n"
+                        + (isDayOne ? "You're one of our Day One Sitters — thank you for being an early supporter! You have full Pro access free for 6 months.\n\n" : "")
+                        + "Here's what to do next:\n"
+                        + "1. Log in at petreach.io\n"
+                        + "2. Create your profile (add your bio, services, photos, and testimonials)\n"
+                        + "3. Set your availability on the calendar\n"
+                        + "4. Share your petreach.io link with clients!\n\n"
+                        + "Your profile link will be: petreach.io/" + firstName.toLowerCase() + "\n\n"
+                        + "Need help? Reply to this email or reach us at info.petreach@gmail.com\n\n"
+                        + "Happy pet sitting!\n"
+                        + "— The Petreach Team";
+                emailService.sendEmail(sanitize(user.getEmail()), "Welcome to Petreach! 🐾", welcomeBody);
+            } catch (Exception emailErr) {
+                log.error("Failed to send welcome email", emailErr);
+            }
+
             return ResponseEntity.status(HttpStatus.CREATED).body("User registered successfully!");
         } catch (Exception e) {
             log.error("Signup failed: ", e);
@@ -125,10 +157,12 @@ public class AuthController {
                 String jwt = jwtUtil.generateToken(userDetails.getUsername());
                 lr.setJwtToken(jwt);
                 lr.setUserId(userProfile.getId());
+                activityTracker.track("LOGIN", userProfile.getId(), userProfile.getFirstName(), "Successful login");
                 return ResponseEntity.ok(lr);
             } else {
                 // If password doesn't match
                 recordFailedLogin(email);
+                activityTracker.track("LOGIN_FAILED", null, email, "Wrong password");
                 throw new BadCredentialsException("Incorrect username or password");
             }
         } catch (Exception e) {
@@ -141,4 +175,76 @@ public class AuthController {
         }
     }
 
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Map<String, String>> forgotPassword(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        if (email == null || email.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Email is required"));
+        }
+
+        try {
+            UserProfile user = userProfileService.getUserProfile(email);
+            if (user == null) {
+                return ResponseEntity.ok(Map.of("message", "If an account exists with this email, a reset link has been sent."));
+            }
+
+            String token = UUID.randomUUID().toString();
+            resetTokens.put(token, new String[]{email, String.valueOf(System.currentTimeMillis() + 3600000)});
+
+            String resetLink = "https://petreach.io/reset-password?token=" + token;
+            String emailBody = "Hi " + user.getFirstName() + ",\n\n"
+                    + "You requested a password reset for your Petreach account.\n\n"
+                    + "Click this link to reset your password:\n" + resetLink + "\n\n"
+                    + "This link expires in 1 hour.\n\n"
+                    + "If you didn't request this, you can safely ignore this email.\n\n"
+                    + "— Petreach";
+
+            try {
+                emailService.sendPasswordResetEmail(email, "Reset your Petreach password", emailBody);
+            } catch (Exception e) {
+                log.error("Failed to send reset email: ", e);
+            }
+
+            return ResponseEntity.ok(Map.of("message", "If an account exists with this email, a reset link has been sent."));
+        } catch (Exception e) {
+            return ResponseEntity.ok(Map.of("message", "If an account exists with this email, a reset link has been sent."));
+        }
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Map<String, String>> resetPassword(@RequestBody Map<String, String> body) {
+        String token = body.get("token");
+        String newPassword = body.get("password");
+
+        if (token == null || newPassword == null) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Token and password are required"));
+        }
+
+        if (newPassword.length() < 8) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Password must be at least 8 characters"));
+        }
+
+        String[] tokenData = resetTokens.get(token);
+        if (tokenData == null) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Invalid or expired reset link"));
+        }
+
+        long expiry = Long.parseLong(tokenData[1]);
+        if (System.currentTimeMillis() > expiry) {
+            resetTokens.remove(token);
+            return ResponseEntity.badRequest().body(Map.of("message", "Reset link has expired. Please request a new one."));
+        }
+
+        String email = tokenData[0];
+        try {
+            UserProfile user = userProfileService.getUserProfile(email);
+            user.setPassword(passwordEncoder.encode(newPassword));
+            userProfileService.updateUser(user.getId(), user);
+            resetTokens.remove(token);
+            activityTracker.track("PASSWORD_RESET", user.getId(), user.getFirstName(), "Password reset via email");
+            return ResponseEntity.ok(Map.of("message", "Password reset successfully. You can now log in."));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("message", "Failed to reset password"));
+        }
+    }
 }

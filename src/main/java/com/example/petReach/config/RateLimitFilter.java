@@ -54,9 +54,12 @@ public class RateLimitFilter implements Filter {
     }
 
     private String getClientIp(HttpServletRequest request) {
-        String xff = request.getHeader("X-Forwarded-For");
-        if (xff != null && !xff.isEmpty()) {
-            return xff.split(",")[0].trim();
+        // Use remoteAddr as primary — X-Forwarded-For is spoofable.
+        // Behind Nginx proxy, remoteAddr will be 127.0.0.1 so use
+        // X-Real-IP set by our own Nginx config (not client-controlled).
+        String realIp = request.getHeader("X-Real-IP");
+        if (realIp != null && !realIp.isEmpty()) {
+            return realIp.trim();
         }
         return request.getRemoteAddr();
     }

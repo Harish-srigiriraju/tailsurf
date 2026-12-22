@@ -16,7 +16,9 @@ const ManagePlan = () => {
       try {
         const data = await getuserProfileDetails(userId);
         setProfile(data);
-      } catch (e) {}
+      } catch (e) {
+        toastr.error("Failed to load plan details");
+      }
     };
     if (userId) fetch();
   }, [userId]);
@@ -29,8 +31,9 @@ const ManagePlan = () => {
 
   const handleCancel = async () => {
     try {
-      const response = await fetch(`/api/users/${userId}/cancel-plan`, { method: "POST" });
-      if (response.ok) {
+      const axios = (await import("../../lib/axios")).default;
+      const response = await axios.post(`/api/users/${userId}/cancel-plan`);
+      if (response.status === 200) {
         sessionStorage.setItem("plan", "free");
         toastr.success("Plan cancellation scheduled.");
         setProfile(prev => ({ ...prev, planCancelled: true, planExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] }));
@@ -48,7 +51,7 @@ const ManagePlan = () => {
     { text: "Services & pricing list", free: true, pro: true, icon: "💰" },
     { text: "Contact form with email alerts", free: true, pro: true, icon: "📬" },
     { text: "Unlimited photo gallery", free: false, pro: true, icon: "📸" },
-    { text: "Online request calendar", free: false, pro: true, icon: "📅" },
+    { text: "Calendar requests", free: false, pro: true, icon: "📅" },
     { text: "One-click invoicing", free: false, pro: true, icon: "🧾" },
     { text: "Profile analytics", free: false, pro: true, icon: "📊" },
     { text: "Priority support", free: false, pro: true, icon: "⚡" },
@@ -116,10 +119,10 @@ const ManagePlan = () => {
             {/* Upgrade CTA for free */}
             {!isPro && (
               <button
-                onClick={() => window.location.href = "/register/trial"}
-                className="w-full py-3 text-sm font-bold rounded-full text-white bg-[#43623D] shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all"
+                disabled
+                className="w-full py-3 text-sm font-bold rounded-full text-gray-400 bg-gray-200 cursor-not-allowed"
               >
-                Upgrade to Pro — $29/month
+                Upgrade to Pro — Coming Soon
               </button>
             )}
           </div>
@@ -157,7 +160,7 @@ const ManagePlan = () => {
               {[
                 { label: "Plan", value: isFounding ? `Day One Sitter — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Dec 2026'}` : "Pro — $29/month" },
                 { label: "Status", value: isCancelled ? `Active until ${new Date(expiresAt).toLocaleDateString()}` : "Active", color: isCancelled ? "text-yellow-600" : "text-green-600" },
-                { label: "Support", value: "Contact us", link: "mailto:harish.wb@gmail.com" },
+                { label: "Support", value: "Contact us", link: "mailto:info.tailsurf@gmail.com" },
               ].map((row, i) => (
                 <div key={i} className="flex justify-between items-center py-2 border-b border-gray-50 last:border-0">
                   <span className="text-sm text-gray-500">{row.label}</span>
@@ -174,12 +177,12 @@ const ManagePlan = () => {
             {!isCancelled && (
               <div className="px-6 py-5 border-t border-gray-100">
                 {cancelStep === 0 && (
-                  <div className="flex items-center justify-between bg-red-50 border border-red-100 rounded-xl p-4">
+                  <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-semibold text-gray-900">Want to make changes?</p>
-                      <p className="text-xs text-gray-400 mt-0.5">You can pause or cancel your plan anytime</p>
+                      <p className="text-sm text-gray-600">Cancel or pause your plan</p>
+                      <p className="text-xs text-gray-400 mt-0.5">You can reactivate anytime</p>
                     </div>
-                    <button onClick={() => setCancelStep(1)} className="px-5 py-2.5 text-sm font-bold text-white bg-red-500 rounded-full hover:bg-red-600 shadow-sm transition">
+                    <button onClick={() => setCancelStep(1)} className="px-4 py-2 text-xs font-semibold text-red-500 border border-red-200 rounded-full hover:bg-red-50 transition">
                       Cancel plan
                     </button>
                   </div>
@@ -195,8 +198,8 @@ const ManagePlan = () => {
                       </div>
                     </div>
                     <div className="flex gap-3 mt-4">
-                      <button onClick={() => { toastr.success("Plan paused! We'll check back in 30 days."); setCancelStep(0); }} className="px-5 py-2.5 text-xs font-bold text-white bg-[#655CBC] rounded-full hover:opacity-90 transition">
-                        Pause my plan
+                      <button disabled className="px-5 py-2.5 text-xs font-bold text-gray-400 bg-gray-200 rounded-full cursor-not-allowed">
+                        Pause (coming soon)
                       </button>
                       <button onClick={() => setCancelStep(2)} className="px-5 py-2.5 text-xs font-semibold text-gray-500 hover:text-red-500 transition">
                         No, I want to cancel
@@ -275,8 +278,95 @@ const ManagePlan = () => {
             )}
           </div>
         )}
+        {/* Delete Account */}
+        <DeleteAccount userId={userId} />
       </div>
     </DashboardLayout>
+  );
+};
+
+const DeleteAccount = ({ userId }) => {
+  const [step, setStep] = useState(0);
+  const [confirmText, setConfirmText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  return (
+    <div className="mt-4 bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="px-6 py-4 border-b border-gray-100">
+        <h3 className="text-sm font-bold text-gray-900">Delete Account</h3>
+      </div>
+      <div className="px-6 py-5">
+        {step === 0 && (
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600">Permanently delete your account and all data</p>
+              <p className="text-xs text-gray-400 mt-0.5">This action cannot be undone</p>
+            </div>
+            <button onClick={() => setStep(1)} className="px-4 py-2 text-xs font-semibold text-red-500 border border-red-200 rounded-full hover:bg-red-50 transition">
+              Delete account
+            </button>
+          </div>
+        )}
+
+        {step === 1 && (
+          <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+            <p className="text-sm font-bold text-red-800 mb-1">Are you sure?</p>
+            <p className="text-xs text-red-600 leading-relaxed mb-4">
+              This will permanently delete your profile, services, testimonials, photos, bookings, and all associated data. This action cannot be undone.
+            </p>
+            <div className="flex gap-3">
+              <button onClick={() => setStep(2)} className="px-5 py-2 text-xs font-bold text-white bg-red-500 rounded-full hover:bg-red-600 transition">
+                Yes, delete everything
+              </button>
+              <button onClick={() => setStep(0)} className="px-5 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition">
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+            <p className="text-xs font-bold text-red-700 mb-2">Type DELETE to confirm</p>
+            <input
+              type="text"
+              value={confirmText}
+              onChange={(e) => setConfirmText(e.target.value.toUpperCase())}
+              placeholder="Type DELETE"
+              className="w-full px-3 py-2 text-xs border border-red-300 rounded-lg outline-none focus:border-red-500 font-mono tracking-wider mb-3"
+            />
+            <div className="flex gap-3">
+              <button
+                onClick={async () => {
+                  if (confirmText !== "DELETE") return;
+                  setDeleting(true);
+                  try {
+                    const axios = (await import("../../lib/axios")).default;
+                    await axios.delete(`/api/users/${userId}`);
+                    sessionStorage.clear();
+                    window.location.href = "/";
+                  } catch (err) {
+                    alert("Failed to delete account. Please contact info.tailsurf@gmail.com");
+                    setDeleting(false);
+                  }
+                }}
+                disabled={confirmText !== "DELETE" || deleting}
+                className={`px-5 py-2 text-xs font-bold rounded-full transition ${
+                  confirmText === "DELETE" && !deleting
+                    ? "text-white bg-red-500 hover:bg-red-600"
+                    : "text-gray-400 bg-gray-200 cursor-not-allowed"
+                }`}
+              >
+                {deleting ? "Deleting..." : "Permanently delete"}
+              </button>
+              <button onClick={() => { setStep(0); setConfirmText(""); }} className="px-5 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition">
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

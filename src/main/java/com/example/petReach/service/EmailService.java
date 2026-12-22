@@ -41,5 +41,7 @@ public class EmailService {
         }
     }
 
-
+    public void sendPasswordResetEmail(String to, String subject, String body) {
+        sendEmail(to, subject, body);
+    }
 }

@@ -12,7 +12,7 @@ const useUserRedirect = () => {
     if (isUserLoggedIn && isNewUser === 'true') {
       setRedirectPath('/profile/create');
     } else if (isUserLoggedIn && isNewUser !== 'true') {
-      setRedirectPath('/profile');
+      setRedirectPath('/dashboard');
     } else {
       setRedirectPath('/register');
     }

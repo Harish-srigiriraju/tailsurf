@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Logo } from "../ui/ui/Logo";
 
 const Privacy = () => {
-  const lastUpdated = "March 28, 2026";
+  const lastUpdated = "June 15, 2026";
 
   return (
     <div className="min-h-screen bg-white">
@@ -20,7 +20,7 @@ const Privacy = () => {
         <div className="prose prose-gray max-w-none text-gray-600 text-[15px] leading-relaxed space-y-8">
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">1. Introduction</h2>
-            <p>PETREACH LLC ("Petreach", "we", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and SaaS platform at petreach.io ("Service").</p>
+            <p>TAILSURF LLC ("Tailsurf", "we", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and SaaS platform at tailsurf.com ("Service").</p>
             <p>By using the Service, you consent to the practices described in this policy. If you do not agree, please do not use the Service.</p>
           </section>
 
@@ -64,7 +64,7 @@ const Privacy = () => {
             <p>We do not sell your personal information. We may share information with:</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li><strong>Service Providers:</strong> Stripe (payments), AWS (hosting and storage), Google (authentication), and email delivery services — only as needed to operate the Service</li>
-              <li><strong>Public Profile:</strong> Information you include in your pet sitter profile (name, bio, services, photos, testimonials, social links, city/state) is publicly visible at your petreach.io profile URL</li>
+              <li><strong>Public Profile:</strong> Information you include in your pet sitter profile (name, bio, services, photos, testimonials, social links, city/state) is publicly visible at your tailsurf.com profile URL</li>
               <li><strong>Legal Requirements:</strong> If required by law, court order, or to protect our rights and safety</li>
               <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
             </ul>
@@ -93,7 +93,20 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">8. Your Rights</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">8. Data Breach Notification</h2>
+            <p>In the event of a security breach affecting your personal information, Tailsurf will:</p>
+            <ul className="list-disc pl-6 space-y-1 mt-2">
+              <li>Investigate the breach promptly to determine its scope and impact</li>
+              <li>Notify the New Jersey Division of State Police before notifying affected consumers, as required by N.J.S.A. 56:8-163</li>
+              <li>Notify affected users without unreasonable delay by email and, where appropriate, through the Service</li>
+              <li>Provide a description of the breach, the types of information involved, steps we are taking in response, and steps you can take to protect yourself</li>
+              <li>Comply with all applicable state data breach notification laws, including but not limited to New Jersey, California, and any other state where affected users reside</li>
+            </ul>
+            <p className="mt-2">We maintain reasonable security measures to protect against unauthorized access to personal information, but no security system is impenetrable. We cannot guarantee the security of our systems or your data.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">9. Your Rights</h2>
             <p>Depending on your location, you may have the following rights:</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li><strong>Access:</strong> Request a copy of the personal data we hold about you</li>
@@ -103,37 +116,68 @@ const Privacy = () => {
               <li><strong>Opt-out:</strong> Unsubscribe from marketing emails at any time</li>
               <li><strong>Do Not Sell:</strong> We do not sell personal information (California CCPA/CPRA)</li>
             </ul>
-            <p className="mt-2">To exercise these rights, contact us at support@petreach.io. We will respond within 30 days.</p>
+            <p className="mt-2">To exercise these rights, contact us at info.tailsurf@gmail.com. We will respond within 30 days.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">9. Children's Privacy</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">10. California Privacy Rights (CCPA/CPRA)</h2>
+            <p>If you are a California resident, you have the following rights under the California Consumer Privacy Act (CCPA) and the California Privacy Rights Act (CPRA):</p>
+            <ul className="list-disc pl-6 space-y-1 mt-2">
+              <li><strong>Right to Know:</strong> You may request that we disclose the categories and specific pieces of personal information we have collected about you, the categories of sources, the business purposes for collection, and the categories of third parties with whom we share it</li>
+              <li><strong>Right to Delete:</strong> You may request deletion of personal information we have collected from or about you, subject to certain exceptions</li>
+              <li><strong>Right to Correct:</strong> You may request correction of inaccurate personal information</li>
+              <li><strong>Right to Opt Out of Sale or Sharing:</strong> We do not sell your personal information. We do not share your personal information for cross-context behavioral advertising</li>
+              <li><strong>Right to Limit Use of Sensitive Personal Information:</strong> We use sensitive personal information (such as email address and account credentials) only as necessary to provide the Service</li>
+              <li><strong>Right to Non-Discrimination:</strong> We will not discriminate against you for exercising any of your privacy rights</li>
+            </ul>
+            <p className="mt-2"><strong>Categories of Information Collected:</strong> Identifiers (name, email, phone); commercial information (subscription history); internet activity (usage data, device info); geolocation (city/state from profile); professional information (pet sitter credentials); and visual information (profile photos).</p>
+            <p><strong>Retention:</strong> We retain personal information for as long as your account is active, plus 30 days after deletion request. Financial records are retained for 7 years as required by law. Usage analytics are retained in anonymized form indefinitely.</p>
+            <p><strong>Authorized Agents:</strong> You may designate an authorized agent to submit privacy requests on your behalf. The agent must provide proof of authorization, and we may verify your identity directly.</p>
+            <p>To exercise these rights, contact us at info.tailsurf@gmail.com. We will respond within 45 days (extendable by 45 days with notice).</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">11. New Jersey Privacy Rights</h2>
+            <p>If you are a New Jersey resident, you have rights under the New Jersey Data Privacy Act (effective January 15, 2025), including:</p>
+            <ul className="list-disc pl-6 space-y-1 mt-2">
+              <li>The right to confirm whether we are processing your personal data</li>
+              <li>The right to access your personal data</li>
+              <li>The right to correct inaccuracies in your personal data</li>
+              <li>The right to delete your personal data</li>
+              <li>The right to obtain a copy of your personal data in a portable format</li>
+              <li>The right to opt out of targeted advertising, sale of personal data, and profiling</li>
+            </ul>
+            <p className="mt-2">To exercise these rights, contact us at info.tailsurf@gmail.com. We will respond within 45 days. If we decline a request, you may appeal by contacting us and we will respond within 60 days of receiving the appeal.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">12. Children's Privacy</h2>
             <p>The Service is not intended for individuals under the age of 18. We do not knowingly collect personal information from children. If we become aware that we have collected data from a child, we will delete it promptly.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">10. Data Controller and Processor Roles</h2>
-            <p><strong>Petreach as Controller:</strong> When we collect data for our own purposes — such as account management, analytics, product improvement, and Service operation — Petreach acts as the data controller.</p>
-            <p><strong>Petreach as Processor:</strong> When Pet Sitters use Petreach tools to collect information from Pet Owners (through contact forms, request calendars, or profile interactions), Petreach acts as a data processor on behalf of the Pet Sitter. The Pet Sitter is the data controller for that information and is responsible for handling it in compliance with applicable privacy laws.</p>
-            <p>If you are a Pet Owner who has submitted information through a Pet Sitter's Petreach profile, please contact the Pet Sitter directly regarding how they handle your personal information.</p>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">13. Data Controller and Processor Roles</h2>
+            <p><strong>Tailsurf as Controller:</strong> When we collect data for our own purposes — such as account management, analytics, product improvement, and Service operation — Tailsurf acts as the data controller.</p>
+            <p><strong>Tailsurf as Processor:</strong> When Pet Sitters use Tailsurf tools to collect information from Pet Owners (through contact forms, request calendars, or profile interactions), Tailsurf acts as a data processor on behalf of the Pet Sitter. The Pet Sitter is the data controller for that information and is responsible for handling it in compliance with applicable privacy laws.</p>
+            <p>If you are a Pet Owner who has submitted information through a Pet Sitter's Tailsurf profile, please contact the Pet Sitter directly regarding how they handle your personal information.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">11. Third-Party Links</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">14. Third-Party Links</h2>
             <p>The Service may contain links to third-party websites (e.g., Instagram, Facebook, TikTok). We are not responsible for the privacy practices of these external sites. We encourage you to review their privacy policies.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">12. Changes to This Policy</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">15. Changes to This Policy</h2>
             <p>We may update this Privacy Policy from time to time. We will notify you of material changes by email or through the Service. The "Last updated" date at the top reflects the most recent revision.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">13. Contact Us</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-3">16. Contact Us</h2>
             <p>If you have questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
             <p className="mt-2">
-              <strong>Email:</strong> support@petreach.io<br />
-              <strong>Website:</strong> petreach.io
+              <strong>Email:</strong> info.tailsurf@gmail.com<br />
+              <strong>Website:</strong> tailsurf.com
             </p>
           </section>
         </div>

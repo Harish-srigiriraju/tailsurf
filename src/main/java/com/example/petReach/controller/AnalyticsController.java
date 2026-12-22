@@ -5,7 +5,10 @@ import com.example.petReach.repository.ScheduleSlotRepository;
 import com.example.petReach.repository.UserRepository;
 import com.example.petReach.entity.UserProfile;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -16,14 +19,24 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/analytics")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 public class AnalyticsController {
 
     private final ScheduleSlotRepository scheduleSlotRepository;
     private final UserRepository userRepository;
 
+    private Long getAuthUserId() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getName() == null) return null;
+        UserProfile user = userRepository.findByEmail(auth.getName());
+        return user != null ? user.getId() : null;
+    }
+
     @GetMapping("/{userId}")
     public ResponseEntity<Map<String, Object>> getAnalytics(@PathVariable Long userId) {
+        Long authId = getAuthUserId();
+        if (authId == null || !authId.equals(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         Map<String, Object> analytics = new HashMap<>();
 
         Optional<UserProfile> userOpt = userRepository.findById(userId);
@@ -50,7 +63,7 @@ public class AnalyticsController {
         for (ScheduleSlot slot : bookedSlots) {
             if (user.getServiceCatalog() != null && !user.getServiceCatalog().isEmpty()) {
                 try {
-                    totalRevenue += Double.parseDouble(user.getServiceCatalog().get(0).getPrice());
+                    totalRevenue += user.getServiceCatalog().get(0).getPrice().doubleValue();
                 } catch (Exception e) {
                     // skip
                 }

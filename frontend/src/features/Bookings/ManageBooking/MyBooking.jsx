@@ -27,7 +27,7 @@ const MyBooking = ({ onDateSelect }) => {
   const [storeData, setStoreData] = useState([]);
   const [slotsData, setSlotsData] = useState([]);
   const [priceValMap, setPriceValMap] = useState({});
-  const [bookingCount, setBookingCount] = useState(0);
+  const invoiceCache = React.useRef({});
    const [formData, setFormData] = useState({});
   const [creating, setCreating] = useState(false);
 
@@ -43,16 +43,15 @@ const MyBooking = ({ onDateSelect }) => {
         (booking) => (booking.status === "APPOINTED" || booking.status === "CANCELLED" )&& booking.client !== null
       );
 
-      const priceValObj = {};
-      for (const slot of appointedBookings) {
+      const uncached = appointedBookings.filter(s => !invoiceCache.current[s.id]);
+      await Promise.all(uncached.map(async (slot) => {
         try {
           const priceData = await creatPreviewInvoice(slot.id, userID);
-          priceValObj[slot.id] = priceData;
-        } catch (err) {
-        }
-      }
+          invoiceCache.current[slot.id] = priceData;
+        } catch (err) {}
+      }));
 
-      setPriceValMap(priceValObj);
+      setPriceValMap({ ...invoiceCache.current });
     } catch (err) {
       toastr.error("Failed to load requests");
     }
@@ -76,7 +75,7 @@ const MyBooking = ({ onDateSelect }) => {
       } catch (e) {}
     };
     if (userID) fetchNext();
-  }, [userID, scheduledBookings]);
+  }, [userID]);
 
   const fetchStoreData = async () => {
     try {
@@ -86,26 +85,13 @@ const MyBooking = ({ onDateSelect }) => {
     }
   };
 
-  const fetchSlotsData = async () => {
-    try {
-      const response = await getAvailableSlots(userID);
-      // setSlotsData(response);
-    } catch (err) {
-    }
-  };
-
   useEffect(() => {
     fetchStoreData();
-    fetchSlotsData();
   }, []);
 
-  useEffect(() => {
-    const appointedCount = scheduledBookings.filter(
-      (booking) => booking.status === "APPOINTED" && booking.client !== null
-    ).length;
-
-    setBookingCount(appointedCount);
-  }, [scheduledBookings]);
+  const bookingCount = scheduledBookings.filter(
+    (booking) => booking.status === "APPOINTED" && booking.client !== null
+  ).length;
 
   const handleCreate = async (slotID, data) => {
     const bookingData = {
@@ -186,8 +172,7 @@ const MyBooking = ({ onDateSelect }) => {
     setScheduledBookings(responseSlot);
 
     // Add this line to refresh available slots for the modal dropdown
-    await fetchSlotsData();
-
+    
   } catch (err) {
     toastr.error("Request Cancel Failed");
   }
@@ -212,8 +197,7 @@ const MyBooking = ({ onDateSelect }) => {
             {new Date(onDateSelect) >= new Date(new Date().toLocaleDateString("en-CA")) && (
               <button
                 onClick={async () => {
-                  await fetchSlotsData();
-                  setOpenCreateModal(true);
+                                    setOpenCreateModal(true);
                   setIsEditMode(false);
                   setEditBooking(null);
                 }}
@@ -259,8 +243,7 @@ const MyBooking = ({ onDateSelect }) => {
                 setShowDeleteModal(true);
               }}
               onEdit={async (booking) => {
-                 await fetchSlotsData();
-                setEditBooking(booking);
+                                 setEditBooking(booking);
                 setIsEditMode(true);
                 setOpenCreateModal(true);
               }}

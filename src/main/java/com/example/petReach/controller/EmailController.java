@@ -46,17 +46,9 @@ public class EmailController {
     ) {}
 
 
-    @PostMapping("/send")
-    public ResponseEntity<String> sendMail(@RequestBody @Validated EmailRequest req) {
-        try {
-            emailService.sendEmail(req.to(), req.subject(), req.body());
-            return ResponseEntity.ok("Mail sent successfully to %s".formatted(req.to()));
-        } catch (Exception ex) {
-            log.error("Failed to send mail", ex);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Failed to send mail: " + ex.getMessage());
-        }
-    }
+    // Disabled — was an open email relay for any authenticated user
+    // @PostMapping("/send")
+    // public ResponseEntity<String> sendMail(@RequestBody @Validated EmailRequest req) { ... }
     @PostMapping("/contact/{id}")
     public ResponseEntity<String> sendContactMail(@PathVariable Long id,
             @RequestBody @Validated ContactEmailRequest req) {

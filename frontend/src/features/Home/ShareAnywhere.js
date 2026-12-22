@@ -15,16 +15,16 @@ export const ShareAnywhere = () => {
   const redirectPath = useUserRedirect();
 
   return (
-    <div className="w-full py-20 lg:py-28 px-6 sm:px-10" style={{ background: '#FF6600' }}>
+    <div className="w-full py-12 lg:py-28 px-6 sm:px-10" style={{ background: '#FF6600' }}>
       <div className="max-w-[1200px] mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-20">
           {/* Left text */}
           <div className="flex-1 text-center lg:text-left">
-            <h2 className="font-bold text-4xl sm:text-5xl lg:text-[56px] leading-[1.1] tracking-tight" style={{ color: '#FFFFFF' }}>
-              Share your Petreach anywhere you like!
+            <h2 className="font-bold text-3xl sm:text-5xl lg:text-[56px] leading-[1.1] tracking-tight" style={{ color: '#FFFFFF' }}>
+              Share your page anywhere you like!
             </h2>
             <p className="mt-6 text-lg leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Add your petreach.io link to your Instagram bio, Facebook page, Google Business profile, or text it directly to clients. One link, everywhere.
+              Add your tailsurf.com link to your Instagram bio, Facebook page, Google Business profile, or text it directly to clients. One link, everywhere.
             </p>
             <Link to={redirectPath}>
               <button className="mt-8 font-semibold rounded-full text-base px-8 py-3.5 transition-all duration-200 transform hover:scale-[1.03]" style={{ background: '#C8F169', color: '#2a3e26' }}>
@@ -49,7 +49,7 @@ export const ShareAnywhere = () => {
                   </div>
                   <div className="flex-1">
                     <p className="font-semibold text-gray-900 text-sm">{p.name}</p>
-                    <p className="text-gray-400 text-xs font-mono">petreach.io/yourname</p>
+                    <p className="text-gray-400 text-xs font-mono">tailsurf.com/yourname</p>
                   </div>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ccc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />

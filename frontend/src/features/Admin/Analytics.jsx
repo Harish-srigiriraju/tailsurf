@@ -79,7 +79,7 @@ const Analytics = () => {
   const [loading, setLoading] = useState(true);
   const userId = sessionStorage.getItem("userId");
   const userName = sessionStorage.getItem("userName") || "";
-  const profileUrl = `petreach.io/${userName.toLowerCase()}-${userId}`;
+  const profileUrl = `tailsurf.com/${userName.toLowerCase()}-${userId}`;
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -136,7 +136,7 @@ const Analytics = () => {
           <div className="w-20 h-20 rounded-full bg-[#e8f0e6] flex items-center justify-center mx-auto mb-4">
             <FiShare2 className="text-2xl text-[#43623D]" />
           </div>
-          <h3 className="text-lg font-bold text-gray-900 mb-2">Share your Petreach to get started</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-2">Share your Tailsurf to get started</h3>
           <p className="text-sm text-gray-600 mb-5 max-w-sm mx-auto">Once you share your link, you'll see profile views, requests, and revenue here.</p>
           <div className="flex items-center justify-center gap-3">
             <div className="flex items-center bg-gray-50 rounded-full px-4 py-2.5">

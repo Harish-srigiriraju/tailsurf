@@ -1,8 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { FiMail } from "react-icons/fi";
+import ContactModal from "../../ui/modal/ContactModal";
+import { sendEmail } from "../../services/sendEmailsService";
+import { toastr } from "../../utils/toastr";
 
 function Header() {
   const userName = sessionStorage.getItem('userName');
+  const userId = new URLSearchParams(window.location.search).get('userId') || sessionStorage.getItem('bookingUserId');
+  const [showContact, setShowContact] = useState(false);
+  const [formData, setFormData] = useState();
+  const [messageSent, setMessageSent] = useState(false);
+
+  const handleSendEmail = async () => {
+    try {
+      const response = await sendEmail(userId, { name: formData.name, email: formData.email, message: formData.message });
+      toastr.success(response);
+      setMessageSent(true);
+      setTimeout(() => setShowContact(false), 3000);
+    } catch (err) {
+      toastr.error("Something went wrong");
+    }
+  };
 
   return (
     <header className="px-6 py-4 bg-white border-b border-gray-100">
@@ -11,13 +30,28 @@ function Header() {
           <h1 className="text-sm font-bold text-gray-900">
             {userName ? `${userName}'s Pet Sitting` : "Pet Sitting Services"}
           </h1>
-          <p className="text-[11px] text-gray-400 mt-0.5">Select a date and time to request</p>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#655CBC]/10 rounded-full">
-          <span className="text-xs">🐾</span>
-          <span className="text-[10px] font-bold text-[#655CBC] uppercase tracking-wider">Request a Session</span>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowContact(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#3B5AE6] rounded-full hover:opacity-90 transition whitespace-nowrap"
+          >
+            <FiMail className="text-xs text-white" />
+            <span className="text-[11px] font-semibold text-white">Contact {userName || "Sitter"}</span>
+          </button>
         </div>
       </div>
+
+      {showContact && (
+        <ContactModal
+          isOpen={showContact}
+          onClose={() => { setShowContact(false); setMessageSent(false); }}
+          adminName={userName || "Sitter"}
+          handleSend={handleSendEmail}
+          formValues={(val) => setFormData(val)}
+          success={messageSent}
+        />
+      )}
     </header>
   );
 }

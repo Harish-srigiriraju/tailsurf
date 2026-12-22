@@ -54,22 +54,20 @@ public class InvoiceService {
 
             switch (pricingType.toUpperCase()) {
                 case "THIRTY_MIN":
-                    quantity = BigDecimal.valueOf(totalMinutes).divide(BigDecimal.valueOf(30), 0, RoundingMode.UP);
-                    priceLabel = quantity + " x 30 Min";
+                    quantity = BigDecimal.ONE;
+                    priceLabel = "1 x 30 Min";
                     break;
                 case "HOURLY":
-                    quantity = totalHours;
-                    priceLabel = totalHours + " Hour(s)";
+                    quantity = BigDecimal.ONE;
+                    priceLabel = "1 x 60 Min";
                     break;
                 case "DAY":
-                    long days = Math.max(1, duration.toDays());
-                    quantity = BigDecimal.valueOf(days);
-                    priceLabel = days + " Day(s)";
+                    quantity = BigDecimal.ONE;
+                    priceLabel = "1 Day";
                     break;
                 case "NIGHT":
-                    long nights = Math.max(1, duration.toDays());
-                    quantity = BigDecimal.valueOf(nights);
-                    priceLabel = nights + " Night(s)";
+                    quantity = BigDecimal.ONE;
+                    priceLabel = "1 Night";
                     break;
                 default:
                     throw new IllegalArgumentException("Unsupported pricing type: " + pricingType);

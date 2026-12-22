@@ -8,7 +8,7 @@ export const Petreach = () => {
       <div className="relative z-10 flex flex-col items-center text-center px-6">
         <div className="flex items-center gap-3 mb-6">
           <img src='./images/home/dog2.png' alt="dog" className="w-12 lg:w-16" />
-          <span className="text-[#43623D] font-bold text-3xl lg:text-5xl poppins tracking-tight">Petreach</span>
+          <span className="text-[#43623D] font-bold text-3xl lg:text-5xl poppins tracking-tight">Tailsurf</span>
         </div>
         <h2 className="font-bold text-[#1A1A1A] text-2xl lg:text-5xl leading-tight max-w-2xl tracking-tight">
           Built for Pet Sitters,<br />by Pet Lovers

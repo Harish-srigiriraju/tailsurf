@@ -1,8 +1,12 @@
 import axios from '../../lib/axios';
 
-export const createClientBooking = async (id,bookingData) => {
+export const createClientBooking = async (id, bookingData) => {
   try {
-    const response = await axios.post(`client/book/${id}`,bookingData);
+    const serviceType = JSON.parse(sessionStorage.getItem("serviceType") || "{}");
+    const params = new URLSearchParams();
+    if (serviceType.serviceName) params.append("serviceType", serviceType.serviceName);
+    if (serviceType.priceType) params.append("pricingType", serviceType.priceType === "30 Minutes" ? "THIRTY_MIN" : serviceType.priceType);
+    const response = await axios.post(`client/book/${id}?${params.toString()}`, bookingData);
     return response.data;
   } catch (error) {
     console.error('booking slots failed:', error);

@@ -6,7 +6,7 @@ const CreateToastr = () => {
   return (
     <div>
       <ToastContainer
-        position="bottom-right"
+        position="top-center"
         autoClose={2500}
         hideProgressBar
         newestOnTop

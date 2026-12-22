@@ -4,55 +4,56 @@ import com.example.petReach.entity.UserProfile;
 import com.example.petReach.repository.UserProfileService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 
-import java.util.List;
-
 @Slf4j
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class UserProfileController {
 
     private final UserProfileService userProfileService;
 
-    // Disabled — exposes entire user database. Re-enable with proper admin auth if needed.
-    // @GetMapping
-    // public List<UserProfile> getAllUsers() {
-    //     return userProfileService.getAllUsers();
-    // }
+    private boolean isOwner(Long id) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getName() == null) return false;
+        UserProfile user = userProfileService.getUserProfile(auth.getName());
+        return user != null && user.getId().equals(id);
+    }
 
-
-    // ✅ Update user by ID
     @PutMapping("/{id}")
-    public UserProfile updateUser(@PathVariable Long id, @RequestBody UserProfile updatedUserProfile) {
-        return userProfileService.updateUser(id, updatedUserProfile);
+    public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody UserProfile updatedUserProfile) {
+        if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
+        return ResponseEntity.ok(userProfileService.updateUser(id, updatedUserProfile));
     }
 
-    // ✅ Delete user by ID
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable Long id) {
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
         userProfileService.deleteUser(id);
+        return ResponseEntity.ok().build();
     }
 
-    // Cancel pro plan — schedule downgrade at end of billing period
     @PostMapping("/{id}/cancel-plan")
-    public UserProfile cancelPlan(@PathVariable Long id) {
+    public ResponseEntity<?> cancelPlan(@PathVariable Long id) {
+        if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
         UserProfile user = userProfileService.findByIdUserProfile(id);
         user.setPlanCancelled(true);
-        // Founding sitters get 6 months from signup; regular pro gets end of current month
         if (user.getPlanExpiresAt() == null) {
             user.setPlanExpiresAt(LocalDate.now().plusMonths(1));
         }
-        return userProfileService.updateUser(id, user);
+        return ResponseEntity.ok(userProfileService.updateUser(id, user));
     }
 
-    // Check and enforce plan expiry
     @GetMapping("/{id}/check-plan")
-    public UserProfile checkPlan(@PathVariable Long id) {
+    public ResponseEntity<?> checkPlan(@PathVariable Long id) {
+        if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
         UserProfile user = userProfileService.findByIdUserProfile(id);
         if (user.getPlanCancelled() != null && user.getPlanCancelled()
                 && user.getPlanExpiresAt() != null
@@ -61,8 +62,8 @@ public class UserProfileController {
             user.setPlanCancelled(false);
             user.setPlanExpiresAt(null);
             user.setIsFoundingSitter(false);
-            return userProfileService.updateUser(id, user);
+            return ResponseEntity.ok(userProfileService.updateUser(id, user));
         }
-        return user;
+        return ResponseEntity.ok(user);
     }
 }

@@ -81,9 +81,7 @@ public class UserProfileServiceImpl implements UserProfileService {
         if (updatedUserProfile.getPhotoGallery() != null) {
             existingUserProfile.setPhotoGallery(updatedUserProfile.getPhotoGallery());
         }
-        if (updatedUserProfile.getRoles() != null) {
-            existingUserProfile.setRoles(updatedUserProfile.getRoles());
-        }
+        // roles intentionally excluded — never settable via API
 
         return userRepository.save(existingUserProfile);
     }

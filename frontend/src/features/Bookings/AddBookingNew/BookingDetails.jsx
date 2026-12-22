@@ -26,7 +26,7 @@ const BookingDetails = () => {
   return (
     <main className="flex flex-col bg-white">
       <Header />
-      <section className="flex flex-col md:flex-row gap-4 sm:gap-10 px-2 sm:px-0">
+      <section className="flex flex-col md:flex-row gap-4 sm:gap-10 px-4 sm:px-6 md:px-0">
         <div className="w-full md:w-1/2">
           <BookSlot hideRightBlock={true} />
         </div>

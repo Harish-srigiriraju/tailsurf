@@ -42,8 +42,28 @@ public class ClientController {
 
     // Book a slot and create a client
     @PostMapping("/book/{slotId}")
-    public ResponseEntity<?> bookSlot(@PathVariable Long slotId, @RequestBody Client client) {
+    public ResponseEntity<?> bookSlot(@PathVariable Long slotId, @RequestBody Client client,
+                                       @RequestParam(required = false) String serviceType,
+                                       @RequestParam(required = false) String pricingType) {
         try {
+            ScheduleSlot slot = slotRepo.findById(slotId).orElse(null);
+            if (slot == null) return ResponseEntity.status(404).body("Slot not found");
+
+            // Validate serviceType/pricingType against sitter's catalog to prevent price manipulation
+            if (serviceType != null) {
+                UserProfile sitter = userRepo.findById(slot.getUserProfileId()).orElse(null);
+                if (sitter != null && sitter.getServiceCatalog() != null) {
+                    boolean validService = sitter.getServiceCatalog().stream()
+                            .anyMatch(s -> serviceType.equals(s.getServiceName()));
+                    if (!validService) {
+                        return ResponseEntity.status(400).body("Invalid service type for this sitter");
+                    }
+                }
+                slot.setServiceType(serviceType);
+            }
+            if (pricingType != null) slot.setPricingType(pricingType);
+            slotRepo.save(slot);
+
             ScheduleSlot booked = scheduleService.bookSlot(slotId, client);
             return ResponseEntity.ok(booked);
         } catch (EntityNotFoundException e) {

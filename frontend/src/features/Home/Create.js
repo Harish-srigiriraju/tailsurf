@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { setBtnType } from "../../store/slice/authSlice";
 import { Logo } from "../../ui/ui/Logo";
-import dogIcon from "../../assets/dog.png";
+
 
 export const Create = () => {
   const redirectPath = useUserRedirect();
@@ -20,7 +20,11 @@ export const Create = () => {
   const handleClaim = (e) => {
     e.preventDefault();
     if (isUserLoggedIn) {
-      navigate("/register/username");
+      if (is_New_User === 'true') {
+        navigate("/register/username");
+      } else {
+        navigate("/dashboard");
+      }
     } else {
       navigate(`/register?username=${encodeURIComponent(username)}`);
     }
@@ -45,10 +49,7 @@ export const Create = () => {
                 {is_New_User === 'true' ? (
                   <Link to='/profile/create'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Create Profile</button></Link>
                 ) : (
-                  <>
-                    <Link to='/dashboard'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full border-2 border-[#3B5AE6] text-[#3B5AE6] hover:bg-[#3B5AE6] hover:text-white transition">Dashboard</button></Link>
-                    <Link to='/profile'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Profile</button></Link>
-                  </>
+                  <Link to='/dashboard'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#3B5AE6] text-white hover:bg-[#2d4ac4] transition">Dashboard</button></Link>
                 )}
               </>
             ) : (
@@ -74,10 +75,7 @@ export const Create = () => {
             {is_New_User === 'true' ? (
               <Link to='/profile/create' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#3B5AE6] transition w-full">Create Profile</button></Link>
             ) : (
-              <>
-                <Link to='/admin' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-gray-700 text-base border border-gray-200 rounded-full px-6 py-2.5 hover:bg-gray-50 transition w-full">Dashboard</button></Link>
-                <Link to='/profile' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#3B5AE6] transition w-full">Profile</button></Link>
-              </>
+              <Link to='/dashboard' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#3B5AE6] transition w-full">Dashboard</button></Link>
             )}
           </div>
         ) : (
@@ -93,19 +91,19 @@ export const Create = () => {
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-8">
           {/* Left side */}
           <div className="flex-1 text-center lg:text-left">
-            <h1 className="text-white text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.05] tracking-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Your pet sitting business{" "}
-              <span style={{ color: '#C8F169' }}>deserves the spotlight</span>
+            <h1 className="text-white text-3xl sm:text-5xl lg:text-[64px] font-bold leading-[1.05] tracking-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
+              Get your own page.{" "}
+              <span style={{ color: '#C8F169' }}>Grow your business.</span>
             </h1>
 
             <p className="text-white/70 text-lg mt-6 max-w-lg mx-auto lg:mx-0">
-              Create your free link in minutes. Requests, invoicing, and a profile all in one place.
+              One page for your services, pricing, calendar, and invoicing. Set up in minutes, share everywhere.
             </p>
 
             {/* Claim input */}
             <form onSubmit={handleClaim} className="mt-8 flex flex-col sm:flex-row items-center gap-3 max-w-lg mx-auto lg:mx-0">
               <div className="flex items-center bg-white rounded-full px-5 py-3.5 flex-1 w-full shadow-sm border border-gray-200">
-                <span className="text-gray-600 text-sm font-mono font-semibold whitespace-nowrap">petreach.io/</span>
+                <span className="text-gray-600 text-sm font-mono font-semibold whitespace-nowrap">tailsurf.com/</span>
                 <input
                   type="text"
                   value={username}
@@ -127,7 +125,7 @@ export const Create = () => {
             <div className="flex items-center gap-3 mt-8 justify-center lg:justify-start">
               <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
                 <span style={{ color: '#C8F169' }} className="text-sm">&#10003;</span>
-                <span className="text-white/80 text-sm">Trusted by pet sitters</span>
+                <span className="text-white/80 text-sm">Trusted by pet sitters everywhere</span>
                 <div className="flex -space-x-1.5 ml-1">
                   {[1, 2, 3, 4].map((n) => (
                     <img key={n} src={`./images/home/testimonial${n}.jpg`} alt="" className="w-6 h-6 rounded-full border border-white/30 object-cover" />
@@ -137,7 +135,7 @@ export const Create = () => {
             </div>
           </div>
 
-          {/* Right side — Two phone mockups like reference */}
+          {/* Right side — Phone mockup */}
           <div className="relative flex-shrink-0 hidden lg:block" style={{ width: 520, height: 580, perspective: '1200px' }}>
 
             {/* Single phone — profile sections */}
@@ -151,6 +149,7 @@ export const Create = () => {
                 transform: 'translateX(-50%) rotateY(-6deg) rotateX(2deg)',
                 transformStyle: 'preserve-3d',
                 boxShadow: '20px 30px 60px rgba(0,0,0,0.35), -5px -5px 30px rgba(101,92,188,0.2)',
+                animation: 'floatPhone 6s ease-in-out infinite',
               }}
             >
               <div className="overflow-y-auto h-full flex flex-col gap-1.5 p-1.5 pt-8" style={{ scrollbarWidth: 'none', background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 40%, #AA7FFF 100%)' }}>
@@ -240,7 +239,7 @@ export const Create = () => {
               </div>
             </div>
 
-            <div className="absolute right-[40px] top-[280px] bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-2">
+            <div className="absolute right-[-60px] top-[200px] bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-2 hidden lg:flex">
               <div className="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center text-sm">⭐</div>
               <div>
                 <p className="text-[10px] font-bold text-gray-900">5-star review</p>

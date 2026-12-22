@@ -84,7 +84,7 @@ const ServicesPricingForm = () => {
     }
   };
 
-  const formatUnit = (u) => u === "THIRTY_MIN" ? "30 min" : u === "Hourly" ? "Hour" : u;
+  const formatUnit = (u) => u === "THIRTY_MIN" ? "30 min" : u === "Hourly" ? "hour" : u === "Day" ? "day" : u === "Night" ? "night" : u;
 
   return (
     <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100">
@@ -126,9 +126,10 @@ const ServicesPricingForm = () => {
               value={serviceName}
               onChange={onChange}
               placeholder="e.g., Dog Walking"
-              maxLength={40}
+              maxLength={30}
               className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
             />
+            <p className={`text-[10px] mt-1 ${serviceName.length >= 25 ? 'text-orange-500' : 'text-gray-400'}`}>{serviceName.length}/30</p>
           </div>
 
           <div className="flex gap-4">

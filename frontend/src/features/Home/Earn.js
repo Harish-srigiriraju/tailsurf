@@ -4,7 +4,7 @@ import useUserRedirect from "../../hooks/useUserRedirect";
 const features = [
   {
     title: "Share your services",
-    desc: "Create a professional profile page with your bio, photos, service catalog, and pricing. Clients can find you, trust you, and reach out — all from one beautiful page.",
+    desc: "Create a professional profile page with your bio, photos, service catalog, and pricing. Clients can find you, trust you, and reach out, all from one beautiful page.",
     bg: "#C8F169",
     textColor: "#2a3e26",
     descColor: "rgba(42,62,38,0.7)",
@@ -40,11 +40,11 @@ const features = [
   },
   {
     title: "Receive client requests",
-    desc: "Clients pick an open slot and send you a request directly — no more back-and-forth texting. Your calendar syncs automatically so you never get double-booked.",
+    desc: "Clients pick an open slot and send you a request directly, no more back-and-forth texting. Your calendar syncs automatically so you never get double-booked.",
     bg: "#43623D",
     textColor: "#ffffff",
     descColor: "rgba(255,255,255,0.7)",
-    cta: "Set up requests",
+    cta: "Set up calendar and get requests",
     mockup: (
       <div className="relative w-48 mx-auto">
         <div className="bg-white rounded-2xl shadow-xl p-4 transform -rotate-1">
@@ -114,9 +114,9 @@ export const Earn = () => {
   const redirectPath = useUserRedirect();
 
   return (
-    <div id="features" className="w-full py-20 lg:py-28 px-6 sm:px-10" style={{ background: '#F8F9FA' }}>
+    <div id="features" className="w-full py-12 lg:py-28 px-6 sm:px-10" style={{ background: '#F8F9FA' }}>
       <div className="max-w-[1100px] mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 lg:mb-16">
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[#655CBC] mb-4">Features</span>
           <h2 className="font-bold text-3xl sm:text-4xl lg:text-[48px] text-gray-900 tracking-tight leading-tight">
             Everything you need to{" "}

@@ -2,19 +2,19 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  date:null,
-  time:null,
-  name: null,
-  email: null,
-  invoice:null,
-  contactNumber: null,
-  petName: null,
-  petType: null,
-  address: null,
-  serviceLocation: null,
-  specialInstruction: null,
-  slotTime:[],
-  selectedDate:null,
+  date: "",
+  time: "",
+  name: "",
+  email: "",
+  invoice: null,
+  contactNumber: "",
+  petName: "",
+  petType: "",
+  address: "",
+  serviceLocation: "",
+  specialInstruction: "",
+  slotTime: [],
+  selectedDate: null,
   timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
 };
 

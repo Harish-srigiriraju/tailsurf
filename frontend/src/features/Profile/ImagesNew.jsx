@@ -3,18 +3,18 @@ import { useSelector } from "react-redux";
 import { fetchImgs } from "../../services/userProfileService";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-const PolaroidCard = ({ img, idx }) => {
-  return (
-    <div className="flex-shrink-0 group" style={{ width: 180 }}>
-      <div className="bg-white p-2 pb-6 shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200">
-        <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-[264px] object-cover" />
-      </div>
+const PolaroidCard = React.memo(({ img, idx }) => (
+  <div className="flex-shrink-0 group" style={{ width: 160 }}>
+    <div className="bg-white p-1.5 pb-4 shadow-md group-hover:shadow-xl group-hover:scale-[1.03] transition-all duration-200 rounded-sm">
+      <img src={img} alt={`Photo ${idx + 1}`} className="w-full h-[220px] object-cover" />
     </div>
-  );
-};
+  </div>
+));
 
 const ImageGrid = () => {
   const [extImgs, setExtImgs] = useState([]);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
   const scrollRef = useRef(null);
   const profileData = useSelector((state) => state.homeNew?.profileData?.photoGallery);
   const photoKeys = JSON.stringify(profileData ?? []);
@@ -23,17 +23,27 @@ const ImageGrid = () => {
     const keys = JSON.parse(photoKeys);
     if (!keys.length) return;
     const fetchAllImages = async () => {
-      const urls = [];
-      for (const key of keys) {
-        try {
-          const response = await fetchImgs(key);
-          if (response) urls.push(response);
-        } catch (err) {}
-      }
-      setExtImgs(urls);
+      const urls = await Promise.all(
+        keys.map((key) => fetchImgs(key).catch(() => null))
+      );
+      setExtImgs(urls.filter(Boolean));
     };
     fetchAllImages();
   }, [photoKeys]);
+
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 5);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 5);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    if (el) el.addEventListener("scroll", checkScroll);
+    return () => el?.removeEventListener("scroll", checkScroll);
+  }, [extImgs]);
 
   const scroll = (dir) => {
     if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 170, behavior: "smooth" });
@@ -42,14 +52,26 @@ const ImageGrid = () => {
   if (extImgs.length === 0) return null;
 
   return (
-    <div className="bg-[url('./images/background-pet.png')] bg-cover px-5 py-8">
-      <div className="flex items-center justify-between mb-5">
+    <div className="bg-[url('./images/background-pet.png')] bg-cover px-4 sm:px-5 py-6 sm:py-8">
+      <div className="flex items-center justify-between mb-4">
         <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest">Gallery</h2>
         <div className="flex gap-1.5">
-          <button onClick={() => scroll(-1)} className="w-7 h-7 rounded-full bg-white/80 shadow flex items-center justify-center text-gray-600 hover:bg-white transition-all">
+          <button
+            onClick={() => scroll(-1)}
+            disabled={!canScrollLeft}
+            className={`w-7 h-7 rounded-full shadow flex items-center justify-center transition-all ${
+              canScrollLeft ? "bg-white/90 text-gray-600 hover:bg-white" : "bg-white/40 text-gray-300 cursor-default"
+            }`}
+          >
             <FiChevronLeft className="text-xs" />
           </button>
-          <button onClick={() => scroll(1)} className="w-7 h-7 rounded-full bg-white/80 shadow flex items-center justify-center text-gray-600 hover:bg-white transition-all">
+          <button
+            onClick={() => scroll(1)}
+            disabled={!canScrollRight}
+            className={`w-7 h-7 rounded-full shadow flex items-center justify-center transition-all ${
+              canScrollRight ? "bg-white/90 text-gray-600 hover:bg-white" : "bg-white/40 text-gray-300 cursor-default"
+            }`}
+          >
             <FiChevronRight className="text-xs" />
           </button>
         </div>
@@ -57,8 +79,9 @@ const ImageGrid = () => {
 
       <div
         ref={scrollRef}
-        className="flex gap-3 overflow-x-auto pb-3 scroll-smooth items-end px-1"
+        className="flex gap-3 overflow-x-auto pb-3 scroll-smooth items-end"
         style={{ scrollbarWidth: "none" }}
+        onScroll={checkScroll}
       >
         <style>{`div::-webkit-scrollbar { display: none; }`}</style>
         {extImgs.map((img, idx) => (

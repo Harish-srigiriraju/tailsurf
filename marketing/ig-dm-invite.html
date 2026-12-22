@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Petreach — DM Invite</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1F3B1F;
+    --lime: #C9F76F;
+    --blue: #3B5AE6;
+    --ink: #282832;
+  }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--lime);
+    font-family: 'Inter', sans-serif;
+    color: var(--forest);
+  }
+  .post {
+    width: 1080px;
+    height: 1080px;
+    background: var(--lime);
+    padding: 70px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* subtle paw watermark */
+  .paw {
+    position: absolute;
+    bottom: -220px;
+    right: -120px;
+    font-size: 640px;
+    opacity: 0.09;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* TOP */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .logo {
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: -0.035em;
+    color: var(--forest);
+  }
+  .logo span { color: var(--forest); position: relative; }
+  .logo span::after {
+    content: '';
+    position: absolute;
+    left: -2px; right: -2px;
+    bottom: 4px; height: 8px;
+    background: var(--forest);
+    opacity: 0.12;
+    border-radius: 4px;
+    z-index: -1;
+  }
+  .pill {
+    background: var(--forest);
+    color: var(--lime);
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-family: 'DM Sans';
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero { position: relative; z-index: 2; }
+  .eyebrow {
+    font-family: 'DM Sans';
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--forest);
+    opacity: 0.6;
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-family: 'DM Sans';
+    font-size: 148px;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--forest);
+    margin-bottom: 36px;
+  }
+  h1 .arrow {
+    display: inline-block;
+    font-weight: 800;
+    margin-left: 8px;
+  }
+  .sub {
+    font-family: 'Inter';
+    font-size: 32px;
+    line-height: 1.4;
+    color: var(--forest);
+    font-weight: 500;
+    max-width: 880px;
+    margin-bottom: 20px;
+    opacity: 0.88;
+  }
+  .sub strong { font-weight: 800; }
+
+  .chips {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    background: rgba(31,59,31,0.1);
+    color: var(--forest);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: 'DM Sans';
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* BOTTOM */
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+  }
+  .cta {
+    background: var(--forest);
+    color: var(--lime);
+    padding: 28px 44px;
+    border-radius: 999px;
+    font-family: 'DM Sans';
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .meta {
+    text-align: right;
+    font-family: 'DM Sans';
+    font-size: 17px;
+    color: var(--forest);
+    font-weight: 700;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+  .meta .strong {
+    font-weight: 900;
+    opacity: 1;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+
+<div class="post">
+  <div class="paw">🐾</div>
+
+  <div class="top">
+    <div class="logo">pet<span>reach</span></div>
+    <div class="pill">● New · Beta</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">For Solo Pet Sitters</div>
+    <h1>Hey pet<br/>sitter — <span class="arrow">↓</span><br/>DM us.</h1>
+    <div class="sub">
+      We just built the platform you've been missing. <strong>Profile, calendar, invoicing — one link.</strong> Free to start. No card. Slide in and we'll set you up.
+    </div>
+    <div class="chips">
+      <div class="chip">petreach.io/yourname</div>
+      <div class="chip">booking calendar</div>
+      <div class="chip">invoices</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="cta">Open our DMs →</div>
+    <div class="meta">
+      <div class="strong">@petreach</div>
+      petreach.io · December cohort
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

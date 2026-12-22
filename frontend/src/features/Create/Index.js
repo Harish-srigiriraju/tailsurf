@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import React, { useEffect, useState, useMemo } from "react";
+import { useSelector, useDispatch, shallowEqual } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import PersonalInfoForm from "./Personal/Personal";
@@ -27,12 +27,12 @@ import { Logo } from "../../ui/ui/Logo";
 import { DashboardLayout } from "../Admin/Admin";
 
 // Live phone preview — mirrors actual profile page design
-const LivePreview = ({ profileData }) => {
+const LivePreview = React.memo(({ profileData }) => {
   const editData = useSelector((state) => state.profile?.updateNewData);
-  const services = profileData?.services?.length > 0 ? profileData.services : (editData?.serviceCatalog || []);
-  const testimonials = profileData?.testimonials?.length > 0 ? profileData.testimonials : (editData?.testimonials || []);
-  const social = profileData?.socialMediaUrls || editData?.socialMediaUrls || {};
-  const photos = profileData?.photoGallery?.length > 0 ? profileData.photoGallery : (editData?.photoGallery || []);
+  const services = useMemo(() => profileData?.services?.length > 0 ? profileData.services : (editData?.serviceCatalog || []), [profileData?.services, editData?.serviceCatalog]);
+  const testimonials = useMemo(() => profileData?.testimonials?.length > 0 ? profileData.testimonials : (editData?.testimonials || []), [profileData?.testimonials, editData?.testimonials]);
+  const social = useMemo(() => profileData?.socialMediaUrls || editData?.socialMediaUrls || {}, [profileData?.socialMediaUrls, editData?.socialMediaUrls]);
+  const photos = useMemo(() => profileData?.photoGallery?.length > 0 ? profileData.photoGallery : (editData?.photoGallery || []), [profileData?.photoGallery, editData?.photoGallery]);
   const extractedPhotos = useSelector((state) => state.profile.extractedPhotoes) || [];
   const profilePicKey = useSelector((state) => state.form.profilePic);
   const [profilePicUrl, setProfilePicUrl] = useState(null);
@@ -56,17 +56,14 @@ const LivePreview = ({ profileData }) => {
       if (extractedPhotos.length > 0) { setGalleryUrls(extractedPhotos); return; }
       try {
         const { fetchImgs } = await import("../../services/userProfileService");
-        const urls = [];
-        for (const key of photos) {
-          try { const u = await fetchImgs(key); if (u) urls.push(u); } catch (e) {}
-        }
-        setGalleryUrls(urls);
+        const urls = await Promise.all(photos.map((key) => fetchImgs(key).catch(() => null)));
+        setGalleryUrls(urls.filter(Boolean));
       } catch (e) {}
     };
     fetchGallery();
   }, [photos, extractedPhotos]);
 
-  const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "Hour" : type;
+  const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "hour" : type === "Day" ? "day" : type === "Night" ? "night" : type;
 
   return (
     <div className="hidden xl:block w-[320px] flex-shrink-0 ml-auto -mt-20">
@@ -74,7 +71,7 @@ const LivePreview = ({ profileData }) => {
         <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Live Preview</p>
         <div className="flex items-center gap-2 mb-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
           <span className="text-[11px] text-gray-500 font-mono truncate flex-1">
-            petreach.io/{profileData?.firstName?.toLowerCase() || "yourname"}
+            tailsurf.com/{profileData?.firstName?.toLowerCase() || "yourname"}
           </span>
           <a
             href={`/profile/${profileData?.firstName?.toLowerCase() || "yourname"}-${sessionStorage.getItem("userId") || ""}`}
@@ -112,7 +109,9 @@ const LivePreview = ({ profileData }) => {
               </div>
               <div className="flex items-stretch gap-1 px-2 mt-1.5">
                 <div className="flex-1 py-1.5 text-[6px] font-bold rounded-lg text-white text-center" style={{ background: '#3B5AE6' }}>Contact</div>
-                <div className="w-6 rounded-lg bg-[#3B5AE6]/10 flex items-center justify-center text-[7px] text-[#3B5AE6]">✈</div>
+                <div className="w-6 rounded-lg bg-[#3B5AE6]/10 flex items-center justify-center text-[7px] text-[#3B5AE6]">
+                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </div>
               </div>
               {(social.instagram || social.facebook || social.tiktok) && (
                 <div className="flex justify-center gap-0.5 mt-1 px-2">
@@ -129,15 +128,15 @@ const LivePreview = ({ profileData }) => {
                 <div className="px-2 py-3">
                   <p className="text-[5px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Services</p>
                   {services.slice(0, 5).map((s, i) => (
-                    <div key={i} className="bg-white rounded-lg px-2 py-1.5 mb-1 last:mb-0 flex items-center justify-between">
-                      <div className="flex items-center gap-1">
-                        <span className="text-[9px]">{s.serviceName?.toLowerCase().includes('walk') ? '🐕' : s.serviceName?.toLowerCase().includes('board') ? '🏠' : s.serviceName?.toLowerCase().includes('overnight') ? '🌙' : s.serviceName?.toLowerCase().includes('drop') ? '🏡' : s.serviceName?.toLowerCase().includes('groom') ? '✂️' : '🐾'}</span>
-                        <div>
+                    <div key={i} className="bg-white rounded-lg px-2 py-1.5 mb-1 last:mb-0 flex items-center justify-between gap-1 overflow-hidden">
+                      <div className="flex items-center gap-1 min-w-0 flex-1">
+                        <span className="text-[9px] flex-shrink-0">{s.serviceName?.toLowerCase().includes('walk') ? '🐕' : s.serviceName?.toLowerCase().includes('board') ? '🏠' : s.serviceName?.toLowerCase().includes('overnight') ? '🌙' : s.serviceName?.toLowerCase().includes('drop') ? '🏡' : s.serviceName?.toLowerCase().includes('groom') ? '✂️' : '🐾'}</span>
+                        <div className="min-w-0">
                           <span className="text-[7px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
                           <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
                         </div>
                       </div>
-                      <span className="text-[4px] font-bold px-1.5 py-0.5 rounded-full text-white" style={{ background: '#3B5AE6' }}>Request</span>
+                      <span className="text-[4px] font-bold px-1.5 py-0.5 rounded-full text-white flex-shrink-0" style={{ background: '#3B5AE6' }}>Request</span>
                     </div>
                   ))}
                 </div>
@@ -166,26 +165,21 @@ const LivePreview = ({ profileData }) => {
                 <p className="text-[5px] text-gray-800 uppercase font-bold tracking-wider mb-1">Gallery</p>
                 <div className="flex gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
                   {galleryUrls.map((url, i) => (
-                    <div key={i} className="flex-shrink-0 bg-white p-0.5 pb-1 shadow-sm">
-                      <img src={url} alt="" className="w-9 h-11 object-cover" />
+                    <div key={i} className="flex-1 min-w-0 bg-white p-0.5 pb-1 shadow-sm">
+                      <img src={url} alt="" className="w-full h-11 object-cover" />
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Footer */}
-            <div className="rounded-xl bg-white px-2 py-2 text-center mb-2">
-              <p className="text-[5px] text-gray-800 font-black tracking-wide"><span style={{color:'#655CBC'}}>Pet</span><span style={{color:'#FF6600'}}>reach</span></p>
-              <div className="mt-1 px-2 py-1 text-[5px] font-bold rounded-full text-white mx-auto w-fit" style={{ background: '#3B5AE6' }}>Start your page</div>
-            </div>
           </div>
         </div>
 
       </div>
     </div>
   );
-};
+});
 
 export default function Create() {
   const [currentTab, setCurrentTab] = useState(0);
@@ -198,7 +192,7 @@ export default function Create() {
     "Review"
   ];
 
-  const profileData = useSelector((state) => state.form);
+  const profileData = useSelector((state) => state.form, shallowEqual);
   const profileInfo = useSelector((state) => state.profile);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -211,9 +205,16 @@ export default function Create() {
     if (lastPart === "edit") {
       dispatch(setIsEdit(true));
       const fetchUserDetails = async () => {
-        const userDetails = await getuserProfileDetails(userID);
-        dispatch(setUpdateNewData(userDetails));
-        dispatch(setProfilePic(userDetails.profilePhoto));
+        if (!userID) { navigate("/register"); return; }
+        try {
+          const userDetails = await getuserProfileDetails(userID);
+          dispatch(setUpdateNewData(userDetails));
+          dispatch(setProfilePic(userDetails.profilePhoto));
+        } catch (err) {
+          toastr.error("Failed to load profile. Please log in again.");
+          sessionStorage.clear();
+          navigate("/register");
+        }
       };
       fetchUserDetails();
     }

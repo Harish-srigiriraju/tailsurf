@@ -1,9 +1,92 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiHome, FiUser, FiEye, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard } from "react-icons/fi";
+import { FiHome, FiUser, FiEye, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
+import axios from "../../lib/axios";
+
+const DeleteAccountButton = ({ userId }) => {
+  const [step, setStep] = useState(0);
+  const [confirmText, setConfirmText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  if (step === 0) {
+    return (
+      <button
+        onClick={() => setStep(1)}
+        className="flex items-center gap-2 px-3 py-2 w-full rounded-lg text-[11px] text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all duration-200"
+      >
+        <FiTrash2 className="text-xs" />
+        Delete account
+      </button>
+    );
+  }
+
+  return (
+    <div className="mx-2 mt-2">
+      {step === 1 && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+          <div className="flex items-center gap-2 mb-2">
+            <FiAlertTriangle className="text-red-500 text-sm" />
+            <p className="text-xs font-bold text-red-700">Delete your account?</p>
+          </div>
+          <p className="text-[10px] text-red-600 leading-relaxed mb-3">
+            This will permanently delete your profile, services, testimonials, photos, bookings, and all associated data. This action cannot be undone.
+          </p>
+          <div className="flex gap-2">
+            <button onClick={() => setStep(2)} className="flex-1 py-1.5 text-[10px] font-bold text-white bg-red-500 rounded-lg hover:bg-red-600 transition">
+              Yes, delete everything
+            </button>
+            <button onClick={() => setStep(0)} className="flex-1 py-1.5 text-[10px] font-semibold text-gray-500 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+          <p className="text-[10px] font-bold text-red-700 mb-2">Type DELETE to confirm</p>
+          <input
+            type="text"
+            value={confirmText}
+            onChange={(e) => setConfirmText(e.target.value.toUpperCase())}
+            placeholder="Type DELETE"
+            className="w-full px-3 py-2 text-xs border border-red-300 rounded-lg outline-none focus:border-red-500 font-mono tracking-wider mb-2"
+          />
+          <div className="flex gap-2">
+            <button
+              onClick={async () => {
+                if (confirmText !== "DELETE") return;
+                setDeleting(true);
+                try {
+                  await axios.delete(`/api/users/${userId}`);
+                  sessionStorage.clear();
+                  window.location.href = "/";
+                } catch (err) {
+                  alert("Failed to delete account. Please contact info.tailsurf@gmail.com");
+                  setDeleting(false);
+                }
+              }}
+              disabled={confirmText !== "DELETE" || deleting}
+              className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg transition ${
+                confirmText === "DELETE" && !deleting
+                  ? "text-white bg-red-500 hover:bg-red-600"
+                  : "text-gray-400 bg-gray-200 cursor-not-allowed"
+              }`}
+            >
+              {deleting ? "Deleting..." : "Permanently delete"}
+            </button>
+            <button onClick={() => { setStep(0); setConfirmText(""); }} className="flex-1 py-1.5 text-[10px] font-semibold text-gray-500 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 // Sidebar nav groups — matching Beacons structure
 const navGroups = [
@@ -16,7 +99,7 @@ const navGroups = [
     items: [
       { icon: <FiEye />, label: "View Profile", to: "/profile", iconBg: "#FF6B6B", iconColor: "#fff" },
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
-      { icon: <FiCalendar />, label: "Manage Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
+      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
       { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
     ]
   },
@@ -32,6 +115,19 @@ const DashboardSidebar = () => {
   const location = useLocation();
   const dispatch = useDispatch();
   const userName = sessionStorage.getItem("userName") || "User";
+  const userId = sessionStorage.getItem("userId");
+  const [profile, setProfile] = React.useState(null);
+
+  React.useEffect(() => {
+    const load = async () => {
+      try {
+        const { getuserProfileDetails } = await import("../../services/userProfileService");
+        const data = await getuserProfileDetails(userId);
+        setProfile(data);
+      } catch {}
+    };
+    if (userId) load();
+  }, [userId]);
 
   const handleLogout = () => {
     dispatch(resetHomeState());
@@ -52,10 +148,22 @@ const DashboardSidebar = () => {
           <div key={gi} className={gi > 0 ? "mt-4 pt-4 border-t border-gray-100" : ""}>
             {group.items.map((item) => {
               const isActive = location.pathname === item.to && !item.badge;
+              const handleClick = (e) => {
+                if (item.label === "View Profile") {
+                  const hasProfile = profile && profile.bio && profile.profilePhoto && profile.serviceCatalog?.length > 0;
+                  if (!hasProfile) {
+                    e.preventDefault();
+                    if (window.confirm("Your profile is incomplete. Would you like to edit it now?")) {
+                      window.location.href = "/profile/edit";
+                    }
+                  }
+                }
+              };
               return (
                 <Link
                   key={item.label}
                   to={item.to}
+                  onClick={handleClick}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 mb-1 group ${
                     isActive
                       ? "bg-[#e8f0e6] text-[#43623D] font-bold shadow-sm"
@@ -80,40 +188,57 @@ const DashboardSidebar = () => {
       {/* Bottom user section — matching Beacons */}
       <div className="px-3 pb-4">
         {/* User */}
-        <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition cursor-pointer">
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#655CBC] to-[#655CBC] flex items-center justify-center text-white text-xs font-bold">
             {userName.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-[13px] font-semibold text-gray-900 truncate">@{userName.toLowerCase()}</p>
           </div>
-          <FiChevronRight className="text-gray-500 text-xs" />
         </div>
 
-        {/* Progress bar — like Beacons credits */}
-        <div className="px-3 mt-2">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[10px] text-gray-600">Profile completeness</span>
-          </div>
-          <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-            <div className="h-full bg-blue-500 rounded-full" style={{ width: '60%' }} />
-          </div>
-        </div>
-
-        {/* Upgrade button — hidden for Pro users */}
+        {/* Progress bar — clickable, goes to edit profile */}
         {(() => {
-          const plan = sessionStorage.getItem("plan") || "";
+          const fields = [
+            profile?.bio,
+            profile?.profilePhoto,
+            profile?.city,
+            profile?.phoneNumber,
+            profile?.services?.length > 0,
+            profile?.socialMediaUrls?.facebook || profile?.socialMediaUrls?.instagram || profile?.socialMediaUrls?.tiktok,
+            profile?.testimonials?.length > 0,
+            profile?.photoGallery?.length > 0,
+          ];
+          const filled = fields.filter(Boolean).length;
+          const pct = Math.round((filled / fields.length) * 100);
+          const barColor = pct === 100 ? '#43623D' : pct >= 60 ? '#3B5AE6' : '#FF6600';
+          return (
+            <Link to="/profile/edit" className="block px-3 mt-2 group">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[10px] text-gray-600 group-hover:text-[#655CBC] transition">Profile completeness</span>
+                <span className="text-[10px] font-bold" style={{ color: barColor }}>{pct}%</span>
+              </div>
+              <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: barColor }} />
+              </div>
+            </Link>
+          );
+        })()}
+
+        {/* Plan badge — check both profile and sessionStorage */}
+        {(() => {
+          const plan = profile?.planType || sessionStorage.getItem("plan") || "";
           const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
-          return !isPro ? (
-            <Link to="/register/trial" className="block mt-3 mx-2">
+          return isPro ? (
+            <div className="mt-3 mx-2 py-2 rounded-lg text-[12px] font-bold text-[#43623D] bg-[#e8f0e6] flex items-center justify-center gap-1.5">
+              <span>👑</span> PRO PLAN
+            </div>
+          ) : (
+            <Link to="/register/billing" className="block mt-3 mx-2">
               <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#3B5AE6] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
                 <span>👑</span> UPGRADE
               </button>
             </Link>
-          ) : (
-            <div className="mt-3 mx-2 py-2 rounded-lg text-[12px] font-bold text-[#43623D] bg-[#e8f0e6] flex items-center justify-center gap-1.5">
-              <span>👑</span> PRO PLAN
-            </div>
           );
         })()}
 
@@ -125,6 +250,7 @@ const DashboardSidebar = () => {
           <FiLogOut className="text-sm" />
           Log out
         </button>
+
       </div>
     </aside>
   );
@@ -140,18 +266,25 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
   }, []);
 
   if (isMobile) {
+    const userEmail = sessionStorage.getItem("userEmail") || "";
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6 text-center">
-        <span className="text-4xl mb-4">🖥️</span>
-        <h1 className="text-lg font-bold text-gray-900 mb-2">Desktop Only</h1>
-        <p className="text-sm text-gray-500 mb-6">The dashboard is optimized for desktop. Please use a computer to access your dashboard.</p>
-        <a href="/" className="text-sm font-semibold text-[#43623D] hover:underline">Go to homepage</a>
+        <span className="text-5xl mb-5">💻</span>
+        <h1 className="text-xl font-bold text-gray-900 mb-2">Continue on desktop</h1>
+        <p className="text-sm text-gray-500 mb-2 max-w-xs">
+          Your account is all set! Open <strong>tailsurf.com</strong> on your computer to create your profile and manage your dashboard.
+        </p>
+        {userEmail && <p className="text-xs text-gray-400 mb-6">Signed in as {userEmail}</p>}
+        <div className="flex flex-col gap-3 w-full max-w-[240px]">
+          <a href="/" className="text-sm font-semibold text-white bg-[#3B5AE6] px-6 py-3 rounded-full text-center">Back to homepage</a>
+          <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-red-500 transition">Log out</button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: 'Inter, -apple-system, sans-serif' }}>
+    <div className="min-h-screen bg-white" style={{ fontFamily: "'DM Sans', -apple-system, sans-serif" }}>
       <DashboardSidebar />
 
       <div className="lg:ml-[250px]">
@@ -163,7 +296,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
 
         {/* Page header */}
         <div className="border-b border-gray-200 px-8 py-5">
-          <h1 className="text-xl font-bold text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>{title || "Dashboard"}</h1>
+          <h1 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>{title || "Dashboard"}</h1>
           {subtitle && <p className="text-gray-600 text-[13px] mt-0.5">{subtitle}</p>}
         </div>
 
@@ -180,7 +313,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
 const Admin = () => {
   const userName = sessionStorage.getItem("userName") || "there";
   const userId = sessionStorage.getItem("userId") || "";
-  const profileUrl = `petreach.io/${userName.toLowerCase()}-${userId}`;
+  const profileUrl = `tailsurf.com/${userName.toLowerCase()}-${userId}`;
   const currentPlan = sessionStorage.getItem("plan") || "";
   const isPro = currentPlan === "pro_trial" || currentPlan === "pro" || currentPlan === "pro_beta_founding";
 
@@ -188,16 +321,12 @@ const Admin = () => {
   React.useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await fetch(`/api/users/${userId}/check-plan`);
-        const data = await res.json();
+        const { getuserProfileDetails } = await import("../../services/userProfileService");
+        const data = await getuserProfileDetails(userId);
         setProfile(data);
-        if (data.planType) sessionStorage.setItem("plan", data.planType);
+        if (data?.planType) sessionStorage.setItem("plan", data.planType);
       } catch (e) {
-        try {
-          const { getuserProfileDetails } = await import("../../services/userProfileService");
-          const data = await getuserProfileDetails(userId);
-          setProfile(data);
-        } catch (e2) {}
+        console.error("Failed to load profile:", e);
       }
     };
     if (userId) fetchProfile();
@@ -289,7 +418,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "Manage Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6", proOnly: true,
+            title: "Calendar Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
                 <div className="grid grid-cols-5 gap-0.5 mb-1">
@@ -383,7 +512,7 @@ const Admin = () => {
         {/* Activity / Overview — Linktree style */}
         <div className="rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden bg-white">
           <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-            <h3 className="font-bold text-gray-900 text-[15px]">Petreach activity</h3>
+            <h3 className="font-bold text-gray-900 text-[15px]">Tailsurf activity</h3>
             <Link to="/dashboard/analytics" className="text-[12px] font-semibold hover:underline transition" style={{ color: '#655CBC' }}>
               View analytics →
             </Link>
@@ -392,7 +521,7 @@ const Admin = () => {
           <div className="px-5 grid grid-cols-3 gap-3 mb-4">
             {[
               { label: "Views", value: "0", icon: <FiEye className="text-sm" />, bg: "#1DD1A1", color: "#fff" },
-              { label: "Requests", value: "0", icon: <FiCalendar className="text-sm" />, bg: "#9B59B6", color: "#fff" },
+              { label: "Calendar Requests", value: "0", icon: <FiCalendar className="text-sm" />, bg: "#9B59B6", color: "#fff" },
               { label: "Revenue", value: "$0", icon: <FiBarChart2 className="text-sm" />, bg: "#54A0FF", color: "#fff" },
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl p-3 text-center" style={{ background: stat.bg }}>
@@ -420,7 +549,7 @@ const Admin = () => {
         <span className="text-lg">💡</span>
         <div className="flex-1">
           <p className="text-[13px] font-medium text-gray-700">Got ideas?</p>
-          <p className="text-[11px] text-gray-600">We're listening! <a href="mailto:support@petreach.io" className="underline hover:text-[#43623D] transition">Share feedback</a></p>
+          <p className="text-[11px] text-gray-600">We're listening! <a href="mailto:info.tailsurf@gmail.com" className="underline hover:text-[#43623D] transition">Share feedback</a></p>
         </div>
       </div>
 

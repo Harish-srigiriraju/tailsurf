@@ -8,19 +8,21 @@ const TestimonialsCard = ({ content, name, idx }) => {
 
   return (
     <div className="bg-white rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-all">
-      <div className="flex gap-0.5 mb-2">
-        {[1,2,3,4,5].map(i => <span key={i} className="text-sm text-amber-400">★</span>)}
-      </div>
-      <p className="text-sm text-gray-700 leading-relaxed mb-3">"{content}"</p>
-      <div className="flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: avatarColor }}>
-          {initials}
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: avatarColor }}>
+            {initials}
+          </div>
+          <div>
+            <p className="font-bold text-xs text-gray-900">{name}</p>
+            <p className="text-[9px] text-gray-400">Pet Owner</p>
+          </div>
         </div>
-        <div>
-          <p className="font-bold text-xs text-gray-900">{name}</p>
-          <p className="text-[9px] text-gray-400">Pet Owner</p>
+        <div className="flex gap-0.5">
+          {[1,2,3,4,5].map(i => <span key={i} className="text-sm text-amber-400">★</span>)}
         </div>
       </div>
+      <p className="text-sm text-gray-700 leading-relaxed">"{content}"</p>
     </div>
   );
 };
@@ -40,6 +42,7 @@ const Testimonials = () => {
           <TestimonialsCard key={index} name={item?.customerName} content={item?.testimonial} idx={index} />
         ))}
       </div>
+      <p className="text-[11px] text-gray-500 mt-4 text-center">Testimonials are provided by the pet sitter and are not verified by Tailsurf.</p>
     </div>
   );
 };

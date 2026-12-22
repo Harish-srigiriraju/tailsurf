@@ -1,34 +1,39 @@
-export function CalendarGrid({
+import React, { useMemo } from "react";
+
+export const CalendarGrid = React.memo(function CalendarGrid({
   currentMonth,
   overAllSlots,
   generateCalendarDays,
   onDateClick,
   slotType = "ALL",
 }) {
-  const getLocalDateString = (date) =>
-    new Date(date).toLocaleDateString("en-CA");
+  const todayStr = new Date().toLocaleDateString("en-CA");
 
-  const todayStr = getLocalDateString(new Date());
+  const availableDateSet = useMemo(() => {
+    const set = new Set();
+    overAllSlots?.forEach((slot) => {
+      if (
+        slot.status === "AVAILABLE" &&
+        (slotType === "ALL"
+          ? slot.additionalStatus === "ONLY_DAY_AND_NIGHT"
+          : slot.additionalStatus === "ONLY_HOURLY")
+      ) {
+        set.add(new Date(slot.startTime).toLocaleDateString("en-CA"));
+      }
+    });
+    return set;
+  }, [overAllSlots, slotType]);
+
+  const days = useMemo(() => generateCalendarDays(), [generateCalendarDays]);
 
   return (
     <div className="grid grid-cols-7 gap-4">
-      {generateCalendarDays().map((date, idx) => {
+      {days.map((date, idx) => {
         if (!date) return <div key={idx} />;
 
-        const dateStr = getLocalDateString(date);
-        const isPast = new Date(dateStr) < new Date(todayStr);
-
-        // Determine availability dynamically
-        const isAvailable = overAllSlots?.some((slot) => {
-          const slotDate = getLocalDateString(new Date(slot.startTime));
-          return (
-            slotDate === dateStr &&
-            slot.status === "AVAILABLE" &&
-            (slotType === "ALL"
-              ? slot.additionalStatus === "ONLY_DAY_AND_NIGHT"
-              : slot.additionalStatus === "ONLY_HOURLY")
-          );
-        });
+        const dateStr = date.toLocaleDateString("en-CA");
+        const isPast = dateStr < todayStr;
+        const isAvailable = availableDateSet.has(dateStr);
 
         const textColor = isAvailable
           ? slotType === "ONLY_HOURLY"
@@ -60,4 +65,4 @@ export function CalendarGrid({
       })}
     </div>
   );
-}
+});

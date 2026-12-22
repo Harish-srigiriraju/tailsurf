@@ -34,10 +34,9 @@ export const BasicCalendar = ({ onDateSelect = () => {}, defaultSelectedDate = n
   };
 
   const changeMonth = (direction) => {
-    const newDate = new Date(currentDate);
-    newDate.setMonth(currentDate.getMonth() + direction);
-    setCurrentDate(newDate);
+    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + direction, 1));
   };
+  const todayStr = new Date().toLocaleDateString("en-CA");
 
   const handleDateClick = (day) => {
     const dateStr = getDateStr(day);
@@ -71,13 +70,15 @@ export const BasicCalendar = ({ onDateSelect = () => {}, defaultSelectedDate = n
           const dateStr = getDateStr(day);
           const isSelected = selectedDate === dateStr;
           const isPast = dateObj < today;
+          const isToday = dateStr === todayStr;
 
           return (
             <button
               key={index}
               onClick={() => handleDateClick(day)}
               className={`w-9 h-9 rounded-lg text-[12px] font-medium transition-all duration-150
-                ${isSelected ? "bg-gray-900 text-white" :
+                ${isSelected ? "bg-[#655CBC] text-white shadow-sm" :
+                  isToday ? "ring-2 ring-[#655CBC] text-[#655CBC] font-bold" :
                   isPast ? "text-gray-400 hover:bg-gray-50" : "text-gray-700 hover:bg-gray-100"}`}
             >
               {day}

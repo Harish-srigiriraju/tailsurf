@@ -43,7 +43,7 @@ const PricingCard = ({ pricing, isPro, onContact }) => {
     navigate("/booking/slot");
   };
 
-  const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "Hour" : type;
+  const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "hour" : type === "Day" ? "day" : type === "Night" ? "night" : type;
 
   return (
     <div
@@ -84,7 +84,7 @@ const Pricing = () => {
   const plan = profileData?.planType || sessionStorage.getItem("plan") || "";
   const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding" || profileData?.isFoundingSitter;
 
-  const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "Hour" : type;
+  const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "hour" : type === "Day" ? "day" : type === "Night" ? "night" : type;
 
   const handleContactForService = (pricing) => {
     setSelectedService(pricing);

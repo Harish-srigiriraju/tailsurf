@@ -2,9 +2,14 @@ package com.example.petReach.controller;
 
 import com.example.petReach.entity.UserProfile;
 import com.example.petReach.repository.UserProfileService;
+import com.example.petReach.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Slf4j
 @RestController
@@ -12,10 +17,40 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class SingleUserController {
     private final UserProfileService userProfileService;
+    private final UserRepository userRepository;
 
-    // ✅ Get user with Id
     @GetMapping("/{id}")
-    public UserProfile getUserProfile(@PathVariable Long id) {
-        return userProfileService.getUserProfileById(id);
+    public ResponseEntity<?> getUserProfile(@PathVariable Long id) {
+        UserProfile u = userProfileService.getUserProfileById(id);
+        if (u == null) return ResponseEntity.notFound().build();
+
+        Map<String, Object> pub = new LinkedHashMap<>();
+        pub.put("id", u.getId());
+        pub.put("firstName", u.getFirstName());
+        pub.put("lastName", u.getLastName());
+        pub.put("profilePhoto", u.getProfilePhoto());
+        pub.put("bio", u.getBio());
+        pub.put("city", u.getCity());
+        pub.put("state", u.getState());
+        pub.put("serviceCatalog", u.getServiceCatalog());
+        pub.put("photoGallery", u.getPhotoGallery());
+        pub.put("testimonials", u.getTestimonials());
+        pub.put("socialMediaUrls", u.getSocialMediaUrls());
+        pub.put("availability", u.getAvailability());
+        pub.put("profileViews", u.getProfileViews());
+        pub.put("planType", u.getPlanType());
+        pub.put("isFoundingSitter", u.getIsFoundingSitter());
+        // email, phone, zipCode intentionally excluded from public response
+        return ResponseEntity.ok(pub);
+    }
+
+    @GetMapping("/check-username")
+    public Map<String, Object> checkUsername(@RequestParam String username) {
+        if (username == null || username.isBlank() || username.length() > 50) {
+            return Map.of("taken", false, "username", username != null ? username : "");
+        }
+        String normalized = username.toLowerCase().replace(" ", "");
+        boolean taken = userRepository.existsByFirstNameIgnoreCaseNormalized(normalized);
+        return Map.of("taken", taken, "username", username);
     }
 }
