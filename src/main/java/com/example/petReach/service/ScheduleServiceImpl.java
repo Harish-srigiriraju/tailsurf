@@ -123,7 +123,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                             + "Email: " + bookedClient.getEmail() + "\n"
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
-                            + "Manage your requests at petreach.io";
+                            + "Manage your requests at tailsurf.com";
                     emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
                 }
 
@@ -134,8 +134,8 @@ public class ScheduleServiceImpl implements ScheduleService {
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
                             + "Need to cancel? Use this link:\n"
-                            + "https://petreach.io/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
-                            + "This request is directly with " + sitterName + ". Petreach is a software tool and is not a party to this arrangement.";
+                            + "https://tailsurf.com/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
+                            + "This request is directly with " + sitterName + ". Tailsurf is a software tool and is not a party to this arrangement.";
                     emailService.sendEmail(bookedClient.getEmail(), clientSubject, clientBody);
                 }
             }

@@ -266,15 +266,27 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
   }, []);
 
   if (isMobile) {
-    const userEmail = sessionStorage.getItem("userEmail") || "";
+    const userName = sessionStorage.getItem("userName") || "";
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6 text-center">
-        <span className="text-5xl mb-5">💻</span>
-        <h1 className="text-xl font-bold text-gray-900 mb-2">Continue on desktop</h1>
+        <span className="text-5xl mb-5">🐾</span>
+        <h1 className="text-xl font-bold text-gray-900 mb-2">Your dashboard is on desktop</h1>
         <p className="text-sm text-gray-500 mb-2 max-w-xs">
-          Your account is all set! Open <strong>tailsurf.com</strong> on your computer to create your profile and manage your dashboard.
+          Your Tailsurf dashboard is designed for desktop so you can manage your business comfortably. Open <strong>tailsurf.com</strong> on your computer.
         </p>
-        {userEmail && <p className="text-xs text-gray-400 mb-6">Signed in as {userEmail}</p>}
+        {userName && (
+          <p className="text-sm text-gray-400 mb-1">
+            Your clients can still find you on mobile at
+          </p>
+        )}
+        {userName && (
+          <button
+            onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}-${sessionStorage.getItem("userId")}`); alert("Link copied!"); }}
+            className="text-sm font-semibold text-[#655CBC] mb-6 hover:underline"
+          >
+            tailsurf.com/{userName.toLowerCase()} — tap to copy
+          </button>
+        )}
         <div className="flex flex-col gap-3 w-full max-w-[240px]">
           <a href="/" className="text-sm font-semibold text-white bg-[#3B5AE6] px-6 py-3 rounded-full text-center">Back to homepage</a>
           <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-red-500 transition">Log out</button>
@@ -288,12 +300,6 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
       <DashboardSidebar />
 
       <div className="lg:ml-[250px]">
-        {/* Mobile top bar */}
-        <div className="lg:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between sticky top-0 z-10">
-          <Logo size="sm" />
-          <Link to="/dashboard" className="text-gray-600 text-xs">Dashboard</Link>
-        </div>
-
         {/* Page header */}
         <div className="border-b border-gray-200 px-8 py-5">
           <h1 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>{title || "Dashboard"}</h1>

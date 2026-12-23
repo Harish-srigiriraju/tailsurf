@@ -1,5 +1,5 @@
 {
-  "name": "petreach",
+  "name": "tailsurf",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -29,6 +29,7 @@
     "react-calendar": "^5.1.0",
     "react-day-picker": "^8.10.0",
     "react-dom": "^18.2.0",
+    "react-helmet-async": "^3.2.0",
     "react-icons": "^5.5.0",
     "react-photo-album": "^2.3.1",
     "react-redux": "^9.1.0",

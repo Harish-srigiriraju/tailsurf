@@ -111,18 +111,18 @@ public class AuthController {
                 String firstName = sanitize(user.getFirstName());
                 boolean isDayOne = "pro_beta_founding".equals(newUser.getPlanType());
                 String welcomeBody = "Hi " + firstName + "!\n\n"
-                        + "Welcome to Petreach! 🐾\n\n"
+                        + "Welcome to Tailsurf! 🐾\n\n"
                         + (isDayOne ? "You're one of our Day One Sitters — thank you for being an early supporter! You have full Pro access free for 6 months.\n\n" : "")
                         + "Here's what to do next:\n"
-                        + "1. Log in at petreach.io\n"
+                        + "1. Log in at tailsurf.com\n"
                         + "2. Create your profile (add your bio, services, photos, and testimonials)\n"
                         + "3. Set your availability on the calendar\n"
-                        + "4. Share your petreach.io link with clients!\n\n"
-                        + "Your profile link will be: petreach.io/" + firstName.toLowerCase() + "\n\n"
-                        + "Need help? Reply to this email or reach us at info.petreach@gmail.com\n\n"
+                        + "4. Share your tailsurf.com link with clients!\n\n"
+                        + "Your profile link will be: tailsurf.com/" + firstName.toLowerCase() + "\n\n"
+                        + "Need help? Reply to this email or reach us at info.tailsurf@gmail.com\n\n"
                         + "Happy pet sitting!\n"
-                        + "— The Petreach Team";
-                emailService.sendEmail(sanitize(user.getEmail()), "Welcome to Petreach! 🐾", welcomeBody);
+                        + "— The Tailsurf Team";
+                emailService.sendEmail(sanitize(user.getEmail()), "Welcome to Tailsurf! 🐾", welcomeBody);
             } catch (Exception emailErr) {
                 log.error("Failed to send welcome email", emailErr);
             }
@@ -191,16 +191,16 @@ public class AuthController {
             String token = UUID.randomUUID().toString();
             resetTokens.put(token, new String[]{email, String.valueOf(System.currentTimeMillis() + 3600000)});
 
-            String resetLink = "https://petreach.io/reset-password?token=" + token;
+            String resetLink = "https://tailsurf.com/reset-password?token=" + token;
             String emailBody = "Hi " + user.getFirstName() + ",\n\n"
-                    + "You requested a password reset for your Petreach account.\n\n"
+                    + "You requested a password reset for your Tailsurf account.\n\n"
                     + "Click this link to reset your password:\n" + resetLink + "\n\n"
                     + "This link expires in 1 hour.\n\n"
                     + "If you didn't request this, you can safely ignore this email.\n\n"
-                    + "— Petreach";
+                    + "— Tailsurf";
 
             try {
-                emailService.sendPasswordResetEmail(email, "Reset your Petreach password", emailBody);
+                emailService.sendPasswordResetEmail(email, "Reset your Tailsurf password", emailBody);
             } catch (Exception e) {
                 log.error("Failed to send reset email: ", e);
             }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector, batch } from "react-redux";
+import { Helmet } from "react-helmet-async";
 import { getuserProfileDetails } from "../services/userProfileService";
 import { setProfileData } from "../store/slice/homeSliceNew";
 import Contact from "../features/Profile/Contact";
@@ -59,8 +60,26 @@ const UserProfile = () => {
     fetchProfile();
   }, [dispatch, extID, store_slug, userId]);
 
+  const profileName = profileData?.profileData
+    ? `${profileData.profileData.firstName || ""} ${profileData.profileData.lastName || ""}`.trim()
+    : "";
+  const profileBio = profileData?.profileData?.bio || "Pet sitter on Tailsurf";
+  const profileCity = profileData?.profileData?.city || "";
+
   return (
     <div className="min-h-screen relative overflow-hidden">
+      {profileName && (
+        <Helmet>
+          <title>{profileName} — Tailsurf</title>
+          <meta name="description" content={`${profileName}${profileCity ? ` in ${profileCity}` : ""} — ${profileBio.slice(0, 150)}`} />
+          <meta property="og:title" content={`${profileName} — Pet Sitter on Tailsurf`} />
+          <meta property="og:description" content={profileBio.slice(0, 200)} />
+          <meta property="og:url" content={window.location.href} />
+          <meta property="og:type" content="profile" />
+          <meta name="twitter:title" content={`${profileName} — Pet Sitter on Tailsurf`} />
+          <meta name="twitter:description" content={profileBio.slice(0, 200)} />
+        </Helmet>
+      )}
       {/* Full-page abstract art background */}
       <div className="fixed inset-0 z-0" style={{
         background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 40%, #AA7FFF 100%)'

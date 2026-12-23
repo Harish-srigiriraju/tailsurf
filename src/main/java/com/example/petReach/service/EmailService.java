@@ -14,14 +14,14 @@ public class EmailService {
     private JavaMailSender javaMailSender;
 
     private static final String LEGAL_FOOTER = "\n\n---\n" +
-            "IMPORTANT: This email was sent via Petreach (petreach.io), a software tool " +
-            "used by pet sitters to manage their business. Petreach is NOT a party to any " +
+            "IMPORTANT: This email was sent via Tailsurf (tailsurf.com), a software tool " +
+            "used by pet sitters to manage their business. Tailsurf is NOT a party to any " +
             "pet care arrangement and does not provide, guarantee, insure, or endorse any " +
             "pet care services. Any agreement is solely between you and the pet sitter. " +
             "By engaging this pet sitter, you acknowledge that you have independently " +
             "evaluated their qualifications and accept all responsibility. " +
-            "See petreach.io/terms for full Terms of Service.\n" +
-            "© " + java.time.Year.now().getValue() + " PETREACH LLC. All rights reserved.";
+            "See tailsurf.com/terms for full Terms of Service.\n" +
+            "© " + java.time.Year.now().getValue() + " TAILSURF LLC. All rights reserved.";
 
     /** Sanitize email fields to prevent header injection */
     private String sanitizeEmailField(String input) {

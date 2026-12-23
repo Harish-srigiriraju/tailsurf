@@ -21,7 +21,7 @@ public class SwaggerConfig {
                                 .description("By Raj Nadar")
                 )
                 .servers(Arrays.asList(new Server().url("http://localhost:5000").description("local"),
-                        new Server().url("http://petreach-env.eba-hz4p9qtd.us-east-2.elasticbeanstalk.com").description("live")))
+                        new Server().url("https://tailsurf.com").description("live")))
                 .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
                 .components(new Components().addSecuritySchemes(
                         "bearerAuth", new SecurityScheme()

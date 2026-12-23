@@ -3,7 +3,7 @@ import axios from "../lib/axios";
 import { Logo } from "../ui/ui/Logo";
 import { FiUsers, FiAlertTriangle, FiActivity, FiTrendingUp, FiLogIn, FiEye, FiMail, FiCalendar, FiChevronDown, FiRefreshCw, FiSearch, FiShield, FiClock, FiTarget, FiPlus, FiPhone, FiMessageSquare, FiX, FiEdit2, FiTrash2 } from "react-icons/fi";
 
-const ADMIN_PASSWORD = "petreach2026admin";
+const ADMIN_PASSWORD = "tailsurf2026admin";
 
 const StatCard = ({ icon, label, value, color, sub }) => (
   <div className="bg-white rounded-xl border border-gray-100 px-4 py-3 shadow-sm">
@@ -385,7 +385,7 @@ const PlatformAdmin = () => {
                         <div className="flex items-center gap-2.5">
                           {u.profilePhoto ? (
                             <img
-                              src={u.profilePhoto.startsWith('/') ? u.profilePhoto : `https://api.petreach.io/api/images/${u.profilePhoto}`}
+                              src={u.profilePhoto.startsWith('/') ? u.profilePhoto : `${process.env.REACT_APP_API_BASE_URL}/api/images/${u.profilePhoto}`}
                               alt=""
                               className="w-8 h-8 rounded-full object-cover flex-shrink-0 cursor-pointer hover:ring-2 hover:ring-[#655CBC] transition"
                               onClick={(e) => { e.stopPropagation(); window.open(e.target.src, '_blank'); }}
