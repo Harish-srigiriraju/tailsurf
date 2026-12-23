@@ -86,7 +86,7 @@ const UserProfile = () => {
       {loader ? (
         <LoaderUi />
       ) : (
-        <div className="relative z-10 max-w-[500px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">
+        <div className="relative z-10 max-w-[580px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">
           <div className="rounded-3xl shadow-2xl overflow-hidden" style={{ background: '#faf8ed' }}>
             <Contact />
             <div className="mx-6 sm:mx-8 rounded-2xl overflow-hidden" style={{ background: '#f0edda' }}>
