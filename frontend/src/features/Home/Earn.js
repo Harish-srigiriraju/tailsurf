@@ -76,7 +76,7 @@ const FeatureSection = ({ feature, index, redirectPath }) => {
 
 const features = [
   {
-    title: "Your professional page, built in minutes.",
+    title: "Your page, built in minutes.",
     desc: "Create a beautiful profile with your services, pricing, photo gallery, and testimonials. Share one link everywhere — Instagram, Google, texts, business cards.",
     pills: ["PROFILE", "SERVICES", "GALLERY"],
     cta: "Create your page",

@@ -304,12 +304,12 @@ const Admin = () => {
   const navigate = useNavigate();
   const userName = sessionStorage.getItem("userName") || "there";
   const userId = sessionStorage.getItem("userId") || "";
-  const actualUsername = profile?.userName || userName;
-  const profileUrl = `tailsurf.com/${actualUsername.toLowerCase()}-${userId}`;
   const currentPlan = sessionStorage.getItem("plan") || "";
   const isPro = currentPlan === "pro_trial" || currentPlan === "pro" || currentPlan === "pro_beta_founding";
 
   const [profile, setProfile] = React.useState(null);
+  const actualUsername = profile?.userName || userName;
+  const profileUrl = `tailsurf.com/${actualUsername.toLowerCase()}-${userId}`;
   React.useEffect(() => {
     const fetchProfile = async () => {
       try {
