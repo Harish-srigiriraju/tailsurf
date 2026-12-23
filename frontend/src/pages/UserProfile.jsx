@@ -81,21 +81,21 @@ const UserProfile = () => {
         </Helmet>
       )}
       {/* Page background */}
-      <div className="fixed inset-0 z-0" style={{ background: '#4a5a32' }} />
+      <div className="fixed inset-0 z-0" style={{ background: '#1a2e1a' }} />
 
       {loader ? (
         <LoaderUi />
       ) : (
         <div className="relative z-10 max-w-[680px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">
-          <div className="rounded-3xl shadow-2xl overflow-hidden" style={{ background: '#faf8ed' }}>
+          <div className="rounded-3xl shadow-2xl overflow-hidden" style={{ background: '#d4f59f' }}>
             <Contact />
-            <div className="mx-6 sm:mx-8 rounded-2xl overflow-hidden" style={{ background: '#f0edda' }}>
+            <div className="mx-6 sm:mx-8 rounded-2xl overflow-hidden bg-white">
               <Pricing />
             </div>
-            <div className="mx-6 sm:mx-8 mt-4 rounded-2xl overflow-hidden" style={{ background: '#f0edda' }}>
+            <div className="mx-6 sm:mx-8 mt-4 rounded-2xl overflow-hidden bg-white">
               <Testimonials />
             </div>
-            <div className="mx-6 sm:mx-8 mt-4 rounded-2xl overflow-hidden" style={{ background: '#f0edda' }}>
+            <div className="mx-6 sm:mx-8 mt-4 rounded-2xl overflow-hidden bg-white">
               <ImagesNew />
             </div>
             <Footer />

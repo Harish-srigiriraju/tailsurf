@@ -64,7 +64,7 @@ const PricingCard = ({ pricing, isPro, onContact }) => {
             isPro ? handleNavigate() : onContact(pricing);
           }}
           className="text-xs font-bold px-5 py-2 rounded-full text-white hover:scale-105 transition-all shadow-sm flex-shrink-0"
-          style={{ background: isPro ? '#4a5a32' : '#E8945A' }}
+          style={{ background: isPro ? '#1a2e1a' : '#E8945A' }}
         >
           {isPro ? "Request" : "Contact"}
         </button>
