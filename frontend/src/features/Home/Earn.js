@@ -3,7 +3,7 @@ import useUserRedirect from "../../hooks/useUserRedirect";
 import { useEffect, useRef, useState } from "react";
 
 const PhoneMockup = ({ children, className = "" }) => (
-  <div className={`relative mx-auto ${className}`} style={{ width: 280, height: 500 }}>
+  <div className={`relative mx-auto ${className}`} style={{ width: 280, height: 560 }}>
     <div
       className="absolute inset-0 rounded-[40px] border-[6px] border-gray-800 overflow-hidden shadow-2xl bg-white"
       style={{ boxShadow: '20px 30px 60px rgba(0,0,0,0.25)' }}
