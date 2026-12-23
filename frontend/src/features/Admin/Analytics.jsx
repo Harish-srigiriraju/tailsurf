@@ -77,18 +77,25 @@ const RecentBooking = ({ date, time, status, service }) => (
 const Analytics = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [actualUsername, setActualUsername] = useState("");
   const userId = sessionStorage.getItem("userId");
   const userName = sessionStorage.getItem("userName") || "";
-  const profileUrl = `tailsurf.com/${userName.toLowerCase()}-${userId}`;
+  const profileUrl = `tailsurf.com/${(actualUsername || userName).toLowerCase()}-${userId}`;
 
   useEffect(() => {
-    const fetchAnalytics = async () => {
+    const fetchData = async () => {
       if (!userId) { setLoading(false); return; }
-      try { setData(await analyticsService.getAnalytics(userId)); }
-      catch (err) { console.error("Failed to load analytics:", err); }
+      try {
+        const [analytics, profile] = await Promise.all([
+          analyticsService.getAnalytics(userId),
+          import("../../services/userProfileService").then(m => m.getuserProfileDetails(userId)),
+        ]);
+        setData(analytics);
+        if (profile?.userName) setActualUsername(profile.userName);
+      } catch (err) { console.error("Failed to load analytics:", err); }
       finally { setLoading(false); }
     };
-    fetchAnalytics();
+    fetchData();
   }, [userId]);
 
   const hasActivity = data && (data.totalBookings > 0 || data.profileViews > 0);

@@ -304,7 +304,8 @@ const Admin = () => {
   const navigate = useNavigate();
   const userName = sessionStorage.getItem("userName") || "there";
   const userId = sessionStorage.getItem("userId") || "";
-  const profileUrl = `tailsurf.com/${userName.toLowerCase()}-${userId}`;
+  const actualUsername = profile?.userName || userName;
+  const profileUrl = `tailsurf.com/${actualUsername.toLowerCase()}-${userId}`;
   const currentPlan = sessionStorage.getItem("plan") || "";
   const isPro = currentPlan === "pro_trial" || currentPlan === "pro" || currentPlan === "pro_beta_founding";
 
