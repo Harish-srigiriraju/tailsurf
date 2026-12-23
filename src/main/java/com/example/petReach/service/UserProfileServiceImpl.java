@@ -102,6 +102,10 @@ public class UserProfileServiceImpl implements UserProfileService {
         return userRepository.existsByEmail(email);
     }
     @Override
+    public long countUsers() {
+        return userRepository.count();
+    }
+    @Override
     public UserProfile findByIdUserProfile(Long id){return userRepository.getReferenceById(id);}
     @Override
     public UserProfile getUserProfile(String email){return userRepository.findByEmail(email);}

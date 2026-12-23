@@ -88,6 +88,11 @@ public class AuthController {
                 return ResponseEntity.badRequest().body("A valid coupon code is required to sign up during beta");
             }
 
+            long betaUserCount = userProfileService.countUsers();
+            if (betaUserCount >= 10) {
+                return ResponseEntity.badRequest().body("Beta is currently full. Join our waitlist at info.tailsurf@gmail.com");
+            }
+
             UserProfile newUser = new UserProfile();
             newUser.setFirstName(sanitize(user.getFirstName()));
             newUser.setLastName(sanitize(user.getLastName()));
@@ -100,6 +105,7 @@ public class AuthController {
                 newUser.setCouponCode("PETSITTER10");
                 newUser.setIsFoundingSitter(true);
                 newUser.setPlanType("pro_beta_founding");
+                newUser.setPlanExpiresAt(java.time.LocalDate.now().plusMonths(6));
                 log.info("Founding sitter signup: {}", sanitize(user.getEmail()));
             }
 

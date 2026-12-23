@@ -13,6 +13,7 @@ public interface UserProfileService {
     UserProfile updateUser(Long id, UserProfile userProfile);
     UserProfile getUserProfile(String email);
     boolean existsByEmail(String email);
+    long countUsers();
     void deleteUser(Long id);
     UserProfile findByIdUserProfile(Long id);
 }
