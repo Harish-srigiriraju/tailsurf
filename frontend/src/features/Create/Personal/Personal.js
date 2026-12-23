@@ -81,23 +81,15 @@ export default function PersonalInfoForm() {
   };
 
   return (
-    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100">
-      <header className="flex justify-between items-center mb-2">
-        <h2 className="text-xl font-extrabold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <section className="px-6 sm:px-8 py-8 bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+      <header className="mb-2">
+        <h2 className="text-[20px] font-bold text-gray-900">
           Personal Information
         </h2>
-        <span
-          className={`${
-            profileData?.isEdit ? "hidden" : ""
-          } text-[11px] font-bold px-3 py-1 rounded-full`}
-          style={{ background: '#655CBC', color: '#fff' }}
-        >
-          Step 1 of 6
-        </span>
       </header>
 
-      <p className="text-gray-500 text-sm mb-8">
-        Tell us about yourself and your pet sitting services.
+      <p className="text-gray-500 text-[14px] mb-8">
+        Tell us about yourself and your pet care services.
       </p>
 
       <div className="flex flex-col gap-5">

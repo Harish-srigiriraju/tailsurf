@@ -3,7 +3,7 @@ import React from "react";
 const DropdownMenu = ({ options, onSelect }) => {
   return (
     <ul
-      className="absolute z-10 flex flex-col bg-white rounded-xl border-2 border-gray-200 w-full mt-1 shadow-sm"
+      className="absolute z-10 flex flex-col bg-white rounded-xl border border-gray-200 w-full mt-1 shadow-sm"
       role="listbox"
     >
       {options.map((option, index) => (

@@ -127,7 +127,7 @@ const ServicesPricingForm = () => {
               onChange={onChange}
               placeholder="e.g., Dog Walking"
               maxLength={30}
-              className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
+              className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:ring-0 outline-none transition-all"
             />
             <p className={`text-[10px] mt-1 ${serviceName.length >= 25 ? 'text-orange-500' : 'text-gray-400'}`}>{serviceName.length}/30</p>
           </div>
@@ -141,7 +141,7 @@ const ServicesPricingForm = () => {
                 value={price}
                 onChange={onChange}
                 placeholder="25"
-                className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
+                className="w-full px-4 py-3 mt-1 text-[15px] bg-white rounded-xl border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:ring-0 outline-none transition-all"
               />
             </div>
             <div className="flex-1 relative">
@@ -149,7 +149,7 @@ const ServicesPricingForm = () => {
               <button
                 type="button"
                 onClick={toggleDropdown}
-                className="w-full px-4 py-3 mt-1 flex justify-between items-center text-[15px] bg-white rounded-xl border-2 border-gray-200 text-gray-900 hover:border-gray-300 transition"
+                className="w-full px-4 py-3 mt-1 flex justify-between items-center text-[15px] bg-white rounded-xl border border-gray-200 text-gray-900 hover:border-gray-300 transition"
               >
                 {selectedUnit ? formatUnit(selectedUnit) : <span className="text-gray-300">Select</span>}
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9l6 6 6-6"/></svg>
