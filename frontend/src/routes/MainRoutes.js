@@ -12,6 +12,8 @@ const Create = lazy(() => import('../features/Create/Index'));
 const SettingsPage = lazy(() => import('../features/Admin/Admin'));
 const Analytics = lazy(() => import('../features/Admin/Analytics'));
 const ManagePlan = lazy(() => import('../features/Admin/ManagePlan'));
+const DashboardSettings = lazy(() => import('../features/Admin/Settings'));
+const Payouts = lazy(() => import('../features/Admin/Payouts'));
 const HomeLanding = lazy(() => import('../pages/HomeLanding'));
 const BookingDetails = lazy(() => import('../features/Bookings/AddBookingNew/BookingDetails'));
 const BookingInvoice = lazy(() => import('../features/Bookings/AddBookingNew/BookingInvoice'));
@@ -58,6 +60,8 @@ export function MainRoutes() {
           <Route path='/dashboard/bookings' element={<PrivateRoute><ManageBookings /></PrivateRoute>} />
           <Route path='/dashboard/availability' element={<PrivateRoute><Availability /></PrivateRoute>} />
           <Route path='/dashboard/plan' element={<PrivateRoute><ManagePlan /></PrivateRoute>} />
+          <Route path='/dashboard/settings' element={<PrivateRoute><DashboardSettings /></PrivateRoute>} />
+          <Route path='/dashboard/payouts' element={<PrivateRoute><Payouts /></PrivateRoute>} />
           <Route path='/admin/analytics' element={<PrivateRoute><Analytics /></PrivateRoute>} />
           <Route path='/admin/bookings' element={<PrivateRoute><ManageBookings /></PrivateRoute>} />
           <Route path='/admin/availability' element={<PrivateRoute><Availability /></PrivateRoute>} />

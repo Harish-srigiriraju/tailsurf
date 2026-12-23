@@ -71,14 +71,14 @@ const UserProfile = () => {
     <div className="min-h-screen relative overflow-hidden">
       {profileName && (
         <Helmet>
-          <title>{profileName} — Tailsurf</title>
-          <meta name="description" content={`${profileName}${profileCity ? ` in ${profileCity}` : ""} — ${profileBio.slice(0, 150)}`} />
-          <meta property="og:title" content={`${profileName} — Pet Sitter on Tailsurf`} />
-          <meta property="og:description" content={profileBio.slice(0, 200)} />
+          <title>{profileData?.profileData?.seoTitle || `${profileName} — Tailsurf`}</title>
+          <meta name="description" content={profileData?.profileData?.seoDescription || `${profileName}${profileCity ? ` in ${profileCity}` : ""} — ${profileBio.slice(0, 150)}`} />
+          <meta property="og:title" content={profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter on Tailsurf`} />
+          <meta property="og:description" content={profileData?.profileData?.seoDescription || profileBio.slice(0, 200)} />
           <meta property="og:url" content={window.location.href} />
           <meta property="og:type" content="profile" />
-          <meta name="twitter:title" content={`${profileName} — Pet Sitter on Tailsurf`} />
-          <meta name="twitter:description" content={profileBio.slice(0, 200)} />
+          <meta name="twitter:title" content={profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter on Tailsurf`} />
+          <meta name="twitter:description" content={profileData?.profileData?.seoDescription || profileBio.slice(0, 200)} />
         </Helmet>
       )}
       {/* Page background */}
@@ -105,6 +105,14 @@ const UserProfile = () => {
             {profileData?.profileData?.photoGallery?.length > 0 && (
               <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden bg-white" style={{ border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
                 <ImagesNew />
+              </div>
+            )}
+            {profileData?.profileData?.showSitterTerms && profileData?.profileData?.sitterTerms && (
+              <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden bg-white" style={{ border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
+                <div className="px-6 py-5">
+                  <h3 className="text-sm font-bold text-gray-900 mb-2">Terms & Conditions</h3>
+                  <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-wrap">{profileData.profileData.sitterTerms}</p>
+                </div>
               </div>
             )}
             <Footer />

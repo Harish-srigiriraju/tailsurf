@@ -68,6 +68,14 @@ public class UserProfile {
     @ElementCollection
     private Map<String, String> availability;
 
+    private String seoTitle;
+    private String seoDescription;
+    @Column(columnDefinition = "TEXT")
+    private String sitterTerms;
+    private Boolean showSitterTerms = false;
+    private Boolean emailBookingNotifications = true;
+    private Boolean emailContactNotifications = true;
+
     @JsonIgnore
     private List<String> roles;
 }

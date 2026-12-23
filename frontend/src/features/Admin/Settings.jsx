@@ -1,0 +1,370 @@
+import React, { useEffect, useState } from "react";
+import { DashboardLayout } from "./Admin";
+import { getuserProfileDetails } from "../../services/userProfileService";
+import axios from "../../lib/axios";
+import { toastr } from "../../utils/toastr";
+import { FiUser, FiSearch, FiMail, FiFileText } from "react-icons/fi";
+
+const sections = [
+  { id: "account", label: "Account Information", icon: <FiUser /> },
+  { id: "seo", label: "SEO", icon: <FiSearch /> },
+  { id: "notifications", label: "Email Notifications", icon: <FiMail /> },
+  { id: "terms", label: "Terms & Conditions", icon: <FiFileText /> },
+];
+
+const Toggle = ({ checked, onChange }) => (
+  <button
+    type="button"
+    onClick={() => onChange(!checked)}
+    className={`relative w-11 h-6 rounded-full transition-colors duration-200 ${checked ? 'bg-[#43623D]' : 'bg-gray-300'}`}
+  >
+    <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200 ${checked ? 'translate-x-5' : ''}`} />
+  </button>
+);
+
+const Settings = () => {
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState("account");
+  const [saving, setSaving] = useState(false);
+  const [editingUsername, setEditingUsername] = useState(false);
+  const [newUsername, setNewUsername] = useState("");
+  const [profilePicUrl, setProfilePicUrl] = useState(null);
+
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoDescription, setSeoDescription] = useState("");
+  const [emailBooking, setEmailBooking] = useState(true);
+  const [emailContact, setEmailContact] = useState(true);
+  const [sitterTerms, setSitterTerms] = useState("");
+  const [showTerms, setShowTerms] = useState(false);
+
+  const userId = sessionStorage.getItem("userId");
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const data = await getuserProfileDetails(userId);
+        setProfile(data);
+        setNewUsername(data.userName || "");
+        setSeoTitle(data.seoTitle || "");
+        setSeoDescription(data.seoDescription || "");
+        setEmailBooking(data.emailBookingNotifications !== false);
+        setEmailContact(data.emailContactNotifications !== false);
+        setSitterTerms(data.sitterTerms || "");
+        setShowTerms(data.showSitterTerms || false);
+
+        if (data.profilePhoto) {
+          const { fetchImgs } = await import("../../services/userProfileService");
+          const url = await fetchImgs(data.profilePhoto);
+          if (url) setProfilePicUrl(url);
+        }
+      } catch (e) {
+        console.error("Failed to load profile:", e);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (userId) fetchProfile();
+  }, [userId]);
+
+  const saveField = async (fields) => {
+    setSaving(true);
+    try {
+      await axios.put(`/api/users/${userId}`, fields);
+      setProfile(prev => ({ ...prev, ...fields }));
+      toastr.success("Saved");
+    } catch (e) {
+      toastr.error("Failed to save");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <DashboardLayout title="Settings">
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-3 border-[#655CBC] border-t-transparent rounded-full animate-spin" />
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  return (
+    <DashboardLayout title="Settings" subtitle="Manage your account and preferences">
+      <div className="flex gap-8">
+        {/* Section sidebar */}
+        <div className="hidden md:block w-48 flex-shrink-0">
+          <nav className="space-y-1 sticky top-20">
+            {sections.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => setActiveSection(s.id)}
+                className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                  activeSection === s.id
+                    ? "bg-[#655CBC]/10 text-[#655CBC] font-semibold"
+                    : "text-gray-600 hover:bg-gray-50"
+                }`}
+              >
+                <span className="text-xs">{s.icon}</span>
+                {s.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+
+        {/* Mobile section selector */}
+        <div className="md:hidden w-full mb-4">
+          <select
+            value={activeSection}
+            onChange={(e) => setActiveSection(e.target.value)}
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm"
+          >
+            {sections.map((s) => (
+              <option key={s.id} value={s.id}>{s.label}</option>
+            ))}
+          </select>
+        </div>
+
+        {/* Content area */}
+        <div className="flex-1 min-w-0">
+          {/* Account Information */}
+          {activeSection === "account" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">Account Information</h2>
+              <p className="text-sm text-gray-500 mb-6">Manage your personal details</p>
+
+              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                <div className="px-6 py-8 flex flex-col items-center border-b border-gray-100">
+                  <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-100 shadow-sm">
+                    {profilePicUrl ? (
+                      <img src={profilePicUrl} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-2xl">🐾</div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="divide-y divide-gray-100">
+                  <div className="px-6 py-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">Name</p>
+                      <p className="text-sm text-gray-500 mt-0.5">{profile?.firstName} {profile?.lastName}</p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 py-4 flex items-center justify-between">
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold text-gray-900">Username</p>
+                      {editingUsername ? (
+                        <div className="flex items-center gap-2 mt-1">
+                          <input
+                            type="text"
+                            value={newUsername}
+                            onChange={(e) => setNewUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
+                            className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 outline-none focus:border-[#655CBC] w-48"
+                          />
+                          <button
+                            onClick={async () => {
+                              await saveField({ userName: newUsername });
+                              setEditingUsername(false);
+                            }}
+                            disabled={saving || !newUsername.trim()}
+                            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#655CBC] text-white hover:bg-[#574faa] transition disabled:opacity-50"
+                          >
+                            Save
+                          </button>
+                          <button
+                            onClick={() => { setEditingUsername(false); setNewUsername(profile?.userName || ""); }}
+                            className="text-xs text-gray-500 hover:text-gray-700"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <p className="text-sm text-gray-500 mt-0.5">{profile?.userName}</p>
+                      )}
+                    </div>
+                    {!editingUsername && (
+                      <button
+                        onClick={() => setEditingUsername(true)}
+                        className="text-sm font-medium text-gray-600 border border-gray-200 rounded-full px-4 py-1.5 hover:bg-gray-50 transition"
+                      >
+                        Change
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="px-6 py-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">Email</p>
+                      <p className="text-sm text-gray-500 mt-0.5">{profile?.email}</p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 py-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">Password</p>
+                      <p className="text-sm text-gray-500 mt-0.5">••••••••••</p>
+                    </div>
+                    <a
+                      href="/forgot-password"
+                      className="text-sm font-medium text-gray-600 border border-gray-200 rounded-full px-4 py-1.5 hover:bg-gray-50 transition"
+                    >
+                      Reset
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SEO */}
+          {activeSection === "seo" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">SEO</h2>
+              <p className="text-sm text-gray-500 mb-6">Improve how your page appears in search results</p>
+
+              <div className="bg-white rounded-2xl border border-gray-200 p-6">
+                <div className="mb-5">
+                  <label className="block text-sm font-semibold text-gray-900 mb-1">Site title</label>
+                  <input
+                    type="text"
+                    value={seoTitle}
+                    onChange={(e) => setSeoTitle(e.target.value.slice(0, 60))}
+                    placeholder={`${profile?.firstName} ${profile?.lastName} — Pet Care`}
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#655CBC] transition"
+                  />
+                  <p className="text-xs text-gray-400 mt-1">{seoTitle.length}/60</p>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-gray-900 mb-1">Description</label>
+                  <textarea
+                    value={seoDescription}
+                    onChange={(e) => setSeoDescription(e.target.value.slice(0, 155))}
+                    placeholder="Describe your pet care services for search engines..."
+                    rows={3}
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#655CBC] transition resize-none"
+                  />
+                  <p className="text-xs text-gray-400 mt-1">{seoDescription.length}/155</p>
+                </div>
+
+                <div className="mb-6">
+                  <p className="text-sm font-semibold text-gray-900 mb-2">Search Engine Results Preview</p>
+                  <div className="border border-gray-200 rounded-xl p-4 bg-gray-50">
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className="w-5 h-5 rounded-full bg-[#655CBC] flex items-center justify-center">
+                        <span className="text-white text-[8px] font-bold">T</span>
+                      </div>
+                      <div>
+                        <p className="text-xs text-gray-500">Tailsurf</p>
+                        <p className="text-[11px] text-gray-400">tailsurf.com/{profile?.userName}</p>
+                      </div>
+                    </div>
+                    <p className="text-base font-medium text-[#1a0dab]">
+                      {seoTitle || `${profile?.firstName} ${profile?.lastName} — Tailsurf`}
+                    </p>
+                    <p className="text-sm text-gray-600 mt-0.5">
+                      {seoDescription || `${profile?.firstName} ${profile?.lastName} — Pet care services. View services, pricing, and book directly.`}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => saveField({ seoTitle, seoDescription })}
+                  disabled={saving}
+                  className="px-6 py-2.5 text-sm font-semibold rounded-full bg-[#655CBC] text-white hover:bg-[#574faa] transition disabled:opacity-50"
+                >
+                  {saving ? "Saving..." : "Save SEO settings"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Email Notifications */}
+          {activeSection === "notifications" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">Email Notifications</h2>
+              <p className="text-sm text-gray-500 mb-6">Choose which emails you receive</p>
+
+              <div className="bg-white rounded-2xl border border-gray-200 p-6">
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">Booking request emails</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Get notified when a client sends you a request</p>
+                    </div>
+                    <Toggle
+                      checked={emailBooking}
+                      onChange={(val) => {
+                        setEmailBooking(val);
+                        saveField({ emailBookingNotifications: val });
+                      }}
+                    />
+                  </div>
+
+                  <div className="border-t border-gray-100" />
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900">Contact form emails</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Get notified when someone contacts you through your profile</p>
+                    </div>
+                    <Toggle
+                      checked={emailContact}
+                      onChange={(val) => {
+                        setEmailContact(val);
+                        saveField({ emailContactNotifications: val });
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <p className="text-xs text-gray-400 mt-6 pt-4 border-t border-gray-100">
+                  Critical emails, like password resets and account alerts, can't be turned off.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Terms & Conditions */}
+          {activeSection === "terms" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">Terms & Conditions</h2>
+              <p className="text-sm text-gray-500 mb-6">Add your own terms that clients see on your profile</p>
+
+              <div className="bg-white rounded-2xl border border-gray-200 p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <p className="text-sm font-semibold text-gray-900">Show terms on my profile</p>
+                    <p className="text-xs text-gray-500 mt-0.5">Display your terms & conditions on your public profile page</p>
+                  </div>
+                  <Toggle checked={showTerms} onChange={setShowTerms} />
+                </div>
+
+                <textarea
+                  value={sitterTerms}
+                  onChange={(e) => setSitterTerms(e.target.value)}
+                  placeholder="Add your terms and conditions, cancellation policy, payment terms, etc."
+                  rows={8}
+                  className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#655CBC] transition resize-none leading-relaxed"
+                />
+
+                <button
+                  onClick={() => saveField({ sitterTerms, showSitterTerms: showTerms })}
+                  disabled={saving}
+                  className="mt-4 px-6 py-2.5 text-sm font-semibold rounded-full bg-[#655CBC] text-white hover:bg-[#574faa] transition disabled:opacity-50"
+                >
+                  {saving ? "Saving..." : "Save terms"}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default Settings;
