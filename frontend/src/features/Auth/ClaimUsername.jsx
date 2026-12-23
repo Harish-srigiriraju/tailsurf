@@ -79,7 +79,7 @@ const ClaimUsername = () => {
                 <input
                   type="text"
                   value={username}
-                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, ''))}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
                   placeholder="username"
                   className="bg-transparent border-none outline-none text-gray-900 text-sm sm:text-base font-mono font-bold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
                   autoFocus
@@ -128,9 +128,9 @@ const ClaimUsername = () => {
         </div>
       </div>
 
-      <div className="hidden lg:flex w-[45%] relative overflow-hidden items-center justify-center" style={{ background: 'linear-gradient(135deg, #43623D 0%, #655CBC 50%, #7B6FCE 100%)' }}>
-        <div className="absolute top-8 left-8 w-20 h-20 rounded-full" style={{ background: '#C8F169', opacity: 0.6 }} />
-        <div className="absolute bottom-12 right-12 w-28 h-28 rounded-full" style={{ background: '#655CBC', opacity: 0.5 }} />
+      <div className="hidden lg:flex w-[45%] fixed right-0 top-0 h-screen h-[100dvh] overflow-hidden items-center justify-center" style={{ background: '#655CBC' }}>
+        <div className="absolute top-8 left-8 w-20 h-20 rounded-full" style={{ background: '#C8F169', opacity: 0.15 }} />
+        <div className="absolute bottom-12 right-12 w-28 h-28 rounded-full" style={{ background: '#C8F169', opacity: 0.1 }} />
         <div className="relative z-10 bg-white rounded-2xl shadow-2xl p-6 w-72">
           <div className="flex items-center gap-3 mb-4">
             <img src="/images/home/sample-profile.jpg" alt="" className="w-12 h-12 rounded-full object-cover border-2 border-[#655CBC]" />

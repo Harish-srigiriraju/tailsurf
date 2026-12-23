@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiHome, FiUser, FiEye, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle } from "react-icons/fi";
+import { FiHome, FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
@@ -97,7 +97,6 @@ const navGroups = [
   },
   {
     items: [
-      { icon: <FiEye />, label: "View Profile", to: "/profile", iconBg: "#FF6B6B", iconColor: "#fff" },
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
       { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
       { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
@@ -148,17 +147,7 @@ const DashboardSidebar = () => {
           <div key={gi} className={gi > 0 ? "mt-4 pt-4 border-t border-gray-100" : ""}>
             {group.items.map((item) => {
               const isActive = location.pathname === item.to && !item.badge;
-              const handleClick = (e) => {
-                if (item.label === "View Profile") {
-                  const hasProfile = profile && profile.bio && profile.profilePhoto && profile.serviceCatalog?.length > 0;
-                  if (!hasProfile) {
-                    e.preventDefault();
-                    if (window.confirm("Your profile is incomplete. Would you like to edit it now?")) {
-                      window.location.href = "/profile/edit";
-                    }
-                  }
-                }
-              };
+              const handleClick = () => {};
               return (
                 <Link
                   key={item.label}

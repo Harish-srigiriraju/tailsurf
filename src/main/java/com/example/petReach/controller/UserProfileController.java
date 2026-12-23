@@ -55,6 +55,12 @@ public class UserProfileController {
     public ResponseEntity<?> checkPlan(@PathVariable Long id) {
         if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
         UserProfile user = userProfileService.findByIdUserProfile(id);
+        boolean updated = false;
+        if (user.getIsFoundingSitter() != null && user.getIsFoundingSitter()
+                && user.getPlanExpiresAt() == null) {
+            user.setPlanExpiresAt(LocalDate.now().plusMonths(6));
+            updated = true;
+        }
         if (user.getPlanCancelled() != null && user.getPlanCancelled()
                 && user.getPlanExpiresAt() != null
                 && LocalDate.now().isAfter(user.getPlanExpiresAt())) {
@@ -62,6 +68,9 @@ public class UserProfileController {
             user.setPlanCancelled(false);
             user.setPlanExpiresAt(null);
             user.setIsFoundingSitter(false);
+            updated = true;
+        }
+        if (updated) {
             return ResponseEntity.ok(userProfileService.updateUser(id, user));
         }
         return ResponseEntity.ok(user);

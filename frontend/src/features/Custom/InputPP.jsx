@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Input } from "../../ui/ui/Input";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 export const InputPP = ({
   label,
@@ -15,6 +17,9 @@ export const InputPP = ({
   error = "",
   ...props
 }) => {
+  const [showPassword, setShowPassword] = useState(false);
+  const isPassword = type === "password";
+
   const handleInput = (e) => {
     let val = e.target.value;
     if (onInputFormat) {
@@ -33,18 +38,30 @@ export const InputPP = ({
         {required && <span className="text-red-500 text-sm">*</span>}
       </div>
 
-      <Input
-        type={type}
-        name={name}
-        value={value}
-        onChange={handleInput}
-        className={className}
-        pattern={pattern}
-        placeholder={placeholder}
-        required={required}
-        aria-invalid={!!error}
-        {...props}
-      />
+      <div className="relative">
+        <Input
+          type={isPassword && showPassword ? "text" : type}
+          name={name}
+          value={value}
+          onChange={handleInput}
+          className={`${className} ${isPassword ? "pr-11" : ""}`}
+          pattern={pattern}
+          placeholder={placeholder}
+          required={required}
+          aria-invalid={!!error}
+          {...props}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition p-1"
+            tabIndex={-1}
+          >
+            {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+          </button>
+        )}
+      </div>
 
       {error && (
         <p className="mt-1.5 text-sm text-red-500 font-medium">{error}</p>

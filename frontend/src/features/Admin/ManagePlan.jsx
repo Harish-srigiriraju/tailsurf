@@ -78,7 +78,7 @@ const ManagePlan = () => {
                     {isPro ? 'Pro Plan' : 'Free Plan'}
                   </h2>
                   <p className={`text-sm ${isPro ? 'text-white/60' : 'text-gray-500'}`}>
-                    {isFounding ? `Beta — Pro free until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : 'Dec 2026'}` :
+                    {isFounding ? `Beta — Pro free until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : 'June 2027'}` :
                      isPro ? '$29/month' : 'Forever free'}
                   </p>
                 </div>
@@ -158,9 +158,9 @@ const ManagePlan = () => {
             </div>
             <div className="px-6 py-4 space-y-3">
               {[
-                { label: "Plan", value: isFounding ? `Beta — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Dec 2026'}` : "Pro — $29/month" },
+                { label: "Plan", value: isFounding ? `Beta — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Jun 2027'}` : "Pro — $29/month" },
                 { label: "Status", value: isCancelled ? `Active until ${new Date(expiresAt).toLocaleDateString()}` : "Active", color: isCancelled ? "text-yellow-600" : "text-green-600" },
-                { label: "Support", value: "Contact us", link: "mailto:info.tailsurf@gmail.com" },
+                { label: "Support", value: "info.tailsurf@gmail.com", link: "mailto:info.tailsurf@gmail.com" },
               ].map((row, i) => (
                 <div key={i} className="flex justify-between items-center py-2 border-b border-gray-50 last:border-0">
                   <span className="text-sm text-gray-500">{row.label}</span>
@@ -173,38 +173,18 @@ const ManagePlan = () => {
               ))}
             </div>
 
-            {/* Cancel section */}
+            {/* Plan actions */}
             {!isCancelled && (
               <div className="px-6 py-5 border-t border-gray-100">
                 {cancelStep === 0 && (
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-600">Cancel or pause your plan</p>
-                      <p className="text-xs text-gray-400 mt-0.5">You can reactivate anytime</p>
+                      <p className="text-sm text-gray-700">Downgrade to Free</p>
+                      <p className="text-xs text-gray-400 mt-0.5">Keep your profile with limited features</p>
                     </div>
-                    <button onClick={() => setCancelStep(1)} className="px-4 py-2 text-xs font-semibold text-red-500 border border-red-200 rounded-full hover:bg-red-50 transition">
-                      Cancel plan
+                    <button onClick={() => setCancelStep(2)} className="px-4 py-2 text-xs font-semibold text-gray-600 border border-gray-200 rounded-full hover:bg-gray-50 transition">
+                      Downgrade
                     </button>
-                  </div>
-                )}
-
-                {cancelStep === 1 && (
-                  <div className="bg-[#f8f6ff] border border-[#655CBC]/20 rounded-xl p-5">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-2xl">⏸️</span>
-                      <div>
-                        <p className="text-sm font-bold text-gray-900">How about pausing instead?</p>
-                        <p className="text-xs text-gray-500 mt-0.5">Take a break without losing your data, requests, or profile setup.</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-3 mt-4">
-                      <button disabled className="px-5 py-2.5 text-xs font-bold text-gray-400 bg-gray-200 rounded-full cursor-not-allowed">
-                        Pause (coming soon)
-                      </button>
-                      <button onClick={() => setCancelStep(2)} className="px-5 py-2.5 text-xs font-semibold text-gray-500 hover:text-red-500 transition">
-                        No, I want to cancel
-                      </button>
-                    </div>
                   </div>
                 )}
 

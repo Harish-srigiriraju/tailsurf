@@ -107,7 +107,7 @@ export const Create = () => {
                 <input
                   type="text"
                   value={username}
-                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ''))}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
                   placeholder="username"
                   className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono flex-1 ml-0.5 placeholder:text-gray-400 w-full"
                 />
@@ -138,13 +138,13 @@ export const Create = () => {
           {/* Right side — Phone mockup */}
           <div className="relative flex-shrink-0 hidden lg:block" style={{ width: 480, height: 520, perspective: '1200px' }}>
 
-            {/* Single phone — profile sections */}
+            {/* Single phone — profile */}
             <div
               className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
               style={{
-                width: 260,
-                height: 400,
-                top: 10,
+                width: 270,
+                height: 460,
+                top: 0,
                 left: '50%',
                 transform: 'translateX(-50%) rotateY(-6deg) rotateX(2deg)',
                 transformStyle: 'preserve-3d',
@@ -152,72 +152,79 @@ export const Create = () => {
                 animation: 'floatPhone 6s ease-in-out infinite',
               }}
             >
-              <div className="overflow-hidden h-full p-1 pt-1.5" style={{ scrollbarWidth: 'none', background: '#d4f59f' }}>
-                <div className="rounded-lg p-1 flex flex-col gap-[3px]" style={{ background: '#d4f59f' }}>
-                  {/* Contact */}
-                  <div className="rounded-md overflow-hidden" style={{ background: '#faf8f0', border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
-                    <div className="flex flex-col items-center px-2 py-1.5">
-                      <div className="w-9 h-9 rounded-full overflow-hidden" style={{ boxShadow: '0 0 0 2px #655CBC' }}>
-                        <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
+              <div className="overflow-hidden h-full" style={{ scrollbarWidth: 'none', background: '#655CBC' }}>
+                {/* Hero photo — fills top like Beacons */}
+                <div className="relative" style={{ height: 120 }}>
+                  <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 40%, #655CBC)' }} />
+                </div>
+
+                {/* Name + social overlay */}
+                <div className="flex flex-col items-center -mt-3 relative z-10 px-3">
+                  <h3 className="text-[14px] font-extrabold text-white" style={{ fontFamily: "'DM Sans', sans-serif", textShadow: '0 1px 8px rgba(0,0,0,0.3)' }}>Sarah Reel</h3>
+                  <p className="text-[6px] text-white/70 mt-[1px]">Dog Walker & Pet Sitter · NYC</p>
+                  <div className="flex gap-2 mt-1">
+                    <span className="text-white/80 text-[8px]">◎</span>
+                    <span className="text-white/80 text-[8px]">♪</span>
+                    <span className="text-white/80 text-[8px]">f</span>
+                    <span className="text-white/80 text-[8px]">✉</span>
+                  </div>
+                </div>
+
+                {/* Lime card with sections */}
+                <div className="mx-1.5 mt-2 rounded-xl overflow-hidden" style={{ background: '#d4f59f' }}>
+                  {/* Contact button */}
+                  <div className="px-2 pt-2 pb-1">
+                    <div className="w-full py-[5px] text-[7px] font-extrabold rounded-lg text-white text-center" style={{ background: '#43623D' }}>Contact Sarah</div>
+                  </div>
+
+                  {/* Services — no gaps, dense */}
+                  <div className="px-2 pb-1">
+                    <p className="text-[5px] font-bold uppercase tracking-wider mb-[3px]" style={{ color: '#2a4a2a' }}>Services</p>
+                    {[
+                      { name: "Dog Walking", price: "$25/30min", emoji: "🐕" },
+                      { name: "Drop-In Visit", price: "$20/visit", emoji: "🏡" },
+                      { name: "Overnight Stay", price: "$55/night", emoji: "🌙" },
+                    ].map((s, i) => (
+                      <div key={i} className="rounded-md px-1.5 py-[4px] mb-[2px] last:mb-0 flex items-center justify-between" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                        <div className="flex items-center gap-1">
+                          <span className="text-[8px]">{s.emoji}</span>
+                          <div>
+                            <span className="text-[6px] font-bold text-gray-900 block leading-tight">{s.name}</span>
+                            <span className="text-[4px] text-gray-500">{s.price}</span>
+                          </div>
+                        </div>
+                        <span className="text-[4px] font-bold px-1.5 py-[2px] rounded-full text-white" style={{ background: '#655CBC' }}>Request</span>
                       </div>
-                      <h3 className="text-[8px] font-bold text-gray-900 mt-0.5">Sarah Reel</h3>
-                      <p className="text-[4px] text-gray-500">New York City, NY</p>
-                      <div className="flex gap-1.5 mt-0.5">
-                        <span className="text-gray-800 text-[6px]">◎</span>
-                        <span className="text-gray-800 text-[6px]">f</span>
+                    ))}
+                  </div>
+
+                  {/* Testimonials */}
+                  <div className="px-2 pb-1">
+                    <p className="text-[5px] font-bold uppercase tracking-wider mb-[3px]" style={{ color: '#2a4a2a' }}>Testimonials</p>
+                    <div className="flex gap-[3px]">
+                      <div className="flex-1 rounded-md px-1.5 py-[4px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                        <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[4px] text-amber-400">★</span>)}</div>
+                        <p className="text-[4px] text-gray-700 leading-tight mt-[1px]">"Amazing with our dogs!"</p>
+                        <p className="text-[4px] font-bold text-gray-900">Emily R.</p>
                       </div>
-                      <div className="w-full mt-1 py-[3px] text-[5px] font-bold rounded-md text-white text-center" style={{ background: '#655CBC' }}>Contact Sarah</div>
+                      <div className="flex-1 rounded-md px-1.5 py-[4px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                        <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[4px] text-amber-400">★</span>)}</div>
+                        <p className="text-[4px] text-gray-700 leading-tight mt-[1px]">"Best sitter in NYC!"</p>
+                        <p className="text-[4px] font-bold text-gray-900">James T.</p>
+                      </div>
                     </div>
                   </div>
-                  {/* Services */}
-                  <div className="rounded-md overflow-hidden" style={{ background: '#faf8f0', border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
-                    <div className="px-1.5 py-1">
-                      <p className="text-[4px] font-bold uppercase tracking-wider mb-[2px]" style={{ color: '#2a4a2a' }}>Services</p>
-                      {[
-                        { name: "Dog Walking", price: "$25/30min", emoji: "🐕" },
-                        { name: "Drop-In Visit", price: "$20/30min", emoji: "🏡" },
-                        { name: "Overnight Stay", price: "$55/night", emoji: "🌙" },
-                      ].map((s, i) => (
-                        <div key={i} className="bg-white rounded px-1 py-[3px] mb-[2px] last:mb-0 flex items-center justify-between">
-                          <div className="flex items-center gap-1">
-                            <span className="text-[6px]">{s.emoji}</span>
-                            <div>
-                              <span className="text-[5px] font-bold text-gray-900 block leading-tight">{s.name}</span>
-                              <span className="text-[3.5px] text-gray-500">{s.price}</span>
-                            </div>
-                          </div>
-                          <span className="text-[3px] font-bold px-1 py-0.5 rounded-full text-white" style={{ background: '#655CBC' }}>Request</span>
+
+                  {/* Gallery — 2x2 grid, edge to edge */}
+                  <div className="px-2 pb-2">
+                    <p className="text-[5px] font-bold uppercase tracking-wider mb-[3px]" style={{ color: '#2a4a2a' }}>Gallery</p>
+                    <div className="grid grid-cols-4 gap-[2px]">
+                      {["./images/home/pet1.jpg", "./images/home/pet2.jpg", "./images/home/pet3.jpg", "./images/home/pet4.jpg"].map((src, i) => (
+                        <div key={i} className="rounded-md overflow-hidden">
+                          <img src={src} alt="" className="w-full h-9 object-cover" />
                         </div>
                       ))}
-                    </div>
-                  </div>
-                  {/* Testimonials */}
-                  <div className="rounded-md overflow-hidden" style={{ background: '#faf8f0', border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
-                    <div className="px-1.5 py-1">
-                      <p className="text-[4px] font-bold uppercase tracking-wider mb-[2px]" style={{ color: '#2a4a2a' }}>Testimonials</p>
-                      <div className="bg-white rounded px-1 py-[3px] mb-[2px]">
-                        <div className="flex gap-0.5">{[1,2,3,4,5].map(s => <span key={s} className="text-[3px] text-amber-400">★</span>)}</div>
-                        <p className="text-[3.5px] text-gray-700 leading-tight">"Amazing with our dogs!"</p>
-                        <p className="text-[3.5px] font-bold text-gray-800">Emily R.</p>
-                      </div>
-                      <div className="bg-white rounded px-1 py-[3px]">
-                        <div className="flex gap-0.5">{[1,2,3,4,5].map(s => <span key={s} className="text-[3px] text-amber-400">★</span>)}</div>
-                        <p className="text-[3.5px] text-gray-700 leading-tight">"Best pet sitter in NYC!"</p>
-                        <p className="text-[3.5px] font-bold text-gray-800">James T.</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Gallery */}
-                  <div className="rounded-md overflow-hidden" style={{ background: '#faf8f0', border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
-                    <div className="px-1.5 py-1">
-                      <p className="text-[4px] font-bold uppercase tracking-wider mb-[2px]" style={{ color: '#2a4a2a' }}>Gallery</p>
-                      <div className="flex gap-[2px]">
-                        {["./images/home/pet1.jpg", "./images/home/pet2.jpg", "./images/home/pet3.jpg", "./images/home/pet4.jpg"].map((src, i) => (
-                          <div key={i} className="flex-1 bg-white p-[2px]">
-                            <img src={src} alt="" className="w-full h-7 object-cover rounded-sm" />
-                          </div>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -225,7 +232,7 @@ export const Create = () => {
             </div>
 
             {/* Floating notification badges */}
-            <div className="absolute left-0 top-10 bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-1">
+            <div className="absolute left-[-10px] top-16 bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-1">
               <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm" style={{ background: '#C8F169' }}>🎉</div>
               <div>
                 <p className="text-[10px] font-bold text-gray-900">New request!</p>
@@ -233,7 +240,7 @@ export const Create = () => {
               </div>
             </div>
 
-            <div className="absolute right-[-60px] top-[200px] bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-2 hidden lg:flex">
+            <div className="absolute right-[-50px] top-[220px] bg-white rounded-2xl px-3 py-2 shadow-xl flex items-center gap-2 z-10 hero-notif-2 hidden lg:flex">
               <div className="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center text-sm">⭐</div>
               <div>
                 <p className="text-[10px] font-bold text-gray-900">5-star review</p>
@@ -241,7 +248,7 @@ export const Create = () => {
               </div>
             </div>
 
-            <div className="absolute left-[100px] bottom-8 bg-white/95 backdrop-blur-sm rounded-xl px-3 py-2 shadow-lg z-10 hero-notif-3">
+            <div className="absolute left-[80px] bottom-0 bg-white/95 backdrop-blur-sm rounded-xl px-3 py-2 shadow-lg z-10 hero-notif-3">
               <p className="text-[8px] text-gray-500 font-semibold">This month</p>
               <p className="text-xs font-bold text-gray-900">24 requests <span style={{ color: '#43623D' }}>↑ 18%</span></p>
             </div>

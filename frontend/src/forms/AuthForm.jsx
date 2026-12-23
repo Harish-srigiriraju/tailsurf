@@ -120,23 +120,24 @@ export const AuthForm = () => {
         const planCheck = await axios.post(`/api/users/${response.userId}/check-plan`);
         if (planCheck?.data?.planType) sessionStorage.setItem("plan", planCheck.data.planType);
       } catch {}
-      const isNew = !userType?.bio;
-      dispatch(setIsNewUser(isNew));
-      sessionStorage.setItem("isNewUser", isNew);
-      sessionStorage.setItem("userName", form.firstName || userType?.firstName);
+      const hasProfile = !!userType?.bio || !!userType?.userName;
+      dispatch(setIsNewUser(!hasProfile));
+      sessionStorage.setItem("isNewUser", !hasProfile);
+      sessionStorage.setItem("userName", userType?.userName || userType?.firstName || form.firstName);
       if (userType?.planType && !sessionStorage.getItem("plan")) sessionStorage.setItem("plan", userType.planType);
 
-      if (isNew) {
-        const hasUsername = sessionStorage.getItem("claimedUsername");
+      if (hasProfile) {
+        navigate("/dashboard");
+      } else {
+        const hasUsername = sessionStorage.getItem("claimedUsername") || userType?.userName;
         if (hasUsername) {
+          if (userType?.userName) sessionStorage.setItem("claimedUsername", userType.userName);
           const plan = sessionStorage.getItem("plan") || "";
           const isAlreadyPro = plan === "pro_beta_founding" || plan === "pro_trial" || plan === "pro";
           navigate(isAlreadyPro ? "/profile/create" : "/register/trial");
         } else {
           navigate("/register/username");
         }
-      } else {
-        navigate("/dashboard");
       }
     } catch (err) {
       toastr.error("Username or password is incorrect");
@@ -186,7 +187,7 @@ export const AuthForm = () => {
                 type="text"
                 name="username"
                 value={form.username}
-                onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, '') }))}
+                onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '') }))}
                 placeholder="username"
                 className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono font-semibold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
               />

@@ -17,7 +17,9 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      const isPublicPage = window.location.pathname.startsWith("/booking") || window.location.pathname.startsWith("/profile/");
+      const path = window.location.pathname;
+      const isAuthPage = path === "/register" || path.startsWith("/register/") || path === "/forgot-password" || path.startsWith("/reset-password");
+      const isPublicPage = path.startsWith("/booking") || path.startsWith("/profile/") || isAuthPage;
       if (!isPublicPage) {
         sessionStorage.clear();
         window.location.href = "/register";

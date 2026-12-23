@@ -3,19 +3,19 @@ import { Logo } from "../../ui/ui/Logo";
 
 const Register = () => {
   return (
-    <div className="flex min-h-screen min-h-[100dvh] overflow-hidden">
-      {/* Left — Form */}
-      <div className="w-full lg:w-[55%] flex flex-col px-5 sm:px-12 lg:px-20 py-5 lg:py-8 overflow-y-auto">
+    <div className="flex min-h-screen min-h-[100dvh]">
+      {/* Left — Form (scrollable) */}
+      <div className="w-full lg:w-[55%] flex flex-col px-5 sm:px-12 lg:px-20 py-5 lg:py-8 overflow-y-auto h-screen h-[100dvh]">
         <div className="mb-3 lg:mb-8 flex-shrink-0"><Logo /></div>
         <div className="flex-1 flex items-start lg:items-center justify-center">
-          <div className="w-full max-w-md">
+          <div className="w-full max-w-md pb-8">
             <AuthForm />
           </div>
         </div>
       </div>
 
-      {/* Right — Visual showcase (desktop only) */}
-      <div className="hidden lg:flex w-[45%] relative overflow-hidden flex-col items-center justify-center py-10 px-8" style={{ background: '#655CBC' }}>
+      {/* Right — Visual showcase (fixed, desktop only) */}
+      <div className="hidden lg:flex w-[45%] fixed right-0 top-0 h-screen h-[100dvh] overflow-hidden flex-col items-center justify-center py-10 px-8" style={{ background: '#655CBC' }}>
         <div className="text-center mb-8">
           <p className="text-xl font-extrabold text-white leading-snug mb-4">Your pet sitting business deserves the spotlight</p>
         </div>
