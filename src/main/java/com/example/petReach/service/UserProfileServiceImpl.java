@@ -134,6 +134,8 @@ public class UserProfileServiceImpl implements UserProfileService {
     @Override
     public UserProfile findByIdUserProfile(Long id){return userRepository.getReferenceById(id);}
     @Override
+    public UserProfile findByStripeCustomerId(String stripeCustomerId){return userRepository.findByStripeCustomerId(stripeCustomerId);}
+    @Override
     public UserProfile getUserProfile(String email){return userRepository.findByEmail(email);}
     @Override
     public UserProfile getUserProfileById(Long id) {

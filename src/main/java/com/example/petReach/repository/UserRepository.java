@@ -15,4 +15,5 @@ public interface UserRepository extends JpaRepository<UserProfile, Long> {
     boolean existsByFirstNameIgnoreCaseNormalized(@Param("normalized") String normalized);
 
     UserProfile findByResetToken(String resetToken);
+    UserProfile findByStripeCustomerId(String stripeCustomerId);
 }

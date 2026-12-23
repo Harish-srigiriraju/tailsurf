@@ -39,6 +39,7 @@ public class SpringSecurity {
                         .requestMatchers("/client/slots/**", "/client/book/**", "/client/cancel/**").permitAll()
                         .requestMatchers("/api/invoices/preview", "/api/invoices/issue/**").permitAll()
                         .requestMatchers("/user/**").permitAll()
+                        .requestMatchers("/api/stripe/webhook").permitAll()
                         // platform-admin, check-plan, invoice list, email send — all require auth
                         .anyRequest().authenticated()
                 )

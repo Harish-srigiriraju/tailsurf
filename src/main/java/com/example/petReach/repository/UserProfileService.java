@@ -16,4 +16,5 @@ public interface UserProfileService {
     long countUsers();
     void deleteUser(Long id);
     UserProfile findByIdUserProfile(Long id);
+    UserProfile findByStripeCustomerId(String stripeCustomerId);
 }

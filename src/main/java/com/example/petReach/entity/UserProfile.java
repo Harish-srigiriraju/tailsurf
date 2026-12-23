@@ -68,6 +68,11 @@ public class UserProfile {
     @ElementCollection
     private Map<String, String> availability;
 
+    @JsonIgnore
+    private String stripeCustomerId;
+    @JsonIgnore
+    private String stripeSubscriptionId;
+
     private String seoTitle;
     private String seoDescription;
     @Column(columnDefinition = "TEXT")

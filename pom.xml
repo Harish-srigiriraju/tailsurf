@@ -140,6 +140,11 @@
             <artifactId>aws-java-sdk-s3</artifactId>
             <version>1.12.705</version>
         </dependency>
+        <dependency>
+            <groupId>com.stripe</groupId>
+            <artifactId>stripe-java</artifactId>
+            <version>28.2.0</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
