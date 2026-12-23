@@ -81,7 +81,7 @@ const UserProfile = () => {
         </Helmet>
       )}
       {/* Page background */}
-      <div className="fixed inset-0 z-0" style={{ background: '#1a2e1a' }} />
+      <div className="fixed inset-0 z-0" style={{ background: '#655CBC' }} />
 
       {loader ? (
         <LoaderUi />
