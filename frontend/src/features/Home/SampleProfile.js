@@ -40,7 +40,7 @@ export const SampleProfile = () => {
             <span style={{ color: '#43623D' }}>will see</span>
           </h2>
           <p className="text-gray-500 text-lg mt-5 max-w-2xl mx-auto leading-relaxed">
-            A beautiful page at tailsurf.com/yourname with your services, pricing, photo gallery, testimonials, and request calendar.
+            A beautiful page at tailsurf.com/username with your services, pricing, photo gallery, testimonials, and request calendar.
           </p>
         </div>
 

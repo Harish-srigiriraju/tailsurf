@@ -4,7 +4,7 @@ import useUserRedirect from "../../hooks/useUserRedirect";
 const steps = [
   { num: "1", title: "Sign up free", desc: "Create your account in 30 seconds" },
   { num: "2", title: "Add your services", desc: "List what you offer and set your prices" },
-  { num: "3", title: "Share your link", desc: "Add tailsurf.com/yourname to your Instagram bio" },
+  { num: "3", title: "Share your link", desc: "Add tailsurf.com/username to your Instagram bio" },
 ];
 
 export const SetupInMinutes = () => {

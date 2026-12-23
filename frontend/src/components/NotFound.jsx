@@ -12,7 +12,7 @@ const NotFound404 = () => {
         <span className="text-3xl">🐾</span>
         <h1 className="text-lg font-bold text-gray-900 mt-3">Page not found</h1>
         <p className="text-gray-400 text-xs mt-1 mb-5">
-          <span className="font-semibold text-gray-600">tailsurf.com/{path || 'yourname'}</span> is available!
+          <span className="font-semibold text-gray-600">tailsurf.com/{path || 'username'}</span> is available!
         </p>
         <Link to={`/register?username=${encodeURIComponent(path)}`}>
           <button className="px-6 py-2.5 text-white text-xs font-bold rounded-full shadow hover:scale-105 transition-all" style={{ background: '#43623D' }}>

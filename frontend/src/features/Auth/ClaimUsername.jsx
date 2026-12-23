@@ -67,7 +67,7 @@ const ClaimUsername = () => {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, ''))}
-                  placeholder="yourname"
+                  placeholder="username"
                   className="bg-transparent border-none outline-none text-gray-900 text-sm sm:text-base font-mono font-bold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
                   autoFocus
                 />
@@ -127,7 +127,7 @@ const ClaimUsername = () => {
           ))}
           <div className="mt-2 bg-gray-50 rounded-full px-4 py-2 flex items-center justify-center">
             <span className="text-xs text-gray-400 font-mono">tailsurf.com/</span>
-            <span className="text-xs text-[#655CBC] font-mono font-bold">{username || "yourname"}</span>
+            <span className="text-xs text-[#655CBC] font-mono font-bold">{username || "username"}</span>
           </div>
         </div>
       </div>

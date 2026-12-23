@@ -108,7 +108,7 @@ export const Create = () => {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ''))}
-                  placeholder="yourname"
+                  placeholder="username"
                   className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono flex-1 ml-0.5 placeholder:text-gray-400 w-full"
                 />
               </div>

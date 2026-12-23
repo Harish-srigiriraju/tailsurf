@@ -182,7 +182,7 @@ export const AuthForm = () => {
                 name="username"
                 value={form.username}
                 onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, '') }))}
-                placeholder="yourname"
+                placeholder="username"
                 className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono font-semibold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
               />
             </div>
