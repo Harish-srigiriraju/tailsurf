@@ -137,7 +137,7 @@ const DashboardSidebar = () => {
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-[250px] bg-[#FAFAFA] border-r border-gray-200 min-h-screen fixed left-0 top-0 z-20">
+    <aside className="hidden lg:flex flex-col w-[250px] bg-white border-r border-gray-200 min-h-screen fixed left-0 top-0 z-20">
       <div className="px-5 py-4">
         <Logo />
       </div>
@@ -280,7 +280,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]" style={{ fontFamily: "'DM Sans', -apple-system, sans-serif" }}>
+    <div className="min-h-screen bg-white" style={{ fontFamily: "'DM Sans', -apple-system, sans-serif" }}>
       <DashboardSidebar />
 
       <div className="lg:ml-[250px]">
