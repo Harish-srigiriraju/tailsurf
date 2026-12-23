@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { DashboardLayout } from "./Admin";
-import { getuserProfileDetails } from "../../services/userProfileService";
 import axios from "../../lib/axios";
 import { toastr } from "../../utils/toastr";
 import { FiUser, FiSearch, FiMail, FiFileText } from "react-icons/fi";
@@ -43,7 +42,8 @@ const Settings = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const data = await getuserProfileDetails(userId);
+        const res = await axios.get(`/api/users/${userId}`);
+        const data = res.data;
         setProfile(data);
         setNewUsername(data.userName || "");
         setSeoTitle(data.seoTitle || "");
@@ -232,7 +232,7 @@ const Settings = () => {
                     type="text"
                     value={seoTitle}
                     onChange={(e) => setSeoTitle(e.target.value.slice(0, 60))}
-                    placeholder={`${profile?.firstName} ${profile?.lastName} — Pet Care`}
+                    placeholder={`${profile?.firstName || "Your"} ${profile?.lastName || "Name"} — Pet Care`}
                     className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#655CBC] transition"
                   />
                   <p className="text-xs text-gray-400 mt-1">{seoTitle.length}/60</p>
@@ -263,10 +263,10 @@ const Settings = () => {
                       </div>
                     </div>
                     <p className="text-base font-medium text-[#1a0dab]">
-                      {seoTitle || `${profile?.firstName} ${profile?.lastName} — Tailsurf`}
+                      {seoTitle || `${profile?.firstName || "Your"} ${profile?.lastName || "Name"} — Tailsurf`}
                     </p>
                     <p className="text-sm text-gray-600 mt-0.5">
-                      {seoDescription || `${profile?.firstName} ${profile?.lastName} — Pet care services. View services, pricing, and book directly.`}
+                      {seoDescription || `${profile?.firstName || "Your"} ${profile?.lastName || "Name"} — Pet care services. View services, pricing, and book directly.`}
                     </p>
                   </div>
                 </div>

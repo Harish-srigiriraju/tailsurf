@@ -27,6 +27,12 @@ public class UserProfileController {
         return user != null && user.getId().equals(id);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getUser(@PathVariable Long id) {
+        if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
+        return ResponseEntity.ok(userProfileService.findByIdUserProfile(id));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody UserProfile updatedUserProfile) {
         if (!isOwner(id)) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
