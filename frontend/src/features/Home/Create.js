@@ -143,7 +143,7 @@ export const Create = () => {
               className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
               style={{
                 width: 280,
-                height: 540,
+                height: 480,
                 top: 10,
                 left: '50%',
                 transform: 'translateX(-50%) rotateY(-6deg) rotateX(2deg)',
@@ -152,7 +152,7 @@ export const Create = () => {
                 animation: 'floatPhone 6s ease-in-out infinite',
               }}
             >
-              <div className="overflow-hidden h-full p-1.5 pt-6" style={{ scrollbarWidth: 'none', background: '#655CBC' }}>
+              <div className="overflow-hidden h-full p-1.5 pt-2" style={{ scrollbarWidth: 'none', background: '#d4f59f' }}>
                 <div className="rounded-xl p-1.5 flex flex-col gap-1" style={{ background: '#d4f59f' }}>
                   {/* Contact */}
                   <div className="rounded-lg overflow-hidden" style={{ background: '#faf8f0', border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
