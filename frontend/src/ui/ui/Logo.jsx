@@ -1,27 +1,23 @@
 import { Link } from "react-router-dom";
 
-export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
+export const Logo = ({ size = "md", linkTo = "/", className = "", showIcon = true }) => {
   const sizes = {
-    sm: { icon: "w-10 h-10", text: "text-lg", gap: "gap-1.5" },
-    md: { icon: "w-12 h-12", text: "text-2xl", gap: "gap-2" },
-    lg: { icon: "w-14 h-14", text: "text-3xl", gap: "gap-2.5" },
+    sm: { icon: "w-7 h-7", text: "text-[18px]", gap: "gap-2" },
+    md: { icon: "w-8 h-8", text: "text-[22px]", gap: "gap-2.5" },
+    lg: { icon: "w-9 h-9", text: "text-[26px]", gap: "gap-2.5" },
   };
 
   const s = sizes[size] || sizes.md;
 
   const content = (
     <div className={`flex items-center ${s.gap} ${className}`}>
-      <img src="/images/surfdog-logo.webp" alt="Tailsurf" className={`${s.icon} object-contain`} />
+      {showIcon && <img src="/images/surfdog-logo.webp" alt="Tailsurf" className={`${s.icon} object-contain`} />}
       <span
-        className={`${s.text}`}
-        style={{
-          fontFamily: "'Baloo 2', sans-serif",
-          fontWeight: 800,
-          letterSpacing: "0.5px",
-        }}
+        className={`${s.text} font-bold tracking-tight`}
+        style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" }}
       >
-        <span style={{ color: "#655CBC" }}>tail</span>
-        <span style={{ color: "#7BA828" }}>surf</span>
+        <span className="text-gray-900">tail</span>
+        <span style={{ color: "#43623D" }}>surf</span>
       </span>
     </div>
   );
