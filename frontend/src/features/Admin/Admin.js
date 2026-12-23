@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle, FiEye } from "react-icons/fi";
+import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle, FiEye, FiHome } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
@@ -92,6 +92,7 @@ const DeleteAccountButton = ({ userId }) => {
 const navGroups = [
   {
     items: [
+      { icon: <FiHome />, label: "Home", to: "/dashboard", iconBg: "#43623D", iconColor: "#fff" },
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
       { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
       { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
@@ -318,9 +319,7 @@ const Admin = () => {
         setProfile(data);
         if (data?.planType) sessionStorage.setItem("plan", data.planType);
         const isComplete = data?.bio && data?.serviceCatalog?.length > 0 && data?.profilePhoto;
-        if (isComplete) {
-          navigate("/dashboard/bookings", { replace: true });
-        } else {
+        if (!isComplete) {
           navigate("/profile/edit", { replace: true });
         }
       } catch (e) {
