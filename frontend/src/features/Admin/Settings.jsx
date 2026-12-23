@@ -134,7 +134,7 @@ const Settings = () => {
               <h2 className="text-lg font-bold text-gray-900 mb-1">Account Information</h2>
               <p className="text-sm text-gray-500 mb-6">Manage your personal details</p>
 
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 <div className="px-6 py-8 flex flex-col items-center border-b border-gray-100">
                   <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-100 shadow-sm">
                     {profilePicUrl ? (
@@ -225,7 +225,7 @@ const Settings = () => {
               <h2 className="text-lg font-bold text-gray-900 mb-1">SEO</h2>
               <p className="text-sm text-gray-500 mb-6">Improve how your page appears in search results</p>
 
-              <div className="bg-white rounded-2xl border border-gray-200 p-6">
+              <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="mb-5">
                   <label className="block text-sm font-semibold text-gray-900 mb-1">Site title</label>
                   <input
@@ -288,7 +288,7 @@ const Settings = () => {
               <h2 className="text-lg font-bold text-gray-900 mb-1">Email Notifications</h2>
               <p className="text-sm text-gray-500 mb-6">Choose which emails you receive</p>
 
-              <div className="bg-white rounded-2xl border border-gray-200 p-6">
+              <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
                     <div>
@@ -334,7 +334,7 @@ const Settings = () => {
               <h2 className="text-lg font-bold text-gray-900 mb-1">Terms & Conditions</h2>
               <p className="text-sm text-gray-500 mb-6">Add your own terms that clients see on your profile</p>
 
-              <div className="bg-white rounded-2xl border border-gray-200 p-6">
+              <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <p className="text-sm font-semibold text-gray-900">Show terms on my profile</p>

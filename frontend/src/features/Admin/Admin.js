@@ -137,38 +137,33 @@ const DashboardSidebar = () => {
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-[250px] bg-white border-r border-gray-200 min-h-screen fixed left-0 top-0 z-20">
-      {/* Logo — matching Beacons top-left */}
+    <aside className="hidden lg:flex flex-col w-[250px] bg-[#FAFAFA] border-r border-gray-200 min-h-screen fixed left-0 top-0 z-20">
       <div className="px-5 py-4">
         <Logo />
       </div>
 
-      {/* Nav groups */}
       <nav className="flex-1 px-3 pt-2">
         {navGroups.map((group, gi) => (
-          <div key={gi} className={gi > 0 ? "mt-4 pt-4 border-t border-gray-100" : ""}>
+          <div key={gi} className={gi > 0 ? "mt-3 pt-3 border-t border-gray-200/60" : ""}>
             {group.items.map((item) => {
               const isActive = location.pathname === item.to && !item.badge;
-              const handleClick = () => {};
               return (
                 <Link
                   key={item.label}
                   to={item.to}
-                  onClick={handleClick}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 mb-1 group ${
+                  className={`flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150 mb-0.5 ${
                     isActive
-                      ? "bg-[#e8f0e6] text-[#43623D] font-bold shadow-sm"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-gray-900 text-white"
+                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                   }`}
                 >
                   <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm transition-transform duration-150 group-hover:scale-110"
-                    style={{ background: item.iconBg || '#f0f0f0', color: item.iconColor || '#555' }}
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs transition-all duration-150`}
+                    style={isActive ? { background: item.iconBg, color: item.iconColor || '#fff' } : { background: '#E5E7EB', color: '#6B7280' }}
                   >
                     {item.icon}
                   </div>
                   <span className="flex-1">{item.label}</span>
-                  <FiChevronRight className="text-gray-500 text-xs opacity-0 group-hover:opacity-100 transition" />
                 </Link>
               );
             })}
@@ -176,11 +171,9 @@ const DashboardSidebar = () => {
         ))}
       </nav>
 
-      {/* Bottom user section — matching Beacons */}
       <div className="px-3 pb-4">
-        {/* User */}
-        <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#655CBC] to-[#655CBC] flex items-center justify-center text-white text-xs font-bold">
+        <div className="flex items-center gap-2.5 px-3 py-2 rounded-lg">
+          <div className="w-7 h-7 rounded-full bg-[#655CBC] flex items-center justify-center text-white text-[11px] font-bold">
             {userName.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
@@ -287,18 +280,16 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
   }
 
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'DM Sans', -apple-system, sans-serif" }}>
+    <div className="min-h-screen bg-[#FAFAFA]" style={{ fontFamily: "'DM Sans', -apple-system, sans-serif" }}>
       <DashboardSidebar />
 
       <div className="lg:ml-[250px]">
-        {/* Page header */}
-        <div className="border-b border-gray-200 px-8 py-5">
-          <h1 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>{title || "Dashboard"}</h1>
-          {subtitle && <p className="text-gray-600 text-[13px] mt-0.5">{subtitle}</p>}
+        <div className="border-b border-gray-200 bg-white px-10 py-5">
+          <h1 className="text-[22px] font-bold text-gray-900">{title || "Dashboard"}</h1>
+          {subtitle && <p className="text-gray-500 text-[13px] mt-0.5">{subtitle}</p>}
         </div>
 
-        {/* Page content */}
-        <div className="px-8 py-6">
+        <div className="px-10 py-8">
           {children}
         </div>
       </div>
@@ -369,13 +360,13 @@ const Admin = () => {
   return (
     <DashboardLayout title="Dashboard" subtitle="Manage your pet sitting business">
       {/* Welcome banner */}
-      <div className="rounded-2xl p-6 sm:p-8 mb-6" style={{ background: '#655CBC' }}>
+      <div className="rounded-xl p-6 mb-6" style={{ background: '#655CBC' }}>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              {getGreeting()}, {userName}! 👋
+            <h2 className="text-xl font-bold text-white">
+              {getGreeting()}, {userName}!
             </h2>
-            <p className="text-white/60 text-sm mt-1">Here's what's happening with your pet sitting business.</p>
+            <p className="text-white/50 text-sm mt-1">Here's what's happening with your pet care business.</p>
           </div>
           <Link to={`/profile/${userName.toLowerCase()}-${userId}`} target="_blank">
             <button className="px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105 bg-white text-[#655CBC] hover:shadow-lg">
@@ -424,8 +415,8 @@ const Admin = () => {
       </div>
 
       {/* Tools to grow — visual cards */}
-      <div className="rounded-2xl border-2 border-gray-200 shadow-sm p-5 mb-6">
-      <h3 className="font-bold text-gray-900 text-[15px] mb-4">Tools to grow your business</h3>
+      <div className="rounded-xl border border-gray-200 bg-white p-5 mb-6">
+      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Tools to grow your business</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {[
           {
@@ -489,16 +480,16 @@ const Admin = () => {
             ),
           },
         ].map((tool) => (
-          <Link key={tool.title} to={tool.to} className="rounded-2xl overflow-hidden border-2 border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group bg-white relative">
+          <Link key={tool.title} to={tool.to} className="rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 group bg-white relative">
             {tool.proOnly && !isPro && (
-              <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#655CBC] shadow-sm">PRO</span>
+              <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#655CBC]">PRO</span>
             )}
-            <div className="h-32 flex items-center justify-center" style={{ background: tool.bg }}>
+            <div className="h-28 flex items-center justify-center" style={{ background: tool.bg }}>
               {tool.mockup}
             </div>
             <div className="p-4 border-t border-gray-100">
-              <h4 className="font-bold text-gray-900 text-[14px] mb-1">{tool.title}</h4>
-              <p className="text-gray-500 text-[12px] leading-relaxed">{tool.desc}</p>
+              <h4 className="font-semibold text-gray-900 text-[13px] mb-0.5">{tool.title}</h4>
+              <p className="text-gray-400 text-[12px] leading-relaxed">{tool.desc}</p>
             </div>
           </Link>
         ))}
@@ -508,9 +499,9 @@ const Admin = () => {
       {/* Two column: Checklist + Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Getting started — visual checklist */}
-        <div className="rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden bg-white">
+        <div className="rounded-xl border border-gray-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden bg-white">
           <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-            <h3 className="font-bold text-gray-900 text-[15px]">Getting started</h3>
+            <h3 className="font-semibold text-gray-900 text-[15px]">Getting started</h3>
             <span className="text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#e8f0e6', color: '#43623D' }}>{checklist.filter(c => c.done).length} of {checklist.length}</span>
           </div>
           <div className="px-3 pb-3">
@@ -541,10 +532,10 @@ const Admin = () => {
           </div>
         </div>
 
-        {/* Activity / Overview — Linktree style */}
-        <div className="rounded-2xl border-2 border-gray-200 shadow-sm overflow-hidden bg-white">
+        {/* Activity / Overview */}
+        <div className="rounded-xl border border-gray-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden bg-white">
           <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-            <h3 className="font-bold text-gray-900 text-[15px]">Tailsurf activity</h3>
+            <h3 className="font-semibold text-gray-900 text-[15px]">Activity</h3>
             <Link to="/dashboard/analytics" className="text-[12px] font-semibold hover:underline transition" style={{ color: '#655CBC' }}>
               View analytics →
             </Link>
@@ -552,16 +543,13 @@ const Admin = () => {
           {/* Stat cards row */}
           <div className="px-5 grid grid-cols-3 gap-3 mb-4">
             {[
-              { label: "Views", value: "0", icon: <FiEye className="text-sm" />, bg: "#1DD1A1", color: "#fff" },
-              { label: "Calendar Requests", value: "0", icon: <FiCalendar className="text-sm" />, bg: "#9B59B6", color: "#fff" },
-              { label: "Revenue", value: "$0", icon: <FiBarChart2 className="text-sm" />, bg: "#54A0FF", color: "#fff" },
+              { label: "Views", value: "0", borderColor: "#1DD1A1" },
+              { label: "Requests", value: "0", borderColor: "#9B59B6" },
+              { label: "Revenue", value: "$0", borderColor: "#54A0FF" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl p-3 text-center" style={{ background: stat.bg }}>
-                <div className="hidden">
-                  {stat.icon}
-                </div>
-                <p className="text-lg font-bold" style={{ color: stat.color }}>{stat.value}</p>
-                <p className="text-[10px] font-medium" style={{ color: stat.color, opacity: 0.6 }}>{stat.label}</p>
+              <div key={stat.label} className="bg-white border border-gray-100 rounded-lg p-3 text-left" style={{ borderLeft: `3px solid ${stat.borderColor}` }}>
+                <p className="text-lg font-bold text-gray-900">{stat.value}</p>
+                <p className="text-[11px] font-medium text-gray-400">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -577,7 +565,7 @@ const Admin = () => {
       </div>
 
       {/* Feedback row */}
-      <div className="mt-6 flex items-center gap-3 px-4 py-3 rounded-xl border-2 border-gray-200 shadow-sm bg-white">
+      <div className="mt-6 flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white">
         <span className="text-lg">💡</span>
         <div className="flex-1">
           <p className="text-[13px] font-medium text-gray-700">Got ideas?</p>

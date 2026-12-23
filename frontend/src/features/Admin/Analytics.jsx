@@ -5,14 +5,15 @@ import { ProGate } from "../../ui/ui/ProGate";
 import { FiEye, FiCalendar, FiDollarSign, FiTrendingUp, FiShare2 } from "react-icons/fi";
 import { analyticsService } from "../../services/analyticsService";
 
-const StatCard = ({ icon, label, value, color, bg, loading }) => (
-  <div className="rounded-2xl p-5 transition-all hover:shadow-md" style={{ background: bg }}>
+const StatCard = ({ label, value, color, bg, loading }) => (
+  <div className="bg-white rounded-xl border border-gray-200 p-5 transition-all hover:shadow-sm">
+    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">{label}</p>
     {loading ? (
-      <div className="h-8 w-16 bg-white/30 rounded animate-pulse" />
+      <div className="h-8 w-16 bg-gray-100 rounded animate-pulse" />
     ) : (
-      <p className="text-3xl font-extrabold" style={{ color }}>{value}</p>
+      <p className="text-2xl font-bold text-gray-900">{value}</p>
     )}
-    <p className="text-sm font-medium mt-1" style={{ color, opacity: 0.6 }}>{label}</p>
+    <div className="mt-2 h-1 w-12 rounded-full" style={{ background: bg }} />
   </div>
 );
 
@@ -27,8 +28,8 @@ const BarChart = ({ data, title, loading, emptyText }) => {
   const max = Math.max(...data.map(d => d.value), 1);
   const isEmpty = data.every(d => d.value === 0);
   return (
-    <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-md p-6">
-      <h3 className="text-[14px] font-bold text-gray-900 mb-5">{title}</h3>
+    <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <h3 className="text-sm font-semibold text-gray-900 mb-5">{title}</h3>
       {loading ? (
         <div className="flex items-end gap-2" style={{ height: 140 }}>
           {[1,2,3,4,5,6,7].map(i => (
@@ -120,10 +121,10 @@ const Analytics = () => {
       <ProGate feature="Analytics">
       {/* Stat cards — colored backgrounds */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatCard icon={<FiEye className="text-lg" />} label="Profile Views" value={data?.profileViews || 0} color="#fff" bg="#1DD1A1" loading={loading} />
-        <StatCard icon={<FiCalendar className="text-lg" />} label="Total Requests" value={data?.totalBookings || 0} color="#fff" bg="#9B59B6" loading={loading} />
-        <StatCard icon={<FiDollarSign className="text-lg" />} label="Revenue" value={`$${(data?.totalRevenue || 0).toLocaleString()}`} color="#fff" bg="#54A0FF" loading={loading} />
-        <StatCard icon={<FiTrendingUp className="text-lg" />} label="This Month" value={data?.thisMonthRequests || data?.thisMonthBookings || 0} color="#fff" bg="#FF9F43" loading={loading} />
+        <StatCard label="Profile Views" value={data?.profileViews || 0} bg="#1DD1A1" loading={loading} />
+        <StatCard label="Total Requests" value={data?.totalBookings || 0} bg="#9B59B6" loading={loading} />
+        <StatCard label="Revenue" value={`$${(data?.totalRevenue || 0).toLocaleString()}`} bg="#54A0FF" loading={loading} />
+        <StatCard label="This Month" value={data?.thisMonthRequests || data?.thisMonthBookings || 0} bg="#FF9F43" loading={loading} />
       </div>
 
       {/* Beta sitter banner */}
@@ -139,7 +140,7 @@ const Analytics = () => {
 
       {/* Empty state CTA — show when no activity */}
       {!loading && !hasActivity && (
-        <div className="rounded-2xl border-2 border-gray-200 shadow-md p-8 mb-6 text-center">
+        <div className="rounded-xl border border-gray-200 p-8 mb-6 text-center">
           <div className="w-20 h-20 rounded-full bg-[#e8f0e6] flex items-center justify-center mx-auto mb-4">
             <FiShare2 className="text-2xl text-[#43623D]" />
           </div>
@@ -168,8 +169,8 @@ const Analytics = () => {
       </div>
 
       {/* Recent requests */}
-      <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-md p-6">
-        <h3 className="text-[14px] font-bold text-gray-900 mb-3">Recent Requests</h3>
+      <div className="bg-white rounded-xl border border-gray-200 p-6">
+        <h3 className="text-sm font-semibold text-gray-900 mb-3">Recent Requests</h3>
         {loading ? (
           <div className="space-y-3">
             {[1,2,3].map(i => (

@@ -46,20 +46,20 @@ const Payouts = () => {
     <DashboardLayout title="Payouts" subtitle="Track your earnings and invoice history">
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-        <div className="bg-white rounded-2xl border border-gray-200 p-6">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
           <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">Lifetime Earnings</p>
-          <p className="text-3xl font-extrabold text-gray-900 mt-1">${lifetimeEarnings.toFixed(2)}</p>
+          <p className="text-3xl font-bold text-gray-900 mt-1">${lifetimeEarnings.toFixed(2)}</p>
           <p className="text-xs text-gray-400 mt-1">{paidInvoices.length} paid invoice{paidInvoices.length !== 1 ? "s" : ""}</p>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-200 p-6">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
           <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">{currentMonth}</p>
-          <p className="text-3xl font-extrabold text-gray-900 mt-1">${thisMonthEarnings.toFixed(2)}</p>
+          <p className="text-3xl font-bold text-gray-900 mt-1">${thisMonthEarnings.toFixed(2)}</p>
           <p className="text-xs text-gray-400 mt-1">This month</p>
         </div>
       </div>
 
       {/* Invoice history */}
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100">
           <h3 className="text-sm font-bold text-gray-900">Invoice History</h3>
         </div>
