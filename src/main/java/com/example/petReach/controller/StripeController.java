@@ -45,11 +45,16 @@ public class StripeController {
 
     @PostConstruct
     public void init() {
-        Stripe.apiKey = stripeSecretKey;
+        if (stripeSecretKey != null && !stripeSecretKey.isEmpty()) {
+            Stripe.apiKey = stripeSecretKey;
+        }
     }
 
     @PostMapping("/checkout")
     public ResponseEntity<?> createCheckoutSession() {
+        if (stripeSecretKey == null || stripeSecretKey.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Payments not configured yet"));
+        }
         try {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
