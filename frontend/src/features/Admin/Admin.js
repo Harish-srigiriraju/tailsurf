@@ -262,7 +262,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
             onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}-${sessionStorage.getItem("userId")}`); alert("Link copied!"); }}
             className="text-sm font-semibold text-gray-900 mb-6 hover:underline"
           >
-            tailsurf.com/{userName.toLowerCase()} — tap to copy
+            tailsurf.com/{userName.toLowerCase()}-{sessionStorage.getItem("userId")} — tap to copy
           </button>
         )}
         <div className="flex flex-col gap-3 w-full max-w-[240px]">

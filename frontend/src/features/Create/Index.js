@@ -71,10 +71,10 @@ const LivePreview = React.memo(({ profileData }) => {
         <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Live Preview</p>
         <div className="flex items-center gap-2 mb-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
           <span className="text-[11px] text-gray-500 font-mono truncate flex-1">
-            tailsurf.com/{profileData?.userName || profileData?.firstName?.toLowerCase() || "username"}
+            tailsurf.com/{(profileData?.userName || profileData?.firstName?.toLowerCase() || "username")}-{sessionStorage.getItem("userId")}
           </span>
           <a
-            href={`/profile/${profileData?.userName || profileData?.firstName?.toLowerCase() || "username"}`}
+            href={`/profile/${(profileData?.userName || profileData?.firstName?.toLowerCase() || "username")}-${sessionStorage.getItem("userId")}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3 py-1 bg-gray-900 text-white text-[10px] font-semibold rounded-md hover:bg-gray-800 transition flex-shrink-0"
