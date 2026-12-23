@@ -286,10 +286,10 @@ export default function Create() {
                 key={idx}
                 className={`px-4 sm:px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-200 whitespace-nowrap
                   ${currentTab === idx
-                    ? "bg-[#655CBC] text-white shadow-sm"
+                    ? "bg-gray-900 text-white shadow-sm"
                     : currentTab > idx
-                    ? "text-[#655CBC] bg-[#f8f6ff]"
-                    : "text-gray-400 hover:text-gray-700 hover:bg-gray-50"}
+                    ? "text-gray-900 bg-gray-100"
+                    : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}
                 `}
                 onClick={() => {
                   if (idx <= currentTab || idx === currentTab + 1) {
