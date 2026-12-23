@@ -93,7 +93,7 @@ export const Create = () => {
           <div className="flex-1 text-center lg:text-left">
             <h1 className="text-white text-3xl sm:text-5xl lg:text-[64px] font-bold leading-[1.05] tracking-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
               Get your own page.{" "}
-              <span style={{ color: '#C8F169' }}>Grow your business.</span>
+              <span style={{ color: '#C8F169' }}>Grow your pet services business.</span>
             </h1>
 
             <p className="text-white/70 text-lg mt-6 max-w-lg mx-auto lg:mx-0">
