@@ -29,6 +29,7 @@ public class UserProfile {
     private String city;
     private String state;
     private String zipCode;
+    @Column(columnDefinition = "TEXT")
     private String bio;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String couponCode;

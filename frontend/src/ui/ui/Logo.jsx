@@ -20,11 +20,11 @@ export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
         style={{
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 800,
-          color: "#655CBC",
           letterSpacing: "0.5px",
         }}
       >
-        Tailsurf
+        <span style={{ color: "#655CBC" }}>Tail</span>
+        <span style={{ color: "#8ABB2A" }}>surf</span>
       </span>
     </div>
   );
