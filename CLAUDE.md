@@ -141,9 +141,16 @@ docker compose up --build -d  # Starts MySQL + Spring Boot
 - `REACT_APP_API_BASE_URL` — backend URL
 - `REACT_APP_HCAPTCHA_SITE_KEY` — hCaptcha site key
 
+## Production (Railway)
+- **Frontend:** `www.tailsurf.com` (Railway service "tailsurf")
+- **Backend:** `merry-mindfulness-production-b8ca72b1.up.railway.app` (Railway service "merry-mindfulness")
+- **MySQL:** Railway MySQL plugin with persistent volume
+- **Project:** "miraculous-reverence" on Railway
+- Backend env vars configured in Railway Variables (mirrors .env.local with Railway MySQL references)
+
 ## Admin Panel
 - URL: `/platform-admin`
-- Password: `petreach2026admin`
+- Password: `tailsurf2026admin`
 - Features: Overview stats, error logs, activity feed, user management, sales pipeline
 
 ## Important Notes
