@@ -88,23 +88,21 @@ const UserProfile = () => {
       {loader ? (
         <LoaderUi />
       ) : (
-        <div className="relative z-10 max-w-[680px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-8 px-3 sm:px-4 flex flex-col gap-3 sm:gap-4">
-          {/* Contact card */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden">
+        <div className="relative z-10 max-w-[680px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-8 px-3 sm:px-4">
+          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
             <Contact />
-          </div>
-          {/* Content cards */}
-          <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden bg-white">
-            <Pricing />
-          </div>
-          <div className="rounded-2xl border border-[#8859A5]/20 shadow-sm overflow-hidden">
-            <Testimonials />
-          </div>
-          <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden bg-white">
-            <ImagesNew />
-          </div>
-          <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
-            <Footer />
+            <div className="border-t border-gray-100">
+              <Pricing />
+            </div>
+            <div className="border-t border-gray-100">
+              <Testimonials />
+            </div>
+            <div className="border-t border-gray-100">
+              <ImagesNew />
+            </div>
+            <div className="border-t border-gray-100">
+              <Footer />
+            </div>
           </div>
         </div>
       )}
