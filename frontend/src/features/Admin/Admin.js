@@ -210,13 +210,13 @@ const DashboardSidebar = () => {
           const plan = profile?.planType || sessionStorage.getItem("plan") || "";
           const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
           return isPro ? (
-            <div className="mt-3 mx-2 py-2 rounded-lg text-[11px] font-semibold text-gray-900 bg-gray-100 flex items-center justify-center tracking-wider uppercase">
-              Pro
+            <div className="mt-3 mx-2 py-2.5 rounded-xl text-[12px] font-bold text-[#43623D] bg-[#e8f0e6] flex items-center justify-center gap-1.5">
+              <span>👑</span> Pro Plan
             </div>
           ) : (
             <Link to="/register/billing" className="block mt-3 mx-2">
-              <button className="w-full py-2 rounded-lg text-[11px] font-semibold text-white bg-gray-900 hover:bg-gray-800 transition-all flex items-center justify-center tracking-wider uppercase">
-                Upgrade
+              <button className="w-full py-2.5 rounded-xl text-[12px] font-bold text-white bg-[#655CBC] hover:bg-[#574faa] transition-all shadow-sm flex items-center justify-center gap-1.5">
+                <span>✨</span> Upgrade to Pro
               </button>
             </Link>
           );
