@@ -16,8 +16,8 @@ export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
       <span
         className={`${s.text}`}
         style={{
-          fontFamily: "'DM Sans', sans-serif",
-          fontWeight: 900,
+          fontFamily: "'Baloo 2', sans-serif",
+          fontWeight: 800,
           letterSpacing: "0.5px",
         }}
       >
