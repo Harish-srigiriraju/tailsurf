@@ -39,9 +39,9 @@ public class UserProfileServiceImpl implements UserProfileService {
         if (updatedUserProfile.getLastName() != null) {
             existingUserProfile.setLastName(updatedUserProfile.getLastName());
         }
-//        if (updatedUserProfile.getUserName() != null) {
-//            existingUserProfile.setUserName(updatedUserProfile.getUserName());
-//        }
+        if (updatedUserProfile.getUserName() != null) {
+            existingUserProfile.setUserName(updatedUserProfile.getUserName().trim().toLowerCase());
+        }
         if (updatedUserProfile.getEmail() != null) {
             existingUserProfile.setEmail(updatedUserProfile.getEmail());
         }

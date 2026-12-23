@@ -22,7 +22,7 @@ public class UserProfileDetailsServiceImpl implements UserDetailsService {
             return org.springframework.security.core.userdetails.User.builder()
                     .username(userProfile.getEmail())
                     .password(userProfile.getPassword())
-                    .roles(userProfile.getRoles().toArray(new String[0]))
+                    .roles(userProfile.getRoles() != null ? userProfile.getRoles().toArray(new String[0]) : new String[]{"USER"})
                     .build();  // this is a valid UserDetails object
         }
         throw new UsernameNotFoundException("User not found with username: " + email);

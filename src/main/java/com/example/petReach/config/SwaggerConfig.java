@@ -17,11 +17,11 @@ public class SwaggerConfig {
     public OpenAPI myCustomConfig(){
         return new OpenAPI()
                 .info(
-                        new Info().title("PetReach APIs")
-                                .description("By Raj Nadar")
+                        new Info().title("Tailsurf APIs")
+                                .description("Pet sitting SaaS platform API")
                 )
-                .servers(Arrays.asList(new Server().url("http://localhost:5000").description("local"),
-                        new Server().url("https://tailsurf.com").description("live")))
+                .servers(Arrays.asList(new Server().url("http://localhost:8080").description("local"),
+                        new Server().url("https://api.tailsurf.com").description("live")))
                 .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
                 .components(new Components().addSecuritySchemes(
                         "bearerAuth", new SecurityScheme()

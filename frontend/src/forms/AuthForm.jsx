@@ -6,6 +6,7 @@ import { isValidEmail, isStrongPassword, sanitize } from "../utils/validators";
 import { toastr } from "../utils/toastr";
 import { authService } from "../services/authService";
 import { getuserProfileDetails } from "../services/userProfileService";
+import axios from "../lib/axios";
 import { setIsNewUser } from "../store/slice/authSlice";
 
 import { InputPP } from "../features/Custom/InputPP";
@@ -115,11 +116,15 @@ export const AuthForm = () => {
       sessionStorage.setItem("userId", response.userId);
 
       const userType = await getuserProfileDetails(response.userId);
+      try {
+        const planCheck = await axios.post(`/api/users/${response.userId}/check-plan`);
+        if (planCheck?.data?.planType) sessionStorage.setItem("plan", planCheck.data.planType);
+      } catch {}
       const isNew = !userType?.bio;
       dispatch(setIsNewUser(isNew));
       sessionStorage.setItem("isNewUser", isNew);
       sessionStorage.setItem("userName", form.firstName || userType?.firstName);
-      if (userType?.planType) sessionStorage.setItem("plan", userType.planType);
+      if (userType?.planType && !sessionStorage.getItem("plan")) sessionStorage.setItem("plan", userType.planType);
 
       if (isNew) {
         const hasUsername = sessionStorage.getItem("claimedUsername");

@@ -54,6 +54,7 @@ const UserProfile = () => {
         console.error("Failed to load profile:", err);
       } finally {
         setLoader(false);
+        window.scrollTo(0, 0);
       }
     };
 

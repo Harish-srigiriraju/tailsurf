@@ -34,7 +34,7 @@ public class SpringSecurity {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // Public endpoints
-                        .requestMatchers("/auth/login", "/auth/signup", "/auth/google/**", "/auth/forgot-password", "/auth/reset-password").permitAll()
+                        .requestMatchers("/auth/login", "/auth/signup", "/auth/forgot-password", "/auth/reset-password").permitAll()
                         .requestMatchers("/api/email/contact/**").permitAll()
                         .requestMatchers("/client/slots/**", "/client/book/**", "/client/cancel/**").permitAll()
                         .requestMatchers("/api/invoices/preview", "/api/invoices/issue/**").permitAll()

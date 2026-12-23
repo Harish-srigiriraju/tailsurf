@@ -81,6 +81,10 @@ public class AuthController {
                 return ResponseEntity.badRequest().body("Password must be at least 8 characters");
             }
 
+            if (user.getEmail() == null || !user.getEmail().matches("^\\S+@\\S+\\.\\S+$")) {
+                return ResponseEntity.badRequest().body("Please enter a valid email address");
+            }
+
             if (userProfileService.existsByEmail(user.getEmail())) {
                 return new ResponseEntity<>("Email already in use", HttpStatus.BAD_REQUEST);
             }
