@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { DashboardLayout } from "./Admin";
 import axios from "../../lib/axios";
 import { toastr } from "../../utils/toastr";
-import { FiUser, FiSearch, FiMail, FiFileText } from "react-icons/fi";
+import { FiUser, FiSearch, FiMail, FiFileText, FiCreditCard } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 const sections = [
   { id: "account", label: "Account Information", icon: <FiUser /> },
+  { id: "plan", label: "Manage Plan", icon: <FiCreditCard /> },
   { id: "seo", label: "SEO", icon: <FiSearch /> },
   { id: "notifications", label: "Email Notifications", icon: <FiMail /> },
   { id: "terms", label: "Terms & Conditions", icon: <FiFileText /> },
@@ -215,6 +217,43 @@ const Settings = () => {
                     </a>
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* Manage Plan */}
+          {activeSection === "plan" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">Manage Plan</h2>
+              <p className="text-sm text-gray-500 mb-6">View and manage your subscription</p>
+
+              <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <p className="text-[14px] font-semibold text-gray-900">Current plan</p>
+                    <p className="text-sm text-gray-500 mt-0.5">
+                      {(() => {
+                        const plan = profile?.planType || sessionStorage.getItem("plan") || "free";
+                        const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+                        return isPro ? "Pro Plan" : "Free Plan";
+                      })()}
+                    </p>
+                  </div>
+                  <span className={`text-xs font-semibold px-3 py-1 rounded-lg ${
+                    (() => {
+                      const plan = profile?.planType || sessionStorage.getItem("plan") || "free";
+                      const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+                      return isPro ? "bg-green-50 text-green-600" : "bg-gray-100 text-gray-500";
+                    })()
+                  }`}>
+                    Active
+                  </span>
+                </div>
+                <Link to="/dashboard/plan">
+                  <button className="w-full py-3 rounded-xl text-[13px] font-semibold text-gray-700 border border-gray-200 hover:bg-gray-50 transition">
+                    View plan details
+                  </button>
+                </Link>
               </div>
             </div>
           )}

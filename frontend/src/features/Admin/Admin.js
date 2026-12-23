@@ -105,7 +105,6 @@ const navGroups = [
   },
   {
     items: [
-      { icon: <FiCreditCard />, label: "Manage Plan", to: "/dashboard/plan", color: "#E8945A", bg: "#fef3e8" },
       { icon: <FiSettings />, label: "Settings", to: "/dashboard/settings", color: "#6B7280", bg: "#f3f4f6" },
     ]
   },
