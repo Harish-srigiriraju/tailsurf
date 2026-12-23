@@ -48,7 +48,7 @@ const PricingCard = ({ pricing, isPro, onContact }) => {
   return (
     <div
       onClick={isPro ? handleNavigate : () => onContact(pricing)}
-      className="bg-white rounded-2xl px-5 py-5 border border-gray-100 cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all"
+      className="bg-white rounded-2xl px-5 py-5 cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
