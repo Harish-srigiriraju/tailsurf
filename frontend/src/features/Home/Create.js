@@ -285,8 +285,8 @@ export const Create = () => {
               </div>
               <button
                 type="submit"
-                className="whitespace-nowrap font-semibold rounded-full text-sm px-6 py-3 transition-all duration-200 hover:scale-[1.03] shadow-sm"
-                style={{ background: '#43623D', color: '#fff' }}
+                className="whitespace-nowrap font-bold rounded-full text-sm px-6 py-3 transition-all duration-200 hover:scale-[1.03] shadow-sm"
+                style={{ background: '#C8F169', color: '#1a1a1a' }}
               >
                 Claim your link
               </button>
