@@ -142,8 +142,8 @@ export const Create = () => {
             <div
               className="absolute rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl"
               style={{
-                width: 280,
-                height: 480,
+                width: 290,
+                height: 440,
                 top: 10,
                 left: '50%',
                 transform: 'translateX(-50%) rotateY(-6deg) rotateX(2deg)',
