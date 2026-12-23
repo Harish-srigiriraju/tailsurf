@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle } from "react-icons/fi";
+import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle, FiEye } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
