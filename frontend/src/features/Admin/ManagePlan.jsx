@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { DashboardLayout } from "./Admin";
 import { getuserProfileDetails } from "../../services/userProfileService";
 import { toastr } from "../../utils/toastr";
-import { FiCheck, FiX, FiZap, FiStar, FiShield } from "react-icons/fi";
+import { FiCheck, FiX } from "react-icons/fi";
 
 const ManagePlan = () => {
   const userId = sessionStorage.getItem("userId");
@@ -91,22 +91,6 @@ const ManagePlan = () => {
               </span>
             </div>
 
-            {/* Stats row for Pro */}
-            {isPro && (
-              <div className="grid grid-cols-3 gap-3 mb-6">
-                {[
-                  { icon: <FiZap />, label: "Plan", value: isFounding ? "Day One" : "Pro" },
-                  { icon: <FiStar />, label: "Features", value: "8 / 8" },
-                  { icon: <FiShield />, label: "Status", value: isCancelled ? "Ending" : "Active" },
-                ].map((s, i) => (
-                  <div key={i} className="bg-white/10 rounded-xl px-4 py-3 text-center">
-                    <div className="text-white/50 text-sm mb-1 flex justify-center">{s.icon}</div>
-                    <p className="text-white font-bold text-sm">{s.value}</p>
-                    <p className="text-white/40 text-[10px] uppercase tracking-wider">{s.label}</p>
-                  </div>
-                ))}
-              </div>
-            )}
 
             {/* Cancellation banner */}
             {isCancelled && (

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { FiHome, FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle } from "react-icons/fi";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
@@ -92,11 +92,6 @@ const DeleteAccountButton = ({ userId }) => {
 const navGroups = [
   {
     items: [
-      { icon: <FiHome />, label: "Home", to: "/", iconBg: "#f0f0f0", iconColor: "#555" },
-    ]
-  },
-  {
-    items: [
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
       { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
       { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
@@ -182,7 +177,7 @@ const DashboardSidebar = () => {
             {userName.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[13px] font-semibold text-gray-900 truncate">@{userName.toLowerCase()}</p>
+            <p className="text-[13px] font-semibold text-gray-900 truncate">@{(profile?.userName || userName).toLowerCase()}</p>
           </div>
         </div>
 
@@ -306,6 +301,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
 
 // Main dashboard home page
 const Admin = () => {
+  const navigate = useNavigate();
   const userName = sessionStorage.getItem("userName") || "there";
   const userId = sessionStorage.getItem("userId") || "";
   const profileUrl = `tailsurf.com/${userName.toLowerCase()}-${userId}`;
@@ -320,12 +316,18 @@ const Admin = () => {
         const data = await getuserProfileDetails(userId);
         setProfile(data);
         if (data?.planType) sessionStorage.setItem("plan", data.planType);
+        const isComplete = data?.bio && data?.serviceCatalog?.length > 0 && data?.profilePhoto;
+        if (isComplete) {
+          navigate("/dashboard/bookings", { replace: true });
+        } else {
+          navigate("/profile/edit", { replace: true });
+        }
       } catch (e) {
         console.error("Failed to load profile:", e);
       }
     };
     if (userId) fetchProfile();
-  }, [userId]);
+  }, [userId, navigate]);
 
   const getGreeting = () => {
     const hour = new Date().getHours();

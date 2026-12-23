@@ -45,13 +45,7 @@ export const Create = () => {
 
           <div className="hidden lg:flex items-center gap-2">
             {isUserLoggedIn ? (
-              <>
-                {is_New_User === 'true' ? (
-                  <Link to='/profile/create'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#655CBC] text-white hover:bg-[#574faa] transition">Create Profile</button></Link>
-                ) : (
-                  <Link to='/dashboard'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#655CBC] text-white hover:bg-[#574faa] transition">Dashboard</button></Link>
-                )}
-              </>
+              <Link to='/dashboard'><button className="text-[14px] font-semibold px-6 py-2.5 rounded-full bg-[#655CBC] text-white hover:bg-[#574faa] transition">Dashboard</button></Link>
             ) : (
               <>
                 <Link to="/register"><button className="text-[14px] font-medium text-gray-700 px-5 py-2.5 rounded-full hover:bg-gray-100 transition" onClick={() => dispatch(setBtnType(0))}>Log in</button></Link>
@@ -72,11 +66,7 @@ export const Create = () => {
         <div className="text-gray-900 text-xl font-semibold mb-4">Menu</div>
         {isUserLoggedIn ? (
           <div className="flex flex-col gap-3">
-            {is_New_User === 'true' ? (
-              <Link to='/profile/create' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#655CBC] transition w-full">Create Profile</button></Link>
-            ) : (
-              <Link to='/dashboard' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#655CBC] transition w-full">Dashboard</button></Link>
-            )}
+            <Link to='/dashboard' onClick={() => setMenuOpen(false)}><button className="flex items-center gap-2 text-white text-base rounded-full px-6 py-2.5 bg-[#655CBC] transition w-full">Dashboard</button></Link>
           </div>
         ) : (
           <>
