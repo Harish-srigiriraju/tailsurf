@@ -102,8 +102,8 @@ const Settings = () => {
                 onClick={() => setActiveSection(s.id)}
                 className={`w-full text-left px-3 py-2.5 rounded-xl text-[14px] font-medium transition-all flex items-center gap-2.5 ${
                   activeSection === s.id
-                    ? "bg-gray-900/5 text-gray-900 font-semibold"
-                    : "text-gray-400 hover:text-gray-900 hover:bg-gray-50"
+                    ? "bg-gray-100 text-gray-900 font-semibold"
+                    : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
                 <span className="text-xs">{s.icon}</span>
