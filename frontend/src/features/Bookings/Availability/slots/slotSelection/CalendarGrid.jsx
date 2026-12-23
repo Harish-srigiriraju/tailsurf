@@ -43,8 +43,8 @@ export const CalendarGrid = React.memo(function CalendarGrid({
               isPast
                 ? "opacity-30 cursor-not-allowed"
                 : isAvailable
-                ? "bg-green-50 hover:bg-green-100 cursor-pointer"
-                : "hover:bg-gray-50 cursor-pointer"
+                ? "bg-green-100 hover:bg-green-200 cursor-pointer border border-green-200"
+                : "bg-gray-50 hover:bg-gray-100 cursor-pointer border border-gray-100"
             } ${isToday ? "ring-2 ring-gray-900 ring-offset-1" : ""}`}
             onClick={() => !isPast && onDateClick(dateStr)}
           >

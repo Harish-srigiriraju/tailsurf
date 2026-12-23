@@ -302,11 +302,9 @@ const AvailabilityManager = () => {
             </div>
             <CalendarLegend
               items={[
-                {
-                  color: "#16a34a",
-                  label: "Available for Daily/Overnight Services",
-                },
-                { color: "#fc0404", label: "Unavailable" },
+                { color: "#16a34a", label: "Available" },
+                { color: "#1a1a1a", label: "Today" },
+                { color: "#d1d5db", label: "Not set" },
               ]}
             />
           </div>
