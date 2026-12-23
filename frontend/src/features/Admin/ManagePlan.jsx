@@ -225,7 +225,7 @@ const ManagePlan = () => {
                       <li>Customers can't check your calendar or send requests</li>
                       <li>Photo gallery limited to 4</li>
                       <li>Analytics and invoicing removed</li>
-                      <li>No email notifications for new inquiries</li>
+                      <li>No priority support</li>
                       <li>Your profile stays live on the Free plan</li>
                     </ul>
                     <div className="flex gap-3">
