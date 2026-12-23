@@ -41,7 +41,7 @@ const SocialIcon = ({ link, label }) => {
   const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className="flex items-center justify-center text-gray-800 hover:text-gray-600 transition-all duration-200 cursor-pointer">
+      className="w-12 h-12 rounded-full flex items-center justify-center text-gray-800 hover:bg-black/10 hover:scale-110 transition-all duration-200 cursor-pointer">
       <span className="text-2xl">{icon}</span>
     </Tag>
   );
