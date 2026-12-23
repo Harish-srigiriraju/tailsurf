@@ -150,7 +150,6 @@ public class AuthController {
             // Load user by email
             UserDetails userDetails = userProfileDetailsService.loadUserByUsername(email);
             UserProfile userProfile = userProfileService.getUserProfile(email);
-            log.info("Login attempt for {}: pwd null={}, stored null={}", email, user.getPassword() == null, userDetails.getPassword() == null);
             // Check if the password matches (BCrypt is used for password encoding)
             if (passwordEncoder.matches(user.getPassword(), userDetails.getPassword())) {
                 // If the password matches, generate JWT token

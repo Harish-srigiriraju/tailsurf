@@ -143,7 +143,7 @@ docker compose up --build -d  # Starts MySQL + Spring Boot
 
 ## Production (Railway)
 - **Frontend:** `www.tailsurf.com` (Railway service "tailsurf")
-- **Backend:** `merry-mindfulness-production-b8ca72b1.up.railway.app` (Railway service "merry-mindfulness")
+- **Backend:** `api.tailsurf.com` (Railway service "merry-mindfulness")
 - **MySQL:** Railway MySQL plugin with persistent volume
 - **Project:** "miraculous-reverence" on Railway
 - Backend env vars configured in Railway Variables (mirrors .env.local with Railway MySQL references)
