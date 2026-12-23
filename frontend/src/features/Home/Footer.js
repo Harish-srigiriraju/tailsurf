@@ -14,7 +14,7 @@ const Footer = () => {
           <a href="/privacy" className="text-gray-500 hover:text-gray-900 transition">Privacy</a>
           <a href="/terms" className="text-gray-500 hover:text-gray-900 transition">Terms</a>
           <a href="mailto:info.tailsurf@gmail.com" className="text-gray-500 hover:text-gray-900 transition">Contact</a>
-          <a href="https://www.instagram.com/tailsurf.com/" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.instagram.com/tail.surf/" target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white text-xs font-semibold hover:scale-105 transition-all"
             style={{ background: 'linear-gradient(135deg, #833AB4, #E1306C, #F77737)' }}>
             <FaInstagram className="text-sm" />
