@@ -23,7 +23,7 @@ export const Logo = ({ size = "md", linkTo = "/", className = "" }) => {
           letterSpacing: "0.5px",
         }}
       >
-        <span style={{ color: "#655CBC" }}>Tail</span>
+        <span style={{ color: "#655CBC" }}>tail</span>
         <span style={{ color: "#8ABB2A" }}>surf</span>
       </span>
     </div>
