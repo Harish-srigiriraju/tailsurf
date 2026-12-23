@@ -163,7 +163,7 @@ const ManagePlan = () => {
                 {cancelStep === 0 && (
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-700">Downgrade to Free</p>
+                      <p className="text-sm text-gray-700">Downgrade to Free Plan</p>
                       <p className="text-xs text-gray-400 mt-0.5">Keep your profile with limited features</p>
                     </div>
                     <button onClick={() => setCancelStep(2)} className="px-4 py-2 text-xs font-semibold text-gray-600 border border-gray-200 rounded-full hover:bg-gray-50 transition">
