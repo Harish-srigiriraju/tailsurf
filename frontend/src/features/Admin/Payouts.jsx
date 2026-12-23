@@ -46,22 +46,22 @@ const Payouts = () => {
     <DashboardLayout title="Payouts" subtitle="Track your earnings and invoice history">
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">Lifetime Earnings</p>
-          <p className="text-3xl font-bold text-gray-900 mt-1">${lifetimeEarnings.toFixed(2)}</p>
-          <p className="text-xs text-gray-400 mt-1">{paidInvoices.length} paid invoice{paidInvoices.length !== 1 ? "s" : ""}</p>
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+          <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">Lifetime Earnings</p>
+          <p className="text-[28px] font-bold text-gray-900 tracking-tight mt-1">${lifetimeEarnings.toFixed(2)}</p>
+          <p className="text-[12px] text-gray-300 mt-1">{paidInvoices.length} paid invoice{paidInvoices.length !== 1 ? "s" : ""}</p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">{currentMonth}</p>
-          <p className="text-3xl font-bold text-gray-900 mt-1">${thisMonthEarnings.toFixed(2)}</p>
-          <p className="text-xs text-gray-400 mt-1">This month</p>
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+          <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">{currentMonth}</p>
+          <p className="text-[28px] font-bold text-gray-900 tracking-tight mt-1">${thisMonthEarnings.toFixed(2)}</p>
+          <p className="text-[12px] text-gray-300 mt-1">This month</p>
         </div>
       </div>
 
       {/* Invoice history */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100">
-          <h3 className="text-sm font-bold text-gray-900">Invoice History</h3>
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden">
+        <div className="px-6 py-5 border-b border-gray-50">
+          <h3 className="text-[15px] font-semibold text-gray-900">Invoice History</h3>
         </div>
 
         {invoices.length === 0 ? (

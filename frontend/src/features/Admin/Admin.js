@@ -88,26 +88,25 @@ const DeleteAccountButton = ({ userId }) => {
   );
 };
 
-// Sidebar nav groups — matching Beacons structure
 const navGroups = [
   {
     items: [
-      { icon: <FiHome />, label: "Home", to: "/dashboard", iconBg: "#43623D", iconColor: "#fff" },
-      { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", iconBg: "#FF9F43", iconColor: "#fff" },
-      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", iconBg: "#1DD1A1", iconColor: "#fff" },
-      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", iconBg: "#54A0FF", iconColor: "#fff" },
+      { icon: <FiHome />, label: "Home", to: "/dashboard" },
+      { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit" },
+      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings" },
+      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability" },
     ]
   },
   {
     items: [
-      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics", iconBg: "#9B59B6", iconColor: "#fff" },
-      { icon: <FiDollarSign />, label: "Payouts", to: "/dashboard/payouts", iconBg: "#1DD1A1", iconColor: "#fff" },
+      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics" },
+      { icon: <FiDollarSign />, label: "Payouts", to: "/dashboard/payouts" },
     ]
   },
   {
     items: [
-      { icon: <FiCreditCard />, label: "Manage Plan", to: "/dashboard/plan", iconBg: "#E8945A", iconColor: "#fff" },
-      { icon: <FiSettings />, label: "Settings", to: "/dashboard/settings", iconBg: "#6B7280", iconColor: "#fff" },
+      { icon: <FiCreditCard />, label: "Manage Plan", to: "/dashboard/plan" },
+      { icon: <FiSettings />, label: "Settings", to: "/dashboard/settings" },
     ]
   },
 ];
@@ -137,32 +136,27 @@ const DashboardSidebar = () => {
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-[250px] bg-white border-r border-gray-200 min-h-screen fixed left-0 top-0 z-20">
-      <div className="px-5 py-4">
+    <aside className="hidden lg:flex flex-col w-[250px] bg-white border-r border-gray-100 min-h-screen fixed left-0 top-0 z-20">
+      <div className="px-5 py-4 border-b border-gray-100">
         <Logo />
       </div>
 
-      <nav className="flex-1 px-3 pt-2">
+      <nav className="flex-1 px-3 pt-4">
         {navGroups.map((group, gi) => (
-          <div key={gi} className={gi > 0 ? "mt-3 pt-3 border-t border-gray-200/60" : ""}>
+          <div key={gi} className={gi > 0 ? "mt-5 pt-5 border-t border-gray-100" : ""}>
             {group.items.map((item) => {
-              const isActive = location.pathname === item.to && !item.badge;
+              const isActive = location.pathname === item.to;
               return (
                 <Link
                   key={item.label}
                   to={item.to}
-                  className={`flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150 mb-0.5 ${
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] transition-all duration-150 mb-0.5 ${
                     isActive
-                      ? "bg-gray-900 text-white"
-                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                      ? "bg-gray-900/5 text-gray-900 font-semibold"
+                      : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
                   }`}
                 >
-                  <div
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs transition-all duration-150`}
-                    style={isActive ? { background: item.iconBg, color: item.iconColor || '#fff' } : { background: '#E5E7EB', color: '#6B7280' }}
-                  >
-                    {item.icon}
-                  </div>
+                  <span className="text-[16px]">{item.icon}</span>
                   <span className="flex-1">{item.label}</span>
                 </Link>
               );
@@ -173,15 +167,14 @@ const DashboardSidebar = () => {
 
       <div className="px-3 pb-4">
         <div className="flex items-center gap-2.5 px-3 py-2 rounded-lg">
-          <div className="w-7 h-7 rounded-full bg-[#655CBC] flex items-center justify-center text-white text-[11px] font-bold">
+          <div className="w-7 h-7 rounded-full bg-gray-900 flex items-center justify-center text-white text-[11px] font-semibold">
             {userName.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[13px] font-semibold text-gray-900 truncate">@{(profile?.userName || userName).toLowerCase()}</p>
+            <p className="text-[13px] font-medium text-gray-900 truncate">@{(profile?.userName || userName).toLowerCase()}</p>
           </div>
         </div>
 
-        {/* Progress bar — clickable, goes to edit profile */}
         {(() => {
           const fields = [
             profile?.bio,
@@ -195,41 +188,38 @@ const DashboardSidebar = () => {
           ];
           const filled = fields.filter(Boolean).length;
           const pct = Math.round((filled / fields.length) * 100);
-          const barColor = pct === 100 ? '#43623D' : pct >= 60 ? '#3B5AE6' : '#FF6600';
           return (
             <Link to="/profile/edit" className="block px-3 mt-2 group">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] text-gray-600 group-hover:text-[#655CBC] transition">Profile completeness</span>
-                <span className="text-[10px] font-bold" style={{ color: barColor }}>{pct}%</span>
+                <span className="text-[11px] text-gray-400 group-hover:text-gray-600 transition">Profile completeness</span>
+                <span className="text-[11px] font-semibold text-gray-900">{pct}%</span>
               </div>
-              <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: barColor }} />
+              <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: '#43623D' }} />
               </div>
             </Link>
           );
         })()}
 
-        {/* Plan badge — check both profile and sessionStorage */}
         {(() => {
           const plan = profile?.planType || sessionStorage.getItem("plan") || "";
           const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
           return isPro ? (
-            <div className="mt-3 mx-2 py-2 rounded-lg text-[12px] font-bold text-[#43623D] bg-[#e8f0e6] flex items-center justify-center gap-1.5">
-              <span>👑</span> PRO PLAN
+            <div className="mt-3 mx-2 py-2 rounded-lg text-[11px] font-semibold text-gray-900 bg-gray-100 flex items-center justify-center tracking-wider uppercase">
+              Pro
             </div>
           ) : (
             <Link to="/register/billing" className="block mt-3 mx-2">
-              <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#655CBC] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
-                <span>👑</span> UPGRADE
+              <button className="w-full py-2 rounded-lg text-[11px] font-semibold text-white bg-gray-900 hover:bg-gray-800 transition-all flex items-center justify-center tracking-wider uppercase">
+                Upgrade
               </button>
             </Link>
           );
         })()}
 
-        {/* Logout */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 px-3 py-2 mt-2 w-full rounded-lg text-[12px] text-gray-600 hover:text-red-500 hover:bg-red-50 transition-all duration-200"
+          className="flex items-center gap-2 px-3 py-2 mt-2 w-full rounded-lg text-[12px] text-gray-400 hover:text-gray-900 transition-all duration-200"
         >
           <FiLogOut className="text-sm" />
           Log out
@@ -240,7 +230,6 @@ const DashboardSidebar = () => {
   );
 };
 
-// Dashboard wrapper — used by all admin pages
 export const DashboardLayout = ({ children, title, subtitle }) => {
   const [isMobile, setIsMobile] = React.useState(window.innerWidth < 1024);
   React.useEffect(() => {
@@ -266,30 +255,30 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
         {userName && (
           <button
             onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}-${sessionStorage.getItem("userId")}`); alert("Link copied!"); }}
-            className="text-sm font-semibold text-[#655CBC] mb-6 hover:underline"
+            className="text-sm font-semibold text-gray-900 mb-6 hover:underline"
           >
             tailsurf.com/{userName.toLowerCase()} — tap to copy
           </button>
         )}
         <div className="flex flex-col gap-3 w-full max-w-[240px]">
-          <a href="/" className="text-sm font-semibold text-white bg-[#655CBC] px-6 py-3 rounded-full text-center">Back to homepage</a>
-          <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-red-500 transition">Log out</button>
+          <a href="/" className="text-sm font-semibold text-white bg-gray-900 px-6 py-3 rounded-xl text-center">Back to homepage</a>
+          <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-gray-900 transition">Log out</button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white" style={{ fontFamily: "'DM Sans', -apple-system, sans-serif" }}>
+    <div className="min-h-screen bg-white" style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Inter, sans-serif" }}>
       <DashboardSidebar />
 
       <div className="lg:ml-[250px]">
-        <div className="border-b border-gray-200 bg-white px-10 py-5">
-          <h1 className="text-[22px] font-bold text-gray-900">{title || "Dashboard"}</h1>
-          {subtitle && <p className="text-gray-500 text-[13px] mt-0.5">{subtitle}</p>}
+        <div className="px-10 pt-8 pb-2">
+          <h1 className="text-[28px] font-bold text-gray-900 tracking-tight">{title || "Dashboard"}</h1>
+          {subtitle && <p className="text-[15px] text-gray-400 mt-1 font-normal">{subtitle}</p>}
         </div>
 
-        <div className="px-10 py-8">
+        <div className="px-10 py-6">
           {children}
         </div>
       </div>
@@ -297,7 +286,6 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
   );
 };
 
-// Main dashboard home page
 const Admin = () => {
   const navigate = useNavigate();
   const userName = sessionStorage.getItem("userName") || "there";
@@ -354,218 +342,105 @@ const Admin = () => {
   };
 
   return (
-    <DashboardLayout title="Dashboard" subtitle="Manage your pet sitting business">
-      {/* Welcome banner */}
-      <div className="rounded-xl p-6 mb-6" style={{ background: '#655CBC' }}>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold text-white">
-              {getGreeting()}, {userName}!
-            </h2>
-            <p className="text-white/50 text-sm mt-1">Here's what's happening with your pet care business.</p>
-          </div>
-          <Link to={`/profile/${userName.toLowerCase()}-${userId}`} target="_blank">
-            <button className="px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105 bg-white text-[#655CBC] hover:shadow-lg">
-              View my profile
-            </button>
-          </Link>
-        </div>
-
-        {/* Domain link bar */}
-        <div className="mt-5 inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full pl-4 pr-1.5 py-1.5 gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-white/50 text-sm">🔗</span>
-            <span className="text-white text-sm font-mono tracking-tight">{profileUrl}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={handleCopyLink}
-              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-all"
-              title="Copy link"
-            >
-              <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" strokeWidth="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" strokeWidth="2"/></svg>
-            </button>
-            <a
-              href={`https://${profileUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-all"
-              title="Open profile"
-            >
-              <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </a>
-            <button
-              onClick={() => {
-                if (navigator.share) {
-                  navigator.share({ title: 'My Tailsurf', url: `https://${profileUrl}` });
-                } else {
-                  handleCopyLink();
-                }
-              }}
-              className="px-4 h-8 rounded-full bg-white text-[#655CBC] text-xs font-bold hover:shadow-md transition-all"
-            >
-              Share
-            </button>
-          </div>
-        </div>
+    <DashboardLayout title="Dashboard" subtitle="Manage your pet care business">
+      {/* Greeting */}
+      <div className="mb-10">
+        <h2 className="text-[32px] font-bold text-gray-900 tracking-tight">
+          {getGreeting()}, {userName}
+        </h2>
+        <p className="text-[16px] text-gray-400 mt-2">Here's what's happening with your pet care business.</p>
       </div>
 
-      {/* Tools to grow — visual cards */}
-      <div className="rounded-xl border border-gray-200 bg-white p-5 mb-6">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Tools to grow your business</h3>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      {/* Domain link bar */}
+      <div className="flex items-center gap-3 p-4 rounded-2xl bg-gray-50 mb-8">
+        <span className="text-gray-400 text-sm">🔗</span>
+        <span className="text-[15px] text-gray-900 font-mono tracking-tight flex-1">{profileUrl}</span>
+        <button onClick={handleCopyLink} className="px-4 py-2 rounded-xl text-[13px] font-medium text-gray-500 bg-white border border-gray-200 hover:border-gray-300 hover:text-gray-900 transition-all">
+          Copy
+        </button>
+        <a href={`https://${profileUrl}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl text-[13px] font-medium text-white bg-gray-900 hover:bg-gray-800 transition-all">
+          View profile
+        </a>
+      </div>
+
+      {/* Quick actions */}
+      <h3 className="text-[13px] font-semibold text-gray-400 uppercase tracking-wider mb-4">Quick actions</h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {[
-          {
-            title: "Edit Profile", desc: "Update your bio, photos, and services", to: "/profile/edit", bg: "#43623D",
-            mockup: (
-              <div className="bg-white rounded-xl shadow-lg p-3 w-32 transform rotate-2 group-hover:rotate-0 transition-transform duration-300">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-[#43623D]" />
-                  <div><div className="w-12 h-1.5 bg-gray-200 rounded mb-1" /><div className="w-8 h-1 bg-gray-100 rounded" /></div>
-                </div>
-                <div className="space-y-1.5">
-                  <div className="bg-gray-50 rounded-lg py-1.5 px-2 flex justify-between items-center">
-                    <div className="w-10 h-1 bg-gray-200 rounded" />
-                    <div className="w-6 h-3 rounded-full" style={{background: '#C8F169'}} />
-                  </div>
-                  <div className="bg-gray-50 rounded-lg py-1.5 px-2 flex justify-between items-center">
-                    <div className="w-8 h-1 bg-gray-200 rounded" />
-                    <div className="w-6 h-3 rounded-full" style={{background: '#C8F169'}} />
-                  </div>
-                </div>
-              </div>
-            ),
-          },
-          {
-            title: "Calendar Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#655CBC", proOnly: true,
-            mockup: (
-              <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
-                <div className="grid grid-cols-5 gap-0.5 mb-1">
-                  {[9,10,11,12,13,16,17,18,19,20].map(n => (
-                    <div key={n} className={`text-center text-[6px] py-1 rounded ${n === 12 ? 'text-white font-bold' : 'bg-gray-50 text-gray-600'}`} style={n === 12 ? {background: '#C8F169', color: '#2a3e26'} : {}}>{n}</div>
-                  ))}
-                </div>
-                <div className="bg-green-50 rounded px-1.5 py-1"><span className="text-[6px] text-green-600 font-bold">✓ 2 requested</span></div>
-              </div>
-            ),
-          },
-          {
-            title: "Set Availability", desc: "Tell clients when you're free", to: "/dashboard/availability", bg: "#E8945A", proOnly: true,
-            mockup: (
-              <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform rotate-1 group-hover:rotate-0 transition-transform duration-300">
-                {['Mon','Tue','Wed'].map(d => (
-                  <div key={d} className="flex items-center justify-between py-1 border-b border-gray-50 last:border-0">
-                    <span className="text-[7px] font-medium text-gray-500">{d}</span>
-                    <div className="flex gap-0.5"><div className="w-6 h-2 rounded-full" style={{background:'#C8F169'}} /><div className="w-4 h-2 rounded-full bg-gray-100" /></div>
-                  </div>
-                ))}
-              </div>
-            ),
-          },
-          {
-            title: "View Analytics", desc: "Track views, requests, and revenue", to: "/dashboard/analytics", bg: "#C8F169", proOnly: true,
-            mockup: (
-              <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">
-                <div className="flex items-end gap-0.5 h-10 px-1">
-                  {[3,5,4,7,6,8,5].map((h,i) => (
-                    <div key={i} className="flex-1 rounded-t" style={{height:`${h*12}%`, background: i===5 ? '#43623D' : '#e8f0e6'}} />
-                  ))}
-                </div>
-                <div className="mt-1 text-center"><span className="text-[7px] font-bold text-gray-600">142 views</span></div>
-              </div>
-            ),
-          },
+          { title: "Edit Profile", desc: "Update your bio, photos, and services", to: "/profile/edit", bg: "#43623D", icon: <FiUser className="text-lg" /> },
+          { title: "Calendar Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#655CBC", icon: <FiCalendar className="text-lg" />, proOnly: true },
+          { title: "Set Availability", desc: "Tell clients when you're free", to: "/dashboard/availability", bg: "#E8945A", icon: <FiClock className="text-lg" />, proOnly: true },
+          { title: "View Analytics", desc: "Track views, requests, and revenue", to: "/dashboard/analytics", bg: "#54A0FF", icon: <FiBarChart2 className="text-lg" />, proOnly: true },
         ].map((tool) => (
-          <Link key={tool.title} to={tool.to} className="rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 group bg-white relative">
+          <Link key={tool.title} to={tool.to} className="rounded-2xl p-5 bg-white border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-200 group relative">
             {tool.proOnly && !isPro && (
-              <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#655CBC]">PRO</span>
+              <span className="text-[10px] font-semibold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-md mb-3 inline-block absolute top-4 right-4">PRO</span>
             )}
-            <div className="h-28 flex items-center justify-center" style={{ background: tool.bg }}>
-              {tool.mockup}
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: tool.bg + '15', color: tool.bg }}>
+              {tool.icon}
             </div>
-            <div className="p-4 border-t border-gray-100">
-              <h4 className="font-semibold text-gray-900 text-[13px] mb-0.5">{tool.title}</h4>
-              <p className="text-gray-400 text-[12px] leading-relaxed">{tool.desc}</p>
-            </div>
+            <h4 className="text-[15px] font-semibold text-gray-900 mb-1">{tool.title}</h4>
+            <p className="text-[13px] text-gray-400 leading-relaxed">{tool.desc}</p>
           </Link>
         ))}
       </div>
-      </div>
 
       {/* Two column: Checklist + Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Getting started — visual checklist */}
-        <div className="rounded-xl border border-gray-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden bg-white">
-          <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-            <h3 className="font-semibold text-gray-900 text-[15px]">Getting started</h3>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#e8f0e6', color: '#43623D' }}>{checklist.filter(c => c.done).length} of {checklist.length}</span>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Getting started */}
+        <div className="rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-[15px] font-semibold text-gray-900">Getting started</h3>
+            <span className="text-[12px] font-medium text-gray-400 bg-gray-50 px-2.5 py-1 rounded-lg">{checklist.filter(c => c.done).length} of {checklist.length}</span>
           </div>
-          <div className="px-3 pb-3">
+          <div className="space-y-0.5">
             {checklist.map((item, i) => (
-              <Link key={i} to={item.to} className="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-gray-50 transition-all group">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
+              <Link key={i} to={item.to} className="flex items-center gap-3 px-2 py-3 rounded-xl hover:bg-gray-50 transition-all group">
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
                   item.done
-                    ? 'bg-[#43623D] text-white'
-                    : 'bg-gray-100 text-gray-600 group-hover:bg-[#e8f0e6] group-hover:text-[#43623D]'
+                    ? 'bg-green-500 text-white'
+                    : 'bg-gray-100 text-gray-400 group-hover:bg-gray-200'
                 }`}>
                   {item.done ? (
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
                   ) : (
-                    <span className="text-[11px] font-bold">{i + 1}</span>
+                    <span className="text-[12px] font-semibold">{i + 1}</span>
                   )}
                 </div>
-                <div className="flex-1 min-w-0">
-                  <span className={`text-[13px] font-medium ${item.done ? 'text-gray-600 line-through' : 'text-gray-800'}`}>{item.label}</span>
-                </div>
-                {!item.done && <FiChevronRight className="text-gray-500 text-sm group-hover:text-[#43623D] group-hover:translate-x-0.5 transition-all" />}
+                <span className={`text-[14px] flex-1 ${item.done ? 'text-gray-400 line-through' : 'text-gray-700'}`}>{item.label}</span>
+                {!item.done && <FiChevronRight className="text-gray-300 text-sm group-hover:text-gray-500 transition-all" />}
               </Link>
             ))}
           </div>
-          <div className="px-5 pb-4">
-            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.round((checklist.filter(c => c.done).length / checklist.length) * 100)}%`, background: '#43623D' }} />
-            </div>
+          <div className="mt-4 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.round((checklist.filter(c => c.done).length / checklist.length) * 100)}%`, background: '#43623D' }} />
           </div>
         </div>
 
-        {/* Activity / Overview */}
-        <div className="rounded-xl border border-gray-200 shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden bg-white">
-          <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-            <h3 className="font-semibold text-gray-900 text-[15px]">Activity</h3>
-            <Link to="/dashboard/analytics" className="text-[12px] font-semibold hover:underline transition" style={{ color: '#655CBC' }}>
-              View analytics →
+        {/* Activity */}
+        <div className="rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-[15px] font-semibold text-gray-900">Activity</h3>
+            <Link to="/dashboard/analytics" className="text-[13px] font-medium text-gray-400 hover:text-gray-900 transition">
+              View all →
             </Link>
           </div>
-          {/* Stat cards row */}
-          <div className="px-5 grid grid-cols-3 gap-3 mb-4">
+          <div className="grid grid-cols-3 gap-3 mb-5">
             {[
-              { label: "Views", value: "0", borderColor: "#1DD1A1" },
-              { label: "Requests", value: "0", borderColor: "#9B59B6" },
-              { label: "Revenue", value: "$0", borderColor: "#54A0FF" },
+              { label: "Views", value: "0" },
+              { label: "Requests", value: "0" },
+              { label: "Revenue", value: "$0" },
             ].map((stat) => (
-              <div key={stat.label} className="bg-white border border-gray-100 rounded-lg p-3 text-left" style={{ borderLeft: `3px solid ${stat.borderColor}` }}>
-                <p className="text-lg font-bold text-gray-900">{stat.value}</p>
-                <p className="text-[11px] font-medium text-gray-400">{stat.label}</p>
+              <div key={stat.label} className="bg-gray-50 rounded-xl p-4 text-center">
+                <p className="text-[22px] font-bold text-gray-900">{stat.value}</p>
+                <p className="text-[11px] text-gray-400 font-medium mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
-          {/* Empty activity state */}
-          <div className="px-5 pb-5">
-            <div className="bg-gray-50 rounded-xl py-8 flex flex-col items-center justify-center text-center">
-              <div className="text-3xl mb-3">📊</div>
-              <p className="text-sm font-medium text-gray-600">No activity yet</p>
-              <p className="text-xs text-gray-500 mt-1 max-w-[200px]">Share your link to start getting views and requests</p>
-            </div>
+          <div className="bg-gray-50 rounded-xl py-8 flex flex-col items-center justify-center text-center">
+            <p className="text-[14px] font-medium text-gray-500">No activity yet</p>
+            <p className="text-[12px] text-gray-400 mt-1">Share your link to start getting views and requests</p>
           </div>
-        </div>
-      </div>
-
-      {/* Feedback row */}
-      <div className="mt-6 flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white">
-        <span className="text-lg">💡</span>
-        <div className="flex-1">
-          <p className="text-[13px] font-medium text-gray-700">Got ideas?</p>
-          <p className="text-[11px] text-gray-600">We're listening! <a href="mailto:info.tailsurf@gmail.com" className="underline hover:text-[#43623D] transition">Share feedback</a></p>
         </div>
       </div>
 
