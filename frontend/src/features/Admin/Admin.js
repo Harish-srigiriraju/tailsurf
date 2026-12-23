@@ -91,22 +91,22 @@ const DeleteAccountButton = ({ userId }) => {
 const navGroups = [
   {
     items: [
-      { icon: <FiHome />, label: "Home", to: "/dashboard" },
-      { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit" },
-      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings" },
-      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability" },
+      { icon: <FiHome />, label: "Home", to: "/dashboard", color: "#43623D", bg: "#e8f0e6" },
+      { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", color: "#E8945A", bg: "#fef3e8" },
+      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", color: "#655CBC", bg: "#f0edf8" },
+      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", color: "#3B5AE6", bg: "#e8ecfd" },
     ]
   },
   {
     items: [
-      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics" },
-      { icon: <FiDollarSign />, label: "Payouts", to: "/dashboard/payouts" },
+      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics", color: "#9B59B6", bg: "#f3ecf6" },
+      { icon: <FiDollarSign />, label: "Payouts", to: "/dashboard/payouts", color: "#43623D", bg: "#e8f0e6" },
     ]
   },
   {
     items: [
-      { icon: <FiCreditCard />, label: "Manage Plan", to: "/dashboard/plan" },
-      { icon: <FiSettings />, label: "Settings", to: "/dashboard/settings" },
+      { icon: <FiCreditCard />, label: "Manage Plan", to: "/dashboard/plan", color: "#E8945A", bg: "#fef3e8" },
+      { icon: <FiSettings />, label: "Settings", to: "/dashboard/settings", color: "#6B7280", bg: "#f3f4f6" },
     ]
   },
 ];
@@ -152,11 +152,16 @@ const DashboardSidebar = () => {
                   to={item.to}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] transition-all duration-150 mb-0.5 ${
                     isActive
-                      ? "bg-gray-900/5 text-gray-900 font-semibold"
-                      : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
+                      ? "bg-gray-100 text-gray-900 font-semibold"
+                      : "text-gray-900 hover:bg-gray-50"
                   }`}
                 >
-                  <span className="text-[16px]">{item.icon}</span>
+                  <div
+                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs"
+                    style={{ background: item.bg, color: item.color }}
+                  >
+                    {item.icon}
+                  </div>
                   <span className="flex-1">{item.label}</span>
                 </Link>
               );
@@ -219,7 +224,7 @@ const DashboardSidebar = () => {
 
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 px-3 py-2 mt-2 w-full rounded-lg text-[12px] text-gray-400 hover:text-gray-900 transition-all duration-200"
+          className="flex items-center gap-2 px-3 py-2 mt-2 w-full rounded-lg text-[12px] text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all duration-200"
         >
           <FiLogOut className="text-sm" />
           Log out
@@ -275,7 +280,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
       <div className="lg:ml-[250px]">
         <div className="px-10 pt-8 pb-2">
           <h1 className="text-[28px] font-bold text-gray-900 tracking-tight">{title || "Dashboard"}</h1>
-          {subtitle && <p className="text-[15px] text-gray-400 mt-1 font-normal">{subtitle}</p>}
+          {subtitle && <p className="text-[15px] text-gray-500 mt-1 font-normal">{subtitle}</p>}
         </div>
 
         <div className="px-10 py-6">
@@ -344,11 +349,11 @@ const Admin = () => {
   return (
     <DashboardLayout title="Dashboard" subtitle="Manage your pet care business">
       {/* Greeting */}
-      <div className="mb-10">
+      <div className="mb-8">
         <h2 className="text-[32px] font-bold text-gray-900 tracking-tight">
-          {getGreeting()}, {userName}
+          {getGreeting()}, {profile?.firstName || userName}
         </h2>
-        <p className="text-[16px] text-gray-400 mt-2">Here's what's happening with your pet care business.</p>
+        <p className="text-[16px] text-gray-500 mt-2">Here's what's happening with your pet care business.</p>
       </div>
 
       {/* Domain link bar */}
@@ -364,7 +369,7 @@ const Admin = () => {
       </div>
 
       {/* Quick actions */}
-      <h3 className="text-[13px] font-semibold text-gray-400 uppercase tracking-wider mb-4">Quick actions</h3>
+      <h3 className="text-[12px] font-semibold text-gray-500 uppercase tracking-wider mb-4">Quick actions</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {[
           { title: "Edit Profile", desc: "Update your bio, photos, and services", to: "/profile/edit", bg: "#43623D", icon: <FiUser className="text-lg" /> },
@@ -380,7 +385,7 @@ const Admin = () => {
               {tool.icon}
             </div>
             <h4 className="text-[15px] font-semibold text-gray-900 mb-1">{tool.title}</h4>
-            <p className="text-[13px] text-gray-400 leading-relaxed">{tool.desc}</p>
+            <p className="text-[13px] text-gray-500 leading-relaxed">{tool.desc}</p>
           </Link>
         ))}
       </div>
