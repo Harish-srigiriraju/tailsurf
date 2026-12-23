@@ -71,7 +71,7 @@ export const AuthForm = () => {
       return;
     }
     if (form.couponCode.trim() !== "PETSITTER10") {
-      toastr.error("Invalid coupon code. Contact us for beta access.");
+      toastr.error("Invalid coupon code. Email info.tailsurf@gmail.com for beta access.");
       return;
     }
     if (!agreedToTerms) {
