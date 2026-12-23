@@ -49,7 +49,7 @@ const ForgotPassword = () => {
                 <button
                   type="submit"
                   disabled={loading || !email.trim()}
-                  className="mt-5 w-full py-3.5 rounded-full text-sm font-semibold text-white bg-[#3B5AE6] hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="mt-5 w-full py-3.5 rounded-full text-sm font-semibold text-white bg-[#655CBC] hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {loading ? "Sending..." : "Send reset link"}
                 </button>
@@ -68,7 +68,7 @@ const ForgotPassword = () => {
               <p className="text-gray-500 text-sm mt-2 mb-6 max-w-sm mx-auto">
                 If an account exists for <strong>{email}</strong>, we've sent a password reset link. Check your inbox and spam folder.
               </p>
-              <Link to="/register" className="text-sm font-semibold text-[#3B5AE6] hover:underline">
+              <Link to="/register" className="text-sm font-semibold text-[#655CBC] hover:underline">
                 Back to login
               </Link>
             </div>

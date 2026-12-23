@@ -3,15 +3,28 @@ import { useNavigate } from "react-router-dom";
 import { Logo } from "../../ui/ui/Logo";
 import axios from "../../lib/axios";
 
+const RESERVED_WORDS = new Set([
+  "admin", "api", "platform-admin", "register", "login", "profile", "dashboard",
+  "settings", "help", "support", "about", "terms", "privacy", "contact",
+  "billing", "docs", "app", "www", "mail", "ftp", "staging", "dev", "test",
+  "sample-profile", "forgot-password", "reset-password", "availability", "bookings"
+]);
+
+const isValidUsername = (name) => /^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/.test(name) && !RESERVED_WORDS.has(name);
+
 const ClaimUsername = () => {
   const [username, setUsername] = useState(sessionStorage.getItem("claimedUsername") || "");
   const [checking, setChecking] = useState(false);
   const [taken, setTaken] = useState(false);
+  const [formatError, setFormatError] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!username.trim() || username.length < 3) { setTaken(false); setSuggestions([]); return; }
+    if (!username.trim() || username.length < 3) { setTaken(false); setFormatError(""); setSuggestions([]); return; }
+    if (RESERVED_WORDS.has(username)) { setFormatError("This username is reserved"); setTaken(false); setSuggestions([]); return; }
+    if (!/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(username)) { setFormatError("Only lowercase letters, numbers, dots, hyphens allowed"); setTaken(false); setSuggestions([]); return; }
+    setFormatError("");
     const timer = setTimeout(async () => {
       setChecking(true);
       try {
@@ -40,7 +53,7 @@ const ClaimUsername = () => {
 
   const handleContinue = (e) => {
     e.preventDefault();
-    if (!username.trim() || taken) return;
+    if (!username.trim() || taken || formatError) return;
     sessionStorage.setItem("claimedUsername", username);
     const plan = sessionStorage.getItem("plan") || "";
     const isAlreadyPro = plan === "pro_beta_founding" || plan === "pro_trial" || plan === "pro";
@@ -72,10 +85,14 @@ const ClaimUsername = () => {
                   autoFocus
                 />
                 {checking && <div className="w-4 h-4 border-2 border-[#655CBC] border-t-transparent rounded-full animate-spin flex-shrink-0" />}
-                {!checking && username.length >= 3 && !taken && <span className="text-green-500 text-sm flex-shrink-0">✓</span>}
+                {!checking && username.length >= 3 && !taken && !formatError && <span className="text-green-500 text-sm flex-shrink-0">✓</span>}
               </div>
 
-              {taken && (
+              {formatError && (
+                <p className="text-xs text-red-500 font-semibold mt-2 text-left">{formatError}</p>
+              )}
+
+              {taken && !formatError && (
                 <div className="mt-3 text-left">
                   <p className="text-xs text-red-500 font-semibold">This username is already taken</p>
                   <p className="text-[11px] text-gray-400 mt-1">Try one of these:</p>
@@ -94,15 +111,15 @@ const ClaimUsername = () => {
                 </div>
               )}
 
-              {!taken && username.length >= 3 && !checking && (
+              {!taken && !formatError && username.length >= 3 && !checking && (
                 <p className="text-xs text-green-600 mt-2 text-left font-medium">Username available!</p>
               )}
 
               <button
                 type="submit"
-                disabled={!username.trim() || taken || checking}
+                disabled={!username.trim() || taken || checking || !!formatError}
                 className="mt-6 w-full py-4 rounded-full text-base font-semibold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ background: username.trim() && !taken ? '#3B5AE6' : '#e5e7eb', color: username.trim() && !taken ? '#fff' : '#9ca3af' }}
+                style={{ background: username.trim() && !taken && !formatError ? '#655CBC' : '#e5e7eb', color: username.trim() && !taken && !formatError ? '#fff' : '#9ca3af' }}
               >
                 Continue
               </button>
@@ -111,7 +128,7 @@ const ClaimUsername = () => {
         </div>
       </div>
 
-      <div className="hidden lg:flex w-[45%] relative overflow-hidden items-center justify-center" style={{ background: 'linear-gradient(135deg, #43623D 0%, #655CBC 50%, #3B5AE6 100%)' }}>
+      <div className="hidden lg:flex w-[45%] relative overflow-hidden items-center justify-center" style={{ background: 'linear-gradient(135deg, #43623D 0%, #655CBC 50%, #7B6FCE 100%)' }}>
         <div className="absolute top-8 left-8 w-20 h-20 rounded-full" style={{ background: '#C8F169', opacity: 0.6 }} />
         <div className="absolute bottom-12 right-12 w-28 h-28 rounded-full" style={{ background: '#655CBC', opacity: 0.5 }} />
         <div className="relative z-10 bg-white rounded-2xl shadow-2xl p-6 w-72">

@@ -235,7 +235,7 @@ const DashboardSidebar = () => {
             </div>
           ) : (
             <Link to="/register/billing" className="block mt-3 mx-2">
-              <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#3B5AE6] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
+              <button className="w-full py-2 rounded-lg text-[12px] font-bold text-white bg-[#655CBC] hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-1.5">
                 <span>👑</span> UPGRADE
               </button>
             </Link>
@@ -288,7 +288,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
           </button>
         )}
         <div className="flex flex-col gap-3 w-full max-w-[240px]">
-          <a href="/" className="text-sm font-semibold text-white bg-[#3B5AE6] px-6 py-3 rounded-full text-center">Back to homepage</a>
+          <a href="/" className="text-sm font-semibold text-white bg-[#655CBC] px-6 py-3 rounded-full text-center">Back to homepage</a>
           <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-red-500 transition">Log out</button>
         </div>
       </div>
@@ -424,7 +424,7 @@ const Admin = () => {
             ),
           },
           {
-            title: "Calendar Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#3B5AE6", proOnly: true,
+            title: "Calendar Requests", desc: "View and manage appointments", to: "/dashboard/bookings", bg: "#655CBC", proOnly: true,
             mockup: (
               <div className="bg-white rounded-xl shadow-lg p-2.5 w-32 transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
                 <div className="grid grid-cols-5 gap-0.5 mb-1">
@@ -465,7 +465,7 @@ const Admin = () => {
         ].map((tool) => (
           <Link key={tool.title} to={tool.to} className="rounded-2xl overflow-hidden border-2 border-gray-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group bg-white relative">
             {tool.proOnly && !isPro && (
-              <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#3B5AE6] shadow-sm">PRO</span>
+              <span className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold text-white bg-[#655CBC] shadow-sm">PRO</span>
             )}
             <div className="h-32 flex items-center justify-center" style={{ background: tool.bg }}>
               {tool.mockup}

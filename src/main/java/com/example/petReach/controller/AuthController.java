@@ -20,6 +20,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.springframework.scheduling.annotation.Scheduled;
+
 @Slf4j
 @RestController
 @RequestMapping("/auth")  // NEW: Changed to /auth instead of /api/users
@@ -34,8 +36,6 @@ public class AuthController {
     private final JwtUtil jwtUtil;
     private final com.example.petReach.service.ActivityTracker activityTracker;
     private final com.example.petReach.service.EmailService emailService;
-
-    private static final ConcurrentHashMap<String, String[]> resetTokens = new ConcurrentHashMap<>();
 
     // Login attempt tracking for account lockout
     private static final ConcurrentHashMap<String, long[]> loginAttempts = new ConcurrentHashMap<>();
@@ -66,6 +66,12 @@ public class AuthController {
         loginAttempts.remove(email);
     }
 
+    @Scheduled(fixedRate = 900_000)
+    public void cleanupExpiredLoginAttempts() {
+        long now = System.currentTimeMillis();
+        loginAttempts.entrySet().removeIf(e -> now - e.getValue()[1] >= LOCKOUT_MS);
+    }
+
     /** Sanitize user input to prevent XSS */
     private String sanitize(String input) {
         if (input == null) return null;
@@ -76,9 +82,11 @@ public class AuthController {
     @PostMapping("/signup")
     public ResponseEntity<String> signup(@RequestBody UserProfile user) {
         try {
-            // Password minimum requirements
-            if (user.getPassword() == null || user.getPassword().length() < 8) {
-                return ResponseEntity.badRequest().body("Password must be at least 8 characters");
+            if (user.getPassword() == null || user.getPassword().length() < 8
+                    || !user.getPassword().matches(".*[A-Z].*")
+                    || !user.getPassword().matches(".*[a-z].*")
+                    || !user.getPassword().matches(".*[0-9].*")) {
+                return ResponseEntity.badRequest().body("Password must be at least 8 characters with an uppercase letter, lowercase letter, and number");
             }
 
             if (user.getEmail() == null || !user.getEmail().matches("^\\S+@\\S+\\.\\S+$")) {
@@ -209,7 +217,9 @@ public class AuthController {
             }
 
             String token = UUID.randomUUID().toString();
-            resetTokens.put(token, new String[]{email, String.valueOf(System.currentTimeMillis() + 3600000)});
+            user.setResetToken(token);
+            user.setResetTokenExpiry(System.currentTimeMillis() + 3600000);
+            userProfileService.saveUser(user);
 
             String resetLink = "https://tailsurf.com/reset-password?token=" + token;
             String emailBody = "Hi " + user.getFirstName() + ",\n\n"
@@ -240,27 +250,30 @@ public class AuthController {
             return ResponseEntity.badRequest().body(Map.of("message", "Token and password are required"));
         }
 
-        if (newPassword.length() < 8) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Password must be at least 8 characters"));
+        if (newPassword.length() < 8
+                || !newPassword.matches(".*[A-Z].*")
+                || !newPassword.matches(".*[a-z].*")
+                || !newPassword.matches(".*[0-9].*")) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Password must be at least 8 characters with an uppercase letter, lowercase letter, and number"));
         }
 
-        String[] tokenData = resetTokens.get(token);
-        if (tokenData == null) {
+        UserProfile user = userRepository.findByResetToken(token);
+        if (user == null) {
             return ResponseEntity.badRequest().body(Map.of("message", "Invalid or expired reset link"));
         }
 
-        long expiry = Long.parseLong(tokenData[1]);
-        if (System.currentTimeMillis() > expiry) {
-            resetTokens.remove(token);
+        if (user.getResetTokenExpiry() == null || System.currentTimeMillis() > user.getResetTokenExpiry()) {
+            user.setResetToken(null);
+            user.setResetTokenExpiry(null);
+            userProfileService.saveUser(user);
             return ResponseEntity.badRequest().body(Map.of("message", "Reset link has expired. Please request a new one."));
         }
 
-        String email = tokenData[0];
         try {
-            UserProfile user = userProfileService.getUserProfile(email);
             user.setPassword(passwordEncoder.encode(newPassword));
-            userProfileService.updateUser(user.getId(), user);
-            resetTokens.remove(token);
+            user.setResetToken(null);
+            user.setResetTokenExpiry(null);
+            userProfileService.saveUser(user);
             activityTracker.track("PASSWORD_RESET", user.getId(), user.getFirstName(), "Password reset via email");
             return ResponseEntity.ok(Map.of("message", "Password reset successfully. You can now log in."));
         } catch (Exception e) {

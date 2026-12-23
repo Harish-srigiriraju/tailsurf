@@ -34,7 +34,7 @@ function Header() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowContact(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#3B5AE6] rounded-full hover:opacity-90 transition whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#655CBC] rounded-full hover:opacity-90 transition whitespace-nowrap"
           >
             <FiMail className="text-xs text-white" />
             <span className="text-[11px] font-semibold text-white">Contact {userName || "Sitter"}</span>

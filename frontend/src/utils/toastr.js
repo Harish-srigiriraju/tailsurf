@@ -43,7 +43,7 @@ const CreateToastr = () => {
         .Toastify__toast--success { border-left: 3px solid #43623D; }
         .Toastify__toast--error { border-left: 3px solid #ef4444; }
         .Toastify__toast--warning { border-left: 3px solid #f59e0b; }
-        .Toastify__toast--info { border-left: 3px solid #3B5AE6; }
+        .Toastify__toast--info { border-left: 3px solid #655CBC; }
         .Toastify__toast-body { padding: 0 !important; }
         .Toastify__toast { margin-bottom: 6px !important; }
       `}</style>

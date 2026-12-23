@@ -13,6 +13,10 @@ import java.util.Map;
 @Getter
 @Setter
 @Entity
+@Table(name = "user_profile", indexes = {
+    @Index(name = "idx_user_email", columnList = "email"),
+    @Index(name = "idx_user_username", columnList = "userName")
+})
 public class UserProfile {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -42,6 +46,11 @@ public class UserProfile {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDate planExpiresAt;
     private Integer profileViews = 0;
+
+    @JsonIgnore
+    private String resetToken;
+    @JsonIgnore
+    private Long resetTokenExpiry;
 
     @ElementCollection
     @CollectionTable(name = "user_service_catalog", joinColumns = @JoinColumn(name = "user_id"))

@@ -21,4 +21,6 @@ public interface ScheduleSlotRepository extends JpaRepository<ScheduleSlot, Long
     Optional<ScheduleSlot> findByIdWithLock(@Param("id") Long id);
 
     ScheduleSlot findByCancelToken(String cancelToken);
+
+    void deleteByUserProfileId(Long userProfileId);
 }

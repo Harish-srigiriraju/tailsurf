@@ -23,12 +23,12 @@ const Billing = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mt-8 justify-center">
             <Link to="/register/trial">
-              <button className="px-6 py-3 rounded-full text-sm font-semibold text-[#3B5AE6] border-2 border-[#3B5AE6] hover:bg-blue-50 transition-all flex items-center gap-2">
+              <button className="px-6 py-3 rounded-full text-sm font-semibold text-[#655CBC] border-2 border-[#655CBC] hover:bg-purple-50 transition-all flex items-center gap-2">
                 <FiArrowLeft className="text-sm" /> Back to plans
               </button>
             </Link>
             <Link to="/dashboard">
-              <button className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#3B5AE6] hover:opacity-90 transition-all">
+              <button className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#655CBC] hover:opacity-90 transition-all">
                 Go to dashboard
               </button>
             </Link>

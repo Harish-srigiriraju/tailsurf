@@ -82,8 +82,8 @@ const TrialUpsell = () => {
                 {freeFeatures.map((f, i) => (
                   <div key={i} className="flex items-center gap-3">
                     {f.included ? (
-                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#3B5AE6]/10 flex items-center justify-center">
-                        <FiCheck className="text-[#3B5AE6] text-xs" strokeWidth={3} />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#655CBC]/10 flex items-center justify-center">
+                        <FiCheck className="text-[#655CBC] text-xs" strokeWidth={3} />
                       </div>
                     ) : (
                       <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center">
@@ -97,7 +97,7 @@ const TrialUpsell = () => {
 
               <button
                 onClick={handleFree}
-                className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-[#3B5AE6] hover:opacity-90 transition-all"
+                className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-[#655CBC] hover:opacity-90 transition-all"
               >
                 Continue with Free
               </button>
@@ -107,10 +107,10 @@ const TrialUpsell = () => {
           {/* Pro Plan — highlighted */}
           <div className="flex-1 flex flex-col">
             <div className="flex justify-center mb-2">
-              <span className="px-4 py-1 rounded-full text-xs font-bold text-white" style={{ background: '#3B5AE6' }}>RECOMMENDED</span>
+              <span className="px-4 py-1 rounded-full text-xs font-bold text-white" style={{ background: '#655CBC' }}>RECOMMENDED</span>
             </div>
-            <div className="border-2 rounded-2xl p-6 sm:p-8 flex flex-col flex-1 relative overflow-hidden bg-white shadow-2xl shadow-[#3B5AE6]/10" style={{ borderColor: '#3B5AE6' }}>
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#3B5AE6]" />
+            <div className="border-2 rounded-2xl p-6 sm:p-8 flex flex-col flex-1 relative overflow-hidden bg-white shadow-2xl shadow-[#655CBC]/10" style={{ borderColor: '#655CBC' }}>
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#655CBC]" />
               <div className="mb-6">
                 <h3 className="text-lg font-bold text-gray-900">Pro</h3>
               <div className="flex items-baseline gap-1 mt-2">
@@ -125,8 +125,8 @@ const TrialUpsell = () => {
             <div className="flex-1 space-y-3 mb-8">
               {proFeatures.map((f, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#3B5AE6]/10 flex items-center justify-center">
-                    <FiCheck className="text-[#3B5AE6] text-xs" strokeWidth={3} />
+                  <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#655CBC]/10 flex items-center justify-center">
+                    <FiCheck className="text-[#655CBC] text-xs" strokeWidth={3} />
                   </div>
                   <span className="text-sm text-gray-700">{f.text}</span>
                 </div>

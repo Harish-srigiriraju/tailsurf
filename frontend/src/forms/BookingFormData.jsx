@@ -259,7 +259,7 @@ export const BookingFormData = () => {
         {/* Section: Instructions */}
         <div className="mb-8">
           <h3 className="text-xs font-bold text-gray-800 uppercase tracking-widest mb-4 flex items-center gap-2">
-            <div className="w-5 h-5 rounded bg-[#3B5AE6]/10 flex items-center justify-center"><FiEdit3 className="text-[#3B5AE6] text-[10px]" /></div>
+            <div className="w-5 h-5 rounded bg-[#655CBC]/10 flex items-center justify-center"><FiEdit3 className="text-[#655CBC] text-[10px]" /></div>
             Special Instructions <span className="text-gray-400 font-normal normal-case tracking-normal text-[10px]">(optional)</span>
           </h3>
           <textarea

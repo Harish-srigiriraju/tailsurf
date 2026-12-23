@@ -19,7 +19,7 @@ export const ProGate = ({ children, feature = "This feature" }) => {
         Upgrade to Tailsurf Pro to access online request calendar, invoicing, email notifications, and more.
       </p>
       <Link to="/register/trial">
-        <button className="px-6 py-3 text-sm font-semibold text-white bg-[#3B5AE6] rounded-full hover:opacity-90 transition-all">
+        <button className="px-6 py-3 text-sm font-semibold text-white bg-[#655CBC] rounded-full hover:opacity-90 transition-all">
           Upgrade to Pro — $29/mo
         </button>
       </Link>

@@ -83,7 +83,6 @@ export const SampleProfile = () => {
                     <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
                   </div>
                   <h3 className="text-sm font-bold text-gray-900 mt-2" style={{ fontFamily: "'DM Sans', sans-serif" }}>Sarah Reel</h3>
-                  <span className="inline-block mt-1 text-[7px] font-bold px-2 py-0.5 rounded-full" style={{ background: '#C8F169', color: '#2a3e26' }}>🐾 Day One Sitter</span>
                   <p className="text-[8px] text-gray-500 mt-1">New York City, NY</p>
                   <p className="text-[8px] text-gray-600 mt-1.5 leading-relaxed text-center">Hi! I'm Sarah. Being a pet owner myself I know the importance of leaving your furry friends in good hands.</p>
                   <div className="flex gap-3 mt-2">
@@ -200,7 +199,6 @@ export const SampleProfile = () => {
                     <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
                   </div>
                   <h3 className="text-sm font-bold text-gray-900 mt-2">Sarah Reel</h3>
-                  <span className="inline-block mt-1 text-[7px] font-bold px-2 py-0.5 rounded-full" style={{ background: '#C8F169', color: '#2a3e26' }}>🐾 Day One Sitter</span>
                   <p className="text-[8px] text-gray-600 mt-1.5 leading-relaxed text-center">Hi! I'm Sarah. Being a pet owner myself I know the importance of leaving your furry friends in good hands.</p>
                   <div className="w-full mt-2.5 py-2 text-[9px] font-bold rounded-xl text-white text-center" style={{ background: '#655CBC' }}>Contact Sarah</div>
                 </div>

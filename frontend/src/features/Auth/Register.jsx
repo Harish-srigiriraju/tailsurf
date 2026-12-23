@@ -15,7 +15,7 @@ const Register = () => {
       </div>
 
       {/* Right — Visual showcase (desktop only) */}
-      <div className="hidden lg:flex w-[45%] relative overflow-hidden flex-col items-center justify-center py-10 px-8" style={{ background: '#3B5AE6' }}>
+      <div className="hidden lg:flex w-[45%] relative overflow-hidden flex-col items-center justify-center py-10 px-8" style={{ background: '#655CBC' }}>
         <div className="text-center mb-8">
           <p className="text-xl font-extrabold text-white leading-snug mb-4">Your pet sitting business deserves the spotlight</p>
         </div>

@@ -61,11 +61,12 @@ public class AnalyticsController {
 
         double totalRevenue = 0;
         for (ScheduleSlot slot : bookedSlots) {
-            if (user.getServiceCatalog() != null && !user.getServiceCatalog().isEmpty()) {
-                try {
-                    totalRevenue += user.getServiceCatalog().get(0).getPrice().doubleValue();
-                } catch (Exception e) {
-                    // skip
+            if (user.getServiceCatalog() != null && slot.getServiceType() != null) {
+                for (var svc : user.getServiceCatalog()) {
+                    if (svc.getServiceName() != null && svc.getServiceName().equalsIgnoreCase(slot.getServiceType()) && svc.getPrice() != null) {
+                        totalRevenue += svc.getPrice().doubleValue();
+                        break;
+                    }
                 }
             }
         }

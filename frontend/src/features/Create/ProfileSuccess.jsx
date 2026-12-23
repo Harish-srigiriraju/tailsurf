@@ -8,8 +8,6 @@ const ProfileSuccess = () => {
 
   const userName = sessionStorage.getItem("userName");
   const userID = sessionStorage.getItem("userId");
-  const isFoundingSitter = sessionStorage.getItem("couponCode") === "PETSITTER10" ||
-                           sessionStorage.getItem("plan") === "pro_beta_founding";
 
   const storeUrl = `${userName}-${userID}`;
   const profileLink = `${window.location.origin}/profile/${storeUrl}`;
@@ -42,47 +40,17 @@ const ProfileSuccess = () => {
       <div className="mb-10"><Logo /></div>
 
       <div className="max-w-lg w-full text-center">
-        {/* Day One Sitter Badge */}
-        {isFoundingSitter && (
-          <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold" style={{ background: '#43623D', color: '#C8F169' }}>
-            <span>&#11088;</span> Day One Sitter
-          </div>
-        )}
-
         {/* Success icon */}
-        <div className="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-5" style={{ background: isFoundingSitter ? 'rgba(67,98,61,0.1)' : '#f0fdf4' }}>
+        <div className="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-5" style={{ background: '#f0fdf4' }}>
           <FiCheck className="text-3xl" style={{ color: '#43623D' }} strokeWidth={3} />
         </div>
 
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          {isFoundingSitter ? "Welcome, Day One Sitter!" : "Your profile is live!"}
+          Your profile is live!
         </h1>
         <p className="text-[14px] text-gray-400 mb-8">
-          {isFoundingSitter
-            ? "You're one of our first 10 sitters. Your Pro plan is active for 6 months — thank you for believing in us early."
-            : "Your pet sitter profile has been created and is now visible to clients."
-          }
+          Your Pro plan is active for 6 months — thank you for joining the beta.
         </p>
-
-        {/* Founding sitter perks */}
-        {isFoundingSitter && (
-          <div className="rounded-xl border-2 p-5 mb-6 text-left" style={{ borderColor: '#43623D', background: 'rgba(67,98,61,0.04)' }}>
-            <h3 className="text-[13px] font-bold mb-3" style={{ color: '#43623D' }}>Your Day One Sitter perks</h3>
-            <div className="space-y-2">
-              {[
-                { icon: "&#9889;", text: "6 months Pro — free" },
-                { icon: "&#11088;", text: "Day One Sitter badge on your profile" },
-                { icon: "&#128640;", text: "Featured on our launch page" },
-                { icon: "&#128172;", text: "Direct line to the founders for feedback" },
-              ].map((perk, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <span className="text-sm" dangerouslySetInnerHTML={{ __html: perk.icon }} />
-                  <span className="text-[13px] text-gray-700">{perk.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* URL card */}
         <div className="bg-gray-50 rounded-xl border border-gray-200 p-5 mb-6">

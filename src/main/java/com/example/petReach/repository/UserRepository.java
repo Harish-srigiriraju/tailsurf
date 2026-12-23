@@ -13,4 +13,6 @@ public interface UserRepository extends JpaRepository<UserProfile, Long> {
 
     @Query("SELECT CASE WHEN COUNT(u) > 0 THEN true ELSE false END FROM UserProfile u WHERE LOWER(REPLACE(u.firstName, ' ', '')) = :normalized")
     boolean existsByFirstNameIgnoreCaseNormalized(@Param("normalized") String normalized);
+
+    UserProfile findByResetToken(String resetToken);
 }

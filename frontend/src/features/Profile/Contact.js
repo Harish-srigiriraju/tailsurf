@@ -73,12 +73,6 @@ const Contact = () => {
           {profileData?.firstName} {profileData?.lastName}
         </h1>
 
-        {profileData?.isFoundingSitter && (
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold mt-2 cursor-default" style={{ background: '#C8F169', color: '#2a3e26' }}>
-            🐾 Day One Sitter
-          </span>
-        )}
-
         {profileData?.city && (
           <p className="mt-2 text-sm font-medium text-gray-500">
             {profileData.city}, {profileData.state}

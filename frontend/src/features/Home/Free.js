@@ -46,12 +46,12 @@ const TierCard = ({ tier, redirectPath, proPath }) => (
   <div
     className={`relative flex flex-col rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
       tier.highlighted
-        ? "bg-white shadow-2xl shadow-blue-500/10 border-2 border-[#3B5AE6] hover:shadow-blue-500/20"
+        ? "bg-white shadow-2xl shadow-purple-500/10 border-2 border-[#655CBC] hover:shadow-blue-500/20"
         : "bg-white shadow-lg shadow-gray-200/50 border border-gray-200 hover:shadow-xl"
     }`}
   >
     {tier.highlighted && (
-      <div className="absolute top-0 left-0 right-0 h-1 bg-[#3B5AE6]" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-[#655CBC]" />
     )}
 
     <div className={`px-6 sm:px-8 pt-8 pb-6`}>
@@ -74,7 +74,7 @@ const TierCard = ({ tier, redirectPath, proPath }) => (
           className={`w-full font-semibold rounded-full text-base px-6 py-3.5 transition-all duration-200 ${
             tier.highlighted
               ? "text-gray-900 shadow-lg hover:shadow-xl hover:scale-[1.02]"
-              : "text-white bg-[#3B5AE6] hover:opacity-90"
+              : "text-white bg-[#655CBC] hover:opacity-90"
           }`}
           style={tier.highlighted ? { background: '#C8F169' } : {}}
         >
@@ -92,7 +92,7 @@ const TierCard = ({ tier, redirectPath, proPath }) => (
         <div key={i} className="flex items-center gap-3">
           {f.included ? (
             <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
-              <FiCheck className="text-[#3B5AE6] text-xs" strokeWidth={3} />
+              <FiCheck className="text-[#655CBC] text-xs" strokeWidth={3} />
             </div>
           ) : (
             <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center">

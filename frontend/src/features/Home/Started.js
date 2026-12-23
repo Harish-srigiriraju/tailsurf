@@ -19,7 +19,7 @@ export const Started = () => {
     <div className="w-full py-12 lg:py-28 px-6 sm:px-10 bg-white">
       <div className="max-w-[800px] mx-auto">
         {/* Pink organic blob */}
-        <div className="relative rounded-[32px] sm:rounded-[60px] overflow-hidden py-10 lg:py-24 px-5 sm:px-8" style={{ background: '#3B5AE6' }}>
+        <div className="relative rounded-[32px] sm:rounded-[60px] overflow-hidden py-10 lg:py-24 px-5 sm:px-8" style={{ background: '#655CBC' }}>
           <div className="relative z-10 text-center">
             <h2 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-6">
               Sign up free

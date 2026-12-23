@@ -11,7 +11,7 @@ export const SetupInMinutes = () => {
   const redirectPath = useUserRedirect();
 
   return (
-    <div className="w-full py-12 lg:py-28 px-6 sm:px-10" style={{ background: '#3B5AE6' }}>
+    <div className="w-full py-12 lg:py-28 px-6 sm:px-10" style={{ background: '#655CBC' }}>
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-20">
           {/* Left — Phone mockup */}
@@ -42,7 +42,7 @@ export const SetupInMinutes = () => {
             <div className="mt-10 space-y-5">
               {steps.map((s) => (
                 <div key={s.num} className="flex items-start gap-4 text-left">
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm" style={{ background: '#C8F169', color: '#3B5AE6' }}>
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm" style={{ background: '#C8F169', color: '#655CBC' }}>
                     {s.num}
                   </div>
                   <div>

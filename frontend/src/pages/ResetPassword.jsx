@@ -34,7 +34,7 @@ const ResetPassword = () => {
         <Logo />
         <h1 className="text-xl font-bold text-gray-900 mt-6 mb-2">Invalid reset link</h1>
         <p className="text-sm text-gray-500 mb-6">This link is missing or malformed.</p>
-        <Link to="/forgot-password" className="text-sm font-semibold text-[#3B5AE6] hover:underline">Request a new link</Link>
+        <Link to="/forgot-password" className="text-sm font-semibold text-[#655CBC] hover:underline">Request a new link</Link>
       </div>
     );
   }
@@ -77,7 +77,7 @@ const ResetPassword = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-[#3B5AE6] hover:opacity-90 transition disabled:opacity-40"
+                  className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-[#655CBC] hover:opacity-90 transition disabled:opacity-40"
                 >
                   {loading ? "Resetting..." : "Reset password"}
                 </button>
@@ -90,7 +90,7 @@ const ResetPassword = () => {
               </div>
               <h1 className="text-2xl font-bold text-gray-900">Password reset!</h1>
               <p className="text-gray-500 text-sm mt-2 mb-6">You can now log in with your new password.</p>
-              <Link to="/register" className="text-sm font-semibold text-white bg-[#3B5AE6] px-8 py-3 rounded-full hover:opacity-90 transition">
+              <Link to="/register" className="text-sm font-semibold text-white bg-[#655CBC] px-8 py-3 rounded-full hover:opacity-90 transition">
                 Go to login
               </Link>
             </div>

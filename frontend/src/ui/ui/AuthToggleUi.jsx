@@ -8,13 +8,13 @@ export const AuthToggle = ({ activeBtn, setActiveBtn }) => {
           onClick={() => setActiveBtn(index)}
           className={`flex-1 pb-3 text-sm font-semibold text-center transition-all duration-200 relative ${
             activeBtn === index
-              ? "text-[#3B5AE6]"
+              ? "text-[#655CBC]"
               : "text-gray-400 hover:text-gray-600"
           }`}
         >
           {btn}
           {activeBtn === index && (
-            <div className="absolute bottom-0 left-1/4 right-1/4 h-0.5 bg-[#3B5AE6] rounded-full" />
+            <div className="absolute bottom-0 left-1/4 right-1/4 h-0.5 bg-[#655CBC] rounded-full" />
           )}
         </button>
       ))}

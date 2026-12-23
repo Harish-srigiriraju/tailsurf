@@ -96,9 +96,6 @@ const LivePreview = React.memo(({ profileData }) => {
                     <div className="w-full h-full bg-gray-100 flex items-center justify-center text-sm">🐾</div>
                   )}
                 </div>
-                {editData?.isFoundingSitter && (
-                  <span className="absolute right-2 bottom-0 text-[4px] font-bold px-1 py-0.5 rounded-full" style={{ background: '#C8F169', color: '#2a3e26' }}>🐾 Day One</span>
-                )}
               </div>
               <div className="text-center px-2 mt-1">
                 <h3 className="text-[10px] font-bold text-gray-900 truncate">{profileData?.firstName || "Your"} {profileData?.lastName || "Name"}</h3>
@@ -108,8 +105,8 @@ const LivePreview = React.memo(({ profileData }) => {
                 {profileData?.city && <p className="text-[5px] text-gray-500 mt-0.5">📍 {profileData.city}, {profileData.state}</p>}
               </div>
               <div className="flex items-stretch gap-1 px-2 mt-1.5">
-                <div className="flex-1 py-1.5 text-[6px] font-bold rounded-lg text-white text-center" style={{ background: '#3B5AE6' }}>Contact</div>
-                <div className="w-6 rounded-lg bg-[#3B5AE6]/10 flex items-center justify-center text-[7px] text-[#3B5AE6]">
+                <div className="flex-1 py-1.5 text-[6px] font-bold rounded-lg text-white text-center" style={{ background: '#655CBC' }}>Contact</div>
+                <div className="w-6 rounded-lg bg-[#655CBC]/10 flex items-center justify-center text-[7px] text-[#655CBC]">
                   <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </div>
               </div>
@@ -136,7 +133,7 @@ const LivePreview = React.memo(({ profileData }) => {
                           <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
                         </div>
                       </div>
-                      <span className="text-[4px] font-bold px-1.5 py-0.5 rounded-full text-white flex-shrink-0" style={{ background: '#3B5AE6' }}>Request</span>
+                      <span className="text-[4px] font-bold px-1.5 py-0.5 rounded-full text-white flex-shrink-0" style={{ background: '#655CBC' }}>Request</span>
                     </div>
                   ))}
                 </div>

@@ -234,14 +234,14 @@ const AvailabilityManager = () => {
           onClick={() => setActiveTab("short")}
           className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-all relative ${
             activeTab === "short"
-              ? "text-[#3B5AE6]"
+              ? "text-[#655CBC]"
               : "text-gray-400 hover:text-gray-600"
           }`}
         >
           <MdPets className="text-base" />
           Short Sessions
           <span className="text-[9px] text-gray-400 font-normal">30min / 60min</span>
-          {activeTab === "short" && <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#3B5AE6] rounded-full" />}
+          {activeTab === "short" && <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#655CBC] rounded-full" />}
         </button>
       </div>
 

@@ -8,4 +8,5 @@ import java.util.List;
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
     List<Invoice> findByUserProfileId(Long userId);
 
+    void deleteByUserProfileId(Long userProfileId);
 }

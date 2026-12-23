@@ -1,22 +1,36 @@
 package com.example.petReach.service;
 
+import com.example.petReach.entity.ScheduleSlot;
 import com.example.petReach.entity.UserProfile;
-import com.example.petReach.repository.UserRepository;
-import com.example.petReach.repository.UserProfileService;
+import com.example.petReach.repository.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 @Service
 public class UserProfileServiceImpl implements UserProfileService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ScheduleSlotRepository scheduleSlotRepository;
+    private final InvoiceRepository invoiceRepository;
+    private final ActivityLogRepository activityLogRepository;
+    private final ErrorLogRepository errorLogRepository;
+    private final ClientRepository clientRepository;
 
-
-    public UserProfileServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserProfileServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                                  ScheduleSlotRepository scheduleSlotRepository, InvoiceRepository invoiceRepository,
+                                  ActivityLogRepository activityLogRepository, ErrorLogRepository errorLogRepository,
+                                  ClientRepository clientRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.scheduleSlotRepository = scheduleSlotRepository;
+        this.invoiceRepository = invoiceRepository;
+        this.activityLogRepository = activityLogRepository;
+        this.errorLogRepository = errorLogRepository;
+        this.clientRepository = clientRepository;
     }
 
     @Override
@@ -89,12 +103,24 @@ public class UserProfileServiceImpl implements UserProfileService {
 
 
     @Override
+    @Transactional
     public void deleteUser(Long id) {
-        // Check if the user exists before deleting
         if (!userRepository.existsById(id)) {
             throw new RuntimeException("UserProfile not found with id: " + id);
         }
 
+        List<ScheduleSlot> slots = scheduleSlotRepository.findByUserProfileId(id);
+        List<Long> clientIds = slots.stream()
+                .map(ScheduleSlot::getClientId)
+                .filter(cid -> cid != null)
+                .distinct()
+                .collect(Collectors.toList());
+
+        scheduleSlotRepository.deleteByUserProfileId(id);
+        invoiceRepository.deleteByUserProfileId(id);
+        activityLogRepository.deleteByUserId(id);
+        errorLogRepository.deleteByUserId(id);
+        clientRepository.deleteAllById(clientIds);
         userRepository.deleteById(id);
     }
     @Override

@@ -24,4 +24,6 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
 
     @Query("SELECT CAST(a.timestamp AS date), COUNT(a) FROM ActivityLog a WHERE a.action = :action AND a.timestamp >= :since GROUP BY CAST(a.timestamp AS date) ORDER BY CAST(a.timestamp AS date)")
     List<Object[]> dailyCountByAction(String action, LocalDateTime since);
+
+    void deleteByUserId(Long userId);
 }

@@ -3,6 +3,7 @@ package com.example.petReach.config;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -16,6 +17,12 @@ public class RateLimitFilter implements Filter {
     private final Map<String, RateInfo> requestCounts = new ConcurrentHashMap<>();
     private static final int MAX_REQUESTS_PER_MINUTE = 30;
     private static final int MAX_AUTH_REQUESTS_PER_MINUTE = 5;
+
+    @Scheduled(fixedRate = 300_000)
+    public void cleanupStaleEntries() {
+        long now = System.currentTimeMillis();
+        requestCounts.entrySet().removeIf(e -> now - e.getValue().windowStart > 120_000);
+    }
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)

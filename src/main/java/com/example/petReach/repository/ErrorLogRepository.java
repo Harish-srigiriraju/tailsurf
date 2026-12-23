@@ -27,4 +27,6 @@ public interface ErrorLogRepository extends JpaRepository<ErrorLog, Long> {
 
     @Query("SELECT e.path, COUNT(e) as cnt FROM ErrorLog e WHERE e.timestamp >= :since GROUP BY e.path ORDER BY cnt DESC")
     List<Object[]> topErrorPaths(LocalDateTime since);
+
+    void deleteByUserId(Long userId);
 }

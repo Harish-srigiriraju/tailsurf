@@ -16,6 +16,9 @@ import java.util.List;
 @Entity
 @Getter @Setter @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "invoice", indexes = {
+    @Index(name = "idx_invoice_user_profile_id", columnList = "user_profile_id")
+})
 public class Invoice {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)

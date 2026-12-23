@@ -7,7 +7,12 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Getter @Setter
+@Getter
+@Setter
+@Table(name = "schedule_slot", indexes = {
+    @Index(name = "idx_slot_user_profile_id", columnList = "userProfileId"),
+    @Index(name = "idx_slot_client_id", columnList = "clientId")
+})
 public class ScheduleSlot {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
