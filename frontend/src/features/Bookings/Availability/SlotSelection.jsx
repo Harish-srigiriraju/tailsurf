@@ -216,39 +216,37 @@ const AvailabilityManager = () => {
   return (
     <div className="space-y-5">
       {/* Tab switcher */}
-      <div className="flex border-b border-gray-200 bg-white rounded-t-xl px-4">
+      <div className="flex gap-1 p-1 bg-gray-100 rounded-xl w-fit">
         <button
           onClick={() => setActiveTab("extended")}
-          className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-all relative ${
+          className={`flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
             activeTab === "extended"
-              ? "text-[#43623D]"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-white text-gray-900 shadow-sm"
+              : "text-gray-500 hover:text-gray-700"
           }`}
         >
           <PiBedLight className="text-base" />
           Extended Stay
-          <span className="text-[9px] text-gray-400 font-normal">Overnight / Day</span>
-          {activeTab === "extended" && <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#43623D] rounded-full" />}
+          <span className="text-[10px] text-gray-400 font-normal ml-0.5">Overnight / Day</span>
         </button>
         <button
           onClick={() => setActiveTab("short")}
-          className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-all relative ${
+          className={`flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
             activeTab === "short"
-              ? "text-[#655CBC]"
-              : "text-gray-400 hover:text-gray-600"
+              ? "bg-white text-gray-900 shadow-sm"
+              : "text-gray-500 hover:text-gray-700"
           }`}
         >
           <MdPets className="text-base" />
           Short Sessions
-          <span className="text-[9px] text-gray-400 font-normal">30min / 60min</span>
-          {activeTab === "short" && <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#655CBC] rounded-full" />}
+          <span className="text-[10px] text-gray-400 font-normal ml-0.5">30min / 60min</span>
         </button>
       </div>
 
       {/* Extended Stay Section */}
-      <section className={`bg-white rounded-xl border border-gray-200 p-5 ${activeTab !== "extended" ? "hidden" : ""}`}>
+      <section className={`bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6 ${activeTab !== "extended" ? "hidden" : ""}`}>
         <div>
-          <p className="text-[12px] text-gray-500 mb-1">
+          <p className="text-[13px] text-gray-500 mb-1">
             Toggle dates on/off for boarding, day care, and overnight services.
           </p>
           <p className="flex items-center gap-1.5 mt-3 text-[13px] text-gray-700 font-medium">
@@ -341,7 +339,7 @@ const AvailabilityManager = () => {
       </section>
 
       {/* Short Sessions Section */}
-      <section className={`bg-white rounded-xl border border-gray-200 p-5 ${activeTab !== "short" ? "hidden" : ""}`}>
+      <section className={`bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6 ${activeTab !== "short" ? "hidden" : ""}`}>
         <div className="w-full flex items-start justify-between">
           <div>
             <p className="text-[12px] text-gray-500 mb-1">

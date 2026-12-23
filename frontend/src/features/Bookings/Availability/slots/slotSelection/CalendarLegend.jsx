@@ -2,12 +2,11 @@ import { GoDotFill } from "react-icons/go";
 
 export function CalendarLegend({ items }) {
   return (
-    <div className="bg-gray-50 rounded-xl border border-gray-200 p-4 mt-4">
-      <h3 className="text-[12px] font-semibold text-gray-900 mb-2">Calendar Legend</h3>
+    <div className="flex items-center gap-5 mt-4 px-1">
       {items.map(({ color, label }) => (
-        <div className="flex items-center gap-2 py-1" key={label}>
-          <GoDotFill className="text-[10px]" style={{ color }} />
-          <span className="text-[12px] text-gray-600">{label}</span>
+        <div className="flex items-center gap-2" key={label}>
+          <span className="w-2 h-2 rounded-full" style={{ background: color }} />
+          <span className="text-[12px] text-gray-500">{label}</span>
         </div>
       ))}
     </div>

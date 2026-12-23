@@ -27,39 +27,35 @@ export const CalendarGrid = React.memo(function CalendarGrid({
   const days = useMemo(() => generateCalendarDays(), [generateCalendarDays]);
 
   return (
-    <div className="grid grid-cols-7 gap-4">
+    <div className="grid grid-cols-7 gap-2">
       {days.map((date, idx) => {
         if (!date) return <div key={idx} />;
 
         const dateStr = date.toLocaleDateString("en-CA");
         const isPast = dateStr < todayStr;
+        const isToday = dateStr === todayStr;
         const isAvailable = availableDateSet.has(dateStr);
-
-        const textColor = isAvailable
-          ? slotType === "ONLY_HOURLY"
-            ? "text-blue-600"
-            : "text-green-600"
-          : "text-red-600";
-
-        const borderColor = isAvailable
-          ? slotType === "ONLY_HOURLY"
-            ? "border-blue-600"
-            : "border-green-600"
-          : "border-gray-200";
 
         return (
           <div
             key={idx}
-            className={`w-10 h-10 flex items-center justify-center hover:bg-[#e0dada8a] border rounded ${
+            className={`w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-150 relative ${
               isPast
-                ? "bg-gray-100 cursor-not-allowed opacity-40"
-                : "cursor-pointer"
-            } ${borderColor}`}
+                ? "opacity-30 cursor-not-allowed"
+                : isAvailable
+                ? "bg-green-50 hover:bg-green-100 cursor-pointer"
+                : "hover:bg-gray-50 cursor-pointer"
+            } ${isToday ? "ring-2 ring-gray-900 ring-offset-1" : ""}`}
             onClick={() => !isPast && onDateClick(dateStr)}
           >
-            <span className={`text-[13px] font-semibold ${textColor}`}>
+            <span className={`text-[13px] font-semibold ${
+              isAvailable ? "text-green-700" : isPast ? "text-gray-400" : "text-gray-700"
+            }`}>
               {date.getDate()}
             </span>
+            {isAvailable && (
+              <span className="absolute bottom-1 w-1 h-1 rounded-full bg-green-500" />
+            )}
           </div>
         );
       })}
