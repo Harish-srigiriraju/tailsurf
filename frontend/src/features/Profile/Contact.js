@@ -68,7 +68,7 @@ const Contact = () => {
       <div className="flex flex-col items-center text-center">
         <Avatar imgURL={profileData?.profilePhoto} />
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mt-4" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mt-4" style={{ fontFamily: "'DM Sans', 'Inter', sans-serif" }}>
           {profileData?.firstName} {profileData?.lastName}
         </h1>
 
@@ -79,13 +79,13 @@ const Contact = () => {
         )}
 
         {profileData?.city && (
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm font-medium" style={{ color: '#3d5a3d' }}>
             {profileData.city}, {profileData.state}
           </p>
         )}
 
         {profileData?.bio && (
-          <p className="text-[15px] text-gray-600 mt-3 leading-relaxed">
+          <p className="text-[15px] mt-3 leading-relaxed font-normal" style={{ color: '#3d5a3d' }}>
             {profileData.bio}
           </p>
         )}

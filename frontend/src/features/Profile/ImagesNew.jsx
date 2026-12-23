@@ -54,7 +54,7 @@ const ImageGrid = () => {
   return (
     <div className="px-5 py-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest">Gallery</h2>
+        <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: '#2a4a2a' }}>Gallery</h2>
         <div className="flex gap-1.5">
           <button
             onClick={() => scroll(-1)}
