@@ -25,23 +25,23 @@ const Avatar = ({ imgURL }) => {
   );
 };
 
-const SOCIAL_CONFIG = {
-  Facebook: { icon: <FaFacebookF />, bg: "bg-[#1877F2]", hoverBg: "hover:bg-[#1460c8]" },
-  Instagram: { icon: <FaInstagram />, bg: "bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]", hoverBg: "hover:opacity-80" },
-  TikTok: { icon: <FaTiktok />, bg: "bg-[#010101]", hoverBg: "hover:bg-[#333]" },
+const SOCIAL_ICONS = {
+  Facebook: <FaFacebookF />,
+  Instagram: <FaInstagram />,
+  TikTok: <FaTiktok />,
 };
 
-const SocialPill = ({ link, label }) => {
+const SocialIcon = ({ link, label }) => {
   if (!link) return null;
-  const s = SOCIAL_CONFIG[label] || { icon: null, bg: "bg-gray-600", hoverBg: "hover:bg-gray-500" };
+  const icon = SOCIAL_ICONS[label];
+  if (!icon) return null;
   const isPlaceholder = link === '#' || link === '#!';
   const Tag = isPlaceholder ? 'span' : 'a';
   const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className={`group flex items-center gap-1.5 px-4 py-2 rounded-full ${s.bg} ${isPlaceholder ? 'opacity-90 cursor-pointer' : `${s.hoverBg} hover:shadow-lg hover:-translate-y-0.5`} transition-all duration-200`}>
-      <span className="text-sm text-white">{s.icon}</span>
-      <span className="text-[11px] font-semibold text-white">{label}</span>
+      className="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200 cursor-pointer">
+      <span className="text-lg">{icon}</span>
     </Tag>
   );
 };
@@ -64,7 +64,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="w-full pb-4">
+    <div className="w-full pb-8">
       {/* Cover banner */}
       <div className="h-36 sm:h-44 rounded-t-2xl sm:rounded-t-3xl overflow-hidden relative" style={{
         background: 'linear-gradient(135deg, #655CBC 0%, #3B5AE6 50%, #8859A5 100%)'
@@ -92,26 +92,26 @@ const Contact = () => {
       </div>
 
       {/* Name centered */}
-      <div className="text-center mt-3 px-5">
-        <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
+      <div className="text-center mt-4 px-6">
+        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
           {profileData?.firstName} {profileData?.lastName}
         </h1>
         {profileData?.city && (
-          <p className="mt-1.5 text-[11px] font-semibold text-gray-700">
-            📍 {profileData.city}, {profileData.state}
+          <p className="mt-2 text-xs text-gray-500 font-medium tracking-wide">
+            {profileData.city}, {profileData.state}
           </p>
         )}
       </div>
 
       {/* Bio centered */}
       {profileData?.bio && (
-        <p className="text-sm text-gray-600 text-center mt-3 leading-relaxed max-w-md mx-auto px-5">
+        <p className="text-[15px] text-gray-600 text-center mt-4 leading-relaxed max-w-lg mx-auto px-6">
           {profileData.bio}
         </p>
       )}
 
       {/* Stats row */}
-      <div className="flex justify-center gap-6 mt-5 px-5">
+      <div className="flex justify-center gap-8 mt-6 px-6">
         {profileData?.profileViews > 0 && (
           <div className="text-center">
             <div className="text-xl font-bold text-[#655CBC]">{profileData.profileViews}</div>
@@ -139,7 +139,7 @@ const Contact = () => {
       </div>
 
       {/* CTA + share */}
-      <div className="flex items-stretch gap-3 mt-6 px-5 sm:px-8">
+      <div className="flex items-stretch gap-3 mt-8 px-6 sm:px-8">
         <button
           onClick={() => setModalOpen(true)}
           className="flex-1 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:opacity-95 transition-all"
@@ -158,11 +158,11 @@ const Contact = () => {
         </button>
       </div>
 
-      {/* Social pills */}
-      <div className="flex justify-center gap-1.5 sm:gap-2 mt-5 flex-wrap px-5">
-        <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
-        <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
-        <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
+      {/* Social icons */}
+      <div className="flex justify-center gap-3 mt-5 px-5">
+        <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+        <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+        <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
       </div>
 
       {isModalOpen && (
