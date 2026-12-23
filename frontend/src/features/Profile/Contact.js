@@ -15,7 +15,7 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-28 h-28 rounded-full shadow-xl overflow-hidden flex-shrink-0">
+    <div className="w-32 h-32 rounded-full shadow-xl overflow-hidden flex-shrink-0 ring-4 ring-white">
       {extImg ? (
         <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
       ) : (
@@ -64,9 +64,18 @@ const Contact = () => {
   };
 
   return (
-    <div className="w-full pb-4 px-5">
-      {/* Avatar centered */}
-      <div className="flex justify-center -mt-16 relative">
+    <div className="w-full pb-4">
+      {/* Cover banner */}
+      <div className="h-36 sm:h-44 rounded-t-2xl sm:rounded-t-3xl overflow-hidden relative" style={{
+        background: 'linear-gradient(135deg, #655CBC 0%, #3B5AE6 50%, #8859A5 100%)'
+      }}>
+        <div className="absolute inset-0 opacity-20" style={{
+          backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(200,241,105,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 30%, rgba(232,148,90,0.3) 0%, transparent 50%)'
+        }} />
+      </div>
+
+      {/* Avatar centered, overlapping banner */}
+      <div className="flex justify-center -mt-16 relative px-5">
         <Avatar imgURL={profileData?.profilePhoto} />
         {profileData?.isFoundingSitter && (
           <div className="absolute right-4 bottom-0 group">
@@ -83,8 +92,8 @@ const Contact = () => {
       </div>
 
       {/* Name centered */}
-      <div className="text-center mt-3">
-        <h1 className="text-xl font-bold text-gray-900">
+      <div className="text-center mt-3 px-5">
+        <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
           {profileData?.firstName} {profileData?.lastName}
         </h1>
         {profileData?.city && (
@@ -96,13 +105,41 @@ const Contact = () => {
 
       {/* Bio centered */}
       {profileData?.bio && (
-        <p className="text-sm text-gray-600 text-center mt-3 leading-relaxed max-w-md mx-auto">
+        <p className="text-sm text-gray-600 text-center mt-3 leading-relaxed max-w-md mx-auto px-5">
           {profileData.bio}
         </p>
       )}
 
-      {/* CTA + share — matching reference exactly */}
-      <div className="flex items-stretch gap-3 mt-6 px-4">
+      {/* Stats row */}
+      <div className="flex justify-center gap-6 mt-5 px-5">
+        {profileData?.profileViews > 0 && (
+          <div className="text-center">
+            <div className="text-xl font-bold text-[#655CBC]">{profileData.profileViews}</div>
+            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Views</div>
+          </div>
+        )}
+        {profileData?.testimonials?.length > 0 && (
+          <div className="text-center">
+            <div className="text-xl font-bold text-[#655CBC]">5.0</div>
+            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Rating</div>
+          </div>
+        )}
+        {profileData?.serviceCatalog?.length > 0 && (
+          <div className="text-center">
+            <div className="text-xl font-bold text-[#655CBC]">{profileData.serviceCatalog.length}</div>
+            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Services</div>
+          </div>
+        )}
+        {profileData?.photoGallery?.length > 0 && (
+          <div className="text-center">
+            <div className="text-xl font-bold text-[#655CBC]">{profileData.photoGallery.length}</div>
+            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Photos</div>
+          </div>
+        )}
+      </div>
+
+      {/* CTA + share */}
+      <div className="flex items-stretch gap-3 mt-6 px-5 sm:px-8">
         <button
           onClick={() => setModalOpen(true)}
           className="flex-1 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:opacity-95 transition-all"
@@ -122,7 +159,7 @@ const Contact = () => {
       </div>
 
       {/* Social pills */}
-      <div className="flex justify-center gap-1.5 sm:gap-2 mt-5 flex-wrap">
+      <div className="flex justify-center gap-1.5 sm:gap-2 mt-5 flex-wrap px-5">
         <SocialPill link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
         <SocialPill link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
         <SocialPill link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />

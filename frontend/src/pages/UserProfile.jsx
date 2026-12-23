@@ -90,7 +90,7 @@ const UserProfile = () => {
       ) : (
         <div className="relative z-10 max-w-[680px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-8 px-3 sm:px-4 flex flex-col gap-3 sm:gap-4">
           {/* Contact card */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-visible pt-16">
+          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden">
             <Contact />
           </div>
           {/* Content cards */}
