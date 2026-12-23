@@ -25,7 +25,7 @@ const UserProfile = () => {
   const userId = sessionStorage.getItem("userId");
   const isSampleProfile = store_slug === "sample-profile";
   const urlMatch = window.location.href.match(/-(\d+)$/);
-  const extID = isSampleProfile ? "3" : urlMatch ? urlMatch[1] : null;
+  const extID = isSampleProfile ? "3" : urlMatch ? urlMatch[1] : store_slug || null;
 
   useEffect(() => {
     const fetchProfile = async () => {

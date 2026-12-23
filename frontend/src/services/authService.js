@@ -7,10 +7,11 @@ export const authService = {
     if (token) sessionStorage.setItem("jwt_token", token);
     return res.data;
   },
-  signup: async ({ firstName, lastName, email, password, couponCode }) => {
+  signup: async ({ firstName, lastName, email, password, couponCode, username }) => {
     const res = await axios.post("/auth/signup", {
       firstName,
       lastName,
+      userName: username,
       email,
       password,
       couponCode,

@@ -20,7 +20,8 @@ public class UserProfile {
 
     private String profilePhoto;
     private String firstName;
-//    private String userName;
+    @Column(unique = true)
+    private String userName;
     private String lastName;
     private String email;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

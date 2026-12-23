@@ -20,12 +20,19 @@ public class SingleUserController {
     private final UserRepository userRepository;
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getUserProfile(@PathVariable Long id) {
-        UserProfile u = userProfileService.getUserProfileById(id);
+    public ResponseEntity<?> getUserProfile(@PathVariable String id) {
+        UserProfile u;
+        try {
+            Long numericId = Long.parseLong(id);
+            u = userProfileService.getUserProfileById(numericId);
+        } catch (NumberFormatException e) {
+            u = userRepository.findByUserNameIgnoreCase(id);
+        }
         if (u == null) return ResponseEntity.notFound().build();
 
         Map<String, Object> pub = new LinkedHashMap<>();
         pub.put("id", u.getId());
+        pub.put("userName", u.getUserName());
         pub.put("firstName", u.getFirstName());
         pub.put("lastName", u.getLastName());
         pub.put("profilePhoto", u.getProfilePhoto());
@@ -40,7 +47,6 @@ public class SingleUserController {
         pub.put("profileViews", u.getProfileViews());
         pub.put("planType", u.getPlanType());
         pub.put("isFoundingSitter", u.getIsFoundingSitter());
-        // email, phone, zipCode intentionally excluded from public response
         return ResponseEntity.ok(pub);
     }
 
@@ -49,8 +55,7 @@ public class SingleUserController {
         if (username == null || username.isBlank() || username.length() > 50) {
             return Map.of("taken", false, "username", username != null ? username : "");
         }
-        String normalized = username.toLowerCase().replace(" ", "");
-        boolean taken = userRepository.existsByFirstNameIgnoreCaseNormalized(normalized);
+        boolean taken = userRepository.existsByUserNameIgnoreCase(username.trim());
         return Map.of("taken", taken, "username", username);
     }
 }

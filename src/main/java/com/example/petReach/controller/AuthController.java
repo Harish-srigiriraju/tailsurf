@@ -27,6 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AuthController {
 
     private final UserProfileService userProfileService;
+    private final com.example.petReach.repository.UserRepository userRepository;
     private final UserProfileDetailsServiceImpl userProfileDetailsService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -93,9 +94,18 @@ public class AuthController {
                 return ResponseEntity.badRequest().body("Beta is currently full. Join our waitlist at info.tailsurf@gmail.com");
             }
 
+            if (user.getUserName() != null && !user.getUserName().isBlank()) {
+                if (userRepository.existsByUserNameIgnoreCase(user.getUserName().trim())) {
+                    return ResponseEntity.badRequest().body("Username is already taken");
+                }
+            }
+
             UserProfile newUser = new UserProfile();
             newUser.setFirstName(sanitize(user.getFirstName()));
             newUser.setLastName(sanitize(user.getLastName()));
+            if (user.getUserName() != null && !user.getUserName().isBlank()) {
+                newUser.setUserName(user.getUserName().trim().toLowerCase());
+            }
             newUser.setEmail(sanitize(user.getEmail()));
             newUser.setPassword(passwordEncoder.encode(user.getPassword()));
             newUser.setRoles(List.of("ADMIN"));
