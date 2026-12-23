@@ -78,7 +78,7 @@ const features = [
   {
     title: "Your page, built in minutes.",
     desc: "Create a beautiful profile with your services, pricing, photo gallery, and testimonials. Share one link everywhere — Instagram, Google, texts, business cards.",
-    pills: ["PROFILE", "SERVICES", "GALLERY"],
+    pills: ["PROFILE", "SERVICES", "TESTIMONIALS"],
     cta: "Create your page",
     mockup: (
       <div style={{ background: '#655CBC' }} className="h-full">
@@ -117,6 +117,21 @@ const features = [
                 <span className="text-[6px] font-bold px-2 py-[2px] rounded-full text-white" style={{ background: '#655CBC' }}>Request</span>
               </div>
             ))}
+          </div>
+          <div className="px-3 pb-2">
+            <p className="text-[7px] font-bold uppercase tracking-wider mb-1" style={{ color: '#2a4a2a' }}>Testimonials</p>
+            <div className="flex gap-[3px]">
+              <div className="flex-1 rounded-lg px-2 py-[4px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
+                <p className="text-[6px] text-gray-700 leading-tight mt-[1px]">"Amazing with our dogs!"</p>
+                <p className="text-[5px] font-bold text-gray-900">Emily R.</p>
+              </div>
+              <div className="flex-1 rounded-lg px-2 py-[4px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
+                <p className="text-[6px] text-gray-700 leading-tight mt-[1px]">"Best sitter in NYC!"</p>
+                <p className="text-[5px] font-bold text-gray-900">James T.</p>
+              </div>
+            </div>
           </div>
           <div className="px-3 pb-2">
             <p className="text-[7px] font-bold uppercase tracking-wider mb-1" style={{ color: '#2a4a2a' }}>Gallery</p>
