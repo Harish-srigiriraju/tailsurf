@@ -258,10 +258,10 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
         )}
         {userName && (
           <button
-            onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}-${sessionStorage.getItem("userId")}`); alert("Link copied!"); }}
+            onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}`); alert("Link copied!"); }}
             className="text-sm font-semibold text-gray-900 mb-6 hover:underline"
           >
-            tailsurf.com/{userName.toLowerCase()}-{sessionStorage.getItem("userId")} — tap to copy
+            tailsurf.com/{userName.toLowerCase()} — tap to copy
           </button>
         )}
         <div className="flex flex-col gap-3 w-full max-w-[240px]">
@@ -299,7 +299,7 @@ const Admin = () => {
 
   const [profile, setProfile] = React.useState(null);
   const actualUsername = profile?.userName || userName;
-  const profileUrl = `tailsurf.com/${actualUsername.toLowerCase()}-${userId}`;
+  const profileUrl = `tailsurf.com/${actualUsername.toLowerCase()}`;
   React.useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -336,7 +336,7 @@ const Admin = () => {
     { label: "Add testimonials from clients", to: "/profile/edit", done: hasTestimonials },
     { label: "Connect your social media", to: "/profile/edit", done: hasSocial },
     { label: "Set your availability", to: "/dashboard/availability", done: false },
-    { label: "Share your link with clients", to: `/profile/${userName.toLowerCase()}-${userId}`, done: false },
+    { label: "Share your link with clients", to: `/profile/${actualUsername.toLowerCase()}`, done: false },
   ];
 
   const handleCopyLink = () => {

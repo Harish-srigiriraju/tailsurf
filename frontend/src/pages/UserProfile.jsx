@@ -26,10 +26,11 @@ const UserProfile = () => {
   const isSampleProfile = store_slug === "sample-profile";
   const urlMatch = window.location.href.match(/-(\d+)$/);
   const extID = isSampleProfile ? "3" : urlMatch ? urlMatch[1] : store_slug || null;
+  const profileLookup = extID || storeName;
 
   useEffect(() => {
     const fetchProfile = async () => {
-      const profileId = extID || userId;
+      const profileId = profileLookup || userId;
       if (!profileId) {
         setLoader(false);
         return;

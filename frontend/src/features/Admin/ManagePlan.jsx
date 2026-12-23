@@ -4,43 +4,41 @@ import { getuserProfileDetails } from "../../services/userProfileService";
 import { toastr } from "../../utils/toastr";
 import { FiCheck, FiX, FiAlertTriangle } from "react-icons/fi";
 
-const ManagePlan = () => {
+const ManagePlan = () => (
+  <DashboardLayout title="Manage Plan" subtitle="View and manage your subscription">
+    <ManagePlanContent />
+  </DashboardLayout>
+);
+
+export const ManagePlanContent = () => {
   const userId = sessionStorage.getItem("userId");
   const [profile, setProfile] = useState(null);
-  const [cancelStep, setCancelStep] = useState(0); // 0=hidden, 1=pause offer, 2=reason, 3=confirm
+  const [cancelStep, setCancelStep] = useState(0);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelNote, setCancelNote] = useState("");
 
   useEffect(() => {
-    const fetch = async () => {
+    const load = async () => {
       try {
         const data = await getuserProfileDetails(userId);
         setProfile(data);
-      } catch (e) {
-        toastr.error("Failed to load plan details");
-      }
+      } catch {}
     };
-    if (userId) fetch();
+    if (userId) load();
   }, [userId]);
 
-  const plan = profile?.planType || sessionStorage.getItem("plan") || "free";
-  const isPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
-  const isFounding = profile?.isFoundingSitter || plan === "pro_beta_founding";
+  const isFounding = profile?.isFoundingSitter;
+  const isPro = profile?.planType === "pro_trial" || profile?.planType === "pro" || profile?.planType === "pro_beta_founding";
   const isCancelled = profile?.planCancelled;
   const expiresAt = profile?.planExpiresAt;
 
   const handleCancel = async () => {
     try {
       const axios = (await import("../../lib/axios")).default;
-      const response = await axios.post(`/api/users/${userId}/cancel-plan`);
-      if (response.status === 200) {
-        sessionStorage.setItem("plan", "free");
-        toastr.success("Plan cancellation scheduled.");
-        setProfile(prev => ({ ...prev, planCancelled: true, planExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] }));
-        setCancelStep(0);
-      } else {
-        toastr.error("Failed to cancel plan. Please contact support.");
-      }
+      await axios.post(`/api/users/${userId}/cancel-plan`);
+      setProfile(prev => ({ ...prev, planCancelled: true, planExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] }));
+      setCancelStep(0);
+      toastr.success("Plan downgraded. Pro features remain active until your billing period ends.");
     } catch (e) {
       toastr.error("Something went wrong. Please contact support.");
     }
@@ -57,8 +55,9 @@ const ManagePlan = () => {
     { text: "Priority support", free: false, pro: true, icon: "⚡" },
   ];
 
+  if (!profile) return <div className="flex items-center justify-center py-12"><div className="w-6 h-6 border-2 border-gray-300 border-t-transparent rounded-full animate-spin" /></div>;
+
   return (
-    <DashboardLayout title="Manage Plan" subtitle="View and manage your subscription">
       <div className="max-w-2xl">
 
         {/* Hero plan card */}
@@ -245,7 +244,6 @@ const ManagePlan = () => {
         {/* Delete Account */}
         <DeleteAccount userId={userId} />
       </div>
-    </DashboardLayout>
   );
 };
 

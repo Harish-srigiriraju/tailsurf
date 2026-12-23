@@ -6,8 +6,8 @@ const CreateToastr = () => {
   return (
     <div>
       <ToastContainer
-        position="top-center"
-        autoClose={2500}
+        position="bottom-right"
+        autoClose={3000}
         hideProgressBar
         newestOnTop
         closeOnClick
@@ -19,16 +19,17 @@ const CreateToastr = () => {
         icon={false}
         limit={3}
         toastStyle={{
-          background: '#1A1A1A',
-          color: '#fff',
-          borderRadius: '10px',
-          padding: '12px 16px',
+          background: '#fff',
+          color: '#1a1a1a',
+          borderRadius: '12px',
+          padding: '14px 18px',
           fontSize: '13px',
-          fontFamily: 'Inter, sans-serif',
+          fontFamily: "-apple-system, BlinkMacSystemFont, 'Inter', sans-serif",
           fontWeight: 500,
-          boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+          boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
+          border: '1px solid #e5e7eb',
           minHeight: 'auto',
-          maxWidth: '320px',
+          maxWidth: '340px',
           width: 'auto',
           margin: '0 0 8px 0',
         }}
