@@ -148,7 +148,7 @@ export const AuthForm = () => {
         {activeBtn === 0 ? "Welcome back 👋" : "Create your account"}
       </h2>
       <p className="text-gray-500 text-sm mt-1.5 mb-5 sm:mb-8">
-        {activeBtn === 0 ? "Log in to your Tailsurf" : "Sign up to get started — it's free"}
+        {activeBtn === 0 ? "Login to your account" : "Sign up to get started — it's free"}
       </p>
 
       {/* Google Auth — disabled during beta */}
