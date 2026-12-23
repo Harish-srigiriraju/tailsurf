@@ -88,8 +88,10 @@ const UserProfile = () => {
       ) : (
         <div className="relative z-10 max-w-[680px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">
           <div className="rounded-3xl shadow-2xl overflow-hidden" style={{ background: '#d4f59f' }}>
-            <Contact />
-            <div className="mx-6 sm:mx-8 rounded-2xl overflow-hidden" style={{ background: '#faf8f0', border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
+            <div className="mx-6 sm:mx-8 mt-6 rounded-2xl overflow-hidden" style={{ background: '#faf8f0', border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
+              <Contact />
+            </div>
+            <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden" style={{ background: '#faf8f0', border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
               <Pricing />
             </div>
             <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden" style={{ background: '#faf8f0', border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
