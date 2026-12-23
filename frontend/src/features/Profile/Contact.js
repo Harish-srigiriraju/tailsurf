@@ -15,7 +15,7 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden flex-shrink-0" style={{ boxShadow: '0 0 0 4px #655CBC' }}>
+    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden flex-shrink-0" style={{ boxShadow: '0 0 0 4px #4a5a32' }}>
       {extImg ? (
         <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
       ) : (
@@ -40,7 +40,7 @@ const SocialIcon = ({ link, label }) => {
   const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className="w-10 h-10 rounded-full flex items-center justify-center text-[#655CBC]/60 hover:text-[#655CBC] hover:bg-[#655CBC]/10 transition-all duration-200 cursor-pointer">
+      className="w-10 h-10 rounded-full flex items-center justify-center text-[#4a5a32]/60 hover:text-[#4a5a32] hover:bg-[#4a5a32]/10 transition-all duration-200 cursor-pointer">
       <span className="text-lg">{icon}</span>
     </Tag>
   );
@@ -100,7 +100,7 @@ const Contact = () => {
       <button
         onClick={() => setModalOpen(true)}
         className="w-full mt-6 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
-        style={{ background: '#3B5AE6' }}
+        style={{ background: '#4a5a32' }}
       >
         Contact {profileData?.firstName}
       </button>
