@@ -6,6 +6,7 @@ import { fetchImgs } from "../../services/userProfileService";
 import ContactModal from "../../ui/modal/ContactModal";
 import { FiSend } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
 
 const Avatar = ({ imgURL }) => {
   const [extImg, setExtImg] = useState(null);
@@ -40,8 +41,8 @@ const SocialIcon = ({ link, label }) => {
   const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className="w-10 h-10 rounded-full flex items-center justify-center text-[#655CBC]/60 hover:text-[#655CBC] hover:bg-[#655CBC]/10 transition-all duration-200 cursor-pointer">
-      <span className="text-lg">{icon}</span>
+      className="flex items-center justify-center text-gray-800 hover:text-gray-600 transition-all duration-200 cursor-pointer">
+      <span className="text-2xl">{icon}</span>
     </Tag>
   );
 };
@@ -90,10 +91,10 @@ const Contact = () => {
           </p>
         )}
 
-        <div className="flex items-center gap-3 mt-4">
-          <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+        <div className="flex items-center gap-6 mt-5">
           <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
           <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
+          <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
         </div>
       </div>
 
