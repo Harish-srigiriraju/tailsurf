@@ -379,13 +379,42 @@ const Admin = () => {
           </Link>
         </div>
 
-        {/* Share link — inline compact */}
-        <div className="mt-5 inline-flex items-center bg-white/10 rounded-full px-4 py-2 gap-2">
-          <span className="text-white/40 text-sm">🔗</span>
-          <span className="text-white text-sm font-mono">{profileUrl}</span>
-          <button onClick={handleCopyLink} className="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#655CBC] hover:shadow-md transition-all">
-            Copy
-          </button>
+        {/* Domain link bar */}
+        <div className="mt-5 inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full pl-4 pr-1.5 py-1.5 gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-white/50 text-sm">🔗</span>
+            <span className="text-white text-sm font-mono tracking-tight">{profileUrl}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={handleCopyLink}
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-all"
+              title="Copy link"
+            >
+              <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" strokeWidth="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" strokeWidth="2"/></svg>
+            </button>
+            <a
+              href={`https://${profileUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-all"
+              title="Open profile"
+            >
+              <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </a>
+            <button
+              onClick={() => {
+                if (navigator.share) {
+                  navigator.share({ title: 'My Tailsurf', url: `https://${profileUrl}` });
+                } else {
+                  handleCopyLink();
+                }
+              }}
+              className="px-4 h-8 rounded-full bg-white text-[#655CBC] text-xs font-bold hover:shadow-md transition-all"
+            >
+              Share
+            </button>
+          </div>
         </div>
       </div>
 
