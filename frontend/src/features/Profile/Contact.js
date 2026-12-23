@@ -20,7 +20,7 @@ const HeroPhoto = ({ imgURL }) => {
         <>
           <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to bottom, transparent 40%, #faf0f4 100%)'
+            background: 'linear-gradient(to bottom, transparent 40%, white 100%)'
           }} />
         </>
       ) : (

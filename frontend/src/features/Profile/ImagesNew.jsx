@@ -52,7 +52,7 @@ const ImageGrid = () => {
   if (extImgs.length === 0) return null;
 
   return (
-    <div className="px-6 sm:px-8 py-8" style={{ background: '#faf0f4' }}>
+    <div className="px-6 sm:px-8 py-8" style={{ background: '#f7f3fb' }}>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest">Gallery</h2>
         <div className="flex gap-1.5">

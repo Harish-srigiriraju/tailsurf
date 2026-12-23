@@ -4,7 +4,7 @@ import { Logo } from "../../ui/ui/Logo";
 const Footer = () => {
   const year = new Date().getFullYear();
   return (
-    <div className="px-6 sm:px-8 py-8 flex flex-col items-center justify-center text-center rounded-b-3xl" style={{ background: '#faf0f4' }}>
+    <div className="px-6 sm:px-8 py-8 flex flex-col items-center justify-center text-center">
       <p className="text-[11px] text-gray-500 leading-relaxed max-w-md mb-5">This profile is self-published using Tailsurf software. Tailsurf does not verify, endorse, or insure any provider listed on this page.</p>
       <Logo size="sm" />
       <Link to="/register" className="mt-3">
