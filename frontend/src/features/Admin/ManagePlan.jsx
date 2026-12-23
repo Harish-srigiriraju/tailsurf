@@ -47,13 +47,13 @@ const ManagePlan = () => {
   };
 
   const features = [
-    { text: "Professional profile page", free: true, pro: true, icon: "🐾" },
+    { text: "Profile page", free: true, pro: true, icon: "🐾" },
     { text: "Services & pricing list", free: true, pro: true, icon: "💰" },
     { text: "Contact form with email alerts", free: true, pro: true, icon: "📬" },
     { text: "Unlimited photo gallery", free: false, pro: true, icon: "📸" },
-    { text: "Calendar requests", free: false, pro: true, icon: "📅" },
+    { text: "Online request calendar", free: false, pro: true, icon: "📅" },
     { text: "One-click invoicing", free: false, pro: true, icon: "🧾" },
-    { text: "Profile analytics", free: false, pro: true, icon: "📊" },
+    { text: "Analytics", free: false, pro: true, icon: "📊" },
     { text: "Priority support", free: false, pro: true, icon: "⚡" },
   ];
 
@@ -78,7 +78,7 @@ const ManagePlan = () => {
                     {isPro ? 'Pro Plan' : 'Free Plan'}
                   </h2>
                   <p className={`text-sm ${isPro ? 'text-white/60' : 'text-gray-500'}`}>
-                    {isFounding ? `Beta — Pro free until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : 'June 2027'}` :
+                    {isFounding ? `Beta — Pro free until ${new Date(profile?.planExpiresAt || '2027-06-23').toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}` :
                      isPro ? '$29/month' : 'Forever free'}
                   </p>
                 </div>
@@ -142,7 +142,7 @@ const ManagePlan = () => {
             </div>
             <div className="px-6 py-4 space-y-3">
               {[
-                { label: "Plan", value: isFounding ? `Beta — Pro until ${profile?.planExpiresAt ? new Date(profile.planExpiresAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : 'Jun 2027'}` : "Pro — $29/month" },
+                { label: "Plan", value: isFounding ? `Beta — Pro until ${new Date(profile?.planExpiresAt || '2027-06-23').toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}` : "Pro — $29/month" },
                 { label: "Status", value: isCancelled ? `Active until ${new Date(expiresAt).toLocaleDateString()}` : "Active", color: isCancelled ? "text-yellow-600" : "text-green-600" },
                 { label: "Support", value: "info.tailsurf@gmail.com", link: "mailto:info.tailsurf@gmail.com" },
               ].map((row, i) => (
@@ -259,7 +259,7 @@ const DeleteAccount = ({ userId }) => {
       <div className="px-6 py-4 border-b border-red-100 bg-red-50/50">
         <div className="flex items-center gap-2">
           <FiAlertTriangle className="text-red-500 text-sm" />
-          <h3 className="text-sm font-bold text-red-700">Danger Zone</h3>
+          <h3 className="text-sm font-bold text-red-700">Delete Account</h3>
         </div>
       </div>
       <div className="px-6 py-5">
