@@ -82,63 +82,63 @@ const features = [
     cta: "Create your page",
     mockup: (
       <div style={{ background: '#655CBC' }} className="h-full">
-        <div className="relative" style={{ height: 110 }}>
+        <div className="relative" style={{ height: 85 }}>
           <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 30%, #655CBC)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 20%, #655CBC)' }} />
         </div>
-        <div className="flex flex-col items-center -mt-2 relative z-10 px-4">
-          <h3 className="text-[15px] font-extrabold text-white">Sarah Reel</h3>
-          <p className="text-[9px] text-white/70 mt-0.5">Dog Walker & Pet Sitter · NYC</p>
-          <div className="flex gap-3 mt-1.5">
-            <span className="text-white/80 text-[10px]">◎</span>
-            <span className="text-white/80 text-[10px]">♪</span>
-            <span className="text-white/80 text-[10px]">✉</span>
+        <div className="flex flex-col items-center -mt-1 relative z-10 px-4">
+          <h3 className="text-[13px] font-extrabold text-white">Sarah Reel</h3>
+          <p className="text-[7px] text-white/70">Dog Walker & Pet Sitter · NYC</p>
+          <div className="flex gap-2 mt-1">
+            <span className="text-white/80 text-[8px]">◎</span>
+            <span className="text-white/80 text-[8px]">♪</span>
+            <span className="text-white/80 text-[8px]">✉</span>
           </div>
         </div>
-        <div className="mx-2 mt-3 rounded-xl overflow-hidden" style={{ background: '#d4f59f' }}>
-          <div className="px-3 pt-2.5 pb-1.5">
-            <div className="w-full py-[6px] text-[9px] font-extrabold rounded-lg text-white text-center" style={{ background: '#43623D' }}>Contact Sarah</div>
+        <div className="mx-2 mt-2 rounded-lg overflow-hidden" style={{ background: '#d4f59f' }}>
+          <div className="px-2 pt-2 pb-1">
+            <div className="w-full py-[4px] text-[7px] font-extrabold rounded-md text-white text-center" style={{ background: '#43623D' }}>Contact Sarah</div>
           </div>
-          <div className="px-3 pb-2">
-            <p className="text-[7px] font-bold uppercase tracking-wider mb-1" style={{ color: '#2a4a2a' }}>Services</p>
+          <div className="px-2 pb-1">
+            <p className="text-[6px] font-bold uppercase tracking-wider mb-[3px]" style={{ color: '#2a4a2a' }}>Services</p>
             {[
               { name: "Dog Walking", price: "$25/30min", emoji: "🐕" },
               { name: "Drop-In Visit", price: "$20/visit", emoji: "🏡" },
               { name: "Overnight Stay", price: "$55/night", emoji: "🌙" },
             ].map((s, i) => (
-              <div key={i} className="rounded-lg px-2 py-[5px] mb-[3px] flex items-center justify-between" style={{ background: 'rgba(255,255,255,0.7)' }}>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px]">{s.emoji}</span>
+              <div key={i} className="rounded-md px-1.5 py-[3px] mb-[2px] flex items-center justify-between" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                <div className="flex items-center gap-1">
+                  <span className="text-[8px]">{s.emoji}</span>
                   <div>
-                    <span className="text-[8px] font-bold text-gray-900 block leading-tight">{s.name}</span>
-                    <span className="text-[6px] text-gray-500">{s.price}</span>
+                    <span className="text-[7px] font-bold text-gray-900 block leading-tight">{s.name}</span>
+                    <span className="text-[5px] text-gray-500">{s.price}</span>
                   </div>
                 </div>
-                <span className="text-[6px] font-bold px-2 py-[2px] rounded-full text-white" style={{ background: '#655CBC' }}>Request</span>
+                <span className="text-[5px] font-bold px-1.5 py-[1px] rounded-full text-white" style={{ background: '#655CBC' }}>Request</span>
               </div>
             ))}
           </div>
-          <div className="px-3 pb-2">
-            <p className="text-[7px] font-bold uppercase tracking-wider mb-1" style={{ color: '#2a4a2a' }}>Testimonials</p>
-            <div className="flex gap-[3px]">
-              <div className="flex-1 rounded-lg px-2 py-[4px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
-                <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
-                <p className="text-[6px] text-gray-700 leading-tight mt-[1px]">"Amazing with our dogs!"</p>
-                <p className="text-[5px] font-bold text-gray-900">Emily R.</p>
+          <div className="px-2 pb-1">
+            <p className="text-[6px] font-bold uppercase tracking-wider mb-[3px]" style={{ color: '#2a4a2a' }}>Testimonials</p>
+            <div className="flex gap-[2px]">
+              <div className="flex-1 rounded-md px-1.5 py-[3px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[4px] text-amber-400">★</span>)}</div>
+                <p className="text-[5px] text-gray-700 leading-tight">"Amazing with our dogs!"</p>
+                <p className="text-[4px] font-bold text-gray-900">Emily R.</p>
               </div>
-              <div className="flex-1 rounded-lg px-2 py-[4px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
-                <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
-                <p className="text-[6px] text-gray-700 leading-tight mt-[1px]">"Best sitter in NYC!"</p>
-                <p className="text-[5px] font-bold text-gray-900">James T.</p>
+              <div className="flex-1 rounded-md px-1.5 py-[3px]" style={{ background: 'rgba(255,255,255,0.7)' }}>
+                <div className="flex gap-[1px]">{[1,2,3,4,5].map(s => <span key={s} className="text-[4px] text-amber-400">★</span>)}</div>
+                <p className="text-[5px] text-gray-700 leading-tight">"Best sitter in NYC!"</p>
+                <p className="text-[4px] font-bold text-gray-900">James T.</p>
               </div>
             </div>
           </div>
-          <div className="px-3 pb-2">
-            <p className="text-[7px] font-bold uppercase tracking-wider mb-1" style={{ color: '#2a4a2a' }}>Gallery</p>
-            <div className="grid grid-cols-4 gap-[3px]">
+          <div className="px-2 pb-1.5">
+            <p className="text-[6px] font-bold uppercase tracking-wider mb-[3px]" style={{ color: '#2a4a2a' }}>Gallery</p>
+            <div className="grid grid-cols-4 gap-[2px]">
               {["./images/home/pet1.jpg", "./images/home/pet2.jpg", "./images/home/pet3.jpg", "./images/home/pet4.jpg"].map((src, i) => (
-                <div key={i} className="rounded-md overflow-hidden">
-                  <img src={src} alt="" className="w-full h-12 object-cover" />
+                <div key={i} className="rounded-sm overflow-hidden">
+                  <img src={src} alt="" className="w-full h-8 object-cover" />
                 </div>
               ))}
             </div>
