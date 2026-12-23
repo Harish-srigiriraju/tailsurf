@@ -216,30 +216,34 @@ const AvailabilityManager = () => {
   return (
     <div className="space-y-5">
       {/* Tab switcher */}
-      <div className="flex gap-1 p-1 bg-gray-100 rounded-xl w-fit">
+      <div className="flex gap-2 p-1.5 bg-gray-100 rounded-2xl">
         <button
           onClick={() => setActiveTab("extended")}
-          className={`flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
+          className={`flex-1 flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-semibold rounded-xl transition-all ${
             activeTab === "extended"
               ? "bg-white text-gray-900 shadow-sm"
               : "text-gray-500 hover:text-gray-700"
           }`}
         >
-          <PiBedLight className="text-base" />
-          Extended Stay
-          <span className="text-[10px] text-gray-400 font-normal ml-0.5">Overnight / Day</span>
+          <PiBedLight className="text-lg" />
+          <div className="text-left">
+            <span className="block">Extended Stay</span>
+            <span className="text-[11px] text-gray-400 font-normal">Overnight / Day</span>
+          </div>
         </button>
         <button
           onClick={() => setActiveTab("short")}
-          className={`flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold rounded-lg transition-all ${
+          className={`flex-1 flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-semibold rounded-xl transition-all ${
             activeTab === "short"
               ? "bg-white text-gray-900 shadow-sm"
               : "text-gray-500 hover:text-gray-700"
           }`}
         >
-          <MdPets className="text-base" />
-          Short Sessions
-          <span className="text-[10px] text-gray-400 font-normal ml-0.5">30min / 60min</span>
+          <MdPets className="text-lg" />
+          <div className="text-left">
+            <span className="block">Short Sessions</span>
+            <span className="text-[11px] text-gray-400 font-normal">30min / 60min</span>
+          </div>
         </button>
       </div>
 

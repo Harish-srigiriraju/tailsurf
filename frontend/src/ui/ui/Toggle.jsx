@@ -36,11 +36,19 @@ export default function Toggle({ slotId, selectedDate, label, onChange, overallD
           status: newStatus ? "AVAILABLE" : "UNAVAILABLE",
         });
       } else if (newStatus) {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York";
         await scheduleSlots(userID, {
           startTime: `${selectedDate}T00:00:00`,
           endTime: `${selectedDate}T23:59:59`,
           additionalStatus: "ONLY_DAY_AND_NIGHT",
           status: "AVAILABLE",
+          timeZone: tz,
+          serviceType: null,
+          pricingType: null,
+          note: null,
+          userProfileId: parseInt(userID),
+          client: null,
+          bookingSource: "manual",
         });
       }
 
