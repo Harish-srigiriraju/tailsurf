@@ -246,8 +246,22 @@ const AvailabilityManager = () => {
       {/* Extended Stay Section */}
       <section className={`bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6 ${activeTab !== "extended" ? "hidden" : ""}`}>
         <div>
+          {/* Weekly template CTA */}
+          <div className="flex items-center justify-between mb-5 pb-5 border-b border-gray-100">
+            <div>
+              <p className="text-[14px] font-semibold text-gray-900">Weekly schedule</p>
+              <p className="text-[12px] text-gray-500 mt-0.5">Set your recurring weekly availability — dates auto-generate</p>
+            </div>
+            <button
+              onClick={() => setShowDefaultHourModal(true)}
+              className="px-4 py-2 text-[13px] font-semibold text-white bg-gray-900 rounded-xl hover:bg-gray-800 transition"
+            >
+              Set weekly hours
+            </button>
+          </div>
+
           <p className="text-[13px] text-gray-500 mb-1">
-            Toggle dates on/off for boarding, day care, and overnight services.
+            Or toggle individual dates on/off for boarding, day care, and overnight services.
           </p>
           <p className="flex items-center gap-1.5 mt-3 text-[13px] text-gray-700 font-medium">
             <CiCalendar className="text-sm" />
@@ -314,8 +328,8 @@ const AvailabilityManager = () => {
                 ? formatHeader((selectedDate))
                 : "Select a date"}
             </h3>
-            <label className="flex items-center gap-3 text-[13px] text-gray-700">
-              Available for daily / overnight
+            <label className="flex items-center justify-between text-[13px] text-gray-700">
+              <span>Available for daily / overnight</span>
               <Toggle
                 enabled={isDaySlotAvailable(selectedDate)}
                 selectedDate={selectedDate}
@@ -332,6 +346,26 @@ const AvailabilityManager = () => {
                 }}
               />
             </label>
+
+            {selectedDate && isDaySlotAvailable(selectedDate) && (
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <label className="flex items-center justify-between text-[13px] text-gray-700">
+                  <div>
+                    <span className="font-medium">Max pets per day</span>
+                    <p className="text-[11px] text-gray-400 mt-0.5">Limit how many pets you can care for</p>
+                  </div>
+                  <select
+                    className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-gray-900"
+                    defaultValue="3"
+                  >
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+                      <option key={n} value={n}>{n} pet{n > 1 ? "s" : ""}</option>
+                    ))}
+                    <option value="0">No limit</option>
+                  </select>
+                </label>
+              </div>
+            )}
           </div>
         </div>
       </section>

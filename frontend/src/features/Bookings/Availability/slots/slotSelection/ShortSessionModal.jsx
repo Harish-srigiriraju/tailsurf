@@ -68,6 +68,8 @@ export function ShortSessionModal({
 }) {
   const [saving, setSaving] = useState(false);
   const [activeField, setActiveField] = useState("from");
+  const [repeatWeekly, setRepeatWeekly] = useState(false);
+  const [repeatWeeks, setRepeatWeeks] = useState(4);
 
   if (!show) return null;
 
@@ -146,6 +148,37 @@ export function ShortSessionModal({
           )}
         </div>
 
+        {/* Repeat weekly */}
+        <div className="px-5 py-3 border-t border-gray-50">
+          <label className="flex items-center justify-between">
+            <div>
+              <p className="text-[13px] font-semibold text-gray-900">Repeat weekly</p>
+              <p className="text-[11px] text-gray-500">Create this slot every week</p>
+            </div>
+            <div className="flex items-center gap-2">
+              {repeatWeekly && (
+                <select
+                  value={repeatWeeks}
+                  onChange={(e) => setRepeatWeeks(Number(e.target.value))}
+                  className="text-xs border border-gray-200 rounded-lg px-2 py-1.5 outline-none"
+                >
+                  {[2, 4, 6, 8, 12].map((w) => (
+                    <option key={w} value={w}>{w} weeks</option>
+                  ))}
+                </select>
+              )}
+              <button
+                type="button"
+                onClick={() => setRepeatWeekly(!repeatWeekly)}
+                className={`relative w-10 h-5.5 rounded-full transition-colors duration-200 ${repeatWeekly ? 'bg-[#43623D]' : 'bg-gray-300'}`}
+                style={{ width: 40, height: 22 }}
+              >
+                <span className={`absolute top-0.5 left-0.5 w-4.5 h-4.5 bg-white rounded-full shadow transition-transform duration-200 ${repeatWeekly ? 'translate-x-[18px]' : ''}`} style={{ width: 18, height: 18 }} />
+              </button>
+            </div>
+          </label>
+        </div>
+
         {/* Footer */}
         <div className="flex gap-2 px-5 py-3.5 border-t border-gray-100">
           <button
@@ -163,7 +196,7 @@ export function ShortSessionModal({
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
             }`}
           >
-            {saving ? "Saving..." : "Save Slot"}
+            {saving ? "Saving..." : repeatWeekly ? `Save for ${repeatWeeks} weeks` : "Save Slot"}
           </button>
         </div>
       </div>

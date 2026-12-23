@@ -37,6 +37,9 @@ public class ScheduleSlot {
     private String bookingSource; // "customer" or "manual"
 
     private String cancelToken; // unique token for pet owner to cancel booking
+
+    private Integer maxPets; // capacity limit for boarding/overnight
+    private Boolean isRecurring = false; // generated from weekly template
 }
 
 
