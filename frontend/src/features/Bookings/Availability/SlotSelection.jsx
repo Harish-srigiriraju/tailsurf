@@ -307,11 +307,10 @@ const AvailabilityManager = () => {
               <CalendarGrid
                 currentMonth={currentMonth}
                 overAllSlots={overAllSlots}
-                getLocalDateString={getLocalDateString}
                 generateCalendarDays={generateCalendarDays}
                 onDateClick={handleExtendedDateClick}
+                selectedDate={selectedDate}
                 slotType="ALL"
-                extendedAvailableDates={extendedAvailableDates}
               />
             </div>
             <CalendarLegend
@@ -439,6 +438,7 @@ const AvailabilityManager = () => {
                 handleShortSessionClick(dateStr);
                 setSelectedDate(dateStr);
               }}
+              selectedDate={selectedDate}
               slotType="ONLY_HOURLY"
             />
             <CalendarLegend

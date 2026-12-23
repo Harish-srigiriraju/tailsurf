@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { updateSlotBooking } from "../../services/booking/manageBookings/updateSlotService";
+import { scheduleSlots } from "../../services/booking/manageBookings/scheduleSlotsService";
 import { toastr } from "../../utils/toastr";
 import { getAvailableSlots } from "../../services/booking/checkSlotsService";
 
 export default function Toggle({ slotId, selectedDate, label, onChange, overallDates }) {
-  // Local state for toggle status
   const [isAvailable, setIsAvailable] = useState(false);
   const [overAllSlots, setOverAllSlots] = overallDates;
   const userID = sessionStorage.getItem('userId');
 
-  // Initialize toggle from slotId status and additionalStatus
   useEffect(() => {
     if (
       slotId?.[0]?.status === "AVAILABLE" &&
@@ -23,17 +22,27 @@ export default function Toggle({ slotId, selectedDate, label, onChange, overallD
 
   const handleToggle = async () => {
     if (!selectedDate) {
-      toastr.error("Please select a Date");
+      toastr.error("Please select a date");
       return;
     }
 
     const newStatus = !isAvailable;
+    const existingSlot = slotId?.[0];
 
     try {
-      await updateSlotBooking(slotId?.[0]?.id, {
-        additionalStatus: "ONLY_DAY_AND_NIGHT",
-        status: newStatus ? "AVAILABLE" : "UNAVAILABLE",
-      });
+      if (existingSlot?.id) {
+        await updateSlotBooking(existingSlot.id, {
+          additionalStatus: "ONLY_DAY_AND_NIGHT",
+          status: newStatus ? "AVAILABLE" : "UNAVAILABLE",
+        });
+      } else if (newStatus) {
+        await scheduleSlots(userID, {
+          startTime: `${selectedDate}T00:00:00`,
+          endTime: `${selectedDate}T23:59:59`,
+          additionalStatus: "ONLY_DAY_AND_NIGHT",
+          status: "AVAILABLE",
+        });
+      }
 
       setIsAvailable(newStatus);
       const slotResponse = await getAvailableSlots(userID);
@@ -41,8 +50,8 @@ export default function Toggle({ slotId, selectedDate, label, onChange, overallD
 
       onChange && onChange(newStatus);
     } catch (err) {
-      toastr.error("Failed to update slot status");
-      console.error("Error updating slot status:", err);
+      toastr.error("Failed to update availability");
+      console.error("Error updating slot:", err);
     }
   };
 
