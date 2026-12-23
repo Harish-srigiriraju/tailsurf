@@ -7,7 +7,7 @@ import ContactModal from "../../ui/modal/ContactModal";
 import { FiSend } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 
-const HeroPhoto = ({ imgURL }) => {
+const Avatar = ({ imgURL }) => {
   const [extImg, setExtImg] = useState(null);
 
   useEffect(() => {
@@ -15,20 +15,11 @@ const HeroPhoto = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-full aspect-[4/3] relative overflow-hidden rounded-t-3xl">
+    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden flex-shrink-0" style={{ boxShadow: '0 0 0 4px #655CBC' }}>
       {extImg ? (
-        <>
-          <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to bottom, transparent 40%, white 100%)'
-          }} />
-        </>
+        <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-5xl" style={{
-          background: 'linear-gradient(135deg, #e8deff 0%, #f0e6ff 50%, #ffe6f0 100%)'
-        }}>
-          🐾
-        </div>
+        <div className="w-full h-full bg-gray-100 flex items-center justify-center text-4xl">🐾</div>
       )}
     </div>
   );
@@ -73,24 +64,22 @@ const Contact = () => {
   };
 
   return (
-    <div className="w-full">
-      <HeroPhoto imgURL={profileData?.profilePhoto} />
+    <div className="w-full px-6 sm:px-8 pt-8 pb-8">
+      <div className="flex flex-col items-center text-center">
+        <Avatar imgURL={profileData?.profilePhoto} />
 
-      <div className="px-6 sm:px-8 -mt-4 relative pb-8">
-        {profileData?.isFoundingSitter && (
-          <div className="mb-3">
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-bold shadow-sm cursor-default" style={{ background: '#C8F169', color: '#2a3e26' }}>
-              🐾 Day One Sitter
-            </span>
-          </div>
-        )}
-
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mt-4" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
           {profileData?.firstName} {profileData?.lastName}
         </h1>
 
+        {profileData?.isFoundingSitter && (
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold mt-2 cursor-default" style={{ background: '#C8F169', color: '#2a3e26' }}>
+            🐾 Day One Sitter
+          </span>
+        )}
+
         {profileData?.city && (
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-gray-500">
             {profileData.city}, {profileData.state}
           </p>
         )}
@@ -101,30 +90,30 @@ const Contact = () => {
           </p>
         )}
 
-        <div className="flex items-center gap-2 mt-5">
+        <div className="flex items-center gap-3 mt-4">
           <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
           <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
           <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
         </div>
-
-        <button
-          onClick={() => setModalOpen(true)}
-          className="w-full mt-5 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
-          style={{ background: '#3B5AE6' }}
-        >
-          Contact {profileData?.firstName}
-        </button>
-
-        <button
-          onClick={() => {
-            navigator.clipboard.writeText(window.location.href);
-            toastr.success("Link copied!");
-          }}
-          className="w-full mt-2 py-3 text-sm font-semibold rounded-2xl border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
-        >
-          <FiSend className="text-sm" /> Share profile
-        </button>
       </div>
+
+      <button
+        onClick={() => setModalOpen(true)}
+        className="w-full mt-6 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
+        style={{ background: '#3B5AE6' }}
+      >
+        Contact {profileData?.firstName}
+      </button>
+
+      <button
+        onClick={() => {
+          navigator.clipboard.writeText(window.location.href);
+          toastr.success("Link copied!");
+        }}
+        className="w-full mt-2 py-3 text-sm font-semibold rounded-2xl border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
+      >
+        <FiSend className="text-sm" /> Share profile
+      </button>
 
       {isModalOpen && (
         <ContactModal
