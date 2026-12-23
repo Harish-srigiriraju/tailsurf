@@ -1,7 +1,7 @@
 package com.example.petReach.controller;
 
 import com.example.petReach.entity.UserProfile;
-import com.example.petReach.service.UserProfileService;
+import com.example.petReach.repository.UserProfileService;
 import com.stripe.Stripe;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;
@@ -9,8 +9,6 @@ import com.stripe.model.*;
 import com.stripe.model.checkout.Session;
 import com.stripe.net.Webhook;
 import com.stripe.param.CustomerCreateParams;
-import com.stripe.param.billingportal.SessionCreateParams;
-import com.stripe.param.checkout.SessionCreateParams;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -71,12 +69,12 @@ public class StripeController {
                 userProfileService.updateUser(user.getId(), user);
             }
 
-            SessionCreateParams params = SessionCreateParams.builder()
-                    .setMode(SessionCreateParams.Mode.SUBSCRIPTION)
+            com.stripe.param.checkout.SessionCreateParams params = com.stripe.param.checkout.SessionCreateParams.builder()
+                    .setMode(com.stripe.param.checkout.SessionCreateParams.Mode.SUBSCRIPTION)
                     .setCustomer(customerId)
                     .setSuccessUrl(successUrl)
                     .setCancelUrl(cancelUrl)
-                    .addLineItem(SessionCreateParams.LineItem.builder()
+                    .addLineItem(com.stripe.param.checkout.SessionCreateParams.LineItem.builder()
                             .setPrice(proPriceId)
                             .setQuantity(1L)
                             .build())
@@ -102,13 +100,13 @@ public class StripeController {
                 return ResponseEntity.badRequest().body(Map.of("error", "No billing account found"));
             }
 
-            SessionCreateParams params = SessionCreateParams.builder()
+            com.stripe.param.billingportal.SessionCreateParams portalParams = com.stripe.param.billingportal.SessionCreateParams.builder()
                     .setCustomer(user.getStripeCustomerId())
                     .setReturnUrl(successUrl.replace("?payment=success", ""))
                     .build();
 
             com.stripe.model.billingportal.Session session =
-                    com.stripe.model.billingportal.Session.create(params);
+                    com.stripe.model.billingportal.Session.create(portalParams);
             return ResponseEntity.ok(Map.of("url", session.getUrl()));
         } catch (StripeException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
