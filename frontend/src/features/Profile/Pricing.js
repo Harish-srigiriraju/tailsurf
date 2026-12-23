@@ -116,7 +116,7 @@ const Pricing = () => {
 
   return (
     <>
-      <section className="px-5 py-16" style={{ background: 'linear-gradient(180deg, #d5c8e8 0%, #e8b4c8 50%, #d5c8e8 100%)' }}>
+      <section className="px-6 sm:px-8 py-8" style={{ background: 'linear-gradient(180deg, #f0e4f5 0%, #f5e8ef 100%)' }}>
         <h2 className="text-xs font-bold text-gray-800 uppercase tracking-widest mb-4">Services</h2>
         <div className="space-y-4">
           {serviceCatalog.map((pricing, idx) => (

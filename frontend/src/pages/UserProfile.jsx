@@ -80,29 +80,19 @@ const UserProfile = () => {
           <meta name="twitter:description" content={profileBio.slice(0, 200)} />
         </Helmet>
       )}
-      {/* Full-page abstract art background */}
-      <div className="fixed inset-0 z-0" style={{
-        background: 'linear-gradient(135deg, #655CBC 0%, #8859A5 40%, #AA7FFF 100%)'
-      }} />
+      {/* Deep purple page background */}
+      <div className="fixed inset-0 z-0" style={{ background: '#4a2d8a' }} />
 
       {loader ? (
         <LoaderUi />
       ) : (
-        <div className="relative z-10 max-w-[680px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-8 px-3 sm:px-4">
-          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <div className="relative z-10 max-w-[500px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">
+          <div className="rounded-3xl shadow-2xl overflow-hidden" style={{ background: '#faf0f4' }}>
             <Contact />
-            <div className="border-t border-gray-100">
-              <Pricing />
-            </div>
-            <div className="border-t border-gray-100">
-              <Testimonials />
-            </div>
-            <div className="border-t border-gray-100">
-              <ImagesNew />
-            </div>
-            <div className="border-t border-gray-100">
-              <Footer />
-            </div>
+            <Pricing />
+            <Testimonials />
+            <ImagesNew />
+            <Footer />
           </div>
         </div>
       )}

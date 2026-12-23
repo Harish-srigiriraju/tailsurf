@@ -7,7 +7,7 @@ import ContactModal from "../../ui/modal/ContactModal";
 import { FiSend } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 
-const Avatar = ({ imgURL }) => {
+const HeroPhoto = ({ imgURL }) => {
   const [extImg, setExtImg] = useState(null);
 
   useEffect(() => {
@@ -15,11 +15,20 @@ const Avatar = ({ imgURL }) => {
   }, [imgURL]);
 
   return (
-    <div className="w-32 h-32 rounded-full shadow-xl overflow-hidden flex-shrink-0 ring-4 ring-white">
+    <div className="w-full aspect-[4/3] relative overflow-hidden rounded-t-3xl">
       {extImg ? (
-        <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
+        <>
+          <img src={extImg} alt="Profile" className="w-full h-full object-cover" />
+          <div className="absolute inset-0" style={{
+            background: 'linear-gradient(to bottom, transparent 40%, #faf0f4 100%)'
+          }} />
+        </>
       ) : (
-        <div className="w-full h-full bg-gray-100 flex items-center justify-center text-3xl">🐾</div>
+        <div className="w-full h-full flex items-center justify-center text-5xl" style={{
+          background: 'linear-gradient(135deg, #e8deff 0%, #f0e6ff 50%, #ffe6f0 100%)'
+        }}>
+          🐾
+        </div>
       )}
     </div>
   );
@@ -40,7 +49,7 @@ const SocialIcon = ({ link, label }) => {
   const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200 cursor-pointer">
+      className="w-10 h-10 rounded-full flex items-center justify-center text-[#655CBC]/60 hover:text-[#655CBC] hover:bg-[#655CBC]/10 transition-all duration-200 cursor-pointer">
       <span className="text-lg">{icon}</span>
     </Tag>
   );
@@ -64,105 +73,57 @@ const Contact = () => {
   };
 
   return (
-    <div className="w-full pb-8">
-      {/* Cover banner */}
-      <div className="h-36 sm:h-44 rounded-t-2xl sm:rounded-t-3xl overflow-hidden relative" style={{
-        background: 'linear-gradient(135deg, #655CBC 0%, #3B5AE6 50%, #8859A5 100%)'
-      }}>
-        <div className="absolute inset-0 opacity-20" style={{
-          backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(200,241,105,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 30%, rgba(232,148,90,0.3) 0%, transparent 50%)'
-        }} />
-      </div>
+    <div className="w-full">
+      <HeroPhoto imgURL={profileData?.profilePhoto} />
 
-      {/* Avatar centered, overlapping banner */}
-      <div className="flex justify-center -mt-16 relative px-5">
-        <Avatar imgURL={profileData?.profilePhoto} />
+      <div className="px-6 sm:px-8 -mt-4 relative pb-8">
         {profileData?.isFoundingSitter && (
-          <div className="absolute right-4 bottom-0 group">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-bold shadow-sm cursor-default" style={{ background: '#C8F169', color: '#2a3e26' }}>
+          <div className="mb-3">
+            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-bold shadow-sm cursor-default" style={{ background: '#C8F169', color: '#2a3e26' }}>
               🐾 Day One Sitter
-              <span className="ml-0.5 w-3 h-3 rounded-full bg-[#2a3e26]/20 text-[#2a3e26] text-[7px] flex items-center justify-center font-bold">i</span>
             </span>
-            <div className="absolute bottom-full right-0 mb-2 w-48 bg-gray-900 text-white text-[9px] leading-relaxed px-3 py-2 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-20">
-              One of the first pet sitters to join Tailsurf. Day One Sitters helped shape the platform and received early access to Pro features.
-              <div className="absolute top-full right-4 w-2 h-2 bg-gray-900 rotate-45 -mt-1"></div>
-            </div>
           </div>
         )}
-      </div>
 
-      {/* Name centered */}
-      <div className="text-center mt-4 px-6">
-        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
           {profileData?.firstName} {profileData?.lastName}
         </h1>
+
         {profileData?.city && (
-          <p className="mt-2 text-xs text-gray-500 font-medium tracking-wide">
+          <p className="mt-1 text-sm text-gray-500">
             {profileData.city}, {profileData.state}
           </p>
         )}
-      </div>
 
-      {/* Bio centered */}
-      {profileData?.bio && (
-        <p className="text-[15px] text-gray-600 text-center mt-4 leading-relaxed max-w-lg mx-auto px-6">
-          {profileData.bio}
-        </p>
-      )}
+        {profileData?.bio && (
+          <p className="text-[15px] text-gray-600 mt-3 leading-relaxed">
+            {profileData.bio}
+          </p>
+        )}
 
-      {/* Stats row */}
-      <div className="flex justify-center gap-8 mt-6 px-6">
-        {profileData?.profileViews > 0 && (
-          <div className="text-center">
-            <div className="text-xl font-bold text-[#655CBC]">{profileData.profileViews}</div>
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Views</div>
-          </div>
-        )}
-        {profileData?.testimonials?.length > 0 && (
-          <div className="text-center">
-            <div className="text-xl font-bold text-[#655CBC]">5.0</div>
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Rating</div>
-          </div>
-        )}
-        {profileData?.serviceCatalog?.length > 0 && (
-          <div className="text-center">
-            <div className="text-xl font-bold text-[#655CBC]">{profileData.serviceCatalog.length}</div>
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Services</div>
-          </div>
-        )}
-        {profileData?.photoGallery?.length > 0 && (
-          <div className="text-center">
-            <div className="text-xl font-bold text-[#655CBC]">{profileData.photoGallery.length}</div>
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Photos</div>
-          </div>
-        )}
-      </div>
+        <div className="flex items-center gap-2 mt-5">
+          <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+          <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+          <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
+        </div>
 
-      {/* CTA + share */}
-      <div className="flex items-stretch gap-3 mt-8 px-6 sm:px-8">
         <button
           onClick={() => setModalOpen(true)}
-          className="flex-1 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:opacity-95 transition-all"
+          className="w-full mt-5 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
           style={{ background: '#3B5AE6' }}
         >
-          Contact
+          Contact {profileData?.firstName}
         </button>
+
         <button
           onClick={() => {
             navigator.clipboard.writeText(window.location.href);
             toastr.success("Link copied!");
           }}
-          className="w-16 rounded-2xl bg-[#3B5AE6]/10 flex items-center justify-center text-[#3B5AE6] hover:bg-[#3B5AE6]/20 transition-all"
+          className="w-full mt-2 py-3 text-sm font-semibold rounded-2xl border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
         >
-          <FiSend className="text-lg" />
+          <FiSend className="text-sm" /> Share profile
         </button>
-      </div>
-
-      {/* Social icons */}
-      <div className="flex justify-center gap-3 mt-5 px-5">
-        <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
-        <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
-        <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
       </div>
 
       {isModalOpen && (
