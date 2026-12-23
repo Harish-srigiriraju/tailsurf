@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { isAuthenticated } from "../../utils/auth";
 import useUserRedirect from "../../hooks/useUserRedirect";
 import { FaSignInAlt, FaUserPlus, FaBars, FaTimes } from "react-icons/fa";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useDispatch } from "react-redux";
 import { setBtnType } from "../../store/slice/authSlice";
 import { Logo } from "../../ui/ui/Logo";
@@ -14,8 +14,20 @@ export const Create = () => {
   const isUserLoggedIn = isAuthenticated();
   const [menuOpen, setMenuOpen] = useState(false);
   const [username, setUsername] = useState("");
+  const [stickyUsername, setStickyUsername] = useState("");
+  const [showSticky, setShowSticky] = useState(false);
+  const heroFormRef = useRef(null);
   const is_New_User = sessionStorage.getItem("isNewUser");
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowSticky(!entry.isIntersecting),
+      { threshold: 0 }
+    );
+    if (heroFormRef.current) observer.observe(heroFormRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const handleClaim = (e) => {
     e.preventDefault();
@@ -83,7 +95,7 @@ export const Create = () => {
           <div className="flex-1 text-center lg:text-left">
             <h1 className="text-white text-3xl sm:text-5xl lg:text-[64px] font-bold leading-[1.05] tracking-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
               Get your own page.{" "}
-              <span style={{ color: '#C8F169' }}>Grow your pet services business.</span>
+              <span style={{ color: '#C8F169' }}>Grow your pet care business.</span>
             </h1>
 
             <p className="text-white/70 text-lg mt-6 max-w-lg mx-auto lg:mx-0">
@@ -91,7 +103,7 @@ export const Create = () => {
             </p>
 
             {/* Claim input */}
-            <form onSubmit={handleClaim} className="mt-8 flex flex-col sm:flex-row items-center gap-3 max-w-lg mx-auto lg:mx-0">
+            <form ref={heroFormRef} onSubmit={handleClaim} className="mt-8 flex flex-col sm:flex-row items-center gap-3 max-w-lg mx-auto lg:mx-0">
               <div className="flex items-center bg-white rounded-full px-5 py-3.5 flex-1 w-full shadow-sm border border-gray-200">
                 <span className="text-gray-600 text-sm font-mono font-semibold whitespace-nowrap">tailsurf.com/</span>
                 <input
@@ -245,6 +257,43 @@ export const Create = () => {
           </div>
         </div>
       </div>
+
+      {/* Sticky CTA bar */}
+      {!isUserLoggedIn && (
+        <div
+          className={`fixed bottom-0 left-0 right-0 z-50 transition-all duration-500 ${
+            showSticky ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+          }`}
+        >
+          <div className="bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                navigate(`/register?username=${encodeURIComponent(stickyUsername)}`);
+              }}
+              className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3"
+            >
+              <div className="flex items-center bg-white rounded-full px-4 py-3 flex-1 border border-gray-200 shadow-sm">
+                <span className="text-gray-600 text-sm font-mono font-semibold whitespace-nowrap">tailsurf.com/</span>
+                <input
+                  type="text"
+                  value={stickyUsername}
+                  onChange={(e) => setStickyUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
+                  placeholder="yourname"
+                  className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono flex-1 ml-0.5 placeholder:text-gray-400 w-full"
+                />
+              </div>
+              <button
+                type="submit"
+                className="whitespace-nowrap font-semibold rounded-full text-sm px-6 py-3 transition-all duration-200 hover:scale-[1.03] shadow-sm"
+                style={{ background: '#43623D', color: '#fff' }}
+              >
+                Claim your link
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
