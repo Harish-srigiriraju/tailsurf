@@ -315,10 +315,6 @@ const Admin = () => {
         const data = await getuserProfileDetails(userId);
         setProfile(data);
         if (data?.planType) sessionStorage.setItem("plan", data.planType);
-        const isComplete = data?.bio && data?.serviceCatalog?.length > 0 && data?.profilePhoto;
-        if (!isComplete) {
-          navigate("/profile/edit", { replace: true });
-        }
       } catch (e) {
         console.error("Failed to load profile:", e);
       }
