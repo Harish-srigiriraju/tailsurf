@@ -7,7 +7,7 @@ const TestimonialsCard = ({ content, name, idx }) => {
   const avatarColor = AVATAR_COLORS[idx % AVATAR_COLORS.length];
 
   return (
-    <div className="bg-white rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-all">
+    <div className="bg-white rounded-xl px-5 py-4 border border-gray-200 hover:shadow-md transition-all">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: avatarColor }}>
