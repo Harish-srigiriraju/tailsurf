@@ -256,7 +256,7 @@ const AvailabilityManager = () => {
         </div>
         <div className="flex mt-5 gap-8">
           <div>
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-2xl border border-gray-100 p-5">
               <div className="flex items-center justify-between mb-4">
                 <button
                   onClick={() => {
@@ -285,9 +285,9 @@ const AvailabilityManager = () => {
                   <FaChevronRight className="text-gray-400 text-xs" />
                 </button>
               </div>
-              <div className="grid grid-cols-7 gap-1 text-center mb-2">
+              <div className="grid grid-cols-7 gap-2 text-center mb-2">
                 {DAYS.map((day) => (
-                  <div key={day} className="text-[10px] font-semibold text-gray-400 uppercase py-1">{day}</div>
+                  <div key={day} className="text-[10px] font-semibold text-gray-400 uppercase py-1 w-10">{day}</div>
                 ))}
               </div>
               <CalendarGrid
@@ -310,7 +310,7 @@ const AvailabilityManager = () => {
               ]}
             />
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4 h-fit">
+          <div className="bg-white rounded-2xl border border-gray-100 p-5 space-y-4 h-fit">
             <h3 className="text-[14px] font-semibold text-gray-900">
               {selectedDate
                 ? formatHeader((selectedDate))
@@ -353,19 +353,22 @@ const AvailabilityManager = () => {
 
         </div>
         <div className="flex mt-6 gap-10">
-          <div className="border pl-5 py-2 pr-32">
-            <div className="flex items-center justify-between gap-2 text-[13px] ">
+          <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="flex items-center justify-between mb-4">
               <button
                 onClick={() => {
                   const d = new Date(shortMonth);
                   if (d.getMonth() === new Date().getMonth() && d.getFullYear() === new Date().getFullYear()) return;
                   setShortMonth(new Date(d.getFullYear(), d.getMonth() - 1, 1));
                 }}
+                className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition"
               >
-                <FaChevronLeft className="text-gray-500 border p-1 text-[15px] rounded" />
+                <FaChevronLeft className="text-gray-400 text-xs" />
               </button>
-              {shortMonth.toLocaleString("default", { month: "long" })}{" "}
-              {shortMonth.getFullYear()}
+              <span className="text-[14px] font-semibold text-gray-900">
+                {shortMonth.toLocaleString("default", { month: "long" })}{" "}
+                {shortMonth.getFullYear()}
+              </span>
               <button
                 onClick={() => {
                   const d = new Date(shortMonth);
@@ -374,13 +377,14 @@ const AvailabilityManager = () => {
                   if (d >= maxMonth) return;
                   setShortMonth(new Date(d.getFullYear(), d.getMonth() + 1, 1));
                 }}
+                className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition"
               >
-                <FaChevronRight className="text-gray-500 border p-1 text-[15px] rounded" />
+                <FaChevronRight className="text-gray-400 text-xs" />
               </button>
             </div>
-            <div className="grid grid-cols-7 gap-4 text-center font-medium text-gray-600 mb-4">
+            <div className="grid grid-cols-7 gap-2 text-center mb-2">
               {DAYS.map((day) => (
-                <div key={day}>{day}</div>
+                <div key={day} className="text-[10px] font-semibold text-gray-400 uppercase py-1 w-10">{day}</div>
               ))}
             </div>
             <CalendarGrid
