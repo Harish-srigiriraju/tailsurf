@@ -190,9 +190,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             existing.setTimeZone(updatedSlot.getTimeZone());
         }
 
-        if (updatedSlot.getUserProfileId() != null && !updatedSlot.getUserProfileId().equals(existing.getUserProfileId())) {
-            existing.setUserProfileId(updatedSlot.getUserProfileId());
-        }
+        // userProfileId intentionally not updatable — slots cannot be reassigned
 
         if (updatedSlot.getClientId() != null && !updatedSlot.getClientId().equals(existing.getClientId())) {
             existing.setClientId(updatedSlot.getClientId());

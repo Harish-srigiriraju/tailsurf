@@ -79,7 +79,7 @@ export const formSlice = createSlice({
     },
 
     clearPhotos: (state) => {
-      state.uploadedPhotos = [];
+      state.photoGallery = [];
     }
   }
 });

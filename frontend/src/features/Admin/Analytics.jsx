@@ -79,7 +79,7 @@ const Analytics = () => {
   const [actualUsername, setActualUsername] = useState("");
   const userId = sessionStorage.getItem("userId");
   const userName = sessionStorage.getItem("userName") || "";
-  const profileUrl = `tailsurf.com/${(actualUsername || userName).toLowerCase()}-${userId}`;
+  const profileUrl = `tailsurf.com/${(actualUsername || userName).toLowerCase()}`;
 
   useEffect(() => {
     const fetchData = async () => {

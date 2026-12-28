@@ -47,9 +47,6 @@ const UserProfile = () => {
         });
         sessionStorage.setItem("userName", data.firstName);
         sessionStorage.setItem("bookingUserId", data.id);
-        if (!sessionStorage.getItem("userId")) {
-          sessionStorage.setItem("userId", data.id);
-        }
         if (extID && extID !== userId) {
           analyticsService.trackProfileView(data.id);
         }
