@@ -24,13 +24,13 @@ const NotFound404 = () => {
         <div className="flex items-center justify-center gap-3">
           {looksLikeUsername && (
             <Link to={`/register?username=${encodeURIComponent(path)}`}>
-              <button className="px-6 py-3 text-white text-sm font-semibold rounded-full shadow-sm hover:opacity-90 transition-all" style={{ background: '#43623D' }}>
+              <button className="px-6 py-3 text-sm font-semibold rounded-full shadow-sm hover:scale-[1.02] transition-all" style={{ background: '#C8F169', color: '#2a3e26' }}>
                 Claim this page
               </button>
             </Link>
           )}
           <Link to="/">
-            <button className={`px-6 py-3 text-sm font-semibold rounded-full transition-all ${looksLikeUsername ? 'text-gray-700 bg-gray-100 hover:bg-gray-200' : 'text-white shadow-sm hover:opacity-90'}`} style={looksLikeUsername ? {} : { background: '#43623D' }}>
+            <button className={`px-6 py-3 text-sm font-semibold rounded-full transition-all ${looksLikeUsername ? 'text-gray-700 border border-gray-200 hover:bg-gray-50' : 'shadow-sm hover:scale-[1.02]'}`} style={looksLikeUsername ? {} : { background: '#C8F169', color: '#2a3e26' }}>
               Home
             </button>
           </Link>
