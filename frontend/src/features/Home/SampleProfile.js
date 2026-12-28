@@ -49,16 +49,16 @@ export const SampleProfile = () => {
 
           {/* Pet photos in four corners */}
           <div className="absolute top-6 left-6 w-24 h-24 rounded-2xl overflow-hidden shadow-xl hidden lg:block" style={{ transform: 'rotate(-8deg)', animation: 'cardFloat3 7s ease-in-out infinite' }}>
-            <img src="./images/home/pet1.jpg" alt="" className="w-full h-full object-cover" />
+            <img src="./images/home/pet1.jpg" alt="Dog being walked in a park" className="w-full h-full object-cover" />
           </div>
           <div className="absolute top-6 right-6 w-24 h-24 rounded-2xl overflow-hidden shadow-xl hidden lg:block" style={{ transform: 'rotate(6deg)', animation: 'cardFloat1 8s ease-in-out infinite 0.5s' }}>
-            <img src="./images/home/pet2.jpg" alt="" className="w-full h-full object-cover" />
+            <img src="./images/home/pet2.jpg" alt="Cat sitting on a couch" className="w-full h-full object-cover" />
           </div>
           <div className="absolute bottom-6 left-6 w-24 h-24 rounded-2xl overflow-hidden shadow-xl hidden lg:block" style={{ transform: 'rotate(5deg)', animation: 'cardFloat4 6.5s ease-in-out infinite 1s' }}>
-            <img src="./images/home/pet3.jpg" alt="" className="w-full h-full object-cover" />
+            <img src="./images/home/pet3.jpg" alt="Happy dog with pet sitter" className="w-full h-full object-cover" />
           </div>
           <div className="absolute bottom-6 right-6 w-24 h-24 rounded-2xl overflow-hidden shadow-xl hidden lg:block" style={{ transform: 'rotate(-5deg)', animation: 'cardFloat2 7.5s ease-in-out infinite 1.5s' }}>
-            <img src="./images/home/pet4.jpg" alt="" className="w-full h-full object-cover" />
+            <img src="./images/home/pet4.jpg" alt="Pet sitter with a puppy" className="w-full h-full object-cover" />
           </div>
 
           {/* Cards layout — centered flex with absolute positioned cards */}

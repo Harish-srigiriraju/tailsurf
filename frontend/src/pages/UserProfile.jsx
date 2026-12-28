@@ -74,14 +74,43 @@ const UserProfile = () => {
     <div className="min-h-screen relative overflow-hidden">
       {profileName && (
         <Helmet>
-          <title>{profileData?.profileData?.seoTitle || `${profileName} — Tailsurf`}</title>
+          <title>{profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter | tailsurf`}</title>
           <meta name="description" content={profileData?.profileData?.seoDescription || `${profileName}${profileCity ? ` in ${profileCity}` : ""} — ${profileBio.slice(0, 150)}`} />
-          <meta property="og:title" content={profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter on Tailsurf`} />
+          <link rel="canonical" href={`https://www.tailsurf.com/${profileData?.profileData?.userName || ''}`} />
+          <meta property="og:title" content={profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter | tailsurf`} />
           <meta property="og:description" content={profileData?.profileData?.seoDescription || profileBio.slice(0, 200)} />
-          <meta property="og:url" content={window.location.href} />
+          <meta property="og:url" content={`https://www.tailsurf.com/${profileData?.profileData?.userName || ''}`} />
           <meta property="og:type" content="profile" />
-          <meta name="twitter:title" content={profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter on Tailsurf`} />
+          {profileData?.profileData?.profilePhotoUrl && (
+            <meta property="og:image" content={profileData.profileData.profilePhotoUrl} />
+          )}
+          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:title" content={profileData?.profileData?.seoTitle || `${profileName} — Pet Sitter | tailsurf`} />
           <meta name="twitter:description" content={profileData?.profileData?.seoDescription || profileBio.slice(0, 200)} />
+          {profileData?.profileData?.profilePhotoUrl && (
+            <meta name="twitter:image" content={profileData.profileData.profilePhotoUrl} />
+          )}
+          <script type="application/ld+json">{JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": profileName,
+            "description": profileBio.slice(0, 300),
+            ...(profileCity && { "address": { "@type": "PostalAddress", "addressLocality": profileCity, "addressRegion": profileData?.profileData?.state || "" } }),
+            "url": `https://www.tailsurf.com/${profileData?.profileData?.userName || ''}`,
+            ...(profileData?.profileData?.profilePhotoUrl && { "image": profileData.profileData.profilePhotoUrl }),
+            ...(profileData?.profileData?.serviceCatalog?.length > 0 && {
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Pet care services",
+                "itemListElement": profileData.profileData.serviceCatalog.map(s => ({
+                  "@type": "Offer",
+                  "itemOffered": { "@type": "Service", "name": s.serviceName },
+                  "price": s.price,
+                  "priceCurrency": "USD"
+                }))
+              }
+            })
+          })}</script>
         </Helmet>
       )}
       {/* Page background */}

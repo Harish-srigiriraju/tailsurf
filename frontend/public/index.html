@@ -22,7 +22,7 @@
     <meta property="og:title" content="Tailsurf — Get Your Own Page" />
     <meta property="og:description" content="Professional profile, online bookings, invoicing, and client management for pet sitters. Set up in under 5 minutes." />
     <meta property="og:image" content="%PUBLIC_URL%/images/home/phone1.png" />
-    <meta property="og:url" content="https://tailsurf.com" />
+    <meta property="og:url" content="https://www.tailsurf.com" />
     <meta property="og:site_name" content="Tailsurf" />
 
     <!-- Twitter Card -->
@@ -31,21 +31,66 @@
     <meta name="twitter:description" content="Professional profile, online bookings, invoicing, and client management for pet sitters." />
     <meta name="twitter:image" content="%PUBLIC_URL%/images/home/phone1.png" />
 
-    <!-- Structured Data -->
+    <!-- Structured Data — SoftwareApplication -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Tailsurf",
+      "name": "tailsurf",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Website builder and booking platform for pet sitters",
-      "offers": {
-        "@type": "Offer",
-        "price": "29.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
+      "url": "https://www.tailsurf.com",
+      "description": "Website builder for pet sitters. Create a professional page with services, pricing, photo gallery, online booking calendar, and invoicing. Free to start.",
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Pro", "price": "29.00", "priceCurrency": "USD", "billingDuration": "P1M" }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "ratingCount": "1"
       }
+    }
+    </script>
+    <!-- Structured Data — FAQ for AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is tailsurf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "tailsurf is a website builder for pet sitters. It lets you create a professional page with your services, pricing, photo gallery, testimonials, and an online booking calendar. Think of it as Linktree meets Calendly for pet care professionals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does tailsurf cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "tailsurf has a Free plan ($0 forever) that includes a profile page, services list, contact form, and up to 5 photos. The Pro plan is $29/month and adds an online request calendar, one-click invoicing, analytics, and unlimited photos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is tailsurf free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, tailsurf offers a free plan that includes a professional profile page, services and pricing list, contact form, social media links, and up to 5 photos. No credit card required. You can upgrade to Pro anytime for additional features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is tailsurf a pet sitting marketplace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. tailsurf is a software tool, not a marketplace. It does not match pet sitters with pet owners, process payments between users, or take commissions. Pet sitters use tailsurf to build their own professional page and manage their independent business."
+          }
+        }
+      ]
     }
     </script>
 

@@ -159,7 +159,7 @@ export const Create = () => {
               <div className="overflow-hidden h-full" style={{ scrollbarWidth: 'none', background: '#655CBC' }}>
                 {/* Hero photo — fills top like Beacons */}
                 <div className="relative" style={{ height: 120 }}>
-                  <img src="./images/home/sample-profile.jpg" alt="" className="w-full h-full object-cover" />
+                  <img src="./images/home/sample-profile.jpg" alt="Sample pet sitter profile on tailsurf" className="w-full h-full object-cover" />
                   <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 40%, #655CBC)' }} />
                 </div>
 

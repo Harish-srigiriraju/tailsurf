@@ -6,36 +6,7 @@ import { sendEmail } from "../../services/sendEmailsService";
 import { toastr } from "../../utils/toastr";
 import ContactModal from "../../ui/modal/ContactModal";
 
-const SERVICE_ICONS = {
-  "walk": "🐕",
-  "sitting": "🐾",
-  "boarding": "🏠",
-  "drop-in": "🏡",
-  "drop in": "🏡",
-  "taxi": "🚗",
-  "house": "🏡",
-  "overnight": "🌙",
-  "groom": "✂️",
-  "cat": "🐱",
-  "train": "🎾",
-  "bath": "🛁",
-  "feed": "🍽️",
-  "play": "🎾",
-  "day care": "☀️",
-  "daycare": "☀️",
-};
-
-const FALLBACK_ICONS = ["🐕", "🐾", "🏠", "🌙", "☀️", "🎾", "🛁", "🐱", "🏡", "✂️"];
-const usedIcons = new Set();
-
-const getServiceIcon = (name, index = 0) => {
-  const lower = name?.toLowerCase() || "";
-  for (const [key, icon] of Object.entries(SERVICE_ICONS)) {
-    if (lower.includes(key)) return icon;
-  }
-  const fallback = FALLBACK_ICONS[index % FALLBACK_ICONS.length];
-  return fallback;
-};
+import { getServiceIcons } from "../../utils/serviceIcons";
 
 const PricingCard = ({ pricing, isPro, onContact, index = 0 }) => {
   const navigate = useNavigate();
@@ -56,7 +27,7 @@ const PricingCard = ({ pricing, isPro, onContact, index = 0 }) => {
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">{getServiceIcon(pricing.serviceName, index)}</span>
+          <span className="text-2xl">{pricing._icon}</span>
           <div>
           <h3 className="text-base font-bold text-gray-900">{pricing.serviceName}</h3>
           <p className="text-sm text-gray-500 mt-0.5">${pricing.price} / {formatPrice(pricing.priceType)}</p>
@@ -114,6 +85,9 @@ const Pricing = () => {
 
   if (!serviceCatalog || serviceCatalog.length === 0) return null;
 
+  const icons = getServiceIcons(serviceCatalog);
+  const servicesWithIcons = serviceCatalog.map((s, i) => ({ ...s, _icon: icons[i] }));
+
   const defaultMessage = selectedService
     ? `Hi! I'm interested in your ${selectedService.serviceName} service ($${selectedService.price}/${formatPrice(selectedService.priceType)}). Are you available?`
     : "";
@@ -123,7 +97,7 @@ const Pricing = () => {
       <section className="px-5 py-6">
         <h2 className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: '#2a4a2a' }}>Services</h2>
         <div className="space-y-4">
-          {serviceCatalog.map((pricing, idx) => (
+          {servicesWithIcons.map((pricing, idx) => (
             <PricingCard key={idx} pricing={pricing} isPro={isPro} onContact={handleContactForService} index={idx} />
           ))}
         </div>

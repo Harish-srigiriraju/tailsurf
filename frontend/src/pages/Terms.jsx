@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Logo } from "../ui/ui/Logo";
 
 const Terms = () => {
@@ -13,6 +14,11 @@ const Terms = () => {
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
+        <Helmet>
+          <title>Terms of Service — tailsurf</title>
+          <meta name="description" content="Terms of Service for tailsurf, the website builder for pet sitters. Last updated December 28, 2026." />
+          <link rel="canonical" href="https://www.tailsurf.com/terms" />
+        </Helmet>
         <h1 className="text-4xl font-bold text-gray-900 mb-2">Terms of Service</h1>
         <p className="text-gray-400 text-sm mb-10">Last updated: {lastUpdated}</p>
 

@@ -1,3 +1,14 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /register
+Disallow: /register/
+Disallow: /profile/create
+Disallow: /profile/edit
+Disallow: /platform-admin
+Disallow: /booking/
+
+Sitemap: https://www.tailsurf.com/sitemap.xml

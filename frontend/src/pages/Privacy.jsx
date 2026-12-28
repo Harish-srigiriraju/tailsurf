@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Logo } from "../ui/ui/Logo";
 
 const Privacy = () => {
@@ -14,6 +15,11 @@ const Privacy = () => {
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
+        <Helmet>
+          <title>Privacy Policy — tailsurf</title>
+          <meta name="description" content="Privacy Policy for tailsurf. How we collect, use, and protect your data. CCPA/CPRA and NJ Data Privacy Act compliant." />
+          <link rel="canonical" href="https://www.tailsurf.com/privacy" />
+        </Helmet>
         <h1 className="text-4xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
         <p className="text-gray-400 text-sm mb-10">Last updated: {lastUpdated}</p>
 

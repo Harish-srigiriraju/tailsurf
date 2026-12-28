@@ -20,6 +20,7 @@ import {
 } from "../../store/slice/profileSlice";
 import { validateTabFields } from "../../utils/formValidations/createProfileValidations";
 import { buildProfilePayload } from "../../utils/payloads/profilePayload";
+import { getServiceIcons } from "../../utils/serviceIcons";
 import { setProfilePic } from "../../store/slice/formSlice";
 import { generateYearSlots } from "../../services/booking/checkSlotsService";
 import Breadcrumb from "../../components/BreadCrumb";
@@ -119,10 +120,10 @@ const LivePreview = React.memo(({ profileData }) => {
                   <div className="mx-2 mt-1.5 rounded-xl overflow-hidden bg-white" style={{ border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
                     <div className="px-2.5 py-2.5">
                       <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Services</p>
-                      {services.slice(0, 5).map((s, i) => (
+                      {(() => { const icons = getServiceIcons(services.slice(0, 5)); return services.slice(0, 5).map((s, i) => (
                         <div key={i} className="bg-gray-50 rounded-lg px-2 py-1.5 mb-1 last:mb-0 flex items-center justify-between gap-1 overflow-hidden">
                           <div className="flex items-center gap-1 min-w-0 flex-1">
-                            <span className="text-[9px] flex-shrink-0">{s.serviceName?.toLowerCase().includes('walk') ? '🐕' : s.serviceName?.toLowerCase().includes('board') ? '🏠' : s.serviceName?.toLowerCase().includes('overnight') ? '🌙' : s.serviceName?.toLowerCase().includes('drop') ? '🏡' : s.serviceName?.toLowerCase().includes('groom') ? '✂️' : '🐾'}</span>
+                            <span className="text-[9px] flex-shrink-0">{icons[i]}</span>
                             <div className="min-w-0">
                               <span className="text-[7px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
                               <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
@@ -130,7 +131,7 @@ const LivePreview = React.memo(({ profileData }) => {
                           </div>
                           <span className="text-[5px] font-bold px-1.5 py-0.5 rounded-full text-white flex-shrink-0" style={{ background: '#655CBC' }}>Request</span>
                         </div>
-                      ))}
+                      )); })()}
                     </div>
                   </div>
                 )}
