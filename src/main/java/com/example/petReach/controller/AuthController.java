@@ -229,24 +229,6 @@ public class AuthController {
         }
     }
 
-    // TEMPORARY: admin-only password reset without email — remove after first use
-    @PostMapping("/admin-reset")
-    public ResponseEntity<Map<String, String>> adminReset(@RequestBody Map<String, String> body) {
-        String email = body.get("email");
-        String newPassword = body.get("password");
-        String adminKey = body.get("adminKey");
-        if (!"tailsurf-temp-reset-2026".equals(adminKey)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("message", "Denied"));
-        }
-        UserProfile user = userProfileService.getUserProfile(email);
-        if (user == null) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Not found"));
-        }
-        user.setPassword(passwordEncoder.encode(newPassword));
-        userProfileService.saveUser(user);
-        return ResponseEntity.ok(Map.of("message", "Password reset for " + email));
-    }
-
     @PostMapping("/forgot-password")
     public ResponseEntity<Map<String, String>> forgotPassword(@RequestBody Map<String, String> body) {
         String email = body.get("email");
