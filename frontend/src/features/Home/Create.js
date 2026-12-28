@@ -31,6 +31,7 @@ export const Create = () => {
 
   const handleClaim = (e) => {
     e.preventDefault();
+    if (!username.trim()) return;
     if (isUserLoggedIn) {
       if (is_New_User === 'true') {
         navigate("/register/username");

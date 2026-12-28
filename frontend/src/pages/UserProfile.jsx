@@ -45,8 +45,10 @@ const UserProfile = () => {
           dispatch(setUpdateNewData(data));
           dispatch(setProfilePic(data.profilePhoto));
         });
-        sessionStorage.setItem("userName", data.firstName);
         sessionStorage.setItem("bookingUserId", data.id);
+        if (!userId) {
+          sessionStorage.setItem("userName", data.firstName);
+        }
         if (extID && extID !== userId) {
           analyticsService.trackProfileView(data.id);
         }

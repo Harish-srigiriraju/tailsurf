@@ -8,6 +8,7 @@ export const Started = () => {
 
   const handleClaim = (e) => {
     e.preventDefault();
+    if (!username.trim()) return;
     if (isAuthenticated()) {
       navigate("/register/username");
     } else {
