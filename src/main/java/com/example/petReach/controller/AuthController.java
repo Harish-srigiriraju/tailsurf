@@ -36,6 +36,7 @@ public class AuthController {
     private final JwtUtil jwtUtil;
     private final com.example.petReach.service.ActivityTracker activityTracker;
     private final com.example.petReach.service.EmailService emailService;
+    private final com.example.petReach.service.CaptchaService captchaService;
 
     // Login attempt tracking for account lockout
     private static final ConcurrentHashMap<String, long[]> loginAttempts = new ConcurrentHashMap<>();
@@ -108,8 +109,12 @@ public class AuthController {
 
     // SIGNUP
     @PostMapping("/signup")
-    public ResponseEntity<String> signup(@RequestBody UserProfile user) {
+    public ResponseEntity<String> signup(@RequestBody UserProfile user,
+            @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
         try {
+            if (!captchaService.verify(captchaToken)) {
+                return ResponseEntity.badRequest().body("Captcha verification failed");
+            }
             if (user.getPassword() == null || user.getPassword().length() < 8
                     || !user.getPassword().matches(".*[A-Z].*")
                     || !user.getPassword().matches(".*[a-z].*")

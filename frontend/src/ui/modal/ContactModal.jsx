@@ -31,7 +31,7 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
     if (!message.trim()) return toastr.error('Message is required');
     if (!captchaToken) return toastr.error('Please complete the captcha');
     setSending(true);
-    await handleSend();
+    await handleSend(captchaToken);
     setSending(false);
   };
 

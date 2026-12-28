@@ -134,7 +134,7 @@ export const BookingFormData = () => {
     setLoading(true);
 
     try {
-      const response = await createClientBooking(slotId, form);
+      const response = await createClientBooking(slotId, form, captchaToken);
       dispatch(setBookingForm(form));
       sessionStorage.setItem("bookingEmail", form.email);
 

@@ -25,13 +25,15 @@ public class ClientController {
     private final ClientRepository clientRepo;
     private final UserRepository userRepo;
     private final EmailService emailService;
+    private final com.example.petReach.service.CaptchaService captchaService;
 
-    public ClientController(ScheduleServiceImpl scheduleService, ScheduleSlotRepository slotRepo, ClientRepository clientRepo, UserRepository userRepo, EmailService emailService) {
+    public ClientController(ScheduleServiceImpl scheduleService, ScheduleSlotRepository slotRepo, ClientRepository clientRepo, UserRepository userRepo, EmailService emailService, com.example.petReach.service.CaptchaService captchaService) {
         this.scheduleService = scheduleService;
         this.slotRepo = slotRepo;
         this.clientRepo = clientRepo;
         this.userRepo = userRepo;
         this.emailService = emailService;
+        this.captchaService = captchaService;
     }
 
     // Get available slots for unregistered client
@@ -44,7 +46,11 @@ public class ClientController {
     @PostMapping("/book/{slotId}")
     public ResponseEntity<?> bookSlot(@PathVariable Long slotId, @RequestBody Client client,
                                        @RequestParam(required = false) String serviceType,
-                                       @RequestParam(required = false) String pricingType) {
+                                       @RequestParam(required = false) String pricingType,
+                                       @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
+        if (!captchaService.verify(captchaToken)) {
+            return ResponseEntity.badRequest().body("Captcha verification failed");
+        }
         try {
             ScheduleSlot slot = slotRepo.findById(slotId).orElse(null);
             if (slot == null) return ResponseEntity.status(404).body("Slot not found");

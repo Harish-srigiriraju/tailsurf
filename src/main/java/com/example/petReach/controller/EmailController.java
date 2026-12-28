@@ -23,6 +23,7 @@ public class EmailController {
 
     private final EmailService emailService;
     private final UserProfileServiceImpl userProfileService;
+    private final com.example.petReach.service.CaptchaService captchaService;
 
     /** DTO used only for request payload */
     public static record EmailRequest(
@@ -51,8 +52,12 @@ public class EmailController {
     // public ResponseEntity<String> sendMail(@RequestBody @Validated EmailRequest req) { ... }
     @PostMapping("/contact/{id}")
     public ResponseEntity<String> sendContactMail(@PathVariable Long id,
-            @RequestBody @Validated ContactEmailRequest req) {
-            UserProfile up = userProfileService.findByIdUserProfile(id);
+            @RequestBody @Validated ContactEmailRequest req,
+            @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
+        if (!captchaService.verify(captchaToken)) {
+            return ResponseEntity.badRequest().body("Captcha verification failed");
+        }
+        UserProfile up = userProfileService.findByIdUserProfile(id);
         try {
             Boolean contactNotifs = up.getEmailContactNotifications();
             if (contactNotifs != null && !contactNotifs) {

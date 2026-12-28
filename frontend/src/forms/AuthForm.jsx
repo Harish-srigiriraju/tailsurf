@@ -84,7 +84,7 @@ export const AuthForm = () => {
     }
     setLoading(true);
     try {
-      const signupData = selectedPlan === "free" ? { ...form, couponCode: "" } : form;
+      const signupData = selectedPlan === "free" ? { ...form, couponCode: "", captchaToken } : { ...form, captchaToken };
       const response = await authService.signup(signupData);
       toastr.success("Sign-up successful, please login");
       if (selectedPlan === "pro" && form.couponCode.trim() === "PETSITTER10") {

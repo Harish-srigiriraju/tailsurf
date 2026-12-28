@@ -7,7 +7,7 @@ export const authService = {
     if (token) sessionStorage.setItem("jwt_token", token);
     return res.data;
   },
-  signup: async ({ firstName, lastName, email, password, couponCode, username }) => {
+  signup: async ({ firstName, lastName, email, password, couponCode, username, captchaToken }) => {
     const res = await axios.post("/auth/signup", {
       firstName,
       lastName,
@@ -15,6 +15,8 @@ export const authService = {
       email,
       password,
       couponCode,
+    }, {
+      headers: captchaToken ? { "X-Captcha-Token": captchaToken } : {},
     });
     return res.data;
   },

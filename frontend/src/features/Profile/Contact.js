@@ -54,9 +54,9 @@ const Contact = () => {
   const [formData, setFormData] = useState();
   const [messageSent, setMessageSent] = useState(false);
 
-  const handleSendEmail = async () => {
+  const handleSendEmail = async (captchaToken) => {
     try {
-      const response = await sendEmail(profileData.id, { name: formData.name, email: formData.email, message: formData.message });
+      const response = await sendEmail(profileData.id, { name: formData.name, email: formData.email, message: formData.message }, captchaToken);
       toastr.success(response);
       setMessageSent(true);
       setTimeout(() => setModalOpen(false), 3000);
