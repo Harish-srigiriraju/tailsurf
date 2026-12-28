@@ -175,17 +175,11 @@ public class StripeController {
 
             String name = user.getFirstName() != null ? user.getFirstName() : "there";
             emailService.sendEmail(user.getEmail(),
-                "Welcome to Tailsurf Pro!",
-                "Hi " + name + ",\n\n"
-                + "Your upgrade to Tailsurf Pro is confirmed!\n\n"
-                + "You now have access to:\n"
-                + "- Online request calendar\n"
-                + "- One-click invoicing\n"
-                + "- Unlimited photo gallery\n"
-                + "- Profile analytics\n"
-                + "- Email notifications\n\n"
-                + "Manage your subscription anytime at www.tailsurf.com/dashboard/settings\n\n"
-                + "Thank you for choosing Tailsurf Pro!");
+                "You're on Pro now",
+                "Hey " + name + ",\n\n"
+                + "You're all set on Tailsurf Pro. Your request calendar, invoicing, analytics, and unlimited photos are live now.\n\n"
+                + "If you ever need to manage your subscription, head to Settings in your dashboard.\n\n"
+                + "Thanks for upgrading,\ntailsurf");
         }
     }
 
@@ -199,12 +193,10 @@ public class StripeController {
 
             String name = user.getFirstName() != null ? user.getFirstName() : "there";
             emailService.sendEmail(user.getEmail(),
-                "Tailsurf Pro — Payment confirmed",
-                "Hi " + name + ",\n\n"
-                + "Your Tailsurf Pro subscription has been renewed successfully.\n\n"
-                + "Next billing date: " + LocalDate.now().plusMonths(1) + "\n\n"
-                + "You can manage your subscription anytime at www.tailsurf.com/dashboard/settings\n\n"
-                + "Thank you for being a Pro member!");
+                "Pro payment received",
+                "Hey " + name + ",\n\n"
+                + "Just confirming your Pro payment went through. Next one is " + LocalDate.now().plusMonths(1) + ".\n\n"
+                + "tailsurf");
         }
     }
 
@@ -217,14 +209,11 @@ public class StripeController {
 
             String name = user.getFirstName() != null ? user.getFirstName() : "there";
             emailService.sendEmail(user.getEmail(),
-                "Tailsurf Pro — Payment issue",
-                "Hi " + name + ",\n\n"
-                + "We were unable to process your Tailsurf Pro payment.\n\n"
-                + "To keep your Pro features active, please update your payment method:\n"
-                + "www.tailsurf.com/dashboard/settings (Manage Plan section)\n\n"
-                + "If we can't collect payment, your account will be downgraded to the Free plan "
-                + "and you'll lose access to your request calendar, invoicing, and analytics.\n\n"
-                + "Need help? Reply to this email or contact info.tailsurf@gmail.com");
+                "Heads up — your payment didn't go through",
+                "Hey " + name + ",\n\n"
+                + "Your Pro payment didn't go through. You can update your payment method in Settings so you don't lose access to your calendar, invoicing, and analytics.\n\n"
+                + "If you have any trouble, just reply to this email.\n\n"
+                + "tailsurf");
         }
     }
 
@@ -238,21 +227,13 @@ public class StripeController {
             userProfileService.updateUser(user.getId(), user);
 
             String name = user.getFirstName() != null ? user.getFirstName() : "there";
+            String pageUrl = user.getUserName() != null ? "www.tailsurf.com/" + user.getUserName() : "your page";
             emailService.sendEmail(user.getEmail(),
-                "Tailsurf — Your plan has been changed to Free",
-                "Hi " + name + ",\n\n"
-                + "Your Tailsurf Pro subscription has ended. Your account has been moved to the Free plan.\n\n"
-                + "What you still have:\n"
-                + "- Your profile page (tailsurf.com/" + (user.getUserName() != null ? user.getUserName() : "your-page") + ")\n"
-                + "- Services and pricing list\n"
-                + "- Contact form\n\n"
-                + "What you've lost access to:\n"
-                + "- Request calendar\n"
-                + "- Invoicing\n"
-                + "- Analytics\n"
-                + "- Unlimited photos (limited to 4)\n\n"
-                + "You can upgrade again anytime at www.tailsurf.com/dashboard/settings\n\n"
-                + "We hope to see you back on Pro soon!");
+                "Your plan has been changed",
+                "Hey " + name + ",\n\n"
+                + "Your Pro subscription has ended and your account is on the Free plan now. Your page at " + pageUrl + " is still live with your services and contact form.\n\n"
+                + "The calendar, invoicing, and analytics are paused until you upgrade again. You can do that anytime from your dashboard.\n\n"
+                + "tailsurf");
         }
     }
 }

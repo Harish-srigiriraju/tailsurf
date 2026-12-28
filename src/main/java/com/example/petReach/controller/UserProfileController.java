@@ -62,22 +62,11 @@ public class UserProfileController {
             String expiryDate = user.getPlanExpiresAt() != null
                 ? user.getPlanExpiresAt().toString() : "the end of your billing period";
             emailService.sendEmail(user.getEmail(),
-                "Tailsurf Pro — Downgrade confirmed",
-                "Hi " + name + ",\n\n"
-                + "Your Tailsurf Pro downgrade has been confirmed.\n\n"
-                + "Your Pro features will remain active until " + expiryDate + ". "
-                + "After that, your account will switch to the Free plan.\n\n"
-                + "What you'll keep on Free:\n"
-                + "- Your profile page\n"
-                + "- Services and pricing list\n"
-                + "- Contact form\n\n"
-                + "What you'll lose:\n"
-                + "- Request calendar\n"
-                + "- Invoicing\n"
-                + "- Analytics\n"
-                + "- Unlimited photos\n\n"
-                + "Changed your mind? You can re-upgrade anytime at www.tailsurf.com/dashboard/settings\n\n"
-                + "The Tailsurf Team");
+                "Your Pro downgrade is confirmed",
+                "Hey " + name + ",\n\n"
+                + "Got it. Your Pro features stay active until " + expiryDate + ", then your account switches to Free.\n\n"
+                + "Your page and contact form stay up either way. If you change your mind, you can upgrade again from Settings.\n\n"
+                + "tailsurf");
         } catch (Exception e) {
             log.error("Failed to send downgrade email", e);
         }

@@ -139,19 +139,13 @@ public class AuthController {
                 String firstName = sanitize(user.getFirstName());
                 boolean isDayOne = "pro_beta_founding".equals(newUser.getPlanType());
                 String userName = user.getUsername() != null ? user.getUsername() : firstName.toLowerCase();
-                String welcomeBody = "Hi " + firstName + "!\n\n"
-                        + "Welcome to Tailsurf!\n\n"
-                        + (isDayOne ? "You're one of our Day One Sitters — thank you for being an early supporter! You have full Pro access free for 6 months.\n\n" : "")
-                        + "Here's how to get started:\n\n"
-                        + "1. Log in at www.tailsurf.com\n"
-                        + "2. Set up your page — add your bio, services, photos, and testimonials\n"
-                        + "3. Set your availability on the request calendar\n"
-                        + "4. Share your page link with clients\n\n"
-                        + "Your page: www.tailsurf.com/" + userName + "\n\n"
-                        + "Need help? Reply to this email or contact info.tailsurf@gmail.com\n\n"
-                        + "Happy pet sitting!\n"
-                        + "The Tailsurf Team";
-                emailService.sendEmail(sanitize(user.getEmail()), "Welcome to Tailsurf! 🐾", welcomeBody);
+                String welcomeBody = "Hey " + firstName + ",\n\n"
+                        + "Welcome to Tailsurf!"
+                        + (isDayOne ? " You're one of our Day One Sitters — Pro is on us for 6 months." : "") + "\n\n"
+                        + "Your page is at www.tailsurf.com/" + userName + " — log in and set it up with your bio, services, photos, and testimonials. Once it's ready, share that link with your clients.\n\n"
+                        + "If you need anything, just reply to this email.\n\n"
+                        + "tailsurf";
+                emailService.sendEmail(sanitize(user.getEmail()), "Welcome to tailsurf", welcomeBody);
             } catch (Exception emailErr) {
                 log.error("Failed to send welcome email", emailErr);
             }
