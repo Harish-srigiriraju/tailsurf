@@ -97,8 +97,10 @@ public class AuthController {
                 return new ResponseEntity<>("Email already in use", HttpStatus.BAD_REQUEST);
             }
 
-            if (user.getCouponCode() == null || !"PETSITTER10".equalsIgnoreCase(user.getCouponCode())) {
-                return ResponseEntity.badRequest().body("A valid coupon code is required to sign up during beta");
+            boolean hasCoupon = user.getCouponCode() != null && !user.getCouponCode().isBlank();
+            boolean validCoupon = hasCoupon && "PETSITTER10".equalsIgnoreCase(user.getCouponCode());
+            if (hasCoupon && !validCoupon) {
+                return ResponseEntity.badRequest().body("Invalid coupon code");
             }
 
             long betaUserCount = userProfileService.countUsers();
@@ -122,13 +124,14 @@ public class AuthController {
             newUser.setPassword(passwordEncoder.encode(user.getPassword()));
             newUser.setRoles(List.of("ADMIN"));
 
-            // Handle beta coupon code
             if ("PETSITTER10".equalsIgnoreCase(user.getCouponCode())) {
                 newUser.setCouponCode("PETSITTER10");
                 newUser.setIsFoundingSitter(true);
                 newUser.setPlanType("pro_beta_founding");
                 newUser.setPlanExpiresAt(java.time.LocalDate.now().plusMonths(6));
                 log.info("Founding sitter signup: {}", sanitize(user.getEmail()));
+            } else {
+                newUser.setPlanType("free");
             }
 
             userProfileService.saveUser(newUser);

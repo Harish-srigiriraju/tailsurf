@@ -26,6 +26,7 @@ export const AuthForm = () => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [activeBtn, setActiveBtn] = useState(usernameFromUrl ? 1 : actbtn);
+  const [selectedPlan, setSelectedPlan] = useState("pro");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
@@ -67,13 +68,15 @@ export const AuthForm = () => {
       toastr.error("Please complete the captcha verification");
       return;
     }
-    if (!form.couponCode.trim()) {
-      toastr.error("A coupon code is required to sign up during beta");
-      return;
-    }
-    if (form.couponCode.trim() !== "PETSITTER10") {
-      toastr.error("Invalid coupon code. Email info.tailsurf@gmail.com for beta access.");
-      return;
+    if (selectedPlan === "pro") {
+      if (!form.couponCode.trim()) {
+        toastr.error("Enter a coupon code for Pro access during beta");
+        return;
+      }
+      if (form.couponCode.trim() !== "PETSITTER10") {
+        toastr.error("Invalid coupon code. Email info.tailsurf@gmail.com for beta access.");
+        return;
+      }
     }
     if (!agreedToTerms) {
       toastr.error("Please agree to the Terms of Service and Privacy Policy");
@@ -81,9 +84,10 @@ export const AuthForm = () => {
     }
     setLoading(true);
     try {
-      const response = await authService.signup(form);
+      const signupData = selectedPlan === "free" ? { ...form, couponCode: "" } : form;
+      const response = await authService.signup(signupData);
       toastr.success("Sign-up successful, please login");
-      if (form.couponCode.trim() === "PETSITTER10") {
+      if (selectedPlan === "pro" && form.couponCode.trim() === "PETSITTER10") {
         sessionStorage.setItem("plan", "pro_beta_founding");
       }
       if (form.username.trim()) {
@@ -204,11 +208,51 @@ export const AuthForm = () => {
 
 
       {activeBtn === 1 && (
-        <div className="mt-3">
-          <div className="flex items-center gap-3">
-            <div className="flex-1">
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                Coupon code <span className="text-red-400">*</span>
+        <div className="mt-4">
+          <label className="block text-sm font-semibold text-gray-700 mb-2">Choose your plan</label>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={() => setSelectedPlan("pro")}
+              className={`flex-1 relative rounded-xl border-2 p-3 text-left transition-all ${
+                selectedPlan === "pro"
+                  ? "border-[#655CBC] bg-[#655CBC]/5"
+                  : "border-gray-200 hover:border-gray-300"
+              }`}
+            >
+              {selectedPlan === "pro" && (
+                <div className="absolute top-2 right-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#655CBC" stroke="white" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9" strokeWidth="2.5"/></svg>
+                </div>
+              )}
+              <p className="text-sm font-bold text-gray-900">Pro</p>
+              <p className="text-xs text-gray-500 mt-0.5">$29/mo after trial</p>
+              <p className="text-[10px] text-[#655CBC] font-semibold mt-1">Calendar, invoicing, analytics</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setSelectedPlan("free"); setForm(prev => ({ ...prev, couponCode: "" })); }}
+              className={`flex-1 relative rounded-xl border-2 p-3 text-left transition-all ${
+                selectedPlan === "free"
+                  ? "border-[#655CBC] bg-[#655CBC]/5"
+                  : "border-gray-200 hover:border-gray-300"
+              }`}
+            >
+              {selectedPlan === "free" && (
+                <div className="absolute top-2 right-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#655CBC" stroke="white" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9" strokeWidth="2.5"/></svg>
+                </div>
+              )}
+              <p className="text-sm font-bold text-gray-900">Free</p>
+              <p className="text-xs text-gray-500 mt-0.5">$0 forever</p>
+              <p className="text-[10px] text-gray-400 font-semibold mt-1">Profile page + contact form</p>
+            </button>
+          </div>
+
+          {selectedPlan === "pro" && (
+            <div className="mt-3">
+              <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                Beta access code
                 <span className="text-[10px] font-semibold text-[#655CBC] bg-purple-50 px-2 py-0.5 rounded-full ml-2">BETA</span>
               </label>
               <input
@@ -216,15 +260,15 @@ export const AuthForm = () => {
                 name="couponCode"
                 value={form.couponCode}
                 onChange={(e) => setForm(prev => ({ ...prev, couponCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') }))}
-                placeholder="Enter coupon code"
-                className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-xl text-sm outline-none focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 transition placeholder:text-gray-400 font-mono tracking-wider"
+                placeholder="Enter your code"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 transition placeholder:text-gray-400 font-mono tracking-wider"
               />
-            </div>
-          </div>
-          {form.couponCode === "PETSITTER10" && (
-            <div className="flex items-center gap-2 mt-2 text-green-600 text-sm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
-              <span className="font-semibold">6 months free Pro — welcome to the beta!</span>
+              {form.couponCode === "PETSITTER10" && (
+                <p className="flex items-center gap-1.5 mt-1.5 text-green-600 text-xs font-medium">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  6 months free Pro
+                </p>
+              )}
             </div>
           )}
         </div>
