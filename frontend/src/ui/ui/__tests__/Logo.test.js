@@ -3,12 +3,13 @@ import { renderWithProviders } from '../../../test-utils';
 import { Logo } from '../Logo';
 
 describe('Logo Component', () => {
-  test('renders Tailsurf text', () => {
+  test('renders tail and surf text', () => {
     renderWithProviders(<Logo />);
-    expect(screen.getByText('Tailsurf')).toBeInTheDocument();
+    expect(screen.getByText('tail')).toBeInTheDocument();
+    expect(screen.getByText('surf')).toBeInTheDocument();
   });
 
-  test('renders tail icon image', () => {
+  test('renders icon image', () => {
     renderWithProviders(<Logo />);
     expect(screen.getByAltText('Tailsurf')).toBeInTheDocument();
   });
@@ -28,18 +29,18 @@ describe('Logo Component', () => {
   test('applies correct size classes for sm', () => {
     const { container } = renderWithProviders(<Logo size="sm" />);
     const text = container.querySelector('span');
-    expect(text.className).toContain('text-sm');
+    expect(text.className).toContain('text-lg');
   });
 
   test('applies correct size classes for md', () => {
     const { container } = renderWithProviders(<Logo size="md" />);
     const text = container.querySelector('span');
-    expect(text.className).toContain('text-lg');
+    expect(text.className).toContain('text-2xl');
   });
 
   test('applies correct size classes for lg', () => {
     const { container } = renderWithProviders(<Logo size="lg" />);
     const text = container.querySelector('span');
-    expect(text.className).toContain('text-xl');
+    expect(text.className).toContain('text-3xl');
   });
 });

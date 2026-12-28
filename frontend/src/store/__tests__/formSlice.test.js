@@ -139,10 +139,11 @@ describe('formSlice', () => {
       expect(state.photoGallery[0]).toBe('a.jpg');
     });
 
-    test('limits gallery to 4 photos max', () => {
+    test('allows adding beyond 4 photos (Pro users get unlimited)', () => {
       const existing = { ...initialState, photoGallery: ['a', 'b', 'c', 'd'] };
       const state = formReducer(existing, addPhotos({ index: 4, url: 'e.jpg' }));
-      expect(state.photoGallery).toHaveLength(4);
+      expect(state.photoGallery).toHaveLength(5);
+      expect(state.photoGallery[4]).toBe('e.jpg');
     });
   });
 

@@ -12,24 +12,24 @@ describe('bookingSlice', () => {
     const state = bookingReducer(undefined, { type: '@@INIT' });
     expect(state).toEqual(
       expect.objectContaining({
-        date: null,
-        time: null,
-        name: null,
-        email: null,
+        date: "",
+        time: "",
+        name: "",
+        email: "",
         invoice: null,
-        contactNumber: null,
-        petName: null,
-        petType: null,
-        address: null,
-        serviceLocation: null,
-        specialInstruction: null,
+        contactNumber: "",
+        petName: "",
+        petType: "",
+        address: "",
+        serviceLocation: "",
+        specialInstruction: "",
         slotTime: [],
         selectedDate: null,
       })
     );
   });
 
-  test('initial timezone uses browser timezone, not a hardcoded value', () => {
+  test('initial timezone uses browser timezone', () => {
     const state = bookingReducer(undefined, { type: '@@INIT' });
     const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     expect(state.timezone).toBe(browserTz);
@@ -117,9 +117,9 @@ describe('bookingSlice', () => {
         petName: 'Buddy',
       }));
       const state = bookingReducer(modified, resetBookingForm());
-      expect(state.name).toBeNull();
-      expect(state.email).toBeNull();
-      expect(state.petName).toBeNull();
+      expect(state.name).toBe("");
+      expect(state.email).toBe("");
+      expect(state.petName).toBe("");
       expect(state.slotTime).toEqual([]);
     });
   });

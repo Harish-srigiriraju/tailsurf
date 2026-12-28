@@ -1,4 +1,4 @@
-import { isValidEmail, isStrongPassword, sanitize } from '../validators';
+import { isValidEmail, isStrongPassword, sanitize, phoneRegex } from '../validators';
 
 describe('Validators', () => {
   describe('isValidEmail', () => {
@@ -13,18 +13,77 @@ describe('Validators', () => {
       expect(isValidEmail('notanemail')).toBe(false);
       expect(isValidEmail('@domain.com')).toBe(false);
     });
+
+    test('rejects email with spaces', () => {
+      expect(isValidEmail('user @example.com')).toBe(false);
+    });
+
+    test('accepts email with plus sign', () => {
+      expect(isValidEmail('user+tag@example.com')).toBe(true);
+    });
+
+    test('accepts email with dots in local part', () => {
+      expect(isValidEmail('first.last@example.com')).toBe(true);
+    });
+
+    test('rejects missing local part', () => {
+      expect(isValidEmail('@example.com')).toBe(false);
+    });
+
+    test('rejects missing domain', () => {
+      expect(isValidEmail('user@')).toBe(false);
+    });
+
+    test('rejects single-char TLD', () => {
+      expect(isValidEmail('user@domain.c')).toBe(false);
+    });
   });
 
   describe('isStrongPassword', () => {
-    test('accepts passwords with 5+ characters', () => {
-      expect(isStrongPassword('12345')).toBe(true);
-      expect(isStrongPassword('abcdef')).toBe(true);
+    test('accepts strong password with uppercase, lowercase, and number', () => {
+      expect(isStrongPassword('TailSurf2026')).toBe(true);
+      expect(isStrongPassword('Password1')).toBe(true);
+      expect(isStrongPassword('aB345678')).toBe(true);
     });
 
-    test('rejects short passwords', () => {
-      expect(isStrongPassword('1234')).toBe(false);
-      expect(isStrongPassword('abc')).toBe(false);
+    test('rejects password shorter than 8 characters', () => {
+      expect(isStrongPassword('Ab1cde')).toBe(false);
+      expect(isStrongPassword('aB1')).toBe(false);
       expect(isStrongPassword('')).toBe(false);
+    });
+
+    test('rejects password without uppercase', () => {
+      expect(isStrongPassword('password123')).toBe(false);
+    });
+
+    test('rejects password without lowercase', () => {
+      expect(isStrongPassword('PASSWORD123')).toBe(false);
+    });
+
+    test('rejects password without numbers', () => {
+      expect(isStrongPassword('PasswordOnly')).toBe(false);
+    });
+
+    test('accepts long password with special characters', () => {
+      expect(isStrongPassword('P@ssw0rd!2026')).toBe(true);
+    });
+
+    test('accepts exactly 8 characters', () => {
+      expect(isStrongPassword('Abcde1fg')).toBe(true);
+    });
+  });
+
+  describe('phoneRegex', () => {
+    test('accepts valid phone format', () => {
+      expect(phoneRegex.test('(123) 456-7890')).toBe(true);
+      expect(phoneRegex.test('(123)456-7890')).toBe(true);
+    });
+
+    test('rejects invalid phone formats', () => {
+      expect(phoneRegex.test('123-456-7890')).toBe(false);
+      expect(phoneRegex.test('1234567890')).toBe(false);
+      expect(phoneRegex.test('(12) 345-6789')).toBe(false);
+      expect(phoneRegex.test('')).toBe(false);
     });
   });
 
@@ -58,54 +117,6 @@ describe('Validators', () => {
 
     test('handles empty string', () => {
       expect(sanitize('')).toBe('');
-    });
-  });
-
-  describe('isValidEmail — additional cases', () => {
-    test('rejects email with spaces', () => {
-      expect(isValidEmail('user @example.com')).toBe(false);
-    });
-
-    test('rejects plain text', () => {
-      expect(isValidEmail('justtext')).toBe(false);
-    });
-
-    test('accepts email with plus sign', () => {
-      expect(isValidEmail('user+tag@example.com')).toBe(true);
-    });
-
-    test('accepts email with dots in local part', () => {
-      expect(isValidEmail('first.last@example.com')).toBe(true);
-    });
-
-    test('rejects missing local part', () => {
-      expect(isValidEmail('@example.com')).toBe(false);
-    });
-
-    test('rejects missing domain', () => {
-      expect(isValidEmail('user@')).toBe(false);
-    });
-  });
-
-  describe('isStrongPassword — additional cases', () => {
-    test('accepts exactly 5 characters', () => {
-      expect(isStrongPassword('abcde')).toBe(true);
-    });
-
-    test('accepts long password', () => {
-      expect(isStrongPassword('aVeryLongPasswordWithNumbers123!')).toBe(true);
-    });
-
-    test('rejects 4 characters', () => {
-      expect(isStrongPassword('abcd')).toBe(false);
-    });
-
-    test('rejects single character', () => {
-      expect(isStrongPassword('a')).toBe(false);
-    });
-
-    test('accepts password with special characters', () => {
-      expect(isStrongPassword('p@ss!')).toBe(true);
     });
   });
 });

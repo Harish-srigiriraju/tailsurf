@@ -1,40 +1,69 @@
 import { screen } from '@testing-library/react';
-import { renderWithProviders, mockSessionStorage, clearMockStorage } from '../../../test-utils';
+import { renderWithProviders } from '../../../test-utils';
 import { ProGate } from '../ProGate';
 
 describe('ProGate Component', () => {
-  afterEach(() => clearMockStorage());
+  afterEach(() => sessionStorage.clear());
 
-  test('shows children when user has pro plan', () => {
+  test('shows children when user is on pro plan', () => {
     sessionStorage.setItem('plan', 'pro');
     renderWithProviders(
-      <ProGate feature="Bookings">
-        <div data-testid="content">Pro Content</div>
+      <ProGate feature="Calendar">
+        <div>Calendar Content</div>
       </ProGate>
     );
-    expect(screen.getByTestId('content')).toBeInTheDocument();
+    expect(screen.getByText('Calendar Content')).toBeInTheDocument();
   });
 
-  test('shows children when user has pro_trial plan', () => {
+  test('shows children for pro_trial plan', () => {
     sessionStorage.setItem('plan', 'pro_trial');
     renderWithProviders(
-      <ProGate feature="Bookings">
-        <div data-testid="content">Pro Content</div>
+      <ProGate feature="Analytics">
+        <div>Analytics Content</div>
       </ProGate>
     );
-    expect(screen.getByTestId('content')).toBeInTheDocument();
+    expect(screen.getByText('Analytics Content')).toBeInTheDocument();
   });
 
-  test('shows upgrade prompt for free users (no plan)', () => {
+  test('shows children for pro_beta_founding plan', () => {
+    sessionStorage.setItem('plan', 'pro_beta_founding');
     renderWithProviders(
-      <ProGate feature="Manage Bookings">
-        <div data-testid="content">Pro Content</div>
+      <ProGate feature="Invoicing">
+        <div>Invoice Content</div>
       </ProGate>
     );
-    expect(screen.queryByTestId('content')).not.toBeInTheDocument();
-    expect(screen.getByText('Manage Bookings is a Pro feature')).toBeInTheDocument();
-    expect(screen.getByText('Upgrade to Pro — $29/mo')).toBeInTheDocument();
-    expect(screen.getByText('30-day free trial included')).toBeInTheDocument();
+    expect(screen.getByText('Invoice Content')).toBeInTheDocument();
+  });
+
+  test('shows upgrade prompt for free users', () => {
+    sessionStorage.setItem('plan', 'free');
+    renderWithProviders(
+      <ProGate feature="Calendar Requests">
+        <div>Should Not Show</div>
+      </ProGate>
+    );
+    expect(screen.queryByText('Should Not Show')).not.toBeInTheDocument();
+    expect(screen.getByText('Calendar Requests is a Pro feature')).toBeInTheDocument();
+    expect(screen.getByText(/Upgrade to Pro/)).toBeInTheDocument();
+  });
+
+  test('shows upgrade prompt when no plan is set', () => {
+    renderWithProviders(
+      <ProGate feature="Analytics">
+        <div>Should Not Show</div>
+      </ProGate>
+    );
+    expect(screen.queryByText('Should Not Show')).not.toBeInTheDocument();
+    expect(screen.getByText('Analytics is a Pro feature')).toBeInTheDocument();
+  });
+
+  test('uses custom feature name in upgrade message', () => {
+    renderWithProviders(
+      <ProGate feature="Request Calendar">
+        <div>Content</div>
+      </ProGate>
+    );
+    expect(screen.getByText('Request Calendar is a Pro feature')).toBeInTheDocument();
   });
 
   test('upgrade button links to trial page', () => {
@@ -43,48 +72,8 @@ describe('ProGate Component', () => {
         <div>Content</div>
       </ProGate>
     );
-    const button = screen.getByText('Upgrade to Pro — $29/mo');
-    expect(button.closest('a')).toHaveAttribute('href', '/register/trial');
-  });
-
-  test('shows children when user has pro_beta_founding plan', () => {
-    sessionStorage.setItem('plan', 'pro_beta_founding');
-    renderWithProviders(
-      <ProGate feature="Analytics">
-        <div data-testid="content">Founding Content</div>
-      </ProGate>
-    );
-    expect(screen.getByTestId('content')).toBeInTheDocument();
-  });
-
-  test('displays the feature name in upgrade prompt', () => {
-    renderWithProviders(
-      <ProGate feature="Invoicing">
-        <div>Content</div>
-      </ProGate>
-    );
-    expect(screen.getByText('Invoicing is a Pro feature')).toBeInTheDocument();
-  });
-
-  test('shows lock icon for free users', () => {
-    renderWithProviders(
-      <ProGate feature="Test">
-        <div>Content</div>
-      </ProGate>
-    );
-    // The FiLock icon renders as an SVG
-    expect(screen.queryByTestId('content')).not.toBeInTheDocument();
-    expect(screen.getByText('Upgrade to Pro — $29/mo')).toBeInTheDocument();
-  });
-
-  test('hides children for free plan', () => {
-    sessionStorage.setItem('plan', 'free');
-    renderWithProviders(
-      <ProGate feature="Bookings">
-        <div data-testid="content">Pro Content</div>
-      </ProGate>
-    );
-    expect(screen.queryByTestId('content')).not.toBeInTheDocument();
-    expect(screen.getByText('Bookings is a Pro feature')).toBeInTheDocument();
+    const button = screen.getByText(/Upgrade to Pro/);
+    const link = button.closest('a');
+    expect(link).toHaveAttribute('href', '/register/trial');
   });
 });

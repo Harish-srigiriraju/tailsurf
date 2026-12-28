@@ -1,5 +1,11 @@
 import { isAuthenticated } from '../auth';
 
+const makeJwt = (payload) => {
+  const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = btoa(JSON.stringify(payload));
+  return `${header}.${body}.fake-signature`;
+};
+
 describe('isAuthenticated', () => {
   afterEach(() => sessionStorage.clear());
 
@@ -7,13 +13,27 @@ describe('isAuthenticated', () => {
     expect(isAuthenticated()).toBe(false);
   });
 
-  test('returns true when token exists', () => {
-    sessionStorage.setItem('jwt_token', 'some-token');
+  test('returns true for valid non-expired JWT', () => {
+    const token = makeJwt({ sub: 'user@test.com', exp: Math.floor(Date.now() / 1000) + 3600 });
+    sessionStorage.setItem('jwt_token', token);
+    expect(isAuthenticated()).toBe(true);
+  });
+
+  test('returns false for expired JWT', () => {
+    const token = makeJwt({ sub: 'user@test.com', exp: Math.floor(Date.now() / 1000) - 3600 });
+    sessionStorage.setItem('jwt_token', token);
+    expect(isAuthenticated()).toBe(false);
+  });
+
+  test('returns true for JWT without exp claim', () => {
+    const token = makeJwt({ sub: 'user@test.com' });
+    sessionStorage.setItem('jwt_token', token);
     expect(isAuthenticated()).toBe(true);
   });
 
   test('returns false after clearing session', () => {
-    sessionStorage.setItem('jwt_token', 'some-token');
+    const token = makeJwt({ sub: 'user@test.com', exp: Math.floor(Date.now() / 1000) + 3600 });
+    sessionStorage.setItem('jwt_token', token);
     sessionStorage.clear();
     expect(isAuthenticated()).toBe(false);
   });
@@ -23,16 +43,23 @@ describe('isAuthenticated', () => {
     expect(isAuthenticated()).toBe(false);
   });
 
-  test('returns true for any non-empty token value', () => {
-    sessionStorage.setItem('jwt_token', 'abc123');
-    expect(isAuthenticated()).toBe(true);
+  test('returns false for malformed token (not a JWT)', () => {
+    sessionStorage.setItem('jwt_token', 'not-a-jwt');
+    expect(isAuthenticated()).toBe(false);
   });
 
-  test('returns false after removing only the jwt_token key', () => {
-    sessionStorage.setItem('jwt_token', 'valid-token');
-    sessionStorage.setItem('userId', '1');
-    sessionStorage.removeItem('jwt_token');
+  test('returns false for token with invalid base64', () => {
+    sessionStorage.setItem('jwt_token', 'header.!!!invalid!!!.sig');
     expect(isAuthenticated()).toBe(false);
+  });
+
+  test('clears sessionStorage when token is expired', () => {
+    const token = makeJwt({ sub: 'user@test.com', exp: Math.floor(Date.now() / 1000) - 100 });
+    sessionStorage.setItem('jwt_token', token);
+    sessionStorage.setItem('userId', '5');
+    isAuthenticated();
+    expect(sessionStorage.getItem('jwt_token')).toBeNull();
+    expect(sessionStorage.getItem('userId')).toBeNull();
   });
 
   test('is not affected by other session keys', () => {

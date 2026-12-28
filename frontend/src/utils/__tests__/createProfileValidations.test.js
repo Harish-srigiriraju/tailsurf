@@ -88,9 +88,9 @@ describe('Profile Validation', () => {
   });
 
   describe('Tab 4 - Social Media', () => {
-    test('requires at least one social profile', () => {
+    test('social profiles are optional — no error when empty', () => {
       const errors = validateTabFields(4, emptyProfile);
-      expect(errors).toContain('Provide at least one social media profile.');
+      expect(errors).toHaveLength(0);
     });
 
     test('passes with one social link', () => {
@@ -299,11 +299,9 @@ describe('Profile Validation', () => {
       expect(errors).toContain('TikTok link must be a valid tiktok.com URL');
     });
 
-    test('empty social URLs are not validated for format', () => {
-      // only the "at least one" error should appear, not format errors
+    test('empty social URLs produce no errors', () => {
       const errors = validateTabFields(4, baseSocial({}));
-      expect(errors).toHaveLength(1);
-      expect(errors[0]).toBe('Provide at least one social media profile.');
+      expect(errors).toHaveLength(0);
     });
   });
 });

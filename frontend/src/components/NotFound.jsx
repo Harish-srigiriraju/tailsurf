@@ -4,8 +4,9 @@ import { Logo } from '../ui/ui/Logo';
 
 const NotFound404 = () => {
   const location = useLocation();
-  const path = location.pathname.replace(/\//g, '');
-  const looksLikeUsername = /^[a-z0-9._-]+$/.test(path) && path.length >= 3 && path.length <= 30;
+  const segments = location.pathname.split('/').filter(Boolean);
+  const path = segments.join('');
+  const looksLikeUsername = segments.length === 1 && /^[a-z0-9._-]+$/.test(segments[0]) && segments[0].length >= 3 && segments[0].length <= 30;
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-6">
