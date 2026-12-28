@@ -44,6 +44,11 @@ class AuthControllerTest {
 
     @InjectMocks private AuthController authController;
 
+    @org.junit.jupiter.api.BeforeEach
+    void setUp() {
+        org.mockito.Mockito.lenient().when(captchaService.verify(org.mockito.ArgumentMatchers.anyString())).thenReturn(true);
+    }
+
     @Nested
     @DisplayName("Signup")
     class SignupTests {
@@ -55,7 +60,7 @@ class AuthControllerTest {
             user.setEmail("test@test.com");
             user.setPassword(null);
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
             assertTrue(response.getBody().contains("Password must be"));
         }
@@ -67,7 +72,7 @@ class AuthControllerTest {
             user.setEmail("test@test.com");
             user.setPassword("Ab1");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         }
 
@@ -78,7 +83,7 @@ class AuthControllerTest {
             user.setEmail("test@test.com");
             user.setPassword("abcdefg1");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         }
 
@@ -89,7 +94,7 @@ class AuthControllerTest {
             user.setEmail("test@test.com");
             user.setPassword("ABCDEFG1");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         }
 
@@ -100,7 +105,7 @@ class AuthControllerTest {
             user.setEmail("test@test.com");
             user.setPassword("Abcdefgh");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         }
 
@@ -111,7 +116,7 @@ class AuthControllerTest {
             user.setEmail(null);
             user.setPassword("ValidPass1");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
             assertTrue(response.getBody().contains("valid email"));
         }
@@ -123,7 +128,7 @@ class AuthControllerTest {
             user.setEmail("notanemail");
             user.setPassword("ValidPass1");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         }
 
@@ -135,7 +140,7 @@ class AuthControllerTest {
             user.setPassword("ValidPass1");
             when(userProfileService.existsByEmail("existing@test.com")).thenReturn(true);
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
             assertTrue(response.getBody().contains("already in use"));
         }
@@ -149,7 +154,7 @@ class AuthControllerTest {
             user.setCouponCode(null);
             when(userProfileService.existsByEmail(any())).thenReturn(false);
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
             assertTrue(response.getBody().contains("coupon code"));
         }
@@ -163,7 +168,7 @@ class AuthControllerTest {
             user.setCouponCode("WRONG");
             when(userProfileService.existsByEmail(any())).thenReturn(false);
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         }
 
@@ -179,7 +184,7 @@ class AuthControllerTest {
             when(userProfileService.existsByEmail(any())).thenReturn(false);
             when(userProfileService.countUsers()).thenReturn(10L);
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
             assertTrue(response.getBody().contains("full"));
         }
@@ -198,7 +203,7 @@ class AuthControllerTest {
             when(userProfileService.countUsers()).thenReturn(5L);
             when(userRepository.existsByUserNameIgnoreCase("taken")).thenReturn(true);
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
             assertTrue(response.getBody().contains("already taken"));
         }
@@ -216,7 +221,7 @@ class AuthControllerTest {
             when(userProfileService.countUsers()).thenReturn(5L);
             when(passwordEncoder.encode(any())).thenReturn("encoded");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.CREATED, response.getStatusCode());
             verify(userProfileService).saveUser(any(UserProfile.class));
             verify(emailService).sendEmail(anyString(), anyString(), anyString());
@@ -235,7 +240,7 @@ class AuthControllerTest {
             when(userProfileService.countUsers()).thenReturn(5L);
             when(passwordEncoder.encode(any())).thenReturn("encoded");
 
-            ResponseEntity<String> response = authController.signup(user);
+            ResponseEntity<String> response = authController.signup(user, "test-token");
             assertEquals(HttpStatus.CREATED, response.getStatusCode());
         }
     }
