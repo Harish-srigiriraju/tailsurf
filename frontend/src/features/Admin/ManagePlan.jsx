@@ -32,7 +32,10 @@ export const ManagePlanContent = () => {
   const isCancelled = profile?.planCancelled;
   const expiresAt = profile?.planExpiresAt;
 
+  const [downgrading, setDowngrading] = useState(false);
   const handleCancel = async () => {
+    if (downgrading) return;
+    setDowngrading(true);
     try {
       const axios = (await import("../../lib/axios")).default;
       await axios.post(`/api/users/${userId}/cancel-plan`);
@@ -41,6 +44,8 @@ export const ManagePlanContent = () => {
       toastr.success("Plan changed. Your Pro features stay active until the billing period ends.");
     } catch (e) {
       toastr.error("Couldn't change your plan. Please try again or email info.tailsurf@gmail.com");
+    } finally {
+      setDowngrading(false);
     }
   };
 
@@ -228,8 +233,8 @@ export const ManagePlanContent = () => {
                       <li>Your profile stays live on the Free plan</li>
                     </ul>
                     <div className="flex gap-3">
-                      <button onClick={handleCancel} className="px-5 py-2.5 text-xs font-bold text-white bg-red-500 rounded-full hover:bg-red-600 transition">
-                        Downgrade to Free
+                      <button onClick={handleCancel} disabled={downgrading} className={`px-5 py-2.5 text-xs font-bold text-white rounded-full transition ${downgrading ? 'bg-gray-400 cursor-not-allowed' : 'bg-red-500 hover:bg-red-600'}`}>
+                        {downgrading ? "Downgrading..." : "Downgrade to Free"}
                       </button>
                       <button onClick={() => { setCancelStep(0); setCancelReason(""); setCancelNote(""); }} className="px-5 py-2.5 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition">
                         Keep my plan
