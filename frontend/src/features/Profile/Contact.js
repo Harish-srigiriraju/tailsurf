@@ -8,12 +8,13 @@ import { FiSend } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 
-const Avatar = ({ imgURL }) => {
-  const [extImg, setExtImg] = useState(null);
+const Avatar = ({ imgURL, resolvedUrl }) => {
+  const [extImg, setExtImg] = useState(resolvedUrl || null);
 
   useEffect(() => {
+    if (resolvedUrl) { setExtImg(resolvedUrl); return; }
     if (imgURL) fetchImgs(imgURL).then(setExtImg).catch(() => {});
-  }, [imgURL]);
+  }, [imgURL, resolvedUrl]);
 
   return (
     <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden flex-shrink-0" style={{ boxShadow: '0 0 0 4px #655CBC' }}>
@@ -67,7 +68,7 @@ const Contact = () => {
   return (
     <div className="w-full px-6 sm:px-8 pt-8 pb-8">
       <div className="flex flex-col items-center text-center">
-        <Avatar imgURL={profileData?.profilePhoto} />
+        <Avatar imgURL={profileData?.profilePhoto} resolvedUrl={profileData?.profilePhotoUrl} />
 
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mt-4" style={{ fontFamily: "'DM Sans', 'Inter', sans-serif", color: '#1a1a1a' }}>
           {profileData?.firstName} {profileData?.lastName}

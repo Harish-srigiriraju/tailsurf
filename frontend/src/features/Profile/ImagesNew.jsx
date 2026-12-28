@@ -17,9 +17,14 @@ const ImageGrid = () => {
   const [canScrollRight, setCanScrollRight] = useState(false);
   const scrollRef = useRef(null);
   const profileData = useSelector((state) => state.homeNew?.profileData?.photoGallery);
+  const resolvedUrls = useSelector((state) => state.homeNew?.profileData?.photoGalleryUrls);
   const photoKeys = JSON.stringify(profileData ?? []);
 
   useEffect(() => {
+    if (resolvedUrls && resolvedUrls.length > 0) {
+      setExtImgs(resolvedUrls);
+      return;
+    }
     const keys = JSON.parse(photoKeys);
     if (!keys.length) return;
     const fetchAllImages = async () => {
@@ -29,7 +34,7 @@ const ImageGrid = () => {
       setExtImgs(urls.filter(Boolean));
     };
     fetchAllImages();
-  }, [photoKeys]);
+  }, [photoKeys, resolvedUrls]);
 
   const checkScroll = () => {
     const el = scrollRef.current;
