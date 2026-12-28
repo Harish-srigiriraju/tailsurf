@@ -52,7 +52,7 @@ const UserProfile = () => {
         }
       } catch (err) {
         console.error("Failed to load profile:", err);
-        if (err?.response?.status === 404) setNotFound(true);
+        setNotFound(true);
       } finally {
         setLoader(false);
         window.scrollTo(0, 0);
