@@ -87,7 +87,9 @@ export const CreateBookingModal = ({
         ? 60
         : currentPriceType === "THIRTY_MIN"
         ? 30
-        : 0;
+        : currentPriceType === "Day" || currentPriceType === "Night"
+        ? 0
+        : 30;
 
     if (interval) {
       const slots = generateTimeSlots(interval);
@@ -265,19 +267,24 @@ export const CreateBookingModal = ({
 
           <div>
             <label className="text-sm font-semibold text-gray-700">Service Type <span className="text-red-400">*</span></label>
-            <select
-              name="serviceType"
-              value={formData.serviceType}
-              onChange={handleChange}
-              className="w-full mt-1 px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
-            >
-              <option value="">Select a Service</option>
-              {serviceOptions.map((service, index) => (
-                <option key={index} value={service.serviceName}>
-                  {service.serviceName}
-                </option>
-              ))}
-            </select>
+            <div className="relative mt-1">
+              <select
+                name="serviceType"
+                value={formData.serviceType}
+                onChange={handleChange}
+                className="w-full px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all appearance-none pr-10 cursor-pointer"
+              >
+                <option value="">Select a Service</option>
+                {serviceOptions.map((service, index) => (
+                  <option key={index} value={service.serviceName}>
+                    {service.serviceName}
+                  </option>
+                ))}
+              </select>
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
             {errors.serviceType && <p className="text-red-400 text-xs mt-1">{errors.serviceType}</p>}
           </div>
 
@@ -339,17 +346,22 @@ const InputField = ({ label, name, value, onChange, error, type = "text", disabl
 const SelectField = ({ label, name, value, onChange, options, error }) => (
   <div>
     <label className="text-sm font-semibold text-gray-700">{label} <span className="text-red-400">*</span></label>
-    <select
-      name={name}
-      value={value}
-      onChange={onChange}
-      className="w-full mt-1 px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all"
-    >
-      <option value="">Select {label}</option>
-      {options.map((opt, idx) => (
-        <option key={idx} value={opt.value}>{opt.label}</option>
-      ))}
-    </select>
+    <div className="relative mt-1">
+      <select
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="w-full px-4 py-3 text-sm bg-white rounded-xl border border-gray-200 text-gray-900 focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 outline-none transition-all appearance-none pr-10 cursor-pointer"
+      >
+        <option value="">Select {label}</option>
+        {options.map((opt, idx) => (
+          <option key={idx} value={opt.value}>{opt.label}</option>
+        ))}
+      </select>
+      <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
     {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
   </div>
 );

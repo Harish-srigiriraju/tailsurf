@@ -331,7 +331,7 @@ const AvailabilityManager = () => {
                 ? formatHeader((selectedDate))
                 : "Select a date"}
             </h3>
-            <label className="flex items-center justify-between text-[13px] text-gray-700">
+            <label className="flex items-center justify-between gap-4 text-[13px] text-gray-700">
               <span>Available for daily / overnight</span>
               <Toggle
                 enabled={isDaySlotAvailable(selectedDate)}
@@ -357,15 +357,20 @@ const AvailabilityManager = () => {
                     <span className="font-medium">Max pets per day</span>
                     <p className="text-[11px] text-gray-400 mt-0.5">Limit how many pets you can care for</p>
                   </div>
-                  <select
-                    className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-gray-900"
-                    defaultValue="3"
-                  >
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                      <option key={n} value={n}>{n} pet{n > 1 ? "s" : ""}</option>
-                    ))}
-                    <option value="0">No limit</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 pr-8 outline-none focus:border-gray-900 appearance-none cursor-pointer bg-white"
+                      defaultValue="3"
+                    >
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+                        <option key={n} value={n}>{n} pet{n > 1 ? "s" : ""}</option>
+                      ))}
+                      <option value="0">No limit</option>
+                    </select>
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                  </div>
                 </label>
               </div>
             )}
@@ -496,32 +501,47 @@ const AvailabilityManager = () => {
         setFromTime={setFromTime}
         setToTime={setToTime}
         HOURS={HOURS}
-        saveShortSession={async () => {
+        saveShortSession={async (repeatWeekly, repeatWeeks) => {
           if (!fromTime || !toTime) {
             setErrors("Both from and to times are required");
             return;
           }
 
-          const slotData = {
-            startTime: `${selectedDate}T${fromTime}:00`,
-            endTime: `${selectedDate}T${toTime}:00`,
-            status: "AVAILABLE",
-            additionalStatus: "ONLY_HOURLY",
-            timeZone: timezone,
-          };
-
           try {
             if (editingSlot) {
+              const slotData = {
+                startTime: `${selectedDate}T${fromTime}:00`,
+                endTime: `${selectedDate}T${toTime}:00`,
+                status: "AVAILABLE",
+                additionalStatus: "ONLY_HOURLY",
+                timeZone: timezone,
+              };
               await updateSlotBooking(editingSlot.id, slotData);
               toastr.success("Successfully updated the slot");
             } else {
-              await scheduleSlots(userID, slotData);
-              toastr.success("Successfully created the short slot");
+              const weeksToCreate = repeatWeekly ? repeatWeeks : 1;
+              const baseDate = new Date(selectedDate + "T00:00:00");
+
+              for (let w = 0; w < weeksToCreate; w++) {
+                const weekDate = new Date(baseDate);
+                weekDate.setDate(weekDate.getDate() + w * 7);
+                const dateStr = weekDate.toISOString().split("T")[0];
+                const slotData = {
+                  startTime: `${dateStr}T${fromTime}:00`,
+                  endTime: `${dateStr}T${toTime}:00`,
+                  status: "AVAILABLE",
+                  additionalStatus: "ONLY_HOURLY",
+                  timeZone: timezone,
+                };
+                await scheduleSlots(userID, slotData);
+              }
+              toastr.success(repeatWeekly ? `Created slots for ${repeatWeeks} weeks` : "Successfully created the short slot");
             }
 
             await fetchSlots();
             await getAllSlots();
           } catch (err) {
+            toastr.error("Failed to create slot. Please try again.");
           }
 
           setShortSessionModal(false);

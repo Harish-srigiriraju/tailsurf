@@ -28,7 +28,7 @@ export const ShareAnywhere = () => {
             </p>
             <Link to={redirectPath}>
               <button className="mt-8 font-semibold rounded-full text-base px-8 py-3.5 transition-all duration-200 transform hover:scale-[1.03]" style={{ background: '#C8F169', color: '#2a3e26' }}>
-                Get started for free
+                Get started free
               </button>
             </Link>
           </div>

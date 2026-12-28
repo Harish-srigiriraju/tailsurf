@@ -50,7 +50,7 @@ const Header = () => {
         <select
           value={selectedTimezone}
           onChange={handleChange}
-          className="border cursor-pointer border-gray-200 rounded-xl pl-10 pr-3 py-3 text-gray-700 text-sm focus:outline-none focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20"
+          className="border cursor-pointer border-gray-200 rounded-xl pl-10 pr-9 py-3 text-gray-700 text-sm focus:outline-none focus:border-[#655CBC] focus:ring-1 focus:ring-[#655CBC]/20 appearance-none bg-white"
         >
           {timezoneEntries.map(([label, value]) => (
             <option key={value} value={value}>
@@ -59,6 +59,9 @@ const Header = () => {
           ))}
         </select>
         <TbWorld className="absolute cursor-pointer top-1/2 left-3 transform -translate-y-1/2 text-[13px] z-50 pr-3" />
+        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
       </div>
     </div>
   );

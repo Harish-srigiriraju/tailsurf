@@ -52,9 +52,12 @@ public class EmailController {
     @PostMapping("/contact/{id}")
     public ResponseEntity<String> sendContactMail(@PathVariable Long id,
             @RequestBody @Validated ContactEmailRequest req) {
-            UserProfile up = new UserProfile();
-            up = userProfileService.findByIdUserProfile(id);
+            UserProfile up = userProfileService.findByIdUserProfile(id);
         try {
+            Boolean contactNotifs = up.getEmailContactNotifications();
+            if (contactNotifs != null && !contactNotifs) {
+                return ResponseEntity.ok("Message received");
+            }
             String sitterName = up.getFirstName() != null ? up.getFirstName() : "your profile";
             String subject = sitterName + " — New message from " + req.name();
             String message = "Message from " + req.name() + " (" + req.email() + "):\n\n" + req.message();

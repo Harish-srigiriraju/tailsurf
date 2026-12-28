@@ -38,6 +38,16 @@ export default function ProfilePictureUpload() {
   };
 
   const handleFileUpload = async (file) => {
+    if (file.size > 10 * 1024 * 1024) {
+      toastr.error("Image must be under 10MB. Please upload a smaller file.");
+      return;
+    }
+    const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      toastr.error("Only JPEG, PNG, GIF, and WebP images are allowed.");
+      return;
+    }
+
     const form = new FormData();
     form.append("file", file);
 
@@ -82,12 +92,8 @@ export default function ProfilePictureUpload() {
         className="hidden"
         id="fileInput"
       />
-      <label htmlFor="fileInput">
-        <img
-          src="https://cdn.builder.io/api/v1/image/assets/TEMP/a0041a99a55ac5c429ecf8ddbb7c8391a13cf6fb?placeholderIfAbsent=true"
-          className="h-[43px] w-[41px] cursor-pointer"
-          alt="Add Icon"
-        />
+      <label htmlFor="fileInput" className="cursor-pointer w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#655CBC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
       </label>
 
       <span className="text-lg text-gray-400">Profile Picture</span>

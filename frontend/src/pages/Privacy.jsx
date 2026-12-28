@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Logo } from "../ui/ui/Logo";
 
 const Privacy = () => {
-  const lastUpdated = "June 15, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="min-h-screen bg-white">
@@ -84,7 +84,7 @@ const Privacy = () => {
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">6. Data Retention</h2>
-            <p>We retain your personal information for as long as your account is active or as needed to provide the Service. If you delete your account, we will delete or anonymize your data within 30 days, except where retention is required by law or for legitimate business purposes (e.g., fraud prevention, financial records).</p>
+            <p>We retain your personal information for as long as your account is active or as needed to provide the Service. If you delete your account, we will delete or anonymize your personal data within 30 days, except: (a) financial and billing records, which are retained for 7 years as required by law; (b) anonymized usage analytics, which may be retained indefinitely; and (c) data required for fraud prevention, legal compliance, or to enforce our Terms of Service. See Section 10 for additional retention details by data category.</p>
           </section>
 
           <section>

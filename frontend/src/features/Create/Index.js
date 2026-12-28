@@ -82,99 +82,97 @@ const LivePreview = React.memo(({ profileData }) => {
             View
           </a>
         </div>
-        {/* Phone frame */}
+        {/* Phone frame — matches actual profile page style */}
         <div className="mx-auto w-[280px] rounded-[36px] border-[6px] border-gray-800 overflow-hidden shadow-2xl" style={{ height: 560 }}>
-          <div className="overflow-y-auto h-full bg-white" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          <div className="overflow-y-auto h-full" style={{ background: '#655CBC', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+            <div className="p-2 pt-3">
+              <div className="rounded-2xl overflow-hidden" style={{ background: '#d4f59f' }}>
 
-            {/* Header with profile photo */}
-            <div className="relative" style={{ background: '#655CBC' }}>
-              <div className="relative h-20">
-                {profilePicUrl ? (
-                  <>
-                    <img src={profilePicUrl} alt="" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 30%, #655CBC)' }} />
-                  </>
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-2xl">🐾</div>
-                )}
-              </div>
-              <div className="text-center px-3 pb-3 -mt-1">
-                <h3 className="text-[11px] font-bold text-white truncate">{profileData?.firstName || "Your"} {profileData?.lastName || "Name"}</h3>
-                {profileData?.city && <p className="text-[7px] text-white/70 mt-0.5">📍 {profileData.city}, {profileData.state}</p>}
-                {(social.instagram || social.facebook || social.tiktok) && (
-                  <div className="flex justify-center gap-2 mt-1">
-                    {social.instagram && <span className="text-white/80 text-[8px]">◎</span>}
-                    {social.tiktok && <span className="text-white/80 text-[8px]">♪</span>}
-                    {social.facebook && <span className="text-white/80 text-[8px]">f</span>}
+                {/* Contact section */}
+                <div className="mx-2 mt-2 rounded-xl overflow-hidden bg-white" style={{ border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
+                  <div className="px-3 pt-4 pb-3 text-center">
+                    {profilePicUrl ? (
+                      <div className="w-14 h-14 rounded-full overflow-hidden mx-auto" style={{ boxShadow: '0 0 0 2px #655CBC' }}>
+                        <img src={profilePicUrl} alt="" className="w-full h-full object-cover" />
+                      </div>
+                    ) : (
+                      <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-xl mx-auto" style={{ boxShadow: '0 0 0 2px #655CBC' }}>🐾</div>
+                    )}
+                    <h3 className="text-[10px] font-bold text-gray-900 mt-2 truncate">{profileData?.firstName || "Your"} {profileData?.lastName || "Name"}</h3>
+                    {profileData?.city && <p className="text-[7px] text-gray-500 mt-0.5">{profileData.city}, {profileData.state}</p>}
+                    {(social.instagram || social.facebook || social.tiktok) && (
+                      <div className="flex justify-center gap-2 mt-1.5">
+                        {social.instagram && <span className="text-gray-800 text-[8px]">◎</span>}
+                        {social.tiktok && <span className="text-gray-800 text-[8px]">♪</span>}
+                        {social.facebook && <span className="text-gray-800 text-[8px]">f</span>}
+                      </div>
+                    )}
+                    {profileData?.bio && (
+                      <p className="text-[6px] text-gray-600 leading-relaxed mt-2" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
+                    )}
+                    <div className="w-full py-1.5 mt-2 text-[7px] font-bold rounded-xl text-white text-center" style={{ background: '#655CBC' }}>Contact {profileData?.firstName || "Sitter"}</div>
                   </div>
-                )}
-              </div>
-            </div>
+                </div>
 
-            {/* Content sections on white bg */}
-            <div className="px-2 py-2 space-y-2">
-
-              {/* Bio + Contact */}
-              <div className="bg-white rounded-xl border border-gray-100 p-2.5">
-                {profileData?.bio && (
-                  <p className="text-[6px] text-gray-600 leading-relaxed mb-2" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{profileData.bio}</p>
-                )}
-                <div className="w-full py-1.5 text-[7px] font-bold rounded-lg text-white text-center" style={{ background: '#655CBC' }}>Contact</div>
-              </div>
-
-              {/* Services */}
-              {services.length > 0 && (
-                <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-                  <div className="px-2.5 py-2.5">
-                    <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Services</p>
-                    {services.slice(0, 5).map((s, i) => (
-                      <div key={i} className="bg-gray-50 rounded-lg px-2 py-1.5 mb-1 last:mb-0 flex items-center justify-between gap-1 overflow-hidden">
-                        <div className="flex items-center gap-1 min-w-0 flex-1">
-                          <span className="text-[9px] flex-shrink-0">{s.serviceName?.toLowerCase().includes('walk') ? '🐕' : s.serviceName?.toLowerCase().includes('board') ? '🏠' : s.serviceName?.toLowerCase().includes('overnight') ? '🌙' : s.serviceName?.toLowerCase().includes('drop') ? '🏡' : s.serviceName?.toLowerCase().includes('groom') ? '✂️' : '🐾'}</span>
-                          <div className="min-w-0">
-                            <span className="text-[7px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
-                            <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
+                {/* Services */}
+                {services.length > 0 && (
+                  <div className="mx-2 mt-1.5 rounded-xl overflow-hidden bg-white" style={{ border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
+                    <div className="px-2.5 py-2.5">
+                      <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Services</p>
+                      {services.slice(0, 5).map((s, i) => (
+                        <div key={i} className="bg-gray-50 rounded-lg px-2 py-1.5 mb-1 last:mb-0 flex items-center justify-between gap-1 overflow-hidden">
+                          <div className="flex items-center gap-1 min-w-0 flex-1">
+                            <span className="text-[9px] flex-shrink-0">{s.serviceName?.toLowerCase().includes('walk') ? '🐕' : s.serviceName?.toLowerCase().includes('board') ? '🏠' : s.serviceName?.toLowerCase().includes('overnight') ? '🌙' : s.serviceName?.toLowerCase().includes('drop') ? '🏡' : s.serviceName?.toLowerCase().includes('groom') ? '✂️' : '🐾'}</span>
+                            <div className="min-w-0">
+                              <span className="text-[7px] font-bold text-gray-900 block truncate">{s.serviceName}</span>
+                              <span className="text-[5px] text-gray-500">${s.price} / {formatPrice(s.priceType)}</span>
+                            </div>
                           </div>
-                        </div>
-                        <span className="text-[5px] font-bold px-1.5 py-0.5 rounded-full text-white flex-shrink-0" style={{ background: '#655CBC' }}>Request</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Testimonials */}
-              {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
-                <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-                  <div className="px-2.5 py-2.5">
-                    <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Testimonials</p>
-                    {testimonials.filter(t => t?.testimonial?.trim()).slice(0, 3).map((t, i) => (
-                      <div key={i} className="bg-gray-50 rounded-lg px-2 py-1.5 mb-1 last:mb-0">
-                        <div className="flex gap-0.5 mb-0.5">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
-                        <p className="text-[5px] text-gray-700 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
-                        <p className="text-[5px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Gallery */}
-              {galleryUrls.length > 0 && (
-                <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-                  <div className="px-2.5 py-2.5">
-                    <p className="text-[6px] text-gray-800 uppercase font-bold tracking-wider mb-1.5">Gallery</p>
-                    <div className="grid grid-cols-4 gap-1">
-                      {galleryUrls.slice(0, 8).map((url, i) => (
-                        <div key={i} className="rounded-md overflow-hidden">
-                          <img src={url} alt="" className="w-full h-10 object-cover" />
+                          <span className="text-[5px] font-bold px-1.5 py-0.5 rounded-full text-white flex-shrink-0" style={{ background: '#655CBC' }}>Request</span>
                         </div>
                       ))}
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
+                {/* Testimonials */}
+                {testimonials.filter(t => t?.testimonial?.trim()).length > 0 && (
+                  <div className="mx-2 mt-1.5 rounded-xl overflow-hidden bg-white" style={{ border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
+                    <div className="px-2.5 py-2.5">
+                      <p className="text-[6px] text-gray-800 font-bold uppercase tracking-wider mb-1.5">Testimonials</p>
+                      {testimonials.filter(t => t?.testimonial?.trim()).slice(0, 3).map((t, i) => (
+                        <div key={i} className="bg-gray-50 rounded-lg px-2 py-1.5 mb-1 last:mb-0">
+                          <div className="flex gap-0.5 mb-0.5">{[1,2,3,4,5].map(s => <span key={s} className="text-[5px] text-amber-400">★</span>)}</div>
+                          <p className="text-[5px] text-gray-700 leading-relaxed" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{t.testimonial}"</p>
+                          <p className="text-[5px] font-bold text-gray-800 mt-0.5">{t.customerName}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Gallery */}
+                {galleryUrls.length > 0 && (
+                  <div className="mx-2 mt-1.5 rounded-xl overflow-hidden bg-white" style={{ border: '1px solid #3a4a2a', boxShadow: '2px 2px 0px #3a4a2a' }}>
+                    <div className="px-2.5 py-2.5">
+                      <p className="text-[6px] text-gray-800 uppercase font-bold tracking-wider mb-1.5">Gallery</p>
+                      <div className="grid grid-cols-4 gap-1">
+                        {galleryUrls.slice(0, 8).map((url, i) => (
+                          <div key={i} className="rounded-md overflow-hidden">
+                            <img src={url} alt="" className="w-full h-10 object-cover" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Footer */}
+                <div className="px-3 py-3 text-center">
+                  <p className="text-[5px] text-gray-600">Self-published using Tailsurf</p>
+                </div>
+
+              </div>
             </div>
           </div>
         </div>
@@ -292,7 +290,9 @@ export default function Create() {
                     : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"}
                 `}
                 onClick={() => {
-                  if (idx <= currentTab || idx === currentTab + 1) {
+                  if (editTag) {
+                    setCurrentTab(idx);
+                  } else if (idx <= currentTab || idx === currentTab + 1) {
                     if (idx > currentTab) {
                       const form = document.querySelector("form");
                       const errors = validateTabFields(currentTab, profileData);

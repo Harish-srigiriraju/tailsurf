@@ -39,6 +39,17 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
       return;
     }
 
+    if (file.size > 10 * 1024 * 1024) {
+      toastr.error("Image must be under 10MB. Please upload a smaller file.");
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      toastr.error("Only JPEG, PNG, GIF, and WebP images are allowed.");
+      return;
+    }
+
     const formData = new FormData();
     formData.append("file", file);
 
@@ -50,7 +61,9 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
         dispatch(addPhotos({ index: uploadedPhotos.length, url: uploadedUrl }));
       }
     } catch (err) {
-      toastr.error("Please upload small Size Image");
+      const msg = err?.response?.data;
+      const errorText = typeof msg === "string" ? msg : msg?.error || "Failed to upload image. Please try again.";
+      toastr.error(errorText);
       console.error("Error uploading image:", err);
     }
   };

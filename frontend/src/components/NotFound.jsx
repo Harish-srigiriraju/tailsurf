@@ -5,21 +5,30 @@ import { Logo } from '../ui/ui/Logo';
 const NotFound404 = () => {
   const location = useLocation();
   const path = location.pathname.replace(/\//g, '');
+  const looksLikeUsername = /^[a-z0-9._-]+$/.test(path) && path.length >= 3 && path.length <= 30;
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-6">
       <div className="text-center max-w-sm py-12">
         <span className="text-3xl">🐾</span>
         <h1 className="text-lg font-bold text-gray-900 mt-3">Page not found</h1>
-        <p className="text-gray-400 text-xs mt-1 mb-5">
-          <span className="font-semibold text-gray-600">tailsurf.com/{path || 'username'}</span> is available!
-        </p>
-        <Link to={`/register?username=${encodeURIComponent(path)}`}>
-          <button className="px-6 py-2.5 text-white text-xs font-bold rounded-full shadow hover:scale-105 transition-all" style={{ background: '#43623D' }}>
-            Claim this name
-          </button>
-        </Link>
-        <span className="text-gray-300 text-[10px] mx-3">or</span>
+        {looksLikeUsername ? (
+          <>
+            <p className="text-gray-400 text-xs mt-1 mb-5">
+              <span className="font-semibold text-gray-600">tailsurf.com/{path}</span> is available!
+            </p>
+            <Link to={`/register?username=${encodeURIComponent(path)}`}>
+              <button className="px-6 py-2.5 text-white text-xs font-bold rounded-full shadow hover:scale-105 transition-all" style={{ background: '#43623D' }}>
+                Claim this name
+              </button>
+            </Link>
+            <span className="text-gray-300 text-[10px] mx-3">or</span>
+          </>
+        ) : (
+          <p className="text-gray-400 text-xs mt-1 mb-5">
+            The page you're looking for doesn't exist.
+          </p>
+        )}
         <Link to="/" className="text-xs text-gray-400 hover:text-gray-600 transition underline">
           go home
         </Link>

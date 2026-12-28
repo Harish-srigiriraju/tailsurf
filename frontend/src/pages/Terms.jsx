@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Logo } from "../ui/ui/Logo";
 
 const Terms = () => {
-  const lastUpdated = "June 15, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="min-h-screen bg-white">
@@ -28,6 +28,7 @@ const Terms = () => {
             <p>Tailsurf is a software-as-a-service (SaaS) platform that enables pet care professionals ("Pet Sitters") to create professional profile pages, manage requests, send invoices, and connect with pet owners ("Pet Owners"). <strong>Tailsurf is solely a technology platform. Tailsurf does not provide, offer, or deliver any pet sitting, pet walking, pet boarding, pet grooming, or any other pet care services whatsoever.</strong></p>
             <p>Tailsurf is not an employer, agent, joint venturer, or partner of any Pet Sitter or Pet Owner. Tailsurf does not supervise, direct, control, or monitor the performance of any pet care services. Any agreement for pet care services is solely between the Pet Sitter and the Pet Owner.</p>
             <p><strong>SaaS Tool — Not a Marketplace:</strong> Tailsurf is a self-service website building and business management tool, similar in nature to platforms like Squarespace, Linktree, or Calendly. Tailsurf does NOT operate as a marketplace, broker, referral service, or intermediary. Tailsurf does not: (a) match Pet Sitters with Pet Owners; (b) process, facilitate, or intermediate payments between users; (c) take commissions, service fees, or percentages from pet care transactions; (d) set, suggest, or control pricing for pet care services; (e) provide insurance, bonding, or guarantee programs; (f) conduct background checks, screenings, or verifications of any user; (g) mediate, arbitrate, or resolve disputes between users; or (h) endorse, recommend, or vouch for any Pet Sitter. Pet Sitters independently create their own profiles, set their own prices, manage their own schedules, and handle all client relationships directly. Tailsurf merely provides the software tools to do so.</p>
+            <p><strong>Geographic Availability:</strong> The Service is intended for use in the United States only. By using the Service, you represent that you are located in the United States. Tailsurf makes no representation that the Service is appropriate or available for use in other jurisdictions. Users who access the Service from outside the United States do so at their own risk and are responsible for compliance with their local laws.</p>
           </section>
 
           <section>
@@ -78,6 +79,7 @@ const Terms = () => {
               <li>Use the Service in any manner that could damage, disable, or impair the Service</li>
             </ul>
             <p className="mt-2">Violation of these provisions may result in immediate suspension or termination of your account without notice or refund.</p>
+            <p><strong>Off-Platform Conduct:</strong> Tailsurf reserves the right to suspend or terminate accounts based on conduct outside the platform that is relevant to pet care safety, including but not limited to: criminal charges related to animal cruelty or neglect, revocation of professional licenses or permits related to animal care, credible reports of harm to animals or individuals in connection with pet care services, or any conduct that, in Tailsurf's sole judgment, poses a risk to the safety of pets, Pet Owners, or the integrity of the platform.</p>
           </section>
 
           <section>
@@ -230,7 +232,7 @@ const Terms = () => {
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">22. Indemnification</h2>
-            <p>You agree to indemnify, defend, and hold harmless TAILSURF LLC, its officers, directors, employees, agents, affiliates, successors, and assigns from and against any and all claims, demands, actions, damages, losses, costs, liabilities, and expenses (including reasonable attorneys' fees) arising out of or relating to:</p>
+            <p>You agree to indemnify, defend, and hold harmless TAILSURF LLC, its officers, directors, employees, agents, affiliates, successors, and assigns from and against any and all claims, demands, actions, damages, losses, costs, liabilities, and expenses (including reasonable attorneys' fees) to the extent arising out of or caused by your actions, omissions, or content in connection with:</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li>Your use of or inability to use the Service</li>
               <li>Your User Content or any content you submit, post, or transmit through the Service</li>
@@ -273,6 +275,8 @@ const Terms = () => {
             <h2 className="text-xl font-bold text-gray-900 mb-3">26. User-Generated Content Disclaimer</h2>
             <p>Profiles, testimonials, service descriptions, photos, and all other content displayed on Pet Sitter profile pages are created and published solely by the Pet Sitters themselves. Tailsurf does not review, verify, edit, endorse, or approve any user-generated content. Tailsurf is not responsible for the accuracy, completeness, truthfulness, or legality of any user-generated content, including but not limited to testimonials, reviews, qualifications, certifications, insurance claims, or pricing information.</p>
             <p>Pet Owners should independently verify all information presented on Pet Sitter profiles before engaging any services. The presence of a profile on Tailsurf does not constitute an endorsement, recommendation, or verification by Tailsurf.</p>
+            <p><strong>Testimonials:</strong> Testimonials displayed on Pet Sitter profiles are submitted by the Pet Sitters themselves. Tailsurf does not verify that testimonials represent genuine experiences from real customers, that the testimonial authors are real individuals, or that the described services were actually performed. Pet Owners should not rely solely on testimonials when evaluating a Pet Sitter.</p>
+            <p><strong>Sitter Terms and Conditions:</strong> Pet Sitters may choose to publish their own terms and conditions on their profile pages using Tailsurf's tools. Any such sitter-created terms are the sole responsibility of the Pet Sitter who published them. Tailsurf does not review, approve, endorse, or guarantee the content, legality, or enforceability of any sitter-created terms. Any agreement governed by a Pet Sitter's own terms is solely between the Pet Sitter and the Pet Owner.</p>
           </section>
 
           <section>
@@ -289,17 +293,17 @@ const Terms = () => {
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">28. Termination</h2>
             <p>We may suspend or terminate your account immediately, without prior notice or liability, for any reason, including but not limited to violation of these Terms, suspected fraud, or conduct we deem harmful to other users or the Service.</p>
-            <p>Upon termination: (a) your right to use the Service ceases immediately; (b) your profile and public content will be removed; (c) we may retain your data as required by law or for legitimate business purposes including fraud prevention and financial record-keeping; (d) any outstanding subscription fees remain due.</p>
+            <p>Upon termination: (a) your right to use the Service ceases immediately; (b) your profile and public content will be removed; (c) we may retain your data as required by law or for legitimate business purposes including fraud prevention and financial record-keeping; (d) any outstanding subscription fees remain due; (e) your username and profile URL (tailsurf.com/username) will be released and may be reassigned to other users at Tailsurf's discretion. You have no right, claim, or ownership interest in any username or URL.</p>
             <p>You may delete your account at any time by contacting info.tailsurf@gmail.com. Account deletion does not entitle you to any refund of subscription fees.</p>
-            <p>The following sections survive termination: Sections 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 33, 34, and 35.</p>
+            <p>The following sections survive termination: Sections 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, and 35.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">29. Copyright and DMCA Policy</h2>
             <p>Tailsurf respects the intellectual property rights of others. If you believe that content on the Service infringes your copyright, you may submit a Digital Millennium Copyright Act (DMCA) takedown notice to our designated agent:</p>
-            <p className="mt-2"><strong>DMCA Agent:</strong> TAILSURF LLC<br /><strong>Email:</strong> dmca@tailsurf.com</p>
+            <p className="mt-2"><strong>DMCA Agent:</strong> TAILSURF LLC<br /><strong>Email:</strong> info.tailsurf@gmail.com</p>
             <p className="mt-2">Your notice must include: (a) a description of the copyrighted work; (b) the URL of the infringing content; (c) your contact information; (d) a statement of good faith belief; (e) a statement under penalty of perjury that the information is accurate; and (f) your physical or electronic signature.</p>
-            <p><strong>Counter-Notification:</strong> If you believe your content was wrongly removed, you may send a counter-notification to dmca@tailsurf.com including: (a) identification of the removed content and its former location; (b) a statement under penalty of perjury that you have a good faith belief the content was removed by mistake; (c) your name, address, and phone number; (d) consent to jurisdiction of federal court in Essex County, New Jersey; and (e) your physical or electronic signature. If we receive a valid counter-notification, we will restore the content within 10-14 business days unless the original complainant files a court action.</p>
+            <p><strong>Counter-Notification:</strong> If you believe your content was wrongly removed, you may send a counter-notification to info.tailsurf@gmail.com including: (a) identification of the removed content and its former location; (b) a statement under penalty of perjury that you have a good faith belief the content was removed by mistake; (c) your name, address, and phone number; (d) consent to jurisdiction of federal court in Essex County, New Jersey; and (e) your physical or electronic signature. If we receive a valid counter-notification, we will restore the content within 10-14 business days unless the original complainant files a court action.</p>
             <p><strong>Repeat Infringers:</strong> Tailsurf will terminate the accounts of users who are determined to be repeat copyright infringers.</p>
             <p><strong>Safe Harbor:</strong> Tailsurf claims protection under Section 512 of the Digital Millennium Copyright Act.</p>
           </section>

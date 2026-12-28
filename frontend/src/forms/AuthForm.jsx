@@ -117,7 +117,7 @@ export const AuthForm = () => {
 
       const userType = await getuserProfileDetails(response.userId);
       try {
-        const planCheck = await axios.post(`/api/users/${response.userId}/check-plan`);
+        const planCheck = await axios.get(`/api/users/${response.userId}/check-plan`);
         if (planCheck?.data?.planType) sessionStorage.setItem("plan", planCheck.data.planType);
       } catch {}
       const hasProfile = !!userType?.bio || !!userType?.userName;
@@ -174,8 +174,8 @@ export const AuthForm = () => {
       {activeBtn === 1 && (
         <>
           <div className="flex items-center gap-4">
-            <InputPP label="First Name" name="firstName" value={form.firstName} onChange={handleChange} error={errors.firstName} className="w-full text-sm py-1" />
-            <InputPP label="Last Name" name="lastName" value={form.lastName} onChange={handleChange} error={errors.lastName} className="w-full text-sm py-1" />
+            <InputPP label="First Name" name="firstName" value={form.firstName} onChange={handleChange} error={errors.firstName} className="w-full text-sm py-1" maxLength={30} />
+            <InputPP label="Last Name" name="lastName" value={form.lastName} onChange={handleChange} error={errors.lastName} className="w-full text-sm py-1" maxLength={30} />
           </div>
           <div className="mb-1">
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">
@@ -187,8 +187,9 @@ export const AuthForm = () => {
                 type="text"
                 name="username"
                 value={form.username}
-                onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '') }))}
+                onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30) }))}
                 placeholder="username"
+                maxLength={30}
                 className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono font-semibold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
               />
             </div>
@@ -239,8 +240,7 @@ export const AuthForm = () => {
               className="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#655CBC] focus:ring-[#655CBC] cursor-pointer flex-shrink-0"
             />
             <span className="text-gray-600 text-xs leading-relaxed">
-              I confirm I am <strong>at least 18 years old</strong> and agree that Tailsurf is a <strong>software tool only</strong>; I am an <strong>independent business operator</strong>; Tailsurf does <strong>not vet, screen, or guarantee</strong> any user; I will <strong>independently verify</strong> identities; and I will provide services <strong>without discrimination</strong>.
-              {" "}I agree to the <a href="/terms" className="text-[#655CBC] hover:underline">Terms</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>.
+              I confirm I am <strong>at least 18 years old</strong>. I understand that Tailsurf is a <strong>website-building tool only</strong> — Tailsurf does <strong>not screen, verify, or guarantee</strong> any pet sitter or pet owner on the platform. I am responsible for <strong>vetting my own clients</strong> before providing services. I agree to the <a href="/terms" className="text-[#655CBC] hover:underline">Terms of Service</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>.
             </span>
           </label>
           <div className="mt-3 flex items-center justify-between">
@@ -254,8 +254,8 @@ export const AuthForm = () => {
           </div>
         </div>
       ) : (
-        <p className="text-gray-400 mt-3 text-xs">
-          By signing in, you agree to Tailsurf's <a href="/terms" className="text-[#655CBC] hover:underline">Terms</a> and <a href="/privacy" className="text-[#655CBC] hover:underline">Privacy Policy</a>
+        <p className="text-gray-500 mt-3 text-xs">
+          By signing in, you agree to Tailsurf's <a href="/terms" className="text-[#655CBC] underline font-medium">Terms of Service</a> and <a href="/privacy" className="text-[#655CBC] underline font-medium">Privacy Policy</a>, including any updates since you last signed in.
         </p>
       )}
 

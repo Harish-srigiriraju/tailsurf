@@ -53,7 +53,7 @@ export default function TimezoneScheduler() {
           <select
             value={selectedTimezone}
             onChange={(e) => setSelectedTimezone(e.target.value)}
-            className="block w-full mt-1 p-2 border rounded"
+            className="block w-full mt-1 p-2 pr-9 border rounded-xl appearance-none cursor-pointer bg-white"
           >
             {US_TIMEZONES.map((tz) => (
               <option key={tz.value} value={tz.value}>

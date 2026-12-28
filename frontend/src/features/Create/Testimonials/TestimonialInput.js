@@ -12,7 +12,7 @@ function TestimonialInput({ index }) {
   };
 
   const handleCustomerNameChange = (e) => {
-    dispatch(setTestimonial({ index, key: "customerName", value: e.target.value }));
+    dispatch(setTestimonial({ index, key: "customerName", value: e.target.value.slice(0, 50) }));
   };
 
   const wordCount = (testimonialData.testimonial || "").trim().split(/\s+/).filter(Boolean).length;
@@ -39,6 +39,7 @@ function TestimonialInput({ index }) {
           type="text"
           value={testimonialData.customerName || ""}
           placeholder="Full name"
+          maxLength={50}
           className="w-full mt-1 px-4 py-3 text-[15px] bg-white rounded-xl border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:ring-0 outline-none transition-all"
           onChange={handleCustomerNameChange}
         />

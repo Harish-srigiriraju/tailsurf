@@ -93,14 +93,14 @@ const navGroups = [
     items: [
       { icon: <FiHome />, label: "Home", to: "/dashboard", color: "#43623D", bg: "#e8f0e6" },
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", color: "#E8945A", bg: "#fef3e8" },
-      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", color: "#655CBC", bg: "#f0edf8" },
-      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", color: "#3B5AE6", bg: "#e8ecfd" },
+      { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", color: "#655CBC", bg: "#f0edf8", proOnly: true },
+      { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", color: "#3B5AE6", bg: "#e8ecfd", proOnly: true },
     ]
   },
   {
     items: [
-      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics", color: "#9B59B6", bg: "#f3ecf6" },
-      { icon: <FiDollarSign />, label: "Payouts", to: "/dashboard/payouts", color: "#43623D", bg: "#e8f0e6" },
+      { icon: <FiBarChart2 />, label: "Analytics", to: "/dashboard/analytics", color: "#9B59B6", bg: "#f3ecf6", proOnly: true },
+      { icon: <FiDollarSign />, label: "Payouts", to: "/dashboard/payouts", color: "#43623D", bg: "#e8f0e6", proOnly: true },
     ]
   },
   {
@@ -141,32 +141,52 @@ const DashboardSidebar = () => {
       </div>
 
       <nav className="flex-1 px-3 pt-4">
-        {navGroups.map((group, gi) => (
-          <div key={gi} className={gi > 0 ? "mt-5 pt-5 border-t border-gray-100" : ""}>
-            {group.items.map((item) => {
-              const isActive = location.pathname === item.to;
-              return (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] transition-all duration-150 mb-0.5 ${
-                    isActive
-                      ? "bg-gray-100 text-gray-900 font-semibold"
-                      : "text-gray-900 hover:bg-gray-50"
-                  }`}
-                >
-                  <div
-                    className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs"
-                    style={{ background: item.bg, color: item.color }}
+        {(() => {
+          const plan = profile?.planType || sessionStorage.getItem("plan") || "";
+          const userIsPro = plan === "pro_trial" || plan === "pro" || plan === "pro_beta_founding";
+          return navGroups.map((group, gi) => (
+            <div key={gi} className={gi > 0 ? "mt-5 pt-5 border-t border-gray-100" : ""}>
+              {group.items.map((item) => {
+                const isActive = location.pathname === item.to;
+                const locked = item.proOnly && !userIsPro;
+                if (locked) {
+                  return (
+                    <Link
+                      key={item.label}
+                      to="/register/billing"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] transition-all duration-150 mb-0.5 text-gray-400 hover:bg-gray-50"
+                    >
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs bg-gray-100 text-gray-400">
+                        {item.icon}
+                      </div>
+                      <span className="flex-1">{item.label}</span>
+                      <span className="text-[9px] font-bold text-[#655CBC] bg-purple-50 px-1.5 py-0.5 rounded">PRO</span>
+                    </Link>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] transition-all duration-150 mb-0.5 ${
+                      isActive
+                        ? "bg-gray-100 text-gray-900 font-semibold"
+                        : "text-gray-900 hover:bg-gray-50"
+                    }`}
                   >
-                    {item.icon}
-                  </div>
-                  <span className="flex-1">{item.label}</span>
-                </Link>
-              );
-            })}
-          </div>
-        ))}
+                    <div
+                      className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs"
+                      style={{ background: item.bg, color: item.color }}
+                    >
+                      {item.icon}
+                    </div>
+                    <span className="flex-1">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ));
+        })()}
       </nav>
 
       <div className="px-3 pb-4">
@@ -329,7 +349,7 @@ const Admin = () => {
   const hasBio = !!profile?.bio?.trim();
 
   const checklist = [
-    { label: "Create your profile", to: "/profile/edit", done: hasProfile },
+    { label: "Set up your page", to: "/profile/edit", done: hasProfile },
     { label: "Add your services & pricing", to: "/profile/edit", done: hasServices },
     { label: "Upload at least 4 photos", to: "/profile/edit", done: hasPhotos },
     { label: "Add a bio to your profile", to: "/profile/edit", done: hasBio },
@@ -356,13 +376,13 @@ const Admin = () => {
       </div>
 
       {/* Domain link bar */}
-      <div className="flex items-center gap-3 p-4 rounded-2xl bg-gray-50 mb-8">
+      <div className="inline-flex items-center gap-3 p-3 px-5 rounded-2xl bg-gray-50 mb-8">
         <span className="text-gray-400 text-sm">🔗</span>
-        <span className="text-[15px] text-gray-900 font-mono tracking-tight flex-1">{profileUrl}</span>
-        <button onClick={handleCopyLink} className="px-4 py-2 rounded-xl text-[13px] font-medium text-gray-500 bg-white border border-gray-200 hover:border-gray-300 hover:text-gray-900 transition-all">
+        <span className="text-[15px] text-gray-900 font-mono tracking-tight truncate max-w-[300px]">{profileUrl}</span>
+        <button onClick={handleCopyLink} className="px-4 py-2 rounded-xl text-[13px] font-medium text-gray-500 bg-white border border-gray-200 hover:border-gray-300 hover:text-gray-900 transition-all flex-shrink-0">
           Copy
         </button>
-        <a href={`https://${profileUrl}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl text-[13px] font-medium text-white bg-gray-900 hover:bg-gray-800 transition-all">
+        <a href={`https://${profileUrl}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl text-[13px] font-medium text-white bg-gray-900 hover:bg-gray-800 transition-all flex-shrink-0">
           View profile
         </a>
       </div>

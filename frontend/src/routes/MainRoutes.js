@@ -77,6 +77,7 @@ export function MainRoutes() {
           <Route path='/terms' element={<Terms />} />
           <Route path='/privacy' element={<Privacy />} />
 
+          <Route path='/:storeName' element={<UserProfile />} />
           <Route path="*" element={<NotFound404 />} />
         </Routes>
       </Suspense>

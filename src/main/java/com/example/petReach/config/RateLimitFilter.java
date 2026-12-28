@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class RateLimitFilter implements Filter {
 
     private final Map<String, RateInfo> requestCounts = new ConcurrentHashMap<>();
-    private static final int MAX_REQUESTS_PER_MINUTE = 30;
+    private static final int MAX_REQUESTS_PER_MINUTE = 60;
     private static final int MAX_AUTH_REQUESTS_PER_MINUTE = 5;
 
     @Scheduled(fixedRate = 300_000)

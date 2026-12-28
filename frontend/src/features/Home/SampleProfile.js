@@ -230,7 +230,7 @@ export const SampleProfile = () => {
         <div className="mt-8 lg:mt-12 pb-12 lg:pb-20 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <Link to={redirectPath}>
             <button className="font-semibold text-gray-900 rounded-full text-base px-8 py-3.5 transition-all duration-200 transform hover:scale-[1.03] shadow-sm" style={{ background: '#C8F169' }}>
-              Create your free profile
+              Create your page
             </button>
           </Link>
           <Link to="/profile/sample-profile">

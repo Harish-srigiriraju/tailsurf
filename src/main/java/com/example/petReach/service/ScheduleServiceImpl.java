@@ -115,15 +115,16 @@ public class ScheduleServiceImpl implements ScheduleService {
                 String serviceType = savedSlot.getServiceType() != null ? savedSlot.getServiceType() : "Not specified";
                 String dateStr = savedSlot.getStartTime() != null ? savedSlot.getStartTime().format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy 'at' h:mm a")) : "Not specified";
 
-                // Email to sitter
-                if (sitter.getEmail() != null) {
+                // Email to sitter (respects notification preferences)
+                Boolean bookingNotifs = sitter.getEmailBookingNotifications();
+                if (sitter.getEmail() != null && (bookingNotifs == null || bookingNotifs)) {
                     String sitterSubject = sitterName + " — New request from " + clientName;
                     String sitterBody = "You have a new request!\n\n"
                             + "Client: " + clientName + "\n"
                             + "Email: " + bookedClient.getEmail() + "\n"
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
-                            + "Manage your requests at tailsurf.com";
+                            + "Manage your requests at www.tailsurf.com";
                     emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
                 }
 
@@ -134,7 +135,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                             + "Service: " + serviceType + "\n"
                             + "Date: " + dateStr + "\n\n"
                             + "Need to cancel? Use this link:\n"
-                            + "https://tailsurf.com/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
+                            + "https://www.tailsurf.com/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
                             + "This request is directly with " + sitterName + ". Tailsurf is a software tool and is not a party to this arrangement.";
                     emailService.sendEmail(bookedClient.getEmail(), clientSubject, clientBody);
                 }

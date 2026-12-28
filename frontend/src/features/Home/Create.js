@@ -109,8 +109,9 @@ export const Create = () => {
                 <input
                   type="text"
                   value={username}
-                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30))}
                   placeholder="username"
+                  maxLength={30}
                   className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono flex-1 ml-0.5 placeholder:text-gray-400 w-full"
                 />
               </div>
@@ -119,7 +120,7 @@ export const Create = () => {
                 className="whitespace-nowrap font-semibold rounded-full text-sm px-7 py-3.5 transition-all duration-200 transform hover:scale-[1.03] w-full sm:w-auto shadow-sm"
                 style={{ background: '#C8F169', color: '#1a1a1a' }}
               >
-                Claim your free link
+                Claim your page
               </button>
             </form>
 
@@ -288,7 +289,7 @@ export const Create = () => {
                 className="whitespace-nowrap font-bold rounded-full text-sm px-6 py-3 transition-all duration-200 hover:scale-[1.03] shadow-sm"
                 style={{ background: '#C8F169', color: '#1a1a1a' }}
               >
-                Claim your link
+                Claim your page
               </button>
             </form>
           </div>

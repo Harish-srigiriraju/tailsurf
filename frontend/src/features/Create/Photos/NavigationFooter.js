@@ -17,11 +17,6 @@ const NavigationFooter = ({ uploadedCount }) => {
           </span>
         </button>
       </div>
-      <img
-        src="https://cdn.builder.io/api/v1/image/assets/TEMP/de1dfa1261f62753327d8f37d9b70e6d05d14e42?placeholderIfAbsent=true&apiKey=271f1ba35a2c47b6bedd1209ecaf1ab2"
-        className="object-contain shrink-0 self-end mt-10 aspect-[1.57] w-[85px]"
-        alt="Progress indicator"
-      />
     </footer>
   );
 };

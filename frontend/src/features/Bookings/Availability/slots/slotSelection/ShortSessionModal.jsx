@@ -77,7 +77,7 @@ export function ShortSessionModal({
 
   const handleSave = async () => {
     setSaving(true);
-    try { await saveShortSession(); }
+    try { await saveShortSession(repeatWeekly, repeatWeeks); }
     finally { setSaving(false); }
   };
 
@@ -157,15 +157,20 @@ export function ShortSessionModal({
             </div>
             <div className="flex items-center gap-2">
               {repeatWeekly && (
-                <select
-                  value={repeatWeeks}
-                  onChange={(e) => setRepeatWeeks(Number(e.target.value))}
-                  className="text-xs border border-gray-200 rounded-lg px-2 py-1.5 outline-none"
-                >
-                  {[2, 4, 6, 8, 12].map((w) => (
-                    <option key={w} value={w}>{w} weeks</option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    value={repeatWeeks}
+                    onChange={(e) => setRepeatWeeks(Number(e.target.value))}
+                    className="text-xs border border-gray-200 rounded-lg px-2 py-1.5 pr-7 outline-none appearance-none cursor-pointer bg-white"
+                  >
+                    {[2, 4, 6, 8, 12].map((w) => (
+                      <option key={w} value={w}>{w} weeks</option>
+                    ))}
+                  </select>
+                  <div className="absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                </div>
               )}
               <button
                 type="button"

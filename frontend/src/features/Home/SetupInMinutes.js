@@ -4,7 +4,7 @@ import useUserRedirect from "../../hooks/useUserRedirect";
 const steps = [
   { num: "1", title: "Sign up free", desc: "Create your account in 30 seconds" },
   { num: "2", title: "Add your services", desc: "List what you offer and set your prices" },
-  { num: "3", title: "Share your link", desc: "Add tailsurf.com/username to your Instagram bio" },
+  { num: "3", title: "Share your page", desc: "Add your tailsurf.com link to your Instagram bio" },
 ];
 
 export const SetupInMinutes = () => {
@@ -55,7 +55,7 @@ export const SetupInMinutes = () => {
 
             <Link to={redirectPath}>
               <button className="mt-10 font-semibold rounded-full text-base px-8 py-3.5 transition-all duration-200 transform hover:scale-[1.03] shadow-lg" style={{ background: '#C8F169', color: '#1a1a1a' }}>
-                Get started for free
+                Get started free
               </button>
             </Link>
           </div>

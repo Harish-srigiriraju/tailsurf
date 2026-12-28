@@ -221,7 +221,7 @@ public class AuthController {
             user.setResetTokenExpiry(System.currentTimeMillis() + 3600000);
             userProfileService.saveUser(user);
 
-            String resetLink = "https://tailsurf.com/reset-password?token=" + token;
+            String resetLink = "https://www.tailsurf.com/reset-password?token=" + token;
             String emailBody = "Hi " + user.getFirstName() + ",\n\n"
                     + "You requested a password reset for your Tailsurf account.\n\n"
                     + "Click this link to reset your password:\n" + resetLink + "\n\n"

@@ -106,6 +106,7 @@ export default function PersonalInfoForm() {
             label="First Name"
             placeholder="Enter your first name"
             required
+            maxlength={30}
             value={formData.firstName || ""}
             onChange={handleChange}
           />
@@ -114,6 +115,7 @@ export default function PersonalInfoForm() {
             label="Last Name"
             placeholder="Enter your last name"
             required
+            maxlength={30}
             value={formData.lastName || ""}
             onChange={handleChange}
           />
@@ -155,6 +157,7 @@ export default function PersonalInfoForm() {
             label="City"
             placeholder="Enter your city"
             required
+            maxlength={50}
             value={formData.city || ""}
             onChange={handleChange}
           />
@@ -163,6 +166,7 @@ export default function PersonalInfoForm() {
             label="State"
             placeholder="Enter your state"
             required
+            maxlength={30}
             value={formData.state || ""}
             onChange={handleChange}
           />
@@ -171,6 +175,7 @@ export default function PersonalInfoForm() {
             label="Zip Code"
             placeholder="Enter your zip code"
             required
+            maxlength={10}
             value={formData.zipCode || ""}
             onChange={handleChange}
           />

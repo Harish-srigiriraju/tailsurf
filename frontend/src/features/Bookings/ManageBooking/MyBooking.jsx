@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { formatHeader } from "../../../utils/formators";
-import { CiCirclePlus } from "react-icons/ci";
+import { FiPlus } from "react-icons/fi";
 import BookingsCard from "../../../ui/cards/BookingsCard";
 import {
   fetchSlotsDetails,
@@ -203,7 +203,7 @@ const MyBooking = ({ onDateSelect }) => {
                 }}
                 className="flex items-center gap-1.5 px-4 py-2 bg-[#43623D] text-white text-[12px] font-semibold rounded-full hover:opacity-90 transition-all"
               >
-                <CiCirclePlus className="text-sm" />
+                <FiPlus className="text-sm" strokeWidth={3} />
                 Add Request
               </button>
             )}
