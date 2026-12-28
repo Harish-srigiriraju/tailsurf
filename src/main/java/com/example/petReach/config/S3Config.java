@@ -67,9 +67,9 @@ public class S3Config {
                 .withCredentials(new AWSStaticCredentialsProvider(credentials));
 
         if (!endpoint.isBlank()) {
-            // For localstack or MinIO
             builder.withEndpointConfiguration(new AwsClientBuilder.EndpointConfiguration(endpoint, region));
-            builder.withPathStyleAccessEnabled(true); // Required for some custom endpoints
+            builder.withPathStyleAccessEnabled(true);
+            builder.disableChunkedEncoding();
         } else {
             builder.withRegion(Regions.fromName(region));
         }

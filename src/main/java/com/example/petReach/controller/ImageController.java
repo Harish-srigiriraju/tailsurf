@@ -42,8 +42,9 @@ public class ImageController {
             response.put("imageUrl", imageUrl);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Collections.singletonMap("error", "Couldn't upload your image. Please try again."));
+                    .body(Collections.singletonMap("error", "Couldn't upload your image: " + e.getMessage()));
         }
     }
     // GET /api/images/{fileName} returns pre-signed URL for that file
