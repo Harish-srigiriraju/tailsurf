@@ -13,9 +13,11 @@ import { useParams } from "react-router-dom";
 import { setUpdateNewData } from "../store/slice/profileSlice";
 import { setProfilePic } from "../store/slice/formSlice";
 import { analyticsService } from "../services/analyticsService";
+import NotFound404 from "../components/NotFound";
 
 const UserProfile = () => {
   const [loader, setLoader] = useState(true);
+  const [notFound, setNotFound] = useState(false);
   const { storeName } = useParams();
 
   const dispatch = useDispatch();
@@ -53,6 +55,7 @@ const UserProfile = () => {
         }
       } catch (err) {
         console.error("Failed to load profile:", err);
+        if (err?.response?.status === 404) setNotFound(true);
       } finally {
         setLoader(false);
         window.scrollTo(0, 0);
@@ -85,7 +88,9 @@ const UserProfile = () => {
       {/* Page background */}
       <div className="fixed inset-0 z-0" style={{ background: '#655CBC' }} />
 
-      {loader ? (
+      {notFound ? (
+        <NotFound404 />
+      ) : loader ? (
         <LoaderUi />
       ) : (
         <div className="relative z-10 max-w-[680px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">

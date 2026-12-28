@@ -108,7 +108,7 @@ public class ScheduleServiceImpl implements ScheduleService {
             UserProfile sitter = userRepo.findById(savedSlot.getUserProfileId()).orElse(null);
             Client bookedClient = clientRepo.findById(savedSlot.getClientId()).orElse(null);
 
-            boolean isSampleProfile = savedSlot.getUserProfileId() != null && savedSlot.getUserProfileId() == 3;
+            boolean isSampleProfile = savedSlot.getUserProfileId() != null && savedSlot.getUserProfileId().equals(3L);
             if (sitter != null && bookedClient != null && !isSampleProfile) {
                 String sitterName = sitter.getFirstName() + (sitter.getLastName() != null ? " " + sitter.getLastName() : "");
                 String clientName = bookedClient.getName();

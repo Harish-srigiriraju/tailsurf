@@ -138,7 +138,7 @@ public class AuthController {
             try {
                 String firstName = sanitize(user.getFirstName());
                 boolean isDayOne = "pro_beta_founding".equals(newUser.getPlanType());
-                String userName = user.getUsername() != null ? user.getUsername() : firstName.toLowerCase();
+                String userName = user.getUserName() != null ? user.getUserName() : firstName.toLowerCase();
                 String welcomeBody = "Hey " + firstName + ",\n\n"
                         + "Welcome to Tailsurf!"
                         + (isDayOne ? " You're one of our Day One Sitters — Pro is on us for 6 months." : "") + "\n\n"

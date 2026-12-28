@@ -39,9 +39,12 @@ const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend,
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       window.scrollTo(0, 0);
+      const handleEsc = (e) => { if (e.key === 'Escape') onClose(); };
+      document.addEventListener('keydown', handleEsc);
+      return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', handleEsc); };
     }
     return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

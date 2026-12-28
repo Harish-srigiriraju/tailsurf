@@ -27,9 +27,6 @@ public class InvoiceController {
     @PostMapping("/preview")
     public ResponseEntity<Invoice> preview(@RequestParam Long userId,@RequestParam List<Long> slotIds
     ) {
-        System.out.println("Received Slot IDs: " + slotIds);
-
-
         List<ScheduleSlot> slots = slotRepo.findAllById(slotIds);
 
         if (slots.isEmpty()) {
@@ -56,6 +53,9 @@ public class InvoiceController {
     public ResponseEntity<List<Invoice>> myInvoices() {
         // Get the currently authenticated user's email
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getName() == null) {
+            return ResponseEntity.status(401).build();
+        }
         String email = auth.getName();
 
         UserProfile userProfile = userRepo.findByEmail(email);
