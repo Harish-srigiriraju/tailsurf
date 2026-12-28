@@ -42,12 +42,21 @@ public class AuthController {
     private static final int MAX_ATTEMPTS = 5;
     private static final long LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
 
+    private static final ConcurrentHashMap<String, long[]> resetAttempts = new ConcurrentHashMap<>();
+    private static final int MAX_RESET_PER_HOUR = 3;
+
     private boolean isLockedOut(String email) {
         long[] info = loginAttempts.get(email);
         if (info == null) return false;
-        if (info[0] >= MAX_ATTEMPTS && System.currentTimeMillis() - info[1] < LOCKOUT_MS) return true;
-        if (System.currentTimeMillis() - info[1] >= LOCKOUT_MS) {
-            loginAttempts.remove(email);
+        long elapsed = System.currentTimeMillis() - info[1];
+        if (info[0] >= MAX_ATTEMPTS && elapsed < LOCKOUT_MS) return true;
+        if (elapsed >= LOCKOUT_MS) {
+            // Progressive backoff: don't clear count, just reset the timer
+            // After 3rd lockout cycle, the user must wait longer
+            if (info[0] >= MAX_ATTEMPTS * 3) {
+                // Permanent lockout after 15 total failures — must reset password
+                return true;
+            }
             return false;
         }
         return false;
@@ -64,6 +73,25 @@ public class AuthController {
 
     private void clearFailedLogins(String email) {
         loginAttempts.remove(email);
+    }
+
+    private boolean isResetRateLimited(String email) {
+        long[] info = resetAttempts.get(email);
+        if (info == null) return false;
+        if (System.currentTimeMillis() - info[1] > 3600000) {
+            resetAttempts.remove(email);
+            return false;
+        }
+        return info[0] >= MAX_RESET_PER_HOUR;
+    }
+
+    private void recordResetAttempt(String email) {
+        resetAttempts.compute(email, (k, v) -> {
+            long now = System.currentTimeMillis();
+            if (v == null || now - v[1] > 3600000) return new long[]{1, now};
+            v[0]++;
+            return v;
+        });
     }
 
     @Scheduled(fixedRate = 900_000)
@@ -94,7 +122,7 @@ public class AuthController {
             }
 
             if (userProfileService.existsByEmail(user.getEmail())) {
-                return new ResponseEntity<>("Email already in use", HttpStatus.BAD_REQUEST);
+                return new ResponseEntity<>("Unable to create account. Please try a different email or sign in.", HttpStatus.BAD_REQUEST);
             }
 
             boolean hasCoupon = user.getCouponCode() != null && !user.getCouponCode().isBlank();
@@ -209,6 +237,11 @@ public class AuthController {
         }
 
         try {
+            if (isResetRateLimited(email)) {
+                return ResponseEntity.ok(Map.of("message", "If an account exists with this email, a reset link has been sent."));
+            }
+            recordResetAttempt(email);
+
             UserProfile user = userProfileService.getUserProfile(email);
             if (user == null) {
                 return ResponseEntity.ok(Map.of("message", "If an account exists with this email, a reset link has been sent."));

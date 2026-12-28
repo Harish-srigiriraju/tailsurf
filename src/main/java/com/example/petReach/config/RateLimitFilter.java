@@ -34,10 +34,12 @@ public class RateLimitFilter implements Filter {
         String path = req.getRequestURI();
 
         int limit = MAX_REQUESTS_PER_MINUTE;
-        if (path.startsWith("/auth/login") || path.startsWith("/auth/signup")) {
+        if (path.startsWith("/auth/login") || path.startsWith("/auth/signup") || path.startsWith("/auth/forgot-password")) {
             limit = MAX_AUTH_REQUESTS_PER_MINUTE;
         } else if (path.startsWith("/api/email") || path.startsWith("/client/book") || path.startsWith("/client/cancel")) {
             limit = 10;
+        } else if (path.startsWith("/api/analytics/track-view") || path.contains("check-username")) {
+            limit = 20;
         }
 
         String key = clientIp + ":" + getPathGroup(path);
@@ -76,6 +78,8 @@ public class RateLimitFilter implements Filter {
         if (path.startsWith("/api/email")) return "/email";
         if (path.startsWith("/client/book")) return "/book";
         if (path.startsWith("/client/cancel")) return "/cancel";
+        if (path.startsWith("/api/analytics/track-view")) return "/track-view";
+        if (path.contains("check-username")) return "/check-username";
         return "/general";
     }
 

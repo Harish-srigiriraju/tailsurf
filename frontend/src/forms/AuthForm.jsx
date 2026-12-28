@@ -96,8 +96,8 @@ export const AuthForm = () => {
       if (response) setActiveBtn(0);
     } catch (err) {
       const errMsg = err.response?.data || "";
-      if (errMsg.toLowerCase().includes("email already")) {
-        toastr.error("You already have an account with this email. Please sign in instead.");
+      if (errMsg.toLowerCase().includes("unable to create") || errMsg.toLowerCase().includes("email already")) {
+        toastr.error("Unable to create account. Please try a different email or sign in.");
       } else {
         toastr.error(errMsg || "Signup failed");
       }
