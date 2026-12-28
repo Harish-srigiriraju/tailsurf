@@ -40,6 +40,7 @@ class AuthControllerTest {
     @Mock private JwtUtil jwtUtil;
     @Mock private ActivityTracker activityTracker;
     @Mock private EmailService emailService;
+    @Mock private com.example.petReach.service.CaptchaService captchaService;
 
     @InjectMocks private AuthController authController;
 
