@@ -52,12 +52,7 @@ public class AuthController {
         long elapsed = System.currentTimeMillis() - info[1];
         if (info[0] >= MAX_ATTEMPTS && elapsed < LOCKOUT_MS) return true;
         if (elapsed >= LOCKOUT_MS) {
-            // Progressive backoff: don't clear count, just reset the timer
-            // After 3rd lockout cycle, the user must wait longer
-            if (info[0] >= MAX_ATTEMPTS * 3) {
-                // Permanent lockout after 15 total failures — must reset password
-                return true;
-            }
+            loginAttempts.remove(email);
             return false;
         }
         return false;
