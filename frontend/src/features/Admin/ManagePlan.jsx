@@ -91,7 +91,7 @@ export const ManagePlanContent = () => {
                 isCancelled ? 'bg-yellow-400/20 text-yellow-300' :
                 isPro ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-600'
               }`}>
-                {isCancelled ? '⏳ Cancelling' : isPro ? '✓ Active' : 'Current'}
+                {isCancelled ? 'Switching to Free' : isPro ? '✓ Active' : 'Current'}
               </span>
             </div>
 
