@@ -59,7 +59,7 @@ public class UserProfileServiceImpl implements UserProfileService {
         if (updatedUserProfile.getEmail() != null) {
             existingUserProfile.setEmail(updatedUserProfile.getEmail());
         }
-        if (updatedUserProfile.getPassword() != null) {
+        if (updatedUserProfile.getPassword() != null && !updatedUserProfile.getPassword().startsWith("$2a$")) {
             existingUserProfile.setPassword(passwordEncoder.encode(updatedUserProfile.getPassword()));
         }
         if (updatedUserProfile.getProfilePhoto() != null) {
