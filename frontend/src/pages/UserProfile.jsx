@@ -113,12 +113,13 @@ const UserProfile = () => {
           })}</script>
         </Helmet>
       )}
-      {/* Page background */}
-      <div className="fixed inset-0 z-0" style={{ background: '#655CBC' }} />
-
       {notFound ? (
         <NotFound404 />
-      ) : loader ? (
+      ) : (
+      <>
+      <div className="fixed inset-0 z-0" style={{ background: '#655CBC' }} />
+
+      {loader ? (
         <LoaderUi />
       ) : (
         <div className="relative z-10 max-w-[680px] mx-auto pt-6 sm:pt-12 pb-6 sm:pb-12 px-3 sm:px-4">
@@ -152,6 +153,8 @@ const UserProfile = () => {
             <Footer />
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );
