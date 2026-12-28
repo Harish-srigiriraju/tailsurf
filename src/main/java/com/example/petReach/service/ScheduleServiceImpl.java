@@ -118,25 +118,39 @@ public class ScheduleServiceImpl implements ScheduleService {
                 // Email to sitter (respects notification preferences)
                 Boolean bookingNotifs = sitter.getEmailBookingNotifications();
                 if (sitter.getEmail() != null && (bookingNotifs == null || bookingNotifs)) {
-                    String sitterSubject = sitterName + " — New request from " + clientName;
-                    String sitterBody = "You have a new request!\n\n"
+                    String sitterSubject = "New request from " + clientName;
+                    String sitterBody = "Hi " + sitter.getFirstName() + ",\n\n"
+                            + "You have a new pet care request!\n\n"
+                            + "--- Request details ---\n"
                             + "Client: " + clientName + "\n"
                             + "Email: " + bookedClient.getEmail() + "\n"
+                            + "Phone: " + (bookedClient.getContactNumber() != null ? bookedClient.getContactNumber() : "Not provided") + "\n"
                             + "Service: " + serviceType + "\n"
-                            + "Date: " + dateStr + "\n\n"
-                            + "Manage your requests at www.tailsurf.com";
+                            + "Date: " + dateStr + "\n"
+                            + (bookedClient.getSpecialInstruction() != null && !bookedClient.getSpecialInstruction().isBlank()
+                                ? "Notes: " + bookedClient.getSpecialInstruction() + "\n" : "")
+                            + "---\n\n"
+                            + "View and manage your requests:\n"
+                            + "www.tailsurf.com/dashboard/bookings\n\n"
+                            + "The Tailsurf Team";
                     emailService.sendEmail(sitter.getEmail(), sitterSubject, sitterBody);
                 }
 
                 // Email to client
                 if (bookedClient.getEmail() != null) {
-                    String clientSubject = "Request sent to " + sitterName;
-                    String clientBody = "Your request has been sent to " + sitterName + ".\n\n"
+                    String clientSubject = "Your request to " + sitterName + " has been sent";
+                    String clientBody = "Hi " + clientName + ",\n\n"
+                            + "Your request has been sent to " + sitterName + ".\n\n"
+                            + "--- Request details ---\n"
                             + "Service: " + serviceType + "\n"
-                            + "Date: " + dateStr + "\n\n"
+                            + "Date: " + dateStr + "\n"
+                            + "---\n\n"
+                            + sitterName + " will review your request and get back to you directly.\n\n"
                             + "Need to cancel? Use this link:\n"
                             + "https://www.tailsurf.com/booking/cancel/" + savedSlot.getCancelToken() + "\n\n"
-                            + "This request is directly with " + sitterName + ". Tailsurf is a software tool and is not a party to this arrangement.";
+                            + "Please note: This request is directly between you and " + sitterName + ". "
+                            + "Tailsurf is a software tool that helps pet sitters manage their business — "
+                            + "Tailsurf does not provide, guarantee, or insure any pet care services.";
                     emailService.sendEmail(bookedClient.getEmail(), clientSubject, clientBody);
                 }
             }

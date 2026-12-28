@@ -138,18 +138,19 @@ public class AuthController {
             try {
                 String firstName = sanitize(user.getFirstName());
                 boolean isDayOne = "pro_beta_founding".equals(newUser.getPlanType());
+                String userName = user.getUsername() != null ? user.getUsername() : firstName.toLowerCase();
                 String welcomeBody = "Hi " + firstName + "!\n\n"
-                        + "Welcome to Tailsurf! 🐾\n\n"
+                        + "Welcome to Tailsurf!\n\n"
                         + (isDayOne ? "You're one of our Day One Sitters — thank you for being an early supporter! You have full Pro access free for 6 months.\n\n" : "")
-                        + "Here's what to do next:\n"
-                        + "1. Log in at tailsurf.com\n"
-                        + "2. Create your profile (add your bio, services, photos, and testimonials)\n"
-                        + "3. Set your availability on the calendar\n"
-                        + "4. Share your tailsurf.com link with clients!\n\n"
-                        + "Your profile link will be: tailsurf.com/" + firstName.toLowerCase() + "\n\n"
-                        + "Need help? Reply to this email or reach us at info.tailsurf@gmail.com\n\n"
+                        + "Here's how to get started:\n\n"
+                        + "1. Log in at www.tailsurf.com\n"
+                        + "2. Set up your page — add your bio, services, photos, and testimonials\n"
+                        + "3. Set your availability on the request calendar\n"
+                        + "4. Share your page link with clients\n\n"
+                        + "Your page: www.tailsurf.com/" + userName + "\n\n"
+                        + "Need help? Reply to this email or contact info.tailsurf@gmail.com\n\n"
                         + "Happy pet sitting!\n"
-                        + "— The Tailsurf Team";
+                        + "The Tailsurf Team";
                 emailService.sendEmail(sanitize(user.getEmail()), "Welcome to Tailsurf! 🐾", welcomeBody);
             } catch (Exception emailErr) {
                 log.error("Failed to send welcome email", emailErr);
