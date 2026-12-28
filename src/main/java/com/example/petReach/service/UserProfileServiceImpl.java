@@ -95,7 +95,25 @@ public class UserProfileServiceImpl implements UserProfileService {
         if (updatedUserProfile.getPhotoGallery() != null) {
             existingUserProfile.setPhotoGallery(updatedUserProfile.getPhotoGallery());
         }
-        // roles intentionally excluded — never settable via API
+        if (updatedUserProfile.getSeoTitle() != null) {
+            existingUserProfile.setSeoTitle(updatedUserProfile.getSeoTitle());
+        }
+        if (updatedUserProfile.getSeoDescription() != null) {
+            existingUserProfile.setSeoDescription(updatedUserProfile.getSeoDescription());
+        }
+        if (updatedUserProfile.getSitterTerms() != null) {
+            existingUserProfile.setSitterTerms(updatedUserProfile.getSitterTerms());
+        }
+        if (updatedUserProfile.getShowSitterTerms() != null) {
+            existingUserProfile.setShowSitterTerms(updatedUserProfile.getShowSitterTerms());
+        }
+        if (updatedUserProfile.getEmailBookingNotifications() != null) {
+            existingUserProfile.setEmailBookingNotifications(updatedUserProfile.getEmailBookingNotifications());
+        }
+        if (updatedUserProfile.getEmailContactNotifications() != null) {
+            existingUserProfile.setEmailContactNotifications(updatedUserProfile.getEmailContactNotifications());
+        }
+        // roles, planType, stripeIds intentionally excluded — never settable via API
 
         return userRepository.save(existingUserProfile);
     }
