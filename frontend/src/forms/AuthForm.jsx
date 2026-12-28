@@ -144,7 +144,17 @@ export const AuthForm = () => {
         }
       }
     } catch (err) {
-      toastr.error("Username or password is incorrect");
+      const status = err?.response?.status;
+      const msg = err?.response?.data?.message;
+      if (status === 429) {
+        toastr.error(msg || "Account temporarily locked. Try again in 15 minutes.");
+      } else if (status === 401 || status === 403) {
+        toastr.error("Email or password is incorrect");
+      } else if (!err?.response) {
+        toastr.error("Can't reach the server. Please try again in a moment.");
+      } else {
+        toastr.error("Something went wrong. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
