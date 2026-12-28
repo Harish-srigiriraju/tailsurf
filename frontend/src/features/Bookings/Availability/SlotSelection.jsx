@@ -172,7 +172,7 @@ const AvailabilityManager = () => {
       await scheduleSlots(userID, bookingData);
       await Promise.all([fetchSlots(), getAllSlots()]);
 
-      toastr.success("successfully created the Short slots");
+      toastr.success("Availability updated");
     } catch (err) {
     }
     const sessions = shortAvailableDates[shortSessionDate] || [];
@@ -188,7 +188,7 @@ const AvailabilityManager = () => {
     try {
       await deleteSlot(slotID);
       await Promise.all([getAllSlots(), fetchSlots()]);
-      toastr.success("Successfully Deleted slot");
+      toastr.success("Time slot removed");
     } catch (err) {
     }
   };
@@ -517,7 +517,7 @@ const AvailabilityManager = () => {
                 timeZone: timezone,
               };
               await updateSlotBooking(editingSlot.id, slotData);
-              toastr.success("Successfully updated the slot");
+              toastr.success("Slot updated");
             } else {
               const weeksToCreate = repeatWeekly ? repeatWeeks : 1;
               const baseDate = new Date(selectedDate + "T00:00:00");
@@ -535,13 +535,13 @@ const AvailabilityManager = () => {
                 };
                 await scheduleSlots(userID, slotData);
               }
-              toastr.success(repeatWeekly ? `Created slots for ${repeatWeeks} weeks` : "Successfully created the short slot");
+              toastr.success(repeatWeekly ? `Slots created for ${repeatWeeks} weeks` : "Slot created");
             }
 
             await fetchSlots();
             await getAllSlots();
           } catch (err) {
-            toastr.error("Failed to create slot. Please try again.");
+            toastr.error("Couldn't save the time slot. Please try again.");
           }
 
           setShortSessionModal(false);

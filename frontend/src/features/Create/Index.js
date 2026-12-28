@@ -213,7 +213,7 @@ export default function Create() {
           dispatch(setUpdateNewData(userDetails));
           dispatch(setProfilePic(userDetails.profilePhoto));
         } catch (err) {
-          toastr.error("Failed to load profile. Please log in again.");
+          toastr.error("Couldn't load your profile. Please log in again.");
           sessionStorage.clear();
           navigate("/register");
         }
@@ -246,10 +246,10 @@ export default function Create() {
       const payload = buildProfilePayload(profileData);
       await submitUserProfile(userID, payload);
       await generateYearSlots(userID);
-      toastr.success(editTag ? "Profile Successfully updated!" : "Profile submitted successfully!");
+      toastr.success(editTag ? "Profile saved" : "Profile created!");
       !editTag && navigate("/profile-success");
     } catch (error) {
-      toastr.error("Something went wrong while submitting the profile.");
+      toastr.error("Couldn't save your profile. Please try again.");
     } finally {
       setSubmitting(false);
     }

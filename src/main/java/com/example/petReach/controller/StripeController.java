@@ -54,7 +54,7 @@ public class StripeController {
     @PostMapping("/checkout")
     public ResponseEntity<?> createCheckoutSession() {
         if (stripeSecretKey == null || stripeSecretKey.isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Payments not configured yet"));
+            return ResponseEntity.badRequest().body(Map.of("error", "Billing is not set up yet. Please try again later."));
         }
         try {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -103,7 +103,7 @@ public class StripeController {
             if (auth == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
             UserProfile user = userProfileService.getUserProfile(auth.getName());
             if (user == null || user.getStripeCustomerId() == null) {
-                return ResponseEntity.badRequest().body(Map.of("error", "No billing account found"));
+                return ResponseEntity.badRequest().body(Map.of("error", "No billing account found. Please upgrade to Pro first."));
             }
 
             com.stripe.param.billingportal.SessionCreateParams portalParams = com.stripe.param.billingportal.SessionCreateParams.builder()

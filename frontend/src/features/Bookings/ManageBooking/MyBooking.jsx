@@ -53,7 +53,7 @@ const MyBooking = ({ onDateSelect }) => {
 
       setPriceValMap({ ...invoiceCache.current });
     } catch (err) {
-      toastr.error("Failed to load requests");
+      toastr.error("Couldn't load requests. Please refresh the page.");
     }
   };
 
@@ -140,16 +140,16 @@ const MyBooking = ({ onDateSelect }) => {
     try {
       if (isEditMode && editBooking?.id) {
         await updateSlotBooking(editBooking.id, bookingData);
-        toastr.success("Successfully updated request");
+        toastr.success("Request updated");
       } else {
         const response =  await scheduleSlots(userID, bookingNewData);
         const priceData = await creatPreviewInvoice(response.id, userID);
         setPriceValMap((prev) => ({ ...prev, [slotID?.id]: priceData }));
-        toastr.success("Successfully created request");
+        toastr.success("Request created");
       }
       fetchBookings();
     } catch (err) {
-      toastr.error("Request failed");
+      toastr.error("Couldn't save the request. Please try again.");
     } finally {
       setCreating(false);
     }
@@ -166,15 +166,13 @@ const MyBooking = ({ onDateSelect }) => {
     });
    
     if (response) {
-      toastr.success("Request Cancelled Successfully");
+      toastr.success("Request cancelled");
     }
     const responseSlot = await fetchSlotsDetails(userID, onDateSelect);
     setScheduledBookings(responseSlot);
 
-    // Add this line to refresh available slots for the modal dropdown
-    
   } catch (err) {
-    toastr.error("Request Cancel Failed");
+    toastr.error("Couldn't cancel the request. Please try again.");
   }
 
   setShowDeleteModal(false);

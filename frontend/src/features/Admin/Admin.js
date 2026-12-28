@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle, FiEye, FiHome, FiSettings, FiDollarSign } from "react-icons/fi";
 import { Logo } from "../../ui/ui/Logo";
+import { toastr } from "../../utils/toastr";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
 import axios from "../../lib/axios";
@@ -65,7 +66,7 @@ const DeleteAccountButton = ({ userId }) => {
                   sessionStorage.clear();
                   window.location.href = "/";
                 } catch (err) {
-                  alert("Failed to delete account. Please contact info.tailsurf@gmail.com");
+                  toastr.error("Couldn't delete your account. Please email info.tailsurf@gmail.com");
                   setDeleting(false);
                 }
               }}
@@ -278,7 +279,7 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
         )}
         {userName && (
           <button
-            onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}`); alert("Link copied!"); }}
+            onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}`); toastr.success("Link copied!"); }}
             className="text-sm font-semibold text-gray-900 mb-6 hover:underline"
           >
             tailsurf.com/{userName.toLowerCase()} — tap to copy
@@ -361,7 +362,7 @@ const Admin = () => {
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(`https://${profileUrl}`).then(() => {
-      alert("Link copied!");
+      toastr.success("Link copied!");
     });
   };
 

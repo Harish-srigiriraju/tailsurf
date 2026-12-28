@@ -74,9 +74,9 @@ const Settings = () => {
     try {
       await axios.put(`/api/users/${userId}`, fields);
       setProfile(prev => ({ ...prev, ...fields }));
-      toastr.success("Saved");
+      toastr.success("Settings saved");
     } catch (e) {
-      toastr.error("Failed to save");
+      toastr.error("Couldn't save your settings. Please try again.");
     } finally {
       setSaving(false);
     }

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Logo } from "../../ui/ui/Logo";
 import { FiArrowLeft, FiCheck, FiShield } from "react-icons/fi";
 import axios from "../../lib/axios";
+import { toastr } from "../../utils/toastr";
 
 const Billing = () => {
   const [loading, setLoading] = useState(false);
@@ -17,7 +18,7 @@ const Billing = () => {
         window.location.href = res.data.url;
       }
     } catch (err) {
-      alert("Unable to start checkout. Please try again.");
+      toastr.error("Couldn't start checkout. Please try again.");
       setLoading(false);
     }
   };
@@ -30,7 +31,7 @@ const Billing = () => {
         window.location.href = res.data.url;
       }
     } catch (err) {
-      alert("Unable to open billing portal. Please try again.");
+      toastr.error("Couldn't open billing. Please try again.");
       setLoading(false);
     }
   };

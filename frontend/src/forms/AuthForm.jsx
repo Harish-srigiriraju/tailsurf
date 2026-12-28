@@ -86,7 +86,7 @@ export const AuthForm = () => {
     try {
       const signupData = selectedPlan === "free" ? { ...form, couponCode: "", captchaToken } : { ...form, captchaToken };
       const response = await authService.signup(signupData);
-      toastr.success("Sign-up successful, please login");
+      toastr.success("Account created! Sign in to get started.");
       if (selectedPlan === "pro" && form.couponCode.trim() === "PETSITTER10") {
         sessionStorage.setItem("plan", "pro_beta_founding");
       }
@@ -99,7 +99,7 @@ export const AuthForm = () => {
       if (errMsg.toLowerCase().includes("unable to create") || errMsg.toLowerCase().includes("email already")) {
         toastr.error("Unable to create account. Please try a different email or sign in.");
       } else {
-        toastr.error(errMsg || "Signup failed");
+        toastr.error(errMsg || "Couldn't create your account. Please try again.");
       }
     } finally {
       setLoading(false);
@@ -116,7 +116,7 @@ export const AuthForm = () => {
     if (savedPlan) sessionStorage.setItem("plan", savedPlan);
     try {
       const response = await authService.login({ email: form.email, password: form.password });
-      toastr.success("Sign-in successful");
+      toastr.success("Welcome back!");
       sessionStorage.setItem("userId", response.userId);
 
       const userType = await getuserProfileDetails(response.userId);

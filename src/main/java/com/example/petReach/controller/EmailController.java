@@ -55,7 +55,7 @@ public class EmailController {
             @RequestBody @Validated ContactEmailRequest req,
             @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
         if (!captchaService.verify(captchaToken)) {
-            return ResponseEntity.badRequest().body("Captcha verification failed");
+            return ResponseEntity.badRequest().body("Please complete the captcha and try again");
         }
         UserProfile up = userProfileService.findByIdUserProfile(id);
         try {
@@ -71,7 +71,7 @@ public class EmailController {
         } catch (Exception ex) {
             log.error("Failed to send mail", ex);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Failed to send mail: " + ex.getMessage());
+                    .body("Couldn't send your message. Please try again.");
         }
     }
 

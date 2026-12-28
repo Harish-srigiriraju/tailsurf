@@ -42,7 +42,7 @@ const BookSlot = ({ hideRightBlock }) => {
         setAvailability(response);
       } catch (err) {
         console.error("Error fetching slots:", err);
-        toastr.error("Failed to load available dates");
+        toastr.error("Couldn't load the calendar. Please refresh the page.");
       } finally {
         setLoadingSlots(false);
       }
@@ -134,11 +134,11 @@ const BookSlot = ({ hideRightBlock }) => {
         email: contactFormData.email,
         message: contactFormData.message,
       });
-      toastr.success(response);
+      toastr.success("Message sent!");
       setMessageSent(true);
       setTimeout(() => setContactOpen(false), 3000);
     } catch (err) {
-      toastr.error("Something went wrong");
+      toastr.error("Couldn't send your message. Please try again.");
     }
   };
 

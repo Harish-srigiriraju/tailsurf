@@ -75,11 +75,11 @@ const Pricing = () => {
         email: contactFormData.email,
         message: message,
       });
-      toastr.success(response);
+      toastr.success("Message sent!");
       setMessageSent(true);
       setTimeout(() => setContactOpen(false), 3000);
     } catch (err) {
-      toastr.error("Something went wrong");
+      toastr.error("Couldn't send your message. Please try again.");
     }
   };
 

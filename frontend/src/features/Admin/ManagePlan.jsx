@@ -38,9 +38,9 @@ export const ManagePlanContent = () => {
       await axios.post(`/api/users/${userId}/cancel-plan`);
       setProfile(prev => ({ ...prev, planCancelled: true, planExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] }));
       setCancelStep(0);
-      toastr.success("Plan downgraded. Pro features remain active until your billing period ends.");
+      toastr.success("Plan changed. Your Pro features stay active until the billing period ends.");
     } catch (e) {
-      toastr.error("Something went wrong. Please contact support.");
+      toastr.error("Couldn't change your plan. Please try again or email info.tailsurf@gmail.com");
     }
   };
 
@@ -308,7 +308,7 @@ const DeleteAccount = ({ userId }) => {
                     sessionStorage.clear();
                     window.location.href = "/";
                   } catch (err) {
-                    alert("Failed to delete account. Please contact info.tailsurf@gmail.com");
+                    toastr.error("Couldn't delete your account. Please email info.tailsurf@gmail.com");
                     setDeleting(false);
                   }
                 }}

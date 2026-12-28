@@ -18,7 +18,7 @@ const GoogleAuth = ({ isSignUp = true }) => {
       const response = await authService.googleAuth(
         credentialResponse.credential
       );
-      toastr.success("Signin Successful");
+      toastr.success("Signed in");
       sessionStorage.setItem("userId", response.userId);
       /* ----- To verify New user or old user ------------- */
       const userType = await getuserProfileDetails(response.userId);

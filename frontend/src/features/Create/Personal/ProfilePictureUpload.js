@@ -61,7 +61,7 @@ export default function ProfilePictureUpload() {
       }
     } catch (err) {
       console.error("Upload error:", err);
-      toastr.error("Failed to upload profile picture. Please try again.");
+      toastr.error("Couldn't upload your photo. Please try again.");
     }
   };
 

@@ -63,28 +63,28 @@ export default function WeeklyHoursModal({ onClose }) {
     });
 
     if (errors.length) {
-      toastr.error('Please provide valid time slots for all open days.');
+      toastr.error("Add start and end times for all open days");
       setLoading(false);
       return;
     }
 
     const isChanged = daysOfWeek.some(day => availability[day] !== originalAvailability[day]);
     if (!isChanged) {
-      toastr.info("No changes detected.");
+      toastr.info("No changes to save");
       setLoading(false);
       return;
     }
 
     try {
       const res = await submitUserProfile(userID, { availability: { ...availability } });
-      toastr.success("Availability updated.");
+      toastr.success("Weekly hours saved");
       setOriginalAvailability({ ...availability });
 
       await generateYearSlots(userID);
       onClose?.();
     } catch (err) {
       console.error("Failed to update availability:", err);
-      toastr.error("Something went wrong while saving.");
+      toastr.error("Couldn't save your hours. Please try again.");
     } finally {
       setLoading(false);
     }

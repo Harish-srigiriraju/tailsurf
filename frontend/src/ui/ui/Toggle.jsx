@@ -22,7 +22,7 @@ export default function Toggle({ slotId, selectedDate, label, onChange, overallD
 
   const handleToggle = async () => {
     if (!selectedDate) {
-      toastr.error("Please select a date");
+      toastr.error("Select a date first");
       return;
     }
 
@@ -58,7 +58,7 @@ export default function Toggle({ slotId, selectedDate, label, onChange, overallD
 
       onChange && onChange(newStatus);
     } catch (err) {
-      toastr.error("Failed to update availability");
+      toastr.error("Couldn't update this date. Please try again.");
       console.error("Error updating slot:", err);
     }
   };

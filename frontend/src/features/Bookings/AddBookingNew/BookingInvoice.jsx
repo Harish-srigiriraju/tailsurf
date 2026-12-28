@@ -76,7 +76,7 @@ const BookingInvoice = () => {
       toastr.success("Request cancelled");
     } catch (err) {
       console.error("Error cancelling booking", err);
-      toastr.error("Failed to cancel request. Please try again or contact the pet sitter directly.");
+      toastr.error("Couldn't cancel the request. Please try again or contact the pet sitter directly.");
     } finally {
       setCancelLoader(false);
     }

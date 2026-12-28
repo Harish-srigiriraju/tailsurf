@@ -145,9 +145,9 @@ public class ScheduleController {
         }
         try {
             scheduleService.generateSlotsFromAvailability(userId);
-            return ResponseEntity.ok("Slots generated for the entire year.");
+            return ResponseEntity.ok("Calendar updated");
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error: " + e.getMessage());
+            return ResponseEntity.status(500).body("Couldn't update your calendar. Please try again.");
         }
     }
 }

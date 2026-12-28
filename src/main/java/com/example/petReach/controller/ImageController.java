@@ -27,14 +27,14 @@ public class ImageController {
     @PostMapping("/upload")
     public ResponseEntity<?> uploadImage(@RequestParam("file") MultipartFile file) {
         if (file.isEmpty()) {
-            return ResponseEntity.badRequest().body("No file provided");
+            return ResponseEntity.badRequest().body("No file selected");
         }
         if (file.getSize() > MAX_SIZE) {
-            return ResponseEntity.badRequest().body("File too large. Maximum 10MB.");
+            return ResponseEntity.badRequest().body("Image must be under 10MB");
         }
         String contentType = file.getContentType();
         if (contentType == null || !ALLOWED_TYPES.contains(contentType)) {
-            return ResponseEntity.badRequest().body("Invalid file type. Only JPEG, PNG, WebP, and GIF allowed.");
+            return ResponseEntity.badRequest().body("Only JPEG, PNG, WebP, and GIF images are allowed");
         }
         try {
             String imageUrl = s3Service.uploadFile(file);
@@ -43,7 +43,7 @@ public class ImageController {
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Collections.singletonMap("error", "Failed to upload image"));
+                    .body(Collections.singletonMap("error", "Couldn't upload your image. Please try again."));
         }
     }
     // GET /api/images/{fileName} returns pre-signed URL for that file

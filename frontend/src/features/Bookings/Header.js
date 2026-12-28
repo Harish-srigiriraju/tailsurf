@@ -15,11 +15,11 @@ function Header() {
   const handleSendEmail = async () => {
     try {
       const response = await sendEmail(userId, { name: formData.name, email: formData.email, message: formData.message });
-      toastr.success(response);
+      toastr.success("Message sent!");
       setMessageSent(true);
       setTimeout(() => setShowContact(false), 3000);
     } catch (err) {
-      toastr.error("Something went wrong");
+      toastr.error("Couldn't send your message. Please try again.");
     }
   };
 

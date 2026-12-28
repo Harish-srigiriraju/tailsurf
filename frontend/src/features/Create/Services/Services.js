@@ -40,15 +40,15 @@ const ServicesPricingForm = () => {
 
   const handleAddOrUpdate = () => {
     if (!serviceName || !price || !selectedUnit) {
-      toastr.error('Please fill all fields');
+      toastr.error("Fill in the service name, price, and type");
       return;
     }
     if (!isEditing && services.length >= 5) {
-      toastr.error("Maximum 5 services allowed");
+      toastr.error("You can add up to 5 services");
       return;
     }
     if (!isEditing && services.some(s => s.serviceName.toLowerCase() === serviceName.toLowerCase())) {
-      toastr.error("This service already exists");
+      toastr.error("You already have a service with that name");
       return;
     }
     dispatch(setIsFreshEdit(false));

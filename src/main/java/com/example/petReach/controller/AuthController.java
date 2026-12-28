@@ -108,7 +108,7 @@ public class AuthController {
             @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
         try {
             if (!captchaService.verify(captchaToken)) {
-                return ResponseEntity.badRequest().body("Captcha verification failed");
+                return ResponseEntity.badRequest().body("Please complete the captcha and try again");
             }
             if (user.getPassword() == null || user.getPassword().length() < 8
                     || !user.getPassword().matches(".*[A-Z].*")
@@ -184,7 +184,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.CREATED).body("User registered successfully!");
         } catch (Exception e) {
             log.error("Signup failed: ", e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Signup failed!");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Couldn't create your account. Please try again.");
         }
     }
 

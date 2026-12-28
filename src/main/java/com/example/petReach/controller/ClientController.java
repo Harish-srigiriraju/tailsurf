@@ -49,11 +49,11 @@ public class ClientController {
                                        @RequestParam(required = false) String pricingType,
                                        @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
         if (!captchaService.verify(captchaToken)) {
-            return ResponseEntity.badRequest().body("Captcha verification failed");
+            return ResponseEntity.badRequest().body("Please complete the captcha and try again");
         }
         try {
             ScheduleSlot slot = slotRepo.findById(slotId).orElse(null);
-            if (slot == null) return ResponseEntity.status(404).body("Slot not found");
+            if (slot == null) return ResponseEntity.status(404).body("This time slot is no longer available");
 
             // Validate serviceType/pricingType against sitter's catalog to prevent price manipulation
             if (serviceType != null) {
@@ -62,7 +62,7 @@ public class ClientController {
                     boolean validService = sitter.getServiceCatalog().stream()
                             .anyMatch(s -> serviceType.equals(s.getServiceName()));
                     if (!validService) {
-                        return ResponseEntity.status(400).body("Invalid service type for this sitter");
+                        return ResponseEntity.status(400).body("This service isn't offered by this pet sitter");
                     }
                 }
                 slot.setServiceType(serviceType);
@@ -77,7 +77,7 @@ public class ClientController {
         } catch (IllegalStateException e) {
             return ResponseEntity.status(409).body(e.getMessage());
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("Booking failed: " + e.getMessage());
+            return ResponseEntity.status(500).body("Couldn't complete your request. Please try again.");
         }
     }
 
@@ -87,10 +87,10 @@ public class ClientController {
         try {
             ScheduleSlot slot = slotRepo.findByCancelToken(token);
             if (slot == null) {
-                return ResponseEntity.status(404).body("Invalid or expired cancellation link");
+                return ResponseEntity.status(404).body("This cancellation link is invalid or has already been used");
             }
             if (slot.getStatus() == SlotStatus.CANCELLED) {
-                return ResponseEntity.ok("Booking was already cancelled");
+                return ResponseEntity.ok("This request was already cancelled");
             }
 
             slot.setStatus(SlotStatus.CANCELLED);
@@ -116,9 +116,9 @@ public class ClientController {
                 }
             }
 
-            return ResponseEntity.ok("Booking cancelled successfully");
+            return ResponseEntity.ok("Request cancelled");
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("Cancellation failed: " + e.getMessage());
+            return ResponseEntity.status(500).body("Couldn't cancel the request. Please try again.");
         }
     }
 
@@ -177,11 +177,11 @@ public class ClientController {
                 }
             }
 
-            return ResponseEntity.ok("Booking cancelled successfully");
+            return ResponseEntity.ok("Request cancelled");
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
+            return ResponseEntity.status(404).body("Request not found");
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("Cancellation failed: " + e.getMessage());
+            return ResponseEntity.status(500).body("Couldn't cancel the request. Please try again.");
         }
     }
 

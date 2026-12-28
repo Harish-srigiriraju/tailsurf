@@ -39,7 +39,7 @@ const SocialIcon = ({ link, label }) => {
   if (!icon) return null;
   const isPlaceholder = link === '#' || link === '#!';
   const Tag = isPlaceholder ? 'span' : 'a';
-  const props = isPlaceholder ? { onClick: () => alert("This is a sample profile. Create your own at tailsurf.com!"), role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
+  const props = isPlaceholder ? { onClick: () => {}, role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
       className="w-12 h-12 rounded-full flex items-center justify-center text-gray-800 hover:bg-black/10 hover:scale-110 transition-all duration-200 cursor-pointer">
@@ -57,11 +57,11 @@ const Contact = () => {
   const handleSendEmail = async (captchaToken) => {
     try {
       const response = await sendEmail(profileData.id, { name: formData.name, email: formData.email, message: formData.message }, captchaToken);
-      toastr.success(response);
+      toastr.success("Message sent!");
       setMessageSent(true);
       setTimeout(() => setModalOpen(false), 3000);
     } catch (err) {
-      toastr.error("Something went wrong");
+      toastr.error("Couldn't send your message. Please try again.");
     }
   };
 
