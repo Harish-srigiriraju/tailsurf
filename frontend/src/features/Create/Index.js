@@ -245,7 +245,9 @@ export default function Create() {
     try {
       const payload = buildProfilePayload(profileData);
       await submitUserProfile(userID, payload);
-      await generateYearSlots(userID);
+      if (!editTag) {
+        await generateYearSlots(userID);
+      }
       toastr.success(editTag ? "Profile saved" : "Profile created!");
       !editTag && navigate("/profile-success");
     } catch (error) {
