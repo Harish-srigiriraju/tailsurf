@@ -2,9 +2,9 @@ import axios from '../lib/axios';
 
 const profileCache = { data: null, id: null, ts: 0 };
 
-export const getuserProfileDetails = async (id) => {
+export const getuserProfileDetails = async (id, skipCache = false) => {
   if (!id) throw new Error("Invalid user ID");
-  if (profileCache.id === id && Date.now() - profileCache.ts < 5000) return profileCache.data;
+  if (!skipCache && profileCache.id === id && Date.now() - profileCache.ts < 5000) return profileCache.data;
   try {
     const response = await axios.get(`/user/${id}`);
     profileCache.data = response.data;
@@ -15,6 +15,12 @@ export const getuserProfileDetails = async (id) => {
     console.error("Profile fetch failed:", error?.response?.data || error.message);
     throw error;
   }
+};
+
+export const clearProfileCache = () => {
+  profileCache.data = null;
+  profileCache.id = null;
+  profileCache.ts = 0;
 };
 
 export const uploadUserPhotos = async (imgUrl) => {
@@ -30,17 +36,23 @@ export const uploadUserPhotos = async (imgUrl) => {
 };
 
 const imageCache = new Map();
+const IMAGE_CACHE_TTL = 50 * 60 * 1000; // 50 minutes (signed URLs expire in 60)
 
 export const fetchImgs = async (id) => {
   if (!id) return null;
   if (id.startsWith('/') || id.startsWith('http') || id.startsWith('./')) return id;
-  if (imageCache.has(id)) return imageCache.get(id);
+  const cached = imageCache.get(id);
+  if (cached && Date.now() - cached.ts < IMAGE_CACHE_TTL) return cached.url;
   try {
     const response = await axios.get(`/api/images/${id}`);
-    imageCache.set(id, response.data);
+    imageCache.set(id, { url: response.data, ts: Date.now() });
     return response.data;
   } catch (error) {
     console.error('Image fetch failed:', error);
     throw error;
   }
+};
+
+export const clearImageCache = () => {
+  imageCache.clear();
 };

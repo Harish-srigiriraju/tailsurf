@@ -10,7 +10,7 @@ import SocialMediaForm from "./SocialMedia/SocialMedia";
 import ReviewProfile from "./Review/Review";
 
 import { submitUserProfile } from "../../services/createProfileService";
-import { getuserProfileDetails } from "../../services/userProfileService";
+import { getuserProfileDetails, clearProfileCache } from "../../services/userProfileService";
 
 import { toastr } from "../../utils/toastr";
 import {
@@ -245,6 +245,7 @@ export default function Create() {
     try {
       const payload = buildProfilePayload(profileData);
       await submitUserProfile(userID, payload);
+      clearProfileCache();
       toastr.success(editTag ? "Profile saved" : "Profile created!");
       !editTag && navigate("/profile-success");
     } catch (error) {
