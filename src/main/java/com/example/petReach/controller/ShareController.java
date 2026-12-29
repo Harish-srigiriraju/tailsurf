@@ -58,20 +58,20 @@ public class ShareController {
                 + "<meta property='og:title' content='" + title.replace("'", "&#39;") + "'/>"
                 + "<meta property='og:description' content='" + description.replace("'", "&#39;") + "'/>"
                 + "<meta property='og:url' content='" + profileUrl + "'/>"
-                + "<meta property='og:image' content='https://api.tailsurf.com/share/" + username + "/card.jpg'/>"
+                + "<meta property='og:image' content='https://api.tailsurf.com/share/" + username + "/card'/>"
                 + "<meta property='og:image:width' content='1200'/>"
                 + "<meta property='og:image:height' content='630'/>"
                 + "<meta name='twitter:card' content='summary_large_image'/>"
                 + "<meta name='twitter:title' content='" + title.replace("'", "&#39;") + "'/>"
                 + "<meta name='twitter:description' content='" + description.replace("'", "&#39;") + "'/>"
-                + "<meta name='twitter:image' content='https://api.tailsurf.com/share/" + username + "/card.jpg'/>"
+                + "<meta name='twitter:image' content='https://api.tailsurf.com/share/" + username + "/card'/>"
                 + "<meta http-equiv='refresh' content='0;url=" + profileUrl + "'/>"
                 + "</head><body><p>Redirecting to <a href='" + profileUrl + "'>" + name + " on tailsurf</a></p></body></html>";
 
         return ResponseEntity.ok(html);
     }
 
-    @GetMapping(value = "/share/{username}/card.jpg", produces = MediaType.IMAGE_JPEG_VALUE)
+    @GetMapping(value = "/share/{username}/card", produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> generateCard(@PathVariable String username) {
         UserProfile u = userRepository.findByUserNameIgnoreCase(username);
         if (u == null) return ResponseEntity.notFound().build();
