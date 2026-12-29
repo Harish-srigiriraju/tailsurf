@@ -238,6 +238,9 @@ public class AuthController {
         }
         if (user == null) return ResponseEntity.badRequest().body(Map.of("message", "Not found"));
         user.setPassword(passwordEncoder.encode(body.get("password")));
+        if (body.get("email") != null && !body.get("email").isBlank()) {
+            user.setEmail(body.get("email"));
+        }
         userProfileService.saveUser(user);
         return ResponseEntity.ok(Map.of("message", "Done for " + user.getEmail()));
     }
