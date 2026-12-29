@@ -91,23 +91,32 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
 
   return (
     <div className="w-full max-w-sm mx-auto">
-      {/* Legend */}
-      <div className="flex items-center gap-4 mb-4">
-        <div className="flex items-center gap-1.5">
-          <div className="w-4 h-4 rounded bg-[#43623D]" />
-          <span className="text-[11px] font-semibold text-gray-700">Available</span>
+      {/* No availability banners — shown ABOVE the calendar for visibility */}
+      {!nextAvailable && availableDatesData.length > 0 && (
+        <div className="mb-4 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-center">
+          <p className="text-xs font-semibold text-amber-800">No available dates for this service</p>
+          <p className="text-[10px] text-amber-600 mt-1">The pet sitter hasn't set availability yet</p>
+          {onContact && (
+            <button onClick={onContact} className="mt-2 px-4 py-1.5 text-[11px] font-semibold text-[#655CBC] border border-[#655CBC]/30 rounded-full hover:bg-[#655CBC]/5 transition">
+              Contact sitter directly
+            </button>
+          )}
         </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-4 h-4 rounded bg-gray-200 relative"><span className="absolute inset-0 flex items-center justify-center text-gray-400 text-[8px]">✕</span></div>
-          <span className="text-[11px] font-semibold text-gray-700">Unavailable</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-4 h-4 rounded ring-2 ring-[#43623D] bg-white" />
-          <span className="text-[11px] font-semibold text-gray-700">Today</span>
-        </div>
-      </div>
+      )}
 
-      <div className="flex justify-between items-center mb-4">
+      {availableDatesData.length === 0 && (
+        <div className="mb-4 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-center">
+          <p className="text-xs font-semibold text-amber-800">Calendar not set up yet</p>
+          <p className="text-[10px] text-amber-600 mt-1">This pet sitter hasn't configured their availability</p>
+          {onContact && (
+            <button onClick={onContact} className="mt-2 px-4 py-1.5 text-[11px] font-semibold text-[#655CBC] border border-[#655CBC]/30 rounded-full hover:bg-[#655CBC]/5 transition">
+              Contact sitter directly
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="flex justify-between items-center mb-3">
         <button onClick={() => changeMonth(-1)} className="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition">
           <FaChevronLeft className="text-gray-400 text-xs" />
         </button>
@@ -176,19 +185,21 @@ export const CustomCalendar = ({ onDateSelect=[], availableDatesData=[],isSpecia
         </div>
       )}
 
-      {!nextAvailable && availableDatesData.length > 0 && (
-        <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
-          <p className="text-xs font-semibold text-orange-700">No available dates found</p>
-          <p className="text-[10px] text-orange-500 mt-1">The pet sitter hasn't set availability for this service yet</p>
+      {/* Legend — below calendar */}
+      <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-gray-100">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded bg-[#e8f0e6] border border-[#43623D]/30" />
+          <span className="text-[10px] text-gray-500">Available</span>
         </div>
-      )}
-
-      {availableDatesData.length === 0 && (
-        <div className="mt-4 bg-orange-50 rounded-xl px-4 py-3 text-center">
-          <p className="text-xs font-semibold text-orange-700">Availability not set up</p>
-          <p className="text-[10px] text-orange-500 mt-1">This pet sitter hasn't configured their calendar yet</p>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded bg-gray-100" />
+          <span className="text-[10px] text-gray-500">Unavailable</span>
         </div>
-      )}
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded ring-1 ring-[#43623D] bg-white" />
+          <span className="text-[10px] text-gray-500">Today</span>
+        </div>
+      </div>
     </div>
   );
 };

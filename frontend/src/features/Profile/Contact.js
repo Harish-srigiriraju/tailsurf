@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { sendEmail } from "../../services/sendEmailsService";
+import { useNavigate } from "react-router-dom";
 import { toastr } from "../../utils/toastr";
 import { fetchImgs } from "../../services/userProfileService";
-import ContactModal from "../../ui/modal/ContactModal";
 import { FiSend } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
 
 const Avatar = ({ imgURL, resolvedUrl }) => {
   const [extImg, setExtImg] = useState(resolvedUrl || null);
@@ -50,20 +48,9 @@ const SocialIcon = ({ link, label }) => {
 
 const Contact = () => {
   const { profileData } = useSelector((state) => state.homeNew);
-  const [isModalOpen, setModalOpen] = useState(false);
-  const [formData, setFormData] = useState();
-  const [messageSent, setMessageSent] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSendEmail = async (captchaToken) => {
-    try {
-      const response = await sendEmail(profileData.id, { name: formData.name, email: formData.email, message: formData.message }, captchaToken);
-      toastr.success("Message sent!");
-      setMessageSent(true);
-      setTimeout(() => setModalOpen(false), 3000);
-    } catch (err) {
-      toastr.error("Couldn't send your message. Please try again.");
-    }
-  };
+  const profileUsername = profileData?.userName || profileData?.firstName?.toLowerCase() || "";
 
   return (
     <div className="w-full px-6 sm:px-8 pt-8 pb-8">
@@ -94,7 +81,7 @@ const Contact = () => {
       </div>
 
       <button
-        onClick={() => setModalOpen(true)}
+        onClick={() => navigate(`/contact/${profileUsername}`)}
         className="w-full mt-6 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
         style={{ background: '#655CBC' }}
       >
@@ -110,17 +97,6 @@ const Contact = () => {
       >
         <FiSend className="text-sm" /> Share profile
       </button>
-
-      {isModalOpen && (
-        <ContactModal
-          isOpen={isModalOpen}
-          onClose={() => setModalOpen(false)}
-          adminName={profileData?.firstName}
-          handleSend={handleSendEmail}
-          formValues={(val) => setFormData(val)}
-          success={messageSent}
-        />
-      )}
     </div>
   );
 };

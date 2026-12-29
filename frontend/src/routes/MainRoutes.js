@@ -28,6 +28,7 @@ const CancelBooking = lazy(() => import('../pages/CancelBooking'));
 const PlatformAdmin = lazy(() => import('../pages/PlatformAdmin'));
 const ForgotPassword = lazy(() => import('../pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/ResetPassword'));
+const ContactSitter = lazy(() => import('../pages/ContactSitter'));
 const NotFound404 = lazy(() => import('../components/NotFound'));
 
 const Loader = () => (
@@ -77,6 +78,7 @@ export function MainRoutes() {
           <Route path='/terms' element={<Terms />} />
           <Route path='/privacy' element={<Privacy />} />
 
+          <Route path='/contact/:username' element={<ContactSitter />} />
           <Route path='/:storeName' element={<UserProfile />} />
           <Route path="*" element={<NotFound404 />} />
         </Routes>

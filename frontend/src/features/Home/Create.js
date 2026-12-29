@@ -100,7 +100,7 @@ export const Create = () => {
             </h1>
 
             <p className="text-white/70 text-lg mt-6 max-w-lg mx-auto lg:mx-0">
-              One page for your services, pricing, calendar, and invoicing. Set up in minutes, share everywhere.
+              Build your page for dog walking, boarding, pet sitting, drop-in visits and more. Set up in minutes.
             </p>
 
             {/* Claim input */}

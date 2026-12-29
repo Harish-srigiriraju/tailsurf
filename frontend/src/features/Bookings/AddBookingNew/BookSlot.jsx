@@ -144,7 +144,7 @@ const BookSlot = ({ hideRightBlock }) => {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="flex flex-col md:flex-row gap-4 mt-4">
+      <div className="flex flex-col md:flex-row gap-3 mt-3">
         {/* Calendar card */}
         <div className={`${hideRightBlock ? "w-full" : "w-full md:w-1/2"} bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm`}>
           <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2">
@@ -184,10 +184,19 @@ const BookSlot = ({ hideRightBlock }) => {
           </div>
           <div className="p-5">
             {!selectedDate ? (
-              <div className="flex flex-col items-center justify-center py-10 text-center">
-                <span className="text-3xl mb-3">⏰</span>
-                <p className="text-sm font-semibold text-gray-800">Select a date first</p>
-                <p className="text-xs text-gray-400 mt-1">Available time slots will appear here</p>
+              <div className="flex flex-col items-center justify-center py-8 text-center">
+                <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
+                  <FiClock className="text-gray-400 text-lg" />
+                </div>
+                <p className="text-sm font-semibold text-gray-800">Pick a date to see times</p>
+                {serviceList?.serviceName && (
+                  <div className="mt-3 px-4 py-2 bg-gray-50 rounded-lg">
+                    <p className="text-[11px] text-gray-500">Service</p>
+                    <p className="text-xs font-semibold text-gray-800">{serviceList.serviceName}</p>
+                    {serviceList?.price && <p className="text-[11px] text-gray-500 mt-0.5">${serviceList.price} / {serviceList.priceType === "THIRTY_MIN" ? "30 min" : serviceList.priceType === "Hourly" ? "hour" : serviceList.priceType?.toLowerCase()}</p>}
+                  </div>
+                )}
+                {sitterName && <p className="text-[10px] text-gray-400 mt-3">with {sitterName}</p>}
               </div>
             ) : (
               <TimeSlotViewer selectedDate={selectedDate} slots={timeSlots} />

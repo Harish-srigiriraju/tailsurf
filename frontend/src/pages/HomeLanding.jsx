@@ -8,12 +8,14 @@ import { Earn } from '../features/Home/Earn'
 import { Free } from '../features/Home/Free'
 import { Other } from '../features/Home/Other'
 import { Started } from '../features/Home/Started'
+import { ServiceCategories } from '../features/Home/ServiceCategories'
 import Footer from '../features/Home/Footer'
 
 const HomeLanding = () => {
   return (
   <main>
             <Create />
+            <ServiceCategories />
             <SampleProfile />
             <ShareAnywhere />
             <Earn />
