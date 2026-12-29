@@ -37,17 +37,16 @@ describe('Navbar Component', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  test('shows on profile view page', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/profile' });
+  test('hides on public profile page for logged out users', () => {
+    mockUseLocation.mockReturnValue({ pathname: '/profile/test-1' });
     const { container } = renderWithProviders(<Navbar />);
-    expect(container.firstChild).not.toBeNull();
+    expect(container.firstChild).toBeNull();
   });
 
-  test('shows login/signup for logged out users', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/profile/test-1' });
-    renderWithProviders(<Navbar />);
-    expect(screen.getByText('Log in')).toBeInTheDocument();
-    expect(screen.getByText('Sign up')).toBeInTheDocument();
+  test('hides on username route for logged out users', () => {
+    mockUseLocation.mockReturnValue({ pathname: '/happyhoundco' });
+    const { container } = renderWithProviders(<Navbar />);
+    expect(container.firstChild).toBeNull();
   });
 
   test('shows dashboard/logout for logged in sitter who owns the profile', () => {

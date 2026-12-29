@@ -146,6 +146,6 @@ public class ProspectController {
 
     private String sanitize(String input) {
         if (input == null) return null;
-        return input.replaceAll("[<>\"'/]", "").trim();
+        return input.replaceAll("[<>\"']", "").trim();
     }
 }
