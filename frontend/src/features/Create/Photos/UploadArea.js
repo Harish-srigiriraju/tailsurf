@@ -31,10 +31,11 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   const handleFileChange = async (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
-    const batch = files.slice(0, 4);
     if (files.length > 4) {
-      toastr.error("You can upload up to 4 photos at a time");
+      toastr.error(`You selected ${files.length} photos — only the first 4 will be uploaded`);
     }
+    const remaining = maxPhotos - uploadedPhotos.length;
+    const batch = files.slice(0, Math.min(4, remaining));
     setUploading(true);
     for (let i = 0; i < batch.length; i++) {
       setUploadProgress(`${i + 1} of ${batch.length}`);
