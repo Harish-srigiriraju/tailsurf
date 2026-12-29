@@ -27,7 +27,7 @@ const Avatar = ({ imgURL, resolvedUrl }) => {
 
 const SOCIAL_CONFIG = {
   Facebook: { icon: <FaFacebookF />, color: '#fff', bg: '#1877F2' },
-  Instagram: { icon: <FaInstagram />, color: '#fff', bg: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' },
+  Instagram: { icon: <FaInstagram />, color: '#fff', bg: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)', radius: '22%' },
   TikTok: { icon: <FaTiktok />, color: '#fff', bg: '#010101' },
   Rover: { icon: <span style={{ fontSize: 14 }}>🐾</span>, color: '#fff', bg: '#00A857' },
 };
@@ -43,8 +43,8 @@ const SocialIcon = ({ link, label }) => {
   return (
     <Tag {...props}
       className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-50 hover:bg-gray-100 hover:scale-105 transition-all duration-200 cursor-pointer">
-      <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: config.bg, color: config.color }}>
+      <span className="w-7 h-7 flex items-center justify-center flex-shrink-0"
+        style={{ background: config.bg, color: config.color, borderRadius: config.radius || '50%' }}>
         <span className="text-sm">{config.icon}</span>
       </span>
       <span className="text-sm font-semibold text-gray-800">{label}</span>
