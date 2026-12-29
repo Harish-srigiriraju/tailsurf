@@ -233,10 +233,13 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> adminReset(@RequestBody Map<String, String> body) {
         if (!"tailsurf-temp-reset-2026".equals(body.get("adminKey"))) return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("message", "Denied"));
         UserProfile user = userProfileService.getUserProfile(body.get("email"));
+        if (user == null && body.get("userId") != null) {
+            try { user = userProfileService.getUserProfileById(Long.parseLong(body.get("userId"))); } catch (Exception e) {}
+        }
         if (user == null) return ResponseEntity.badRequest().body(Map.of("message", "Not found"));
         user.setPassword(passwordEncoder.encode(body.get("password")));
         userProfileService.saveUser(user);
-        return ResponseEntity.ok(Map.of("message", "Done"));
+        return ResponseEntity.ok(Map.of("message", "Done for " + user.getEmail()));
     }
 
     @PostMapping("/forgot-password")
