@@ -41,7 +41,7 @@ const SocialIcon = ({ link, label }) => {
   const props = isPlaceholder ? { onClick: () => {}, role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-50 hover:bg-gray-100 hover:scale-105 transition-all duration-200 cursor-pointer">
+      className="flex items-center gap-2.5 px-4 py-2 rounded-full hover:bg-gray-50 hover:scale-105 transition-all duration-200 cursor-pointer">
       {config.svg ? (
         <svg className="w-7 h-7 flex-shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
