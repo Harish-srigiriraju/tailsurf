@@ -127,12 +127,12 @@ const UserProfile = () => {
             <div className="mx-6 sm:mx-8 mt-6 rounded-2xl overflow-hidden bg-white" style={{ border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
               <Contact />
             </div>
-            {profileData?.profileData?.serviceCatalog?.length > 0 && (
+            {profileData?.profileData?.serviceCatalog?.some(s => s?.serviceName?.trim()) && (
               <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden bg-white" style={{ border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
                 <Pricing />
               </div>
             )}
-            {profileData?.profileData?.testimonials?.length > 0 && (
+            {profileData?.profileData?.testimonials?.some(t => t?.testimonial?.trim()) && (
               <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden bg-white" style={{ border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
                 <Testimonials />
               </div>
