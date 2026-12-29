@@ -30,9 +30,9 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   const handleFileChange = async (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
-    const batch = files.slice(0, 5);
-    if (files.length > 5) {
-      toastr.error("You can upload up to 5 photos at a time");
+    const batch = files.slice(0, 4);
+    if (files.length > 4) {
+      toastr.error("You can upload up to 4 photos at a time");
     }
     setUploading(true);
     for (let i = 0; i < batch.length; i++) {
@@ -99,7 +99,7 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
             />
           )}
           <p className="mt-5 leading-6 text-center text-[#655CBC]/70">
-            {uploading ? `Uploading${uploadProgress ? ` ${uploadProgress}` : ""}...` : <>Click to upload or drag and drop<br />PNG, JPG, GIF or WebP · Up to 5 at a time</>}
+            {uploading ? `Uploading${uploadProgress ? ` ${uploadProgress}` : ""}...` : <>Click to upload or drag and drop<br />PNG, JPG, GIF or WebP · Up to 4 at a time</>}
           </p>
           <div className="flex gap-6 self-stretch mt-3">
             <p className="grow text-gray-600">

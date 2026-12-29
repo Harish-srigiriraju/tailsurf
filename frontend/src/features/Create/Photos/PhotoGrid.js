@@ -31,7 +31,8 @@ const PhotoGrid = ({ uploadedPhotos, onEditPhoto, isReview, maxPhotos = 4 }) => 
     fetchAllImages();
   }, [dispatch, profileData]);
 
-  const slots = Array(maxPhotos)
+  const minSlots = Math.max(4, profileInfo.length);
+  const slots = Array(minSlots)
     .fill(null)
     .map((_, index) => profileInfo[index] || null);
 
