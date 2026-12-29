@@ -22,7 +22,7 @@ import { validateTabFields } from "../../utils/formValidations/createProfileVali
 import { buildProfilePayload } from "../../utils/payloads/profilePayload";
 import { getServiceIcons } from "../../utils/serviceIcons";
 import { setProfilePic } from "../../store/slice/formSlice";
-import { generateYearSlots } from "../../services/booking/checkSlotsService";
+
 import Breadcrumb from "../../components/BreadCrumb";
 import { Logo } from "../../ui/ui/Logo";
 import { DashboardLayout } from "../Admin/Admin";
