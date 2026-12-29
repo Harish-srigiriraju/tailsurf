@@ -13,7 +13,7 @@ const Footer = () => {
       </p>
       <Link to="/register">
         <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#655CBC' }}>
-          Start your page
+          Get your free page
         </button>
       </Link>
       {isUnclaimed && (
