@@ -91,7 +91,7 @@ const Contact = () => {
       <button
         onClick={() => {
           const username = profileData?.userName || window.location.pathname.split("/").pop();
-          navigator.clipboard.writeText(`https://api.tailsurf.com/share/${username}`);
+          navigator.clipboard.writeText(`https://www.tailsurf.com/${username}`);
           toastr.success("Link copied!");
         }}
         className="w-full mt-2 py-3 text-sm font-semibold rounded-2xl border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
