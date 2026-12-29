@@ -151,7 +151,9 @@ public class S3Service {
                     if (idx >= 0) {
                         String url = body.substring(idx + key.length());
                         url = url.substring(0, url.indexOf("\""));
-                        if (url.startsWith("/")) return baseUrl + url;
+                        if (url.startsWith("http")) return url;
+                        if (url.startsWith("/storage/v1/")) return baseUrl + url;
+                        if (url.startsWith("/")) return baseUrl + "/storage/v1" + url;
                         return url;
                     }
                 }
