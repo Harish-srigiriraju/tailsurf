@@ -98,45 +98,50 @@ public class ShareController {
             g.setColor(new Color(212, 245, 159));
             g.fill(new RoundRectangle2D.Float(620, 30, 550, 570, 24, 24));
 
-            g.setFont(new Font("SansSerif", Font.BOLD, 14));
-            g.setColor(new Color(42, 74, 42));
-            g.drawString("SERVICES", 650, 70);
+            g.setFont(new Font("SansSerif", Font.BOLD, 12));
+            g.setColor(new Color(60, 90, 50));
+            g.drawString("SERVICES", 655, 65);
 
             List<ServiceItem> services = u.getServiceCatalog();
             if (services != null && !services.isEmpty()) {
                 int count = Math.min(services.size(), 5);
-                int cardTop = 85;
-                int cardBottom = 560;
-                int availableHeight = cardBottom - cardTop;
-                int rowHeight = Math.min(80, (availableHeight - (count - 1) * 10) / count);
-                int gap = (availableHeight - count * rowHeight) / Math.max(count, 1);
+                int cardTop = 80;
+                int cardBottom = 555;
+                int totalSpace = cardBottom - cardTop;
+                int rowH = Math.min(70, (totalSpace - (count + 1) * 12) / count);
+                int totalRows = count * rowH;
+                int totalGaps = totalSpace - totalRows;
+                int gapSize = totalGaps / (count + 1);
 
                 for (int i = 0; i < count; i++) {
                     ServiceItem svc = services.get(i);
                     String sName = svc.getServiceName() != null ? svc.getServiceName() : "";
                     String sPrice = svc.getPrice() != null ? "$" + svc.getPrice().intValue() : "";
                     String rawType = svc.getPriceType() != null ? svc.getPriceType() : "";
-                    String sPriceType = rawType.equals("THIRTY_MIN") ? "30min" : rawType.equals("Hourly") ? "hr" : rawType.toLowerCase();
-                    int sy = cardTop + i * (rowHeight + gap);
+                    String sPriceType = rawType.equals("THIRTY_MIN") ? "30 min" : rawType.equals("Hourly") ? "hr" : rawType.toLowerCase();
+                    int sy = cardTop + gapSize + i * (rowH + gapSize);
 
-                    g.setColor(new Color(250, 248, 240));
-                    g.fill(new RoundRectangle2D.Float(650, sy, 490, rowHeight, 16, 16));
+                    // Service row
+                    g.setColor(Color.WHITE);
+                    g.fill(new RoundRectangle2D.Float(645, sy, 500, rowH, 14, 14));
 
-                    g.setFont(new Font("SansSerif", Font.BOLD, 20));
-                    g.setColor(new Color(26, 26, 26));
-                    g.drawString(sName, 680, sy + rowHeight / 2 + 7);
+                    // Service name - left
+                    g.setFont(new Font("SansSerif", Font.PLAIN, 18));
+                    g.setColor(new Color(30, 30, 30));
+                    g.drawString(sName, 670, sy + rowH / 2 + 6);
 
-                    g.setFont(new Font("SansSerif", Font.BOLD, 18));
+                    // Price - right, purple
+                    String priceStr = sPrice + " / " + sPriceType;
+                    g.setFont(new Font("SansSerif", Font.PLAIN, 16));
                     g.setColor(new Color(101, 92, 188));
                     FontMetrics pfm = g.getFontMetrics();
-                    String priceStr = sPrice + "/" + sPriceType;
-                    g.drawString(priceStr, 1120 - pfm.stringWidth(priceStr), sy + rowHeight / 2 + 7);
+                    g.drawString(priceStr, 1125 - pfm.stringWidth(priceStr), sy + rowH / 2 + 6);
                 }
             }
 
             g.setFont(new Font("SansSerif", Font.PLAIN, 13));
-            g.setColor(new Color(100, 130, 90));
-            g.drawString("tailsurf.com/" + username, 650, 580);
+            g.setColor(new Color(80, 110, 70));
+            g.drawString("tailsurf.com/" + username, 655, 578);
 
             // LEFT SIDE - profile photo
             int photoSize = 140;
@@ -172,22 +177,22 @@ public class ShareController {
             g.drawOval(58, 58, photoSize + 10, photoSize + 10);
 
             // Name
-            g.setFont(new Font("SansSerif", Font.BOLD, 36));
+            g.setFont(new Font("SansSerif", Font.BOLD, 32));
             g.setColor(Color.WHITE);
-            g.drawString(name, 60, 260);
+            g.drawString(name, 60, 258);
 
             // Location
             if (!location.isEmpty()) {
-                g.setFont(new Font("SansSerif", Font.PLAIN, 18));
+                g.setFont(new Font("SansSerif", Font.PLAIN, 16));
                 g.setColor(new Color(200, 241, 105));
-                g.drawString(location, 60, 290);
+                g.drawString(location, 60, 285);
             }
 
             // Bio - word wrapped
             String bio = u.getBio() != null ? u.getBio() : "";
-            if (bio.length() > 180) bio = bio.substring(0, 180) + "...";
-            g.setFont(new Font("SansSerif", Font.PLAIN, 17));
-            g.setColor(new Color(255, 255, 255, 200));
+            if (bio.length() > 160) bio = bio.substring(0, 160) + "...";
+            g.setFont(new Font("SansSerif", Font.PLAIN, 15));
+            g.setColor(new Color(255, 255, 255, 190));
             String[] words = bio.split(" ");
             StringBuilder line = new StringBuilder();
             int ly = 330;
