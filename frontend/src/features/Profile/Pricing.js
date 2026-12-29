@@ -63,6 +63,10 @@ const Pricing = () => {
   const formatPrice = (type) => type === "THIRTY_MIN" ? "30 min" : type === "Hourly" ? "hour" : type === "Day" ? "day" : type === "Night" ? "night" : type;
 
   const handleContactForService = (pricing) => {
+    if (isUnclaimed) {
+      toastr.info(`${profileData?.firstName || 'This sitter'} hasn't set up messaging yet. Check back soon!`);
+      return;
+    }
     setSelectedService(pricing);
     setMessageSent(false);
     setContactOpen(true);

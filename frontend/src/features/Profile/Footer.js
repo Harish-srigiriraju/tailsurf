@@ -13,9 +13,9 @@ const Footer = () => {
           ? "This profile was created from publicly available information. Tailsurf does not verify, endorse, or insure any provider."
           : "This profile is self-published using Tailsurf software. Tailsurf does not verify, endorse, or insure any provider listed on this page."}
       </p>
-      <Link to={isUnclaimed ? `/register?claim=${profileData?.userName || ''}` : "/register"}>
+      <Link to="/register">
         <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#655CBC' }}>
-          {isUnclaimed ? "Claim this page" : "Start your page"}
+          Start your page
         </button>
       </Link>
       {isUnclaimed && (
