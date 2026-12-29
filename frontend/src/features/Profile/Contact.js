@@ -76,7 +76,7 @@ const Contact = () => {
 
         {profileData?.city && (
           <p className="mt-2 text-sm font-medium text-gray-500">
-            {profileData.city}, {profileData.state}
+            {profileData.city}, {profileData.state}{profileData.zipCode ? ` ${profileData.zipCode}` : ""}
           </p>
         )}
 

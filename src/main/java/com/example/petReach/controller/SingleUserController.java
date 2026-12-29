@@ -44,6 +44,7 @@ public class SingleUserController {
         pub.put("bio", u.getBio());
         pub.put("city", u.getCity());
         pub.put("state", u.getState());
+        pub.put("zipCode", u.getZipCode());
         pub.put("serviceCatalog", u.getServiceCatalog());
         pub.put("photoGallery", u.getPhotoGallery());
         pub.put("photoGalleryUrls", resolveGalleryUrls(u.getPhotoGallery()));
