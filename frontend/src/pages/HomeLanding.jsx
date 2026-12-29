@@ -15,7 +15,6 @@ const HomeLanding = () => {
   return (
   <main>
             <Create />
-            <ServiceCategories />
             <SampleProfile />
             <ShareAnywhere />
             <Earn />

@@ -137,6 +137,23 @@ export const Create = () => {
                 </div>
               </div>
             </div>
+
+            {/* Service categories */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-8 justify-center lg:justify-start">
+              {[
+                { name: "Dog Walking", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="9" cy="7" r="2"/><path d="M7 11c-1.5.5-2.5 2-2.5 3.5V17h2l1-2.5"/><path d="M11 11c1.5.5 2.5 2 2.5 3.5V17h-2l-1-2.5"/><circle cx="17" cy="10" r="1.5"/><path d="M17 12v2l1.5 3M17 14l-1.5 3"/></svg> },
+                { name: "Boarding", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 11l9-6 9 6"/><rect x="5" y="11" width="14" height="10" rx="1"/><rect x="9" y="15" width="4" height="6"/></svg> },
+                { name: "Drop-In Visits", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 11l9-6 9 6"/><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M10 16h2"/><path d="M19 7V4h-3"/><path d="M19 4l-4 4"/></svg> },
+                { name: "House Sitting", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 11l9-6 9 6"/><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M17 4a3 3 0 010 4"/><path d="M19 3a5 5 0 010 6"/></svg> },
+                { name: "Day Care", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="10" r="4"/><path d="M12 4V3M12 18v-1M6 10H5M19 10h1M7.8 5.8L7 5M16.2 5.8l.8-.8"/></svg> },
+                { name: "Training", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10" cy="8" r="2.5"/><path d="M6 18v-2c0-2 1.5-3.5 4-3.5s4 1.5 4 3.5v2"/><path d="M16 9l2 2 4-4"/></svg> },
+              ].map((s) => (
+                <div key={s.name} className="flex items-center gap-1.5 text-white/60">
+                  <span className="text-white/50">{s.icon}</span>
+                  <span className="text-xs font-medium">{s.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Right side — Phone mockup */}
