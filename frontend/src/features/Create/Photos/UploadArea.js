@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { Upload } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { BsDot } from "react-icons/bs";
@@ -9,11 +9,12 @@ import { toastr } from "../../../utils/toastr";
 const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
+  const [uploading, setUploading] = useState(false);
 
   const isEdit = useSelector((state) => state.profile.isEdit);
   const uploadedPhotos = useSelector((state) => state.form.photoGallery);
 
-  const handleClick = () => fileInputRef.current.click();
+  const handleClick = () => { if (!uploading) fileInputRef.current.click(); };
 
   const handleDragOver = (e) => e.preventDefault();
 
@@ -24,16 +25,27 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
     }
   };
 
+  const [uploadProgress, setUploadProgress] = useState("");
+
   const handleFileChange = async (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      await handleFileUpload(file);
-      // Reset the file input value so the same file can be selected again
-      e.target.value = null;
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const batch = files.slice(0, 5);
+    if (files.length > 5) {
+      toastr.error("You can upload up to 5 photos at a time");
     }
+    setUploading(true);
+    for (let i = 0; i < batch.length; i++) {
+      setUploadProgress(`${i + 1} of ${batch.length}`);
+      await handleFileUpload(batch[i]);
+    }
+    setUploadProgress("");
+    setUploading(false);
+    e.target.value = null;
   };
 
   const handleFileUpload = async (file) => {
+    if (uploading) return;
     if (uploadedPhotos.length >= maxPhotos) {
       toastr.error(maxPhotos <= 4 ? "Upgrade to Pro to upload up to 20 photos" : "You can upload up to 20 photos");
       return;
@@ -62,9 +74,8 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
       }
     } catch (err) {
       const msg = err?.response?.data;
-      const errorText = typeof msg === "string" ? msg : msg?.error || "Failed to upload image. Please try again.";
+      const errorText = typeof msg === "string" ? msg : msg?.error || "Couldn't upload your photo. Please try again.";
       toastr.error(errorText);
-      console.error("Error uploading image:", err);
     }
   };
 
@@ -79,14 +90,16 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
         onDrop={handleDrop}
       >
         <div className="flex relative flex-col items-center max-w-full w-[393px]">
-          <Upload
-            className="object-contain size-16 aspect-square w-[100px] text-[#655CBC]"
-            aria-label="Upload icon"
-          />
+          {uploading ? (
+            <div className="w-10 h-10 border-[3px] border-[#655CBC] border-t-transparent rounded-full animate-spin" />
+          ) : (
+            <Upload
+              className="object-contain size-16 aspect-square w-[100px] text-[#655CBC]"
+              aria-label="Upload icon"
+            />
+          )}
           <p className="mt-5 leading-6 text-center text-[#655CBC]/70">
-            Click to upload or drag and drop
-            <br />
-            PNG, JPG or GIF
+            {uploading ? `Uploading${uploadProgress ? ` ${uploadProgress}` : ""}...` : <>Click to upload or drag and drop<br />PNG, JPG, GIF or WebP · Up to 5 at a time</>}
           </p>
           <div className="flex gap-6 self-stretch mt-3">
             <p className="grow text-gray-600">
@@ -103,8 +116,8 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
-        accept="image/png, image/jpeg, image/gif"
-        multiple={false}
+        accept="image/png, image/jpeg, image/gif, image/webp"
+        multiple={true}
         className="hidden"
         aria-label="Upload photos"
       />
