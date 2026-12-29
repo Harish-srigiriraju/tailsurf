@@ -116,9 +116,10 @@ public class ShareController {
                     String sPrice = "";
                     String sPriceType = "";
                     if (svc instanceof Map) {
-                        sName = String.valueOf(((Map<?,?>)svc).getOrDefault("serviceName", ""));
-                        sPrice = "$" + ((Map<?,?>)svc).getOrDefault("price", "");
-                        sPriceType = String.valueOf(((Map<?,?>)svc).getOrDefault("priceType", ""));
+                        @SuppressWarnings("unchecked") Map<String,Object> sMap = (Map<String,Object>) svc;
+                        sName = String.valueOf(sMap.getOrDefault("serviceName", ""));
+                        sPrice = "$" + sMap.getOrDefault("price", "");
+                        sPriceType = String.valueOf(sMap.getOrDefault("priceType", ""));
                     }
                     int sy = cardTop + i * (rowHeight + gap);
 
