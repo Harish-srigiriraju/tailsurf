@@ -265,29 +265,36 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
 
   if (isMobile) {
     const userName = sessionStorage.getItem("userName") || "";
+    const profileUsername = sessionStorage.getItem("claimedUsername") || userName;
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6 text-center">
-        <span className="text-5xl mb-5">🐾</span>
-        <h1 className="text-xl font-bold text-gray-900 mb-2">Your dashboard is on desktop</h1>
-        <p className="text-sm text-gray-500 mb-2 max-w-xs">
-          Your Tailsurf dashboard is designed for desktop so you can manage your business comfortably. Open <strong>tailsurf.com</strong> on your computer.
+        <div className="w-16 h-16 rounded-2xl bg-[#43623D]/10 flex items-center justify-center mb-5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#43623D" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        </div>
+        <h1 className="text-xl font-bold text-gray-900 mb-2">Open on your computer</h1>
+        <p className="text-sm text-gray-500 mb-6 max-w-xs leading-relaxed">
+          The dashboard works best on a larger screen. Open <strong>tailsurf.com</strong> on your laptop or desktop to manage your page.
         </p>
-        {userName && (
-          <p className="text-sm text-gray-400 mb-1">
-            Your clients can still find you on mobile at
-          </p>
+
+        {profileUsername && (
+          <div className="bg-gray-50 rounded-2xl p-4 mb-6 w-full max-w-[280px]">
+            <p className="text-xs text-gray-400 mb-2">Your page is live at</p>
+            <button
+              onClick={() => { navigator.clipboard.writeText(`https://www.tailsurf.com/${profileUsername.toLowerCase()}`); toastr.success("Link copied!"); }}
+              className="text-sm font-bold text-[#43623D] hover:underline"
+            >
+              tailsurf.com/{profileUsername.toLowerCase()}
+            </button>
+            <p className="text-[10px] text-gray-400 mt-1">Tap to copy</p>
+          </div>
         )}
-        {userName && (
-          <button
-            onClick={() => { navigator.clipboard.writeText(`https://tailsurf.com/profile/${userName.toLowerCase()}`); toastr.success("Link copied!"); }}
-            className="text-sm font-semibold text-gray-900 mb-6 hover:underline"
-          >
-            tailsurf.com/{userName.toLowerCase()} — tap to copy
-          </button>
-        )}
+
         <div className="flex flex-col gap-3 w-full max-w-[240px]">
-          <a href="/" className="text-sm font-semibold text-white bg-gray-900 px-6 py-3 rounded-xl text-center">Back to homepage</a>
-          <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-gray-900 transition">Log out</button>
+          {profileUsername && (
+            <a href={`/${profileUsername.toLowerCase()}`} className="text-sm font-semibold text-white px-6 py-3 rounded-xl text-center" style={{ background: '#43623D' }}>View my page</a>
+          )}
+          <a href="/" className="text-sm font-semibold text-gray-700 bg-gray-100 px-6 py-3 rounded-xl text-center">Home</a>
+          <button onClick={() => { sessionStorage.clear(); window.location.href = "/"; }} className="text-sm font-medium text-gray-400 hover:text-gray-900 transition mt-1">Log out</button>
         </div>
       </div>
     );

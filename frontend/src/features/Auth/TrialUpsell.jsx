@@ -10,8 +10,15 @@ const TrialUpsell = () => {
     navigate("/profile/create");
   };
 
+  const plan = sessionStorage.getItem("plan") || "";
+  const isBeta = plan === "pro_beta_founding";
+
   const handlePro = () => {
-    navigate("/register/billing");
+    if (isBeta) {
+      navigate("/profile/create");
+    } else {
+      navigate("/register/billing");
+    }
   };
 
   const freeFeatures = [
@@ -118,7 +125,7 @@ const TrialUpsell = () => {
                 <span className="text-gray-400 text-sm">/ month</span>
               </div>
               <p className="text-sm mt-2" style={{ color: '#43623D' }}>
-                Start with a free 30-day trial
+                {isBeta ? "Free for 6 months — you're a Day One Sitter!" : "Start with a free 30-day trial"}
               </p>
             </div>
 
@@ -138,9 +145,9 @@ const TrialUpsell = () => {
               className="w-full py-3.5 rounded-full text-sm font-bold text-gray-900 shadow-lg transition-all hover:shadow-xl hover:scale-[1.02]"
               style={{ background: '#C8F169' }}
             >
-              Start Pro — 30 day free trial
+              {isBeta ? "Get Pro free for 6 months" : "Start Pro — 30 day free trial"}
             </button>
-            <p className="text-center text-gray-400 text-xs mt-3">No charge today. Cancel anytime.</p>
+            <p className="text-center text-gray-400 text-xs mt-3">{isBeta ? "No credit card required" : "No charge today. Cancel anytime."}</p>
           </div>
           </div>
 
