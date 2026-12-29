@@ -7,7 +7,7 @@ import ServicesPricingForm from "./Services/Services";
 import PhotoUploadForm from "./Photos/Photos";
 import TestimonialsForm from "./Testimonials/Testimonials";
 import SocialMediaForm from "./SocialMedia/SocialMedia";
-import ReviewProfile from "./Review/Review";
+
 
 import { submitUserProfile } from "../../services/createProfileService";
 import { getuserProfileDetails, clearProfileCache } from "../../services/userProfileService";
@@ -191,7 +191,6 @@ export default function Create() {
     "Photos",
     "Testimonials",
     "Social Media",
-    "Review"
   ];
 
   const profileData = useSelector((state) => state.form, shallowEqual);
@@ -272,7 +271,7 @@ export default function Create() {
         <div className="flex items-center justify-between mb-4">
           <p className="text-sm text-gray-500">Step {currentTab + 1} of {tabNames.length}</p>
           <p className="text-sm font-semibold" style={{ color: '#655CBC' }}>
-            {['📝 Tell us about you', '💼 Add your services', '📸 Show your work', '⭐ Client love', '🔗 Connect socials', '👀 Review & launch'][currentTab]}
+            {['📝 Tell us about you', '💼 Add your services', '📸 Show your work', '⭐ Client love', '🔗 Connect socials'][currentTab]}
           </p>
         </div>
       )}
@@ -326,7 +325,6 @@ export default function Create() {
                 {currentTab === 2 && <PhotoUploadForm />}
                 {currentTab === 3 && <TestimonialsForm />}
                 {currentTab === 4 && <SocialMediaForm />}
-                {currentTab === 5 && <ReviewProfile />}
               </div>
 
               {/* Navigation — sticky at bottom */}
