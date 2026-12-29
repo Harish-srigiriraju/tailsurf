@@ -27,7 +27,7 @@ const Avatar = ({ imgURL, resolvedUrl }) => {
 
 const SOCIAL_CONFIG = {
   Facebook: { icon: <FaFacebookF />, color: '#fff', bg: '#1877F2' },
-  Instagram: { img: '/images/instagram-logo.png' },
+  Instagram: { svg: true },
   TikTok: { icon: <FaTiktok />, color: '#fff', bg: '#010101' },
   Rover: { icon: <span style={{ fontSize: 14 }}>🐾</span>, color: '#fff', bg: '#00A857' },
 };
@@ -42,8 +42,18 @@ const SocialIcon = ({ link, label }) => {
   return (
     <Tag {...props}
       className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-50 hover:bg-gray-100 hover:scale-105 transition-all duration-200 cursor-pointer">
-      {config.img ? (
-        <img src={config.img} alt={label} className="w-7 h-7 flex-shrink-0 object-contain" />
+      {config.svg ? (
+        <svg className="w-7 h-7 flex-shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ig-grad" x1="6.5" y1="41.5" x2="41.5" y2="6.5" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#FED576"/><stop offset=".26" stopColor="#F47133"/><stop offset=".52" stopColor="#BC3081"/><stop offset=".76" stopColor="#4C63D2"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#ig-grad)"/>
+          <path d="M24 14.4c3.1 0 3.5 0 4.7.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.7s0 3.5-.1 4.7c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.7.1s-3.5 0-4.7-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.7s0-3.5.1-4.7c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.7-.1m0-2.4c-3.2 0-3.6 0-4.8.1-1.3.1-2.1.2-2.9.5-.8.3-1.5.7-2.1 1.4-.7.7-1.1 1.3-1.4 2.1-.3.8-.5 1.6-.5 2.9-.1 1.3-.1 1.6-.1 4.8s0 3.6.1 4.8c.1 1.3.2 2.1.5 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.5 1.3.1 1.6.1 4.8.1s3.6 0 4.8-.1c1.3-.1 2.1-.2 2.9-.5.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.5-2.9.1-1.3.1-1.6.1-4.8s0-3.6-.1-4.8c-.1-1.3-.2-2.1-.5-2.9-.3-.8-.7-1.5-1.4-2.1-.7-.7-1.3-1.1-2.1-1.4-.8-.3-1.6-.5-2.9-.5-1.3-.1-1.6-.1-4.8-.1z" fill="#fff"/>
+          <circle cx="24" cy="24" r="5.2" stroke="#fff" strokeWidth="2.2" fill="none"/>
+          <circle cx="30.8" cy="17.2" r="1.3" fill="#fff"/>
+        </svg>
       ) : (
         <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
           style={{ background: config.bg, color: config.color }}>
