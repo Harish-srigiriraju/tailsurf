@@ -117,6 +117,14 @@ public class ProspectController {
         if (body.containsKey("bio")) {
             prospect.setBio(sanitize((String) body.get("bio")));
         }
+        @SuppressWarnings("unchecked")
+        Map<String, String> social = (Map<String, String>) body.get("social");
+        if (social != null) {
+            SocialMediaUrls urls = prospect.getSocialMediaUrls() != null ? prospect.getSocialMediaUrls() : new SocialMediaUrls();
+            if (social.containsKey("instagram")) urls.setInstagram(sanitize(social.get("instagram")));
+            if (social.containsKey("facebook")) urls.setFacebook(sanitize(social.get("facebook")));
+            prospect.setSocialMediaUrls(urls);
+        }
         userProfileService.saveUser(prospect);
         return ResponseEntity.ok(Map.of("message", "Updated", "id", id));
     }
