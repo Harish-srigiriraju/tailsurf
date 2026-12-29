@@ -143,12 +143,18 @@ public class ShareController {
 
             // LEFT SIDE - profile photo
             int photoSize = 140;
-            boolean photoDrawn = false;
             if (u.getProfilePhoto() != null && !u.getProfilePhoto().isBlank()) {
-                try {
-                    String photoUrl = s3Service.generatePresignedUrl(u.getProfilePhoto());
-                    if (photoUrl != null) {
-                        BufferedImage photo = ImageIO.read(new URL(photoUrl));
+                String photoUrl = s3Service.generatePresignedUrl(u.getProfilePhoto());
+                if (photoUrl != null) {
+                    // Use HttpClient with timeout for reliable fetch
+                    java.net.http.HttpClient hc = java.net.http.HttpClient.newBuilder()
+                            .connectTimeout(java.time.Duration.ofSeconds(10)).build();
+                    java.net.http.HttpRequest photoReq = java.net.http.HttpRequest.newBuilder()
+                            .uri(java.net.URI.create(photoUrl))
+                            .timeout(java.time.Duration.ofSeconds(15)).GET().build();
+                    java.net.http.HttpResponse<byte[]> photoResp = hc.send(photoReq, java.net.http.HttpResponse.BodyHandlers.ofByteArray());
+                    if (photoResp.statusCode() == 200 && photoResp.body().length > 0) {
+                        BufferedImage photo = ImageIO.read(new java.io.ByteArrayInputStream(photoResp.body()));
                         if (photo != null) {
                             BufferedImage circle = new BufferedImage(photoSize, photoSize, BufferedImage.TYPE_INT_ARGB);
                             Graphics2D cg = circle.createGraphics();
@@ -159,26 +165,14 @@ public class ShareController {
                             cg.drawImage(photo, 0, 0, photoSize, photoSize, (pw-pmin)/2, (ph-pmin)/2, (pw+pmin)/2, (ph+pmin)/2, null);
                             cg.dispose();
                             g.drawImage(circle, 63, 63, null);
-                            photoDrawn = true;
                         }
                     }
-                } catch (Exception e) {
-                    System.err.println("Card photo load failed: " + e.getMessage());
                 }
             }
-            // Ring around photo (or fallback circle with initials)
+            // Lime ring around photo
             g.setColor(new Color(200, 241, 105));
             g.setStroke(new BasicStroke(5));
             g.drawOval(58, 58, photoSize + 10, photoSize + 10);
-            if (!photoDrawn) {
-                g.setColor(new Color(139, 127, 199));
-                g.fillOval(63, 63, photoSize, photoSize);
-                g.setFont(new Font("SansSerif", Font.BOLD, 48));
-                g.setColor(Color.WHITE);
-                String initials = (name.length() > 0 ? name.substring(0, 1) : "?").toUpperCase();
-                FontMetrics ifm = g.getFontMetrics();
-                g.drawString(initials, 63 + photoSize/2 - ifm.stringWidth(initials)/2, 63 + photoSize/2 + 16);
-            }
 
             // Name
             g.setFont(new Font("SansSerif", Font.BOLD, 36));
