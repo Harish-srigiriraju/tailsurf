@@ -142,18 +142,22 @@ public class S3Service {
                     .build();
 
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            String body = response.body();
+            log.info("Supabase sign response: {} - {}", response.statusCode(), body);
 
             if (response.statusCode() >= 200 && response.statusCode() < 300) {
-                String body = response.body();
-                int idx = body.indexOf("\"signedURL\":\"");
-                if (idx >= 0) {
-                    String url = body.substring(idx + 13);
-                    url = url.substring(0, url.indexOf("\""));
-                    return baseUrl + url;
+                for (String key : new String[]{"\"signedURL\":\"", "\"signedUrl\":\"", "\"signed_url\":\""}) {
+                    int idx = body.indexOf(key);
+                    if (idx >= 0) {
+                        String url = body.substring(idx + key.length());
+                        url = url.substring(0, url.indexOf("\""));
+                        if (url.startsWith("/")) return baseUrl + url;
+                        return url;
+                    }
                 }
             }
-            log.error("Supabase signed URL failed: {} - {}", response.statusCode(), response.body());
-            return baseUrl + "/storage/v1/object/public/" + bucketName + "/" + fileName;
+            log.error("Could not parse signed URL from response");
+            return null;
         } catch (Exception e) {
             log.error("Failed to generate Supabase signed URL", e);
             return null;
