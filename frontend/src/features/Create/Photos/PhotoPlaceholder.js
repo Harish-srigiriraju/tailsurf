@@ -58,9 +58,23 @@ const PhotoPlaceholder = ({ number, photo,isReview=false }) => {
           />
         </div>
       ) : (
-        <div className="flex items-center justify-center rounded-lg border border-dashed border-[#655CBC]/30 aspect-square bg-[#f8f6ff] w-full h-full text-[#655CBC]/40 text-[12px]">
-          Photo {number}
-        </div>
+        <>
+          <div
+            onClick={handleEditClick}
+            className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#655CBC]/30 aspect-square bg-[#f8f6ff] w-full h-full text-[#655CBC]/50 cursor-pointer hover:bg-[#655CBC]/10 hover:border-[#655CBC]/50 transition-all"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#655CBC]/40"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span className="text-[11px] font-medium">Photo {number}</span>
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png, image/jpeg, image/gif, image/webp"
+            multiple={false}
+            onChange={handleFileChange}
+            className="hidden"
+          />
+        </>
       )}
     </div>
   );
