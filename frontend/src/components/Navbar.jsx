@@ -19,6 +19,9 @@ export default function Navbar() {
   const isSitter = !!(is_Logged_in && userName);
   const isOwner = (isBookingPage || isProfilePage) ? (userId && userId === profileId) : true;
 
+  const knownRoutes = ['/', '/register', '/dashboard', '/admin', '/profile/create', '/profile/edit', '/profile-success', '/platform-admin', '/terms', '/privacy', '/forgot-password', '/reset-password', '/booking', '/contact'];
+  const isAnyProfile = isProfilePage || !knownRoutes.some(p => p === path || (p !== '/' && path.startsWith(p)));
+
   const hideCompletely =
     path === '/' ||
     path.startsWith('/register') ||
@@ -31,7 +34,8 @@ export default function Navbar() {
     path === '/terms' ||
     path === '/privacy' ||
     path === '/forgot-password' ||
-    path === '/reset-password';
+    path === '/reset-password' ||
+    isAnyProfile;
 
   if (hideCompletely) return null;
 
