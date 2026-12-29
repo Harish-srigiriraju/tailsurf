@@ -1,8 +1,9 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { MdEdit } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
 import { uploadUserPhotos } from "../../../services/userProfileService";
 import { addPhotos } from "../../../store/slice/formSlice";
+import { toastr } from "../../../utils/toastr";
 
 const PhotoPlaceholder = ({ number, photo,isReview=false }) => {
   const fileInputRef = useRef();
@@ -13,22 +14,33 @@ const PhotoPlaceholder = ({ number, photo,isReview=false }) => {
     fileInputRef.current.click();
   };
 
+  const [uploading, setUploading] = useState(false);
+
   const handleFileChange = async (e) => {
     const file = e.target.files[0];
-    if (file) {
-      try {
-        const formData = new FormData();
-        formData.append("file", file);
+    if (!file || uploading) return;
 
-        const response = await uploadUserPhotos(formData);
-        const uploadedUrl = response?.imageUrl;
+    if (file.size > 10 * 1024 * 1024) {
+      toastr.error("Image must be under 10MB");
+      return;
+    }
 
-        if (uploadedUrl) {
-          dispatch(addPhotos({ index: number - 1, url: uploadedUrl }));
-        }
-      } catch (error) {
-        console.error("Error uploading new image:", error);
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await uploadUserPhotos(formData);
+      const uploadedUrl = response?.imageUrl;
+
+      if (uploadedUrl) {
+        dispatch(addPhotos({ index: number - 1, url: uploadedUrl }));
       }
+    } catch (error) {
+      toastr.error("Couldn't upload your photo. Please try again.");
+    } finally {
+      setUploading(false);
+      e.target.value = null;
     }
   };
 
@@ -60,11 +72,15 @@ const PhotoPlaceholder = ({ number, photo,isReview=false }) => {
       ) : (
         <>
           <div
-            onClick={handleEditClick}
-            className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#655CBC]/30 aspect-square bg-[#f8f6ff] w-full h-full text-[#655CBC]/50 cursor-pointer hover:bg-[#655CBC]/10 hover:border-[#655CBC]/50 transition-all"
+            onClick={!uploading ? handleEditClick : undefined}
+            className={`flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#655CBC]/30 aspect-square bg-[#f8f6ff] w-full h-full text-[#655CBC]/50 transition-all ${uploading ? 'opacity-70' : 'cursor-pointer hover:bg-[#655CBC]/10 hover:border-[#655CBC]/50'}`}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#655CBC]/40"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span className="text-[11px] font-medium">Photo {number}</span>
+            {uploading ? (
+              <div className="w-6 h-6 border-[2px] border-[#655CBC] border-t-transparent rounded-full animate-spin" />
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#655CBC]/40"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            )}
+            <span className="text-[11px] font-medium">{uploading ? "Uploading..." : `Photo ${number}`}</span>
           </div>
           <input
             ref={fileInputRef}

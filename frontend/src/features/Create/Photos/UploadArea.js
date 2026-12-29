@@ -8,6 +8,7 @@ import { toastr } from "../../../utils/toastr";
 
 const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
   const fileInputRef = useRef(null);
+  const uploadedFiles = useRef(new Set());
   const dispatch = useDispatch();
   const [uploading, setUploading] = useState(false);
 
@@ -51,6 +52,12 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
       return;
     }
 
+    const fileKey = `${file.name}_${file.size}`;
+    if (uploadedFiles.current.has(fileKey)) {
+      toastr.error("This photo has already been uploaded");
+      return;
+    }
+
     if (file.size > 10 * 1024 * 1024) {
       toastr.error("Image must be under 10MB. Please upload a smaller file.");
       return;
@@ -71,6 +78,7 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
 
       if (uploadedUrl) {
         dispatch(addPhotos({ index: uploadedPhotos.length, url: uploadedUrl }));
+        uploadedFiles.current.add(fileKey);
       }
     } catch (err) {
       const msg = err?.response?.data;
