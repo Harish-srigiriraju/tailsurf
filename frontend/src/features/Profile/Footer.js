@@ -13,19 +13,11 @@ const Footer = () => {
           ? "This profile was created from publicly available information. Tailsurf does not verify, endorse, or insure any provider."
           : "This profile is self-published using Tailsurf software. Tailsurf does not verify, endorse, or insure any provider listed on this page."}
       </p>
-      {isUnclaimed ? (
-        <Link to={`/register?claim=${profileData?.userName || ''}`}>
-          <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#43623D' }}>
-            Claim this page
-          </button>
-        </Link>
-      ) : (
-        <Link to="/register">
-          <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#655CBC' }}>
-            Start your page
-          </button>
-        </Link>
-      )}
+      <Link to={isUnclaimed ? `/register?claim=${profileData?.userName || ''}` : "/register"}>
+        <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#655CBC' }}>
+          {isUnclaimed ? "Claim this page" : "Start your page"}
+        </button>
+      </Link>
       {isUnclaimed && (
         <a href="mailto:info.tailsurf@gmail.com?subject=Remove%20my%20profile" className="text-[10px] text-gray-500 mt-3 hover:underline">Not you? Request removal</a>
       )}

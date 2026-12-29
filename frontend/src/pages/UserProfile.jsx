@@ -150,19 +150,6 @@ const UserProfile = () => {
                 </div>
               </div>
             )}
-            {Boolean(profileData?.profileData?.unclaimed) && (
-              <div className="mx-6 sm:mx-8 mt-5 rounded-2xl overflow-hidden" style={{ background: '#655CBC', border: '1.5px solid #3a4a2a', boxShadow: '3px 4px 0px #3a4a2a' }}>
-                <div className="px-6 py-5 text-center">
-                  <p className="text-white text-sm font-bold mb-1">Is this your business?</p>
-                  <p className="text-white/80 text-xs mb-4">Claim this page to edit your profile, add photos, and start getting requests.</p>
-                  <a href={`/register?claim=${profileData?.profileData?.userName || ''}`}>
-                    <button className="px-8 py-3 text-sm font-bold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#C8F169', color: '#1a1a1a' }}>
-                      Claim this page — it's free
-                    </button>
-                  </a>
-                </div>
-              </div>
-            )}
             <Footer />
           </div>
         </div>

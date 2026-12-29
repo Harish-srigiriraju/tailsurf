@@ -98,6 +98,29 @@ public class ProspectController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @PostMapping("/update/{id}")
+    public ResponseEntity<?> updateProspect(@PathVariable Long id, @RequestBody Map<String, Object> body) {
+        String adminKey = (String) body.get("adminKey");
+        if (!ADMIN_KEY.equals(adminKey)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Denied"));
+        }
+        UserProfile prospect = userProfileService.getUserProfileById(id);
+        if (prospect == null) {
+            return ResponseEntity.notFound().build();
+        }
+        if (body.containsKey("profilePhoto")) {
+            prospect.setProfilePhoto(sanitize((String) body.get("profilePhoto")));
+        }
+        if (body.containsKey("firstName")) {
+            prospect.setFirstName(sanitize((String) body.get("firstName")));
+        }
+        if (body.containsKey("bio")) {
+            prospect.setBio(sanitize((String) body.get("bio")));
+        }
+        userProfileService.saveUser(prospect);
+        return ResponseEntity.ok(Map.of("message", "Updated", "id", id));
+    }
+
     @GetMapping("/list")
     public ResponseEntity<?> listProspects(@RequestParam String adminKey) {
         if (!ADMIN_KEY.equals(adminKey)) {
