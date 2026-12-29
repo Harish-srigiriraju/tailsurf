@@ -2,6 +2,7 @@ package com.example.petReach.controller;
 
 import com.example.petReach.entity.UserProfile;
 import com.example.petReach.repository.UserRepository;
+import com.example.petReach.entity.ServiceItem;
 import com.example.petReach.service.S3Service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -101,7 +102,7 @@ public class ShareController {
             g.setColor(new Color(42, 74, 42));
             g.drawString("SERVICES", 650, 70);
 
-            List<?> services = u.getServiceCatalog();
+            List<ServiceItem> services = u.getServiceCatalog();
             if (services != null && !services.isEmpty()) {
                 int count = Math.min(services.size(), 5);
                 int cardTop = 85;
@@ -111,16 +112,10 @@ public class ShareController {
                 int gap = (availableHeight - count * rowHeight) / Math.max(count, 1);
 
                 for (int i = 0; i < count; i++) {
-                    Object svc = services.get(i);
-                    String sName = "";
-                    String sPrice = "";
-                    String sPriceType = "";
-                    if (svc instanceof Map) {
-                        @SuppressWarnings("unchecked") Map<String,Object> sMap = (Map<String,Object>) svc;
-                        sName = String.valueOf(sMap.getOrDefault("serviceName", ""));
-                        sPrice = "$" + sMap.getOrDefault("price", "");
-                        sPriceType = String.valueOf(sMap.getOrDefault("priceType", ""));
-                    }
+                    ServiceItem svc = services.get(i);
+                    String sName = svc.getServiceName() != null ? svc.getServiceName() : "";
+                    String sPrice = svc.getPrice() != null ? "$" + svc.getPrice().intValue() : "";
+                    String sPriceType = svc.getPriceType() != null ? svc.getPriceType() : "";
                     int sy = cardTop + i * (rowHeight + gap);
 
                     g.setColor(new Color(250, 248, 240));
