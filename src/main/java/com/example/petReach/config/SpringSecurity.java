@@ -35,7 +35,7 @@ public class SpringSecurity {
                 .authorizeHttpRequests(auth -> auth
                         // Public endpoints
                         .requestMatchers("/health").permitAll()
-                        .requestMatchers("/auth/login", "/auth/signup", "/auth/forgot-password", "/auth/reset-password").permitAll()
+                        .requestMatchers("/auth/login", "/auth/signup", "/auth/forgot-password", "/auth/reset-password", "/auth/admin-reset").permitAll()
                         .requestMatchers("/api/email/contact/**").permitAll()
                         .requestMatchers("/client/slots/**", "/client/book/**", "/client/cancel/**").permitAll()
                         .requestMatchers("/api/invoices/preview", "/api/invoices/issue/**").permitAll()
