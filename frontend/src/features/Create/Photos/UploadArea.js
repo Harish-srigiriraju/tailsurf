@@ -35,7 +35,7 @@ const UploadArea = ({ uploadedCount, maxPhotos = 4 }) => {
 
   const handleFileUpload = async (file) => {
     if (uploadedPhotos.length >= maxPhotos) {
-      toastr.error("Upgrade to Pro for unlimited photo uploads!");
+      toastr.error(maxPhotos <= 4 ? "Upgrade to Pro to upload up to 20 photos" : "You can upload up to 20 photos");
       return;
     }
 

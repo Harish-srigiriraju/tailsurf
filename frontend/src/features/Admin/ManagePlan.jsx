@@ -53,7 +53,7 @@ export const ManagePlanContent = () => {
     { text: "Profile page", free: true, pro: true, icon: "🐾" },
     { text: "Services & pricing list", free: true, pro: true, icon: "💰" },
     { text: "Contact form with email alerts", free: true, pro: true, icon: "📬" },
-    { text: "Unlimited photo gallery", free: false, pro: true, icon: "📸" },
+    { text: "Up to 20 photos", free: false, pro: true, icon: "📸" },
     { text: "Online request calendar", free: false, pro: true, icon: "📅" },
     { text: "One-click invoicing", free: false, pro: true, icon: "🧾" },
     { text: "Analytics", free: false, pro: true, icon: "📊" },

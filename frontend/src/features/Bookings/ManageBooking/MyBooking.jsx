@@ -27,7 +27,7 @@ const MyBooking = ({ onDateSelect }) => {
   const [storeData, setStoreData] = useState([]);
   const [slotsData, setSlotsData] = useState([]);
   const [priceValMap, setPriceValMap] = useState({});
-  const invoiceCache = React.useRef({});
+  const invoiceCache = React.useRef({ data: {}, ts: 0 });
    const [formData, setFormData] = useState({});
   const [creating, setCreating] = useState(false);
 
@@ -43,15 +43,18 @@ const MyBooking = ({ onDateSelect }) => {
         (booking) => (booking.status === "APPOINTED" || booking.status === "CANCELLED" )&& booking.client !== null
       );
 
-      const uncached = appointedBookings.filter(s => !invoiceCache.current[s.id]);
+      if (Date.now() - invoiceCache.current.ts > 60000) {
+        invoiceCache.current = { data: {}, ts: Date.now() };
+      }
+      const uncached = appointedBookings.filter(s => !invoiceCache.current.data[s.id]);
       await Promise.all(uncached.map(async (slot) => {
         try {
           const priceData = await creatPreviewInvoice(slot.id, userID);
-          invoiceCache.current[slot.id] = priceData;
+          invoiceCache.current.data[slot.id] = priceData;
         } catch (err) {}
       }));
 
-      setPriceValMap({ ...invoiceCache.current });
+      setPriceValMap({ ...invoiceCache.current.data });
     } catch (err) {
       toastr.error("Couldn't load requests. Please refresh the page.");
     }

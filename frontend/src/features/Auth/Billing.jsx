@@ -96,7 +96,7 @@ const Billing = () => {
               {[
                 "Profile page",
                 "Services & pricing list",
-                "Unlimited photo gallery",
+                "Up to 20 photos",
                 "Social media links",
                 "Contact form with email alerts",
                 "Online request calendar",

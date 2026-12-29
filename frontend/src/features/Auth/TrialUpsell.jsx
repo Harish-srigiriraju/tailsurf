@@ -30,7 +30,7 @@ const TrialUpsell = () => {
   const proFeatures = [
     { text: "Professional profile page", included: true },
     { text: "Services & pricing list", included: true },
-    { text: "Unlimited photo gallery", included: true },
+    { text: "Up to 20 photos", included: true },
     { text: "Social media links", included: true },
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: true },
