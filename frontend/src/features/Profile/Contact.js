@@ -42,8 +42,7 @@ const SocialIcon = ({ link, label }) => {
   const isGradient = config.bg.includes('gradient');
   return (
     <Tag {...props}
-      className="flex items-center gap-2.5 px-4 py-2 rounded-full border-2 hover:scale-105 transition-all duration-200 cursor-pointer"
-      style={{ borderColor: '#655CBC' }}>
+      className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-50 hover:bg-gray-100 hover:scale-105 transition-all duration-200 cursor-pointer">
       <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
         style={{ background: config.bg, color: config.color }}>
         <span className="text-sm">{config.icon}</span>
