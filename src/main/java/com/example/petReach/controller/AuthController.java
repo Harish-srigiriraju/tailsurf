@@ -40,8 +40,8 @@ public class AuthController {
 
     // Login attempt tracking for account lockout
     private static final ConcurrentHashMap<String, long[]> loginAttempts = new ConcurrentHashMap<>();
-    private static final int MAX_ATTEMPTS = 5;
-    private static final long LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
+    private static final int MAX_ATTEMPTS = 20;
+    private static final long LOCKOUT_MS = 5 * 60 * 1000; // 5 minutes
 
     private static final ConcurrentHashMap<String, long[]> resetAttempts = new ConcurrentHashMap<>();
     private static final int MAX_RESET_PER_HOUR = 3;
