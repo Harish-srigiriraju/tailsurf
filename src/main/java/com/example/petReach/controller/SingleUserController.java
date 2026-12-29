@@ -54,6 +54,7 @@ public class SingleUserController {
         pub.put("profileViews", u.getProfileViews());
         pub.put("planType", u.getPlanType());
         pub.put("isFoundingSitter", u.getIsFoundingSitter());
+        pub.put("unclaimed", u.getUnclaimed());
         return ResponseEntity.ok(pub);
     }
 

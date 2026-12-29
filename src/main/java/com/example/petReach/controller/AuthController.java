@@ -188,6 +188,80 @@ public class AuthController {
         }
     }
 
+    // CLAIM an unclaimed prospect profile
+    @PostMapping("/claim")
+    public ResponseEntity<String> claimProfile(@RequestBody Map<String, String> body,
+            @RequestHeader(value = "X-Captcha-Token", required = false) String captchaToken) {
+        try {
+            if (!captchaService.verify(captchaToken)) {
+                return ResponseEntity.badRequest().body("Please complete the captcha and try again");
+            }
+
+            String username = body.get("username");
+            String email = body.get("email");
+            String password = body.get("password");
+
+            if (username == null || username.isBlank()) {
+                return ResponseEntity.badRequest().body("Username is required");
+            }
+
+            UserProfile prospect = userRepository.findByUserNameIgnoreCase(username.trim());
+            if (prospect == null || !Boolean.TRUE.equals(prospect.getUnclaimed())) {
+                return ResponseEntity.badRequest().body("This page is not available to claim");
+            }
+
+            if (email == null || !email.matches("^\\S+@\\S+\\.\\S+$")) {
+                return ResponseEntity.badRequest().body("Please enter a valid email address");
+            }
+            if (password == null || password.length() < 8
+                    || !password.matches(".*[A-Z].*")
+                    || !password.matches(".*[a-z].*")
+                    || !password.matches(".*[0-9].*")) {
+                return ResponseEntity.badRequest().body("Password must be at least 8 characters with an uppercase letter, lowercase letter, and number");
+            }
+
+            if (userProfileService.existsByEmail(email)) {
+                return ResponseEntity.badRequest().body("This email is already in use. Try signing in instead.");
+            }
+
+            prospect.setEmail(sanitize(email));
+            prospect.setPassword(passwordEncoder.encode(password));
+            prospect.setUnclaimed(false);
+            prospect.setClaimToken(null);
+            prospect.setRoles(List.of("ADMIN"));
+            prospect.setPlanType("free");
+
+            if (body.containsKey("firstName") && !body.get("firstName").isBlank()) {
+                prospect.setFirstName(sanitize(body.get("firstName")));
+            }
+            if (body.containsKey("lastName") && !body.get("lastName").isBlank()) {
+                prospect.setLastName(sanitize(body.get("lastName")));
+            }
+
+            userProfileService.saveUser(prospect);
+            activityTracker.track("PROFILE_CLAIMED", prospect.getId(), prospect.getFirstName(), "Claimed: " + username);
+
+            try {
+                String firstName = prospect.getFirstName();
+                String welcomeBody = "Hey " + firstName + ",\n\n"
+                        + "Welcome to Tailsurf! You just claimed your page at www.tailsurf.com/" + username + ".\n\n"
+                        + "Log in and customize it with your own photos, testimonials, and availability. Then share the link with your clients.\n\n"
+                        + "If you need anything, just reply to this email.\n\n"
+                        + "tailsurf";
+                emailService.sendEmail(sanitize(email), "Welcome to tailsurf — your page is live", welcomeBody);
+            } catch (Exception emailErr) {
+                log.error("Failed to send claim welcome email", emailErr);
+            }
+
+            UserDetails userDetails = userProfileDetailsService.loadUserByUsername(email);
+            String jwt = jwtUtil.generateToken(userDetails.getUsername());
+            return ResponseEntity.ok("CLAIMED:" + prospect.getId() + ":" + jwt);
+        } catch (Exception e) {
+            log.error("Claim failed: ", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Something went wrong. Please try again.");
+        }
+    }
+
     // LOGIN
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody UserProfile user) {

@@ -50,6 +50,7 @@ const PricingCard = ({ pricing, isPro, onContact, index = 0 }) => {
 
 const Pricing = () => {
   const profileData = useSelector((state) => state.homeNew?.profileData || {});
+  const isUnclaimed = Boolean(profileData?.unclaimed);
   const { serviceCatalog = [] } = profileData;
   const [contactOpen, setContactOpen] = useState(false);
   const [contactFormData, setContactFormData] = useState(null);

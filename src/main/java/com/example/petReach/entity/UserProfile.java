@@ -80,6 +80,8 @@ public class UserProfile {
     private Boolean showSitterTerms = false;
     private Boolean emailBookingNotifications = true;
     private Boolean emailContactNotifications = true;
+    private Boolean unclaimed = false;
+    private String claimToken;
 
     @JsonIgnore
     private List<String> roles;

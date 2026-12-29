@@ -22,10 +22,12 @@ export const AuthForm = () => {
   const actbtn = useSelector((state) => state.auth.btnType);
   const [searchParamsInit] = useSearchParams();
   const usernameFromUrl = searchParamsInit.get("username") || "";
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", password: "", couponCode: "", username: usernameFromUrl });
+  const claimUsername = searchParamsInit.get("claim") || "";
+  const isClaim = !!claimUsername;
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", password: "", couponCode: "", username: usernameFromUrl || claimUsername });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-  const [activeBtn, setActiveBtn] = useState(usernameFromUrl ? 1 : actbtn);
+  const [activeBtn, setActiveBtn] = useState((usernameFromUrl || isClaim) ? 1 : actbtn);
   const [selectedPlan, setSelectedPlan] = useState("pro");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [honeypot, setHoneypot] = useState("");
@@ -106,6 +108,50 @@ export const AuthForm = () => {
     }
   };
 
+  const handleClaim = async () => {
+    if (honeypot) return;
+    if (!form.email.trim() || !isValidEmail(form.email)) {
+      toastr.error("Please enter a valid email address");
+      return;
+    }
+    if (!form.password.trim() || !isStrongPassword(form.password)) {
+      toastr.error("Password must be at least 8 characters with uppercase, lowercase, and a number");
+      return;
+    }
+    if (!captchaToken) {
+      toastr.error("Please complete the captcha verification");
+      return;
+    }
+    if (!agreedToTerms) {
+      toastr.error("Please agree to the Terms of Service and Privacy Policy");
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await axios.post("/auth/claim", {
+        username: claimUsername,
+        email: form.email,
+        password: form.password,
+        firstName: form.firstName,
+        lastName: form.lastName,
+      }, { headers: { "X-Captcha-Token": captchaToken } });
+      const parts = res.data.split(":");
+      if (parts[0] === "CLAIMED") {
+        const userId = parts[1];
+        const jwt = parts[2];
+        sessionStorage.setItem("jwt_token", jwt);
+        sessionStorage.setItem("userId", userId);
+        sessionStorage.setItem("userName", claimUsername);
+        toastr.success("Your page is now yours! Customize it.");
+        navigate("/profile/edit");
+      }
+    } catch (err) {
+      toastr.error(err.response?.data || "Could not claim this page. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSignIn = async () => {
     if (!validate()) return;
     setLoading(true);
@@ -165,10 +211,12 @@ export const AuthForm = () => {
       <AuthToggle activeBtn={activeBtn} setActiveBtn={setActiveBtn} />
 
       <h2 className="font-extrabold text-2xl sm:text-3xl text-gray-900 mt-5 sm:mt-8" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-        {activeBtn === 0 ? "Welcome back 👋" : "Create your account"}
+        {isClaim ? "Claim your page" : activeBtn === 0 ? "Welcome back" : "Create your account"}
       </h2>
       <p className="text-gray-500 text-sm mt-1.5 mb-5 sm:mb-8">
-        {activeBtn === 0 ? "Login to your account" : "Sign up to get started — it's free"}
+        {isClaim
+          ? <>Your page is ready at <span className="font-semibold text-gray-700">tailsurf.com/{claimUsername}</span>. Sign up to make it yours.</>
+          : activeBtn === 0 ? "Login to your account" : "Sign up to get started — it's free"}
       </p>
 
       {/* Google Auth — disabled during beta */}
@@ -195,7 +243,7 @@ export const AuthForm = () => {
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">
               Username <span className="text-gray-400 font-normal text-xs">(your tailsurf.com link)</span>
             </label>
-            <div className="flex items-center border-2 border-gray-200 rounded-xl px-4 py-2.5 focus-within:border-[#655CBC] focus-within:ring-1 focus-within:ring-[#655CBC]/20 transition">
+            <div className={`flex items-center border-2 rounded-xl px-4 py-2.5 transition ${isClaim ? 'border-[#655CBC]/30 bg-[#655CBC]/5' : 'border-gray-200 focus-within:border-[#655CBC] focus-within:ring-1 focus-within:ring-[#655CBC]/20'}`}>
               <span className="text-gray-400 text-sm font-mono whitespace-nowrap">tailsurf.com/</span>
               <input
                 type="text"
@@ -204,7 +252,8 @@ export const AuthForm = () => {
                 onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30) }))}
                 placeholder="username"
                 maxLength={30}
-                className="bg-transparent border-none outline-none text-gray-900 text-sm font-mono font-semibold flex-1 ml-0.5 placeholder:text-gray-400 w-full"
+                readOnly={isClaim}
+                className={`bg-transparent border-none outline-none text-sm font-mono font-semibold flex-1 ml-0.5 placeholder:text-gray-400 w-full ${isClaim ? 'text-[#655CBC] cursor-default' : 'text-gray-900'}`}
               />
             </div>
           </div>
@@ -217,7 +266,7 @@ export const AuthForm = () => {
       </div>
 
 
-      {activeBtn === 1 && (
+      {activeBtn === 1 && !isClaim && (
         <div className="mt-4">
           <label className="block text-sm font-semibold text-gray-700 mb-2">Choose your plan</label>
           <div className="flex gap-3">
@@ -314,15 +363,15 @@ export const AuthForm = () => {
       )}
 
       <button
-        onClick={activeBtn === 1 ? handleSignup : handleSignIn}
+        onClick={isClaim ? handleClaim : activeBtn === 1 ? handleSignup : handleSignIn}
         disabled={loading || (activeBtn === 1 && !agreedToTerms)}
         className="mt-5 w-full text-base font-semibold rounded-full py-3.5 transition-all duration-200 disabled:cursor-not-allowed"
         style={{
-          background: (loading || (activeBtn === 1 && !agreedToTerms)) ? '#E5E7EB' : '#655CBC',
+          background: (loading || (activeBtn === 1 && !agreedToTerms)) ? '#E5E7EB' : isClaim ? '#43623D' : '#655CBC',
           color: (loading || (activeBtn === 1 && !agreedToTerms)) ? '#9CA3AF' : '#FFFFFF',
         }}
       >
-        {loading ? (activeBtn === 1 ? "Signing up..." : "Signing in...") : activeBtn === 1 ? "Sign Up" : "Continue"}
+        {loading ? (isClaim ? "Claiming..." : activeBtn === 1 ? "Signing up..." : "Signing in...") : isClaim ? "Claim my page" : activeBtn === 1 ? "Sign Up" : "Continue"}
       </button>
 
       <p className="text-center text-gray-400 text-xs mt-6">

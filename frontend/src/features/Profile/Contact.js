@@ -80,13 +80,21 @@ const Contact = () => {
         </div>
       </div>
 
-      <button
-        onClick={() => navigate(`/contact/${profileUsername}`)}
-        className="w-full mt-6 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
-        style={{ background: '#655CBC' }}
-      >
-        Contact {profileData?.firstName}
-      </button>
+      {Boolean(profileData?.unclaimed) ? (
+        <a href={`/register?claim=${profileUsername}`} className="block w-full mt-6">
+          <button className="w-full py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200" style={{ background: '#43623D' }}>
+            Claim this page
+          </button>
+        </a>
+      ) : (
+        <button
+          onClick={() => navigate(`/contact/${profileUsername}`)}
+          className="w-full mt-6 py-4 text-base font-bold rounded-2xl text-white shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all duration-200"
+          style={{ background: '#655CBC' }}
+        >
+          Contact {profileData?.firstName}
+        </button>
+      )}
 
       <button
         onClick={() => {
