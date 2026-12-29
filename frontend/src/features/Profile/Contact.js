@@ -25,23 +25,24 @@ const Avatar = ({ imgURL, resolvedUrl }) => {
   );
 };
 
-const SOCIAL_ICONS = {
-  Facebook: <FaFacebookF />,
-  Instagram: <FaInstagram />,
-  TikTok: <FaTiktok />,
+const SOCIAL_CONFIG = {
+  Facebook: { icon: <FaFacebookF />, color: '#1877F2', bg: '#E7F0FE' },
+  Instagram: { icon: <FaInstagram />, color: '#E4405F', bg: '#FDE8EC' },
+  TikTok: { icon: <FaTiktok />, color: '#010101', bg: '#F3F4F6' },
 };
 
 const SocialIcon = ({ link, label }) => {
   if (!link) return null;
-  const icon = SOCIAL_ICONS[label];
-  if (!icon) return null;
+  const config = SOCIAL_CONFIG[label];
+  if (!config) return null;
   const isPlaceholder = link === '#' || link === '#!';
   const Tag = isPlaceholder ? 'span' : 'a';
   const props = isPlaceholder ? { onClick: () => {}, role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Tag {...props}
-      className="w-12 h-12 rounded-full flex items-center justify-center text-gray-800 hover:bg-black/10 hover:scale-110 transition-all duration-200 cursor-pointer">
-      <span className="text-2xl">{icon}</span>
+      className="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-200 cursor-pointer"
+      style={{ background: config.bg, color: config.color }}>
+      <span className="text-lg">{config.icon}</span>
     </Tag>
   );
 };
