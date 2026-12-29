@@ -9,9 +9,7 @@ const Footer = () => {
   return (
     <div className="px-6 sm:px-8 py-8 flex flex-col items-center justify-center text-center">
       <p className="text-[11px] text-gray-700 leading-relaxed max-w-md mb-5">
-        {isUnclaimed
-          ? "This profile was created from publicly available information. Tailsurf does not verify, endorse, or insure any provider."
-          : "This profile is self-published using Tailsurf software. Tailsurf does not verify, endorse, or insure any provider listed on this page."}
+        This profile is self-published using Tailsurf software. Tailsurf does not verify, endorse, or insure any provider listed on this page.
       </p>
       <Link to="/register">
         <button className="px-8 py-3 text-sm font-bold rounded-full text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all" style={{ background: '#655CBC' }}>

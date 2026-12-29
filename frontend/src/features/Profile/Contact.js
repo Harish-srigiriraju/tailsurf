@@ -26,9 +26,10 @@ const Avatar = ({ imgURL, resolvedUrl }) => {
 };
 
 const SOCIAL_CONFIG = {
-  Facebook: { icon: <FaFacebookF />, color: '#1877F2', bg: '#E7F0FE' },
-  Instagram: { icon: <FaInstagram />, color: '#E4405F', bg: '#FDE8EC' },
-  TikTok: { icon: <FaTiktok />, color: '#010101', bg: '#F3F4F6' },
+  Facebook: { icon: <FaFacebookF />, color: '#fff', bg: '#1877F2' },
+  Instagram: { icon: <FaInstagram />, color: '#fff', bg: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' },
+  TikTok: { icon: <FaTiktok />, color: '#fff', bg: '#010101' },
+  Rover: { icon: <span style={{ fontSize: 14 }}>🐾</span>, color: '#fff', bg: '#00A857' },
 };
 
 const SocialIcon = ({ link, label }) => {
@@ -38,11 +39,16 @@ const SocialIcon = ({ link, label }) => {
   const isPlaceholder = link === '#' || link === '#!';
   const Tag = isPlaceholder ? 'span' : 'a';
   const props = isPlaceholder ? { onClick: () => {}, role: "button" } : { href: link, target: "_blank", rel: "noopener noreferrer" };
+  const isGradient = config.bg.includes('gradient');
   return (
     <Tag {...props}
-      className="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-200 cursor-pointer"
-      style={{ background: config.bg, color: config.color }}>
-      <span className="text-lg">{config.icon}</span>
+      className="flex items-center gap-2.5 px-4 py-2 rounded-full border-2 hover:scale-105 transition-all duration-200 cursor-pointer"
+      style={{ borderColor: '#655CBC' }}>
+      <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
+        style={{ background: config.bg, color: config.color }}>
+        <span className="text-sm">{config.icon}</span>
+      </span>
+      <span className="text-sm font-semibold text-gray-800">{label}</span>
     </Tag>
   );
 };
@@ -74,10 +80,11 @@ const Contact = () => {
           </p>
         )}
 
-        <div className="flex items-center gap-6 mt-5">
-          <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
-          <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
           <SocialIcon link={profileData?.socialMediaUrls?.facebook} label="Facebook" />
+          <SocialIcon link={profileData?.socialMediaUrls?.instagram} label="Instagram" />
+          <SocialIcon link={profileData?.socialMediaUrls?.rover} label="Rover" />
+          <SocialIcon link={profileData?.socialMediaUrls?.tiktok} label="TikTok" />
         </div>
       </div>
 
