@@ -67,6 +67,9 @@ public class S3Config {
                 .withCredentials(new AWSStaticCredentialsProvider(credentials));
 
         if (!endpoint.isBlank()) {
+            com.amazonaws.ClientConfiguration clientConfig = new com.amazonaws.ClientConfiguration();
+            clientConfig.setSignerOverride("AWSS3V4SignerType");
+            builder.withClientConfiguration(clientConfig);
             builder.withEndpointConfiguration(new AwsClientBuilder.EndpointConfiguration(endpoint, region));
             builder.withPathStyleAccessEnabled(true);
             builder.disableChunkedEncoding();
