@@ -56,10 +56,10 @@ public class UserProfileServiceImpl implements UserProfileService {
         if (updatedUserProfile.getUserName() != null) {
             existingUserProfile.setUserName(updatedUserProfile.getUserName().trim().toLowerCase());
         }
-        if (updatedUserProfile.getEmail() != null) {
+        if (updatedUserProfile.getEmail() != null && !updatedUserProfile.getEmail().isBlank()) {
             existingUserProfile.setEmail(updatedUserProfile.getEmail());
         }
-        if (updatedUserProfile.getPassword() != null && !updatedUserProfile.getPassword().startsWith("$2a$")) {
+        if (updatedUserProfile.getPassword() != null && !updatedUserProfile.getPassword().isBlank() && !updatedUserProfile.getPassword().startsWith("$2a$")) {
             existingUserProfile.setPassword(passwordEncoder.encode(updatedUserProfile.getPassword()));
         }
         if (updatedUserProfile.getProfilePhoto() != null) {
