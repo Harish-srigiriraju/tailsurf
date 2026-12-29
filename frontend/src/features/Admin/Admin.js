@@ -368,7 +368,7 @@ const Admin = () => {
   ];
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(`https://${profileUrl}`).then(() => {
+    navigator.clipboard.writeText(`https://api.tailsurf.com/share/${actualUsername.toLowerCase()}`).then(() => {
       toastr.success("Link copied!");
     });
   };

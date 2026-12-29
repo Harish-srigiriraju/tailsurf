@@ -91,7 +91,12 @@ const Contact = () => {
       <button
         onClick={() => {
           const username = profileData?.userName || window.location.pathname.split("/").pop();
-          navigator.clipboard.writeText(`https://www.tailsurf.com/${username}`);
+          const shareUrl = `https://api.tailsurf.com/share/${username}`;
+          if (navigator.share) {
+            navigator.share({ title: `${profileData?.firstName || username} on tailsurf`, url: shareUrl }).catch(() => {});
+          } else {
+            navigator.clipboard.writeText(shareUrl);
+          }
           toastr.success("Link copied!");
         }}
         className="w-full mt-2 py-3 text-sm font-semibold rounded-2xl border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
