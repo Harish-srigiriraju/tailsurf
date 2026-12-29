@@ -115,7 +115,8 @@ public class ShareController {
                     ServiceItem svc = services.get(i);
                     String sName = svc.getServiceName() != null ? svc.getServiceName() : "";
                     String sPrice = svc.getPrice() != null ? "$" + svc.getPrice().intValue() : "";
-                    String sPriceType = svc.getPriceType() != null ? svc.getPriceType() : "";
+                    String rawType = svc.getPriceType() != null ? svc.getPriceType() : "";
+                    String sPriceType = rawType.equals("THIRTY_MIN") ? "30min" : rawType.equals("Hourly") ? "hr" : rawType.toLowerCase();
                     int sy = cardTop + i * (rowHeight + gap);
 
                     g.setColor(new Color(250, 248, 240));
