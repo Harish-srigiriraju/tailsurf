@@ -120,7 +120,7 @@ const BookSlot = ({ hideRightBlock }) => {
   };
 
   const sitterName = sessionStorage.getItem("userName") || "";
-  const sitterId = sessionStorage.getItem("userId") || "";
+  const sitterId = sessionStorage.getItem("bookingUserId") || sessionStorage.getItem("userId") || "";
 
   const handleContactSitter = () => {
     setMessageSent(false);

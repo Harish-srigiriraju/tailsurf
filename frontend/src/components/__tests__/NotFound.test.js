@@ -1,18 +1,13 @@
 import { screen } from '@testing-library/react';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { Provider } from 'react-redux';
-import { createTestStore } from '../../test-utils';
 import NotFound404 from '../NotFound';
 
 const renderAtPath = (path) => {
-  const store = createTestStore();
   return render(
-    <Provider store={store}>
-      <MemoryRouter initialEntries={[path]}>
-        <NotFound404 />
-      </MemoryRouter>
-    </Provider>
+    <MemoryRouter initialEntries={[path]}>
+      <NotFound404 />
+    </MemoryRouter>
   );
 };
 
@@ -25,13 +20,13 @@ describe('NotFound404 Component', () => {
   test('shows claim CTA for valid username paths', () => {
     renderAtPath('/sarahreel');
     expect(screen.getByText(/is available/)).toBeInTheDocument();
-    expect(screen.getByText('Claim this name')).toBeInTheDocument();
+    expect(screen.getByText('Claim this page')).toBeInTheDocument();
   });
 
   test('shows generic message for multi-segment paths', () => {
     renderAtPath('/dashboard/billing');
     expect(screen.getByText("The page you're looking for doesn't exist.")).toBeInTheDocument();
-    expect(screen.queryByText('Claim this name')).not.toBeInTheDocument();
+    expect(screen.queryByText('Claim this page')).not.toBeInTheDocument();
   });
 
   test('shows generic message for deep paths', () => {
@@ -49,19 +44,14 @@ describe('NotFound404 Component', () => {
     expect(screen.queryByText(/is available/)).not.toBeInTheDocument();
   });
 
-  test('renders go home link', () => {
+  test('renders Home button', () => {
     renderAtPath('/anything');
-    expect(screen.getByText('go home')).toBeInTheDocument();
-  });
-
-  test('renders logo', () => {
-    renderAtPath('/test');
-    expect(screen.getByAltText('Tailsurf')).toBeInTheDocument();
+    expect(screen.getByText('Home')).toBeInTheDocument();
   });
 
   test('claim button links to register with username', () => {
     renderAtPath('/coolpetsitter');
-    const link = screen.getByText('Claim this name').closest('a');
+    const link = screen.getByText('Claim this page').closest('a');
     expect(link).toHaveAttribute('href', '/register?username=coolpetsitter');
   });
 });

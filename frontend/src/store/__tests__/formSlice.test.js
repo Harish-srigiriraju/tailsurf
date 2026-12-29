@@ -148,10 +148,10 @@ describe('formSlice', () => {
   });
 
   describe('clearPhotos', () => {
-    test('clears uploadedPhotos array', () => {
-      const existing = { ...initialState, uploadedPhotos: ['a.jpg', 'b.jpg'] };
+    test('clears photoGallery array', () => {
+      const existing = { ...initialState, photoGallery: ['a.jpg', 'b.jpg'] };
       const state = formReducer(existing, clearPhotos());
-      expect(state.uploadedPhotos).toEqual([]);
+      expect(state.photoGallery).toEqual([]);
     });
   });
 

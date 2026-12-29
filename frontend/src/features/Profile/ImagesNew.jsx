@@ -84,11 +84,11 @@ const ImageGrid = () => {
 
       <div
         ref={scrollRef}
-        className="flex gap-3 overflow-x-auto pb-3 scroll-smooth items-end"
+        className="flex gap-3 overflow-x-auto pb-3 scroll-smooth items-end gallery-scroll"
         style={{ scrollbarWidth: "none" }}
         onScroll={checkScroll}
       >
-        <style>{`div::-webkit-scrollbar { display: none; }`}</style>
+        <style>{`.gallery-scroll::-webkit-scrollbar { display: none; }`}</style>
         {extImgs.map((img, idx) => (
           <PolaroidCard key={idx} img={img} idx={idx} />
         ))}

@@ -7,6 +7,13 @@ const HCAPTCHA_SITE_KEY = process.env.REACT_APP_HCAPTCHA_SITE_KEY;
 
 const ContactModal = ({ adminName, success = false, isOpen, onClose, handleSend, formValues, defaultMessage = '' }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: defaultMessage });
+  const prevDefault = React.useRef(defaultMessage);
+  React.useEffect(() => {
+    if (defaultMessage !== prevDefault.current) {
+      prevDefault.current = defaultMessage;
+      setFormData(prev => ({ ...prev, message: defaultMessage }));
+    }
+  }, [defaultMessage]);
   const [sending, setSending] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);

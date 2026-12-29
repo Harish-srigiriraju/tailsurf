@@ -67,14 +67,14 @@ const Pricing = () => {
     setContactOpen(true);
   };
 
-  const handleSendEmail = async () => {
+  const handleSendEmail = async (captchaToken) => {
     try {
       const message = contactFormData?.message || "";
-      const response = await sendEmail(profileData.id, {
+      await sendEmail(profileData.id, {
         name: contactFormData.name,
         email: contactFormData.email,
         message: message,
-      });
+      }, captchaToken);
       toastr.success("Message sent!");
       setMessageSent(true);
       setTimeout(() => setContactOpen(false), 3000);

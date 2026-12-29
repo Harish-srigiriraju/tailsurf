@@ -16,7 +16,7 @@ const CancelBooking = () => {
     setStatus("loading");
     try {
       const response = await axios.get(`/client/cancel/token/${token}`);
-      if (response.data === "Booking was already cancelled") {
+      if (response.data === "This request was already cancelled") {
         setStatus("already");
       } else {
         setStatus("cancelled");
