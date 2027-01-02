@@ -32,6 +32,8 @@ const ForgotPassword = lazy(() => import('../pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/ResetPassword'));
 const ContactSitter = lazy(() => import('../pages/ContactSitter'));
 const ReviewPage = lazy(() => import('../pages/ReviewPage'));
+const BlogList = lazy(() => import('../features/Blog/BlogList'));
+const BlogPost = lazy(() => import('../features/Blog/BlogPost'));
 const NotFound404 = lazy(() => import('../components/NotFound'));
 
 const Loader = () => (
@@ -83,6 +85,8 @@ export function MainRoutes() {
           <Route path='/terms' element={<Terms />} />
           <Route path='/privacy' element={<Privacy />} />
 
+          <Route path='/blog' element={<BlogList />} />
+          <Route path='/blog/:slug' element={<BlogPost />} />
           <Route path='/contact/:username' element={<ContactSitter />} />
           <Route path='/review/:username' element={<ReviewPage />} />
           <Route path='/:storeName' element={<UserProfile />} />
