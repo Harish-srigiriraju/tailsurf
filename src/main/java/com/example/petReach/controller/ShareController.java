@@ -182,8 +182,8 @@ public class ShareController {
             String bio = u.getBio() != null ? u.getBio() : "";
             if (bio.length() > 200) bio = bio.substring(0, 200) + "...";
             if (!bio.isEmpty()) {
-                g.setFont(new Font("SansSerif", Font.PLAIN, 16));
-                g.setColor(new Color(255, 255, 255, 190));
+                g.setFont(new Font("SansSerif", Font.BOLD, 20));
+                g.setColor(Color.WHITE);
                 FontMetrics bfm = g.getFontMetrics();
                 String[] words = bio.split(" ");
                 java.util.List<String> lines = new java.util.ArrayList<>();
