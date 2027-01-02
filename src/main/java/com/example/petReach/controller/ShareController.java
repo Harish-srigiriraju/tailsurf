@@ -130,18 +130,14 @@ public class ShareController {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
-            // White background
-            g.setColor(Color.WHITE);
+            // Purple background
+            g.setColor(new Color(101, 92, 188));
             g.fillRect(0, 0, 1200, 630);
-
-            // Green accent bar at top
-            g.setColor(new Color(67, 98, 61));
-            g.fillRect(0, 0, 1200, 6);
 
             // Profile photo — large, centered
             int photoSize = 180;
             int photoCx = 600;
-            int photoCy = 200;
+            int photoCy = 180;
             BufferedImage photo = fetchPhoto(u.getProfilePhoto());
             if (photo != null) {
                 BufferedImage circle = new BufferedImage(photoSize, photoSize, BufferedImage.TYPE_INT_ARGB);
@@ -153,31 +149,31 @@ public class ShareController {
                 cg.drawImage(photo, 0, 0, photoSize, photoSize, (pw - pmin) / 2, (ph - pmin) / 2, (pw + pmin) / 2, (ph + pmin) / 2, null);
                 cg.dispose();
                 g.drawImage(circle, photoCx - photoSize / 2, photoCy - photoSize / 2, null);
-                // Border ring
-                g.setColor(new Color(67, 98, 61));
-                g.setStroke(new BasicStroke(4));
-                g.drawOval(photoCx - photoSize / 2 - 4, photoCy - photoSize / 2 - 4, photoSize + 8, photoSize + 8);
+                // Border ring — lime on purple
+                g.setColor(new Color(200, 241, 105));
+                g.setStroke(new BasicStroke(5));
+                g.drawOval(photoCx - photoSize / 2 - 5, photoCy - photoSize / 2 - 5, photoSize + 10, photoSize + 10);
             } else {
                 // Initials circle
-                g.setColor(new Color(67, 98, 61, 30));
+                g.setColor(new Color(255, 255, 255, 40));
                 g.fillOval(photoCx - photoSize / 2, photoCy - photoSize / 2, photoSize, photoSize);
-                g.setColor(new Color(67, 98, 61));
+                g.setColor(Color.WHITE);
                 g.setFont(new Font("SansSerif", Font.BOLD, 60));
                 String initials = name.isEmpty() ? "?" : String.valueOf(name.charAt(0));
                 FontMetrics ifm = g.getFontMetrics();
                 g.drawString(initials, photoCx - ifm.stringWidth(initials) / 2, photoCy + ifm.getAscent() / 3);
             }
 
-            // Name — centered below photo
+            // Name — centered below photo, white on purple
             g.setFont(new Font("SansSerif", Font.BOLD, 36));
-            g.setColor(new Color(30, 30, 30));
+            g.setColor(Color.WHITE);
             FontMetrics nfm = g.getFontMetrics();
             g.drawString(name, photoCx - nfm.stringWidth(name) / 2, 328);
 
-            // Location — centered below name
+            // Location — lime on purple
             if (!location.isEmpty()) {
                 g.setFont(new Font("SansSerif", Font.PLAIN, 18));
-                g.setColor(new Color(120, 120, 120));
+                g.setColor(new Color(200, 241, 105));
                 FontMetrics lfm = g.getFontMetrics();
                 g.drawString(location, photoCx - lfm.stringWidth(location) / 2, 360);
             }
@@ -187,7 +183,7 @@ public class ShareController {
             if (bio.length() > 200) bio = bio.substring(0, 200) + "...";
             if (!bio.isEmpty()) {
                 g.setFont(new Font("SansSerif", Font.PLAIN, 16));
-                g.setColor(new Color(100, 100, 100));
+                g.setColor(new Color(255, 255, 255, 190));
                 FontMetrics bfm = g.getFontMetrics();
                 String[] words = bio.split(" ");
                 java.util.List<String> lines = new java.util.ArrayList<>();
@@ -229,17 +225,17 @@ public class ShareController {
                 int py = 500;
                 for (int i = 0; i < count; i++) {
                     String sName = services.get(i).getServiceName() != null ? services.get(i).getServiceName() : "";
-                    g.setColor(new Color(67, 98, 61, 20));
+                    g.setColor(new Color(200, 241, 105, 40));
                     g.fill(new RoundRectangle2D.Float(px, py, pillWidths[i], pillH, 15, 15));
-                    g.setColor(new Color(67, 98, 61));
+                    g.setColor(new Color(200, 241, 105));
                     g.drawString(sName, px + 12, py + 20);
                     px += pillWidths[i] + pillGap;
                 }
             }
 
-            // Bottom bar
+            // Bottom bar — lime on purple
             g.setFont(new Font("SansSerif", Font.PLAIN, 13));
-            g.setColor(new Color(180, 180, 180));
+            g.setColor(new Color(200, 241, 105, 150));
             String url = "tailsurf.com/" + username;
             FontMetrics ufm = g.getFontMetrics();
             g.drawString(url, photoCx - ufm.stringWidth(url) / 2, 580);
