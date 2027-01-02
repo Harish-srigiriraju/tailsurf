@@ -27,8 +27,11 @@ const proTier = {
   cta: "Start Pro — 30 day free trial",
   highlighted: true,
   features: [
-    { text: "Everything in Free", included: true },
+    { text: "Profile page", included: true },
+    { text: "Services & pricing list", included: true },
     { text: "Up to 20 photos", included: true },
+    { text: "Social media links", included: true },
+    { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: true },
     { text: "Client & pet profiles with vet info", included: true },
     { text: "Visit report cards for owners", included: true },
