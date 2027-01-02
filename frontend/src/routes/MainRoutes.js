@@ -14,6 +14,8 @@ const Analytics = lazy(() => import('../features/Admin/Analytics'));
 const ManagePlan = lazy(() => import('../features/Admin/ManagePlan'));
 const DashboardSettings = lazy(() => import('../features/Admin/Settings'));
 const Payouts = lazy(() => import('../features/Admin/Payouts'));
+const Clients = lazy(() => import('../features/Admin/Clients'));
+const Reports = lazy(() => import('../features/Admin/Reports'));
 const HomeLanding = lazy(() => import('../pages/HomeLanding'));
 const BookingDetails = lazy(() => import('../features/Bookings/AddBookingNew/BookingDetails'));
 const BookingInvoice = lazy(() => import('../features/Bookings/AddBookingNew/BookingInvoice'));
@@ -29,6 +31,7 @@ const PlatformAdmin = lazy(() => import('../pages/PlatformAdmin'));
 const ForgotPassword = lazy(() => import('../pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/ResetPassword'));
 const ContactSitter = lazy(() => import('../pages/ContactSitter'));
+const ReviewPage = lazy(() => import('../pages/ReviewPage'));
 const NotFound404 = lazy(() => import('../components/NotFound'));
 
 const Loader = () => (
@@ -63,6 +66,8 @@ export function MainRoutes() {
           <Route path='/dashboard/plan' element={<PrivateRoute><ManagePlan /></PrivateRoute>} />
           <Route path='/dashboard/settings' element={<PrivateRoute><DashboardSettings /></PrivateRoute>} />
           <Route path='/dashboard/payouts' element={<PrivateRoute><Payouts /></PrivateRoute>} />
+          <Route path='/dashboard/clients' element={<PrivateRoute><Clients /></PrivateRoute>} />
+          <Route path='/dashboard/reports' element={<PrivateRoute><Reports /></PrivateRoute>} />
           <Route path='/admin/analytics' element={<PrivateRoute><Analytics /></PrivateRoute>} />
           <Route path='/admin/bookings' element={<PrivateRoute><ManageBookings /></PrivateRoute>} />
           <Route path='/admin/availability' element={<PrivateRoute><Availability /></PrivateRoute>} />
@@ -79,6 +84,7 @@ export function MainRoutes() {
           <Route path='/privacy' element={<Privacy />} />
 
           <Route path='/contact/:username' element={<ContactSitter />} />
+          <Route path='/review/:username' element={<ReviewPage />} />
           <Route path='/:storeName' element={<UserProfile />} />
           <Route path="*" element={<NotFound404 />} />
         </Routes>

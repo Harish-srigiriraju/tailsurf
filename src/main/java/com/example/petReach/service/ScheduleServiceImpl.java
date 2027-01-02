@@ -5,7 +5,9 @@ import com.example.petReach.entity.Client;
 import com.example.petReach.entity.ScheduleSlot;
 import com.example.petReach.entity.SlotStatus;
 import com.example.petReach.entity.UserProfile;
+import com.example.petReach.entity.Pet;
 import com.example.petReach.repository.ClientRepository;
+import com.example.petReach.repository.PetRepository;
 import com.example.petReach.repository.ScheduleService;
 import com.example.petReach.repository.ScheduleSlotRepository;
 import com.example.petReach.repository.UserRepository;
@@ -32,12 +34,15 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final ScheduleSlotRepository slotRepo;
     private final UserRepository userRepo;
     private final ClientRepository clientRepo;
+    private final PetRepository petRepo;
     private final EmailService emailService;
 
-    public ScheduleServiceImpl(ScheduleSlotRepository slotRepo, UserRepository userRepo, ClientRepository clientRepo, EmailService emailService) {
+    public ScheduleServiceImpl(ScheduleSlotRepository slotRepo, UserRepository userRepo,
+                                ClientRepository clientRepo, PetRepository petRepo, EmailService emailService) {
         this.slotRepo = slotRepo;
         this.userRepo = userRepo;
         this.clientRepo = clientRepo;
+        this.petRepo = petRepo;
         this.emailService = emailService;
     }
 
@@ -64,10 +69,18 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         Client clientData = slotDto.getClient();
         if (clientData != null) {
-            Client existingClient = clientRepo.findByEmail(clientData.getEmail());
+            Client existingClient = clientRepo.findByEmailAndSitterUserId(clientData.getEmail(), user.getId());
+            if (existingClient == null) {
+                existingClient = clientRepo.findByEmail(clientData.getEmail());
+            }
             if (existingClient != null) {
+                if (existingClient.getSitterUserId() == null) {
+                    existingClient.setSitterUserId(user.getId());
+                    clientRepo.save(existingClient);
+                }
                 slot.setClientId(existingClient.getId());
             } else {
+                clientData.setSitterUserId(user.getId());
                 Client savedClient = clientRepo.save(clientData);
                 slot.setClientId(savedClient.getId());
             }
@@ -90,12 +103,36 @@ public class ScheduleServiceImpl implements ScheduleService {
             throw new IllegalStateException("Slot not available for booking.");
         }
 
-        Client existingClient = clientRepo.findByEmail(clientData.getEmail());
+        Long sitterId = slot.getUserProfileId();
+        Client existingClient = clientRepo.findByEmailAndSitterUserId(clientData.getEmail(), sitterId);
+        if (existingClient == null) {
+            existingClient = clientRepo.findByEmail(clientData.getEmail());
+        }
         if (existingClient != null) {
+            if (existingClient.getSitterUserId() == null) {
+                existingClient.setSitterUserId(sitterId);
+                clientRepo.save(existingClient);
+            }
             slot.setClientId(existingClient.getId());
         } else {
+            clientData.setSitterUserId(sitterId);
             Client savedClient = clientRepo.save(clientData);
             slot.setClientId(savedClient.getId());
+            existingClient = savedClient;
+        }
+
+        if (clientData.getPetName() != null && !clientData.getPetName().isBlank()) {
+            List<Pet> existingPets = petRepo.findByClientIdAndArchivedFalse(existingClient.getId());
+            boolean petExists = existingPets.stream()
+                    .anyMatch(p -> clientData.getPetName().equalsIgnoreCase(p.getName()));
+            if (!petExists) {
+                Pet pet = new Pet();
+                pet.setClientId(existingClient.getId());
+                pet.setSitterUserId(sitterId);
+                pet.setName(clientData.getPetName());
+                pet.setSpecies(clientData.getPetType());
+                petRepo.save(pet);
+            }
         }
 
         slot.setStatus(SlotStatus.APPOINTED);

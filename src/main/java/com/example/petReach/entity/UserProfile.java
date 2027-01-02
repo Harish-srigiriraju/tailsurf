@@ -82,6 +82,8 @@ public class UserProfile {
     private Boolean emailContactNotifications = true;
     private Boolean unclaimed = false;
     private String claimToken;
+    private String googleReviewUrl;
+    private String reviewPreference = "tailsurf";
 
     @JsonIgnore
     private List<String> roles;

@@ -22,5 +22,10 @@ public interface ScheduleSlotRepository extends JpaRepository<ScheduleSlot, Long
 
     ScheduleSlot findByCancelToken(String cancelToken);
 
+    List<ScheduleSlot> findByClientIdOrderByStartTimeDesc(Long clientId);
+
+    @Query("SELECT s FROM ScheduleSlot s WHERE s.status = 'APPOINTED' AND s.startTime BETWEEN :start AND :end")
+    List<ScheduleSlot> findAppointedBetween(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
+
     void deleteByUserProfileId(Long userProfileId);
 }

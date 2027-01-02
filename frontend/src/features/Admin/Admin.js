@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle, FiEye, FiHome, FiSettings, FiDollarSign } from "react-icons/fi";
+import { FiUser, FiCalendar, FiClock, FiLogOut, FiBarChart2, FiChevronRight, FiCreditCard, FiTrash2, FiAlertTriangle, FiEye, FiHome, FiSettings, FiDollarSign, FiUsers, FiFileText } from "react-icons/fi";
+import axios from "../../lib/axios";
 import { Logo } from "../../ui/ui/Logo";
 import { toastr } from "../../utils/toastr";
 import { useDispatch } from "react-redux";
 import { resetHomeState } from "../../store/slice/homeSliceNew";
-import axios from "../../lib/axios";
 
 const DeleteAccountButton = ({ userId }) => {
   const [step, setStep] = useState(0);
@@ -95,6 +95,8 @@ const navGroups = [
       { icon: <FiHome />, label: "Home", to: "/dashboard", color: "#43623D", bg: "#e8f0e6" },
       { icon: <FiUser />, label: "Edit Profile", to: "/profile/edit", color: "#E8945A", bg: "#fef3e8" },
       { icon: <FiCalendar />, label: "Calendar Requests", to: "/dashboard/bookings", color: "#655CBC", bg: "#f0edf8", proOnly: true },
+      { icon: <FiUsers />, label: "Clients & Pets", to: "/dashboard/clients", color: "#E8945A", bg: "#fef3e8", proOnly: true },
+      { icon: <FiFileText />, label: "Report Cards", to: "/dashboard/reports", color: "#43623D", bg: "#e8f0e6", proOnly: true },
       { icon: <FiClock />, label: "Availability", to: "/dashboard/availability", color: "#3B5AE6", bg: "#e8ecfd", proOnly: true },
     ]
   },
@@ -318,6 +320,101 @@ export const DashboardLayout = ({ children, title, subtitle }) => {
   );
 };
 
+const TodaysSchedule = ({ userId, isPro }) => {
+  const [slots, setSlots] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchToday = async () => {
+      if (!userId) return;
+      try {
+        const today = new Date().toISOString();
+        const res = await axios.get(`/api/schedule/user/${userId}/by-date?date=${today}`);
+        const appointed = (res.data || []).filter(s => s.status === "APPOINTED" || s.status === "AVAILABLE");
+        appointed.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+        setSlots(appointed);
+      } catch {}
+      setLoading(false);
+    };
+    fetchToday();
+  }, [userId]);
+
+  const appointedSlots = slots.filter(s => s.status === "APPOINTED");
+
+  if (!isPro) {
+    return (
+      <div className="rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+        <h3 className="text-[15px] font-semibold text-gray-900 mb-4">Today's Schedule</h3>
+        <div className="bg-gray-50 rounded-xl py-8 text-center">
+          <p className="text-[14px] text-gray-500">Upgrade to Pro to see your daily schedule</p>
+          <Link to="/register/billing" className="text-[13px] font-semibold text-[#655CBC] mt-2 inline-block">Upgrade →</Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-[15px] font-semibold text-gray-900">
+          Today's Schedule
+          {appointedSlots.length > 0 && (
+            <span className="ml-2 text-[12px] font-medium text-white bg-[#43623D] px-2 py-0.5 rounded-lg">{appointedSlots.length}</span>
+          )}
+        </h3>
+        <Link to="/dashboard/bookings" className="text-[13px] font-medium text-gray-400 hover:text-gray-900 transition">
+          View all →
+        </Link>
+      </div>
+
+      {loading ? (
+        <div className="flex justify-center py-6"><div className="w-6 h-6 border-2 border-[#43623D] border-t-transparent rounded-full animate-spin" /></div>
+      ) : appointedSlots.length === 0 ? (
+        <div className="bg-gray-50 rounded-xl py-8 flex flex-col items-center justify-center text-center">
+          <p className="text-[20px] mb-2">📅</p>
+          <p className="text-[14px] font-medium text-gray-500">No appointments today</p>
+          <p className="text-[12px] text-gray-400 mt-1">Enjoy your day off!</p>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {appointedSlots.map(slot => {
+            const time = slot.startTime ? new Date(slot.startTime).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
+            const endTime = slot.endTime ? new Date(slot.endTime).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
+            const clientName = slot.client?.name || "—";
+            const petName = slot.client?.petName;
+            const now = new Date();
+            const slotStart = new Date(slot.startTime);
+            const isNow = slotStart <= now && new Date(slot.endTime) >= now;
+            const isPast = new Date(slot.endTime) < now;
+
+            return (
+              <div key={slot.id} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition ${isNow ? 'bg-green-50 border border-green-200' : isPast ? 'bg-gray-50 opacity-60' : 'bg-gray-50 hover:bg-gray-100'}`}>
+                <div className="text-center min-w-[60px]">
+                  <p className={`text-[14px] font-semibold ${isNow ? 'text-green-700' : 'text-gray-900'}`}>{time}</p>
+                  {endTime && <p className="text-[11px] text-gray-400">{endTime}</p>}
+                </div>
+                <div className="w-px h-8 bg-gray-200" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-[14px] font-medium text-gray-900 truncate">{clientName}</p>
+                  <p className="text-[12px] text-gray-400 truncate">
+                    {[slot.serviceType, petName].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                {isNow && <span className="px-2 py-0.5 rounded text-[10px] font-bold text-green-700 bg-green-100">NOW</span>}
+                {isPast && slot.clientId && (
+                  <Link to="/dashboard/reports" className="px-2.5 py-1 rounded-lg text-[10px] font-semibold text-[#43623D] bg-[#43623D]/10 hover:bg-[#43623D]/20 transition opacity-100">
+                    Write report
+                  </Link>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const Admin = () => {
   const navigate = useNavigate();
   const userName = sessionStorage.getItem("userName") || "there";
@@ -449,31 +546,8 @@ const Admin = () => {
           </div>
         </div>
 
-        {/* Activity */}
-        <div className="rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[15px] font-semibold text-gray-900">Activity</h3>
-            <Link to="/dashboard/analytics" className="text-[13px] font-medium text-gray-400 hover:text-gray-900 transition">
-              View all →
-            </Link>
-          </div>
-          <div className="grid grid-cols-3 gap-3 mb-5">
-            {[
-              { label: "Views", value: "0" },
-              { label: "Requests", value: "0" },
-              { label: "Revenue", value: "$0" },
-            ].map((stat) => (
-              <div key={stat.label} className="bg-gray-50 rounded-xl p-4 text-center">
-                <p className="text-[22px] font-bold text-gray-900">{stat.value}</p>
-                <p className="text-[11px] text-gray-400 font-medium mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-          <div className="bg-gray-50 rounded-xl py-8 flex flex-col items-center justify-center text-center">
-            <p className="text-[14px] font-medium text-gray-500">No activity yet</p>
-            <p className="text-[12px] text-gray-400 mt-1">Share your link to start getting views and requests</p>
-          </div>
-        </div>
+        {/* Today's Schedule */}
+        <TodaysSchedule userId={userId} isPro={isPro} />
       </div>
 
     </DashboardLayout>

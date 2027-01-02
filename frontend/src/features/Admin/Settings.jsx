@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { DashboardLayout } from "./Admin";
 import axios from "../../lib/axios";
 import { toastr } from "../../utils/toastr";
-import { FiUser, FiSearch, FiMail, FiFileText, FiCreditCard } from "react-icons/fi";
+import { FiUser, FiSearch, FiMail, FiFileText, FiCreditCard, FiStar } from "react-icons/fi";
 import { ManagePlanContent } from "./ManagePlan";
 
 const sections = [
@@ -10,6 +10,7 @@ const sections = [
   { id: "plan", label: "Manage Plan", icon: <FiCreditCard /> },
   { id: "seo", label: "SEO", icon: <FiSearch /> },
   { id: "notifications", label: "Email Notifications", icon: <FiMail /> },
+  { id: "reviews", label: "Google Reviews", icon: <FiStar /> },
   { id: "terms", label: "Terms & Conditions", icon: <FiFileText /> },
 ];
 
@@ -38,6 +39,8 @@ const Settings = () => {
   const [emailContact, setEmailContact] = useState(true);
   const [sitterTerms, setSitterTerms] = useState("");
   const [showTerms, setShowTerms] = useState(false);
+  const [googleReviewUrl, setGoogleReviewUrl] = useState("");
+  const [reviewPreference, setReviewPreference] = useState("tailsurf");
 
   const userId = sessionStorage.getItem("userId");
 
@@ -54,6 +57,8 @@ const Settings = () => {
         setEmailContact(data.emailContactNotifications !== false);
         setSitterTerms(data.sitterTerms || "");
         setShowTerms(data.showSitterTerms || false);
+        setGoogleReviewUrl(data.googleReviewUrl || "");
+        setReviewPreference(data.reviewPreference || "tailsurf");
 
         if (data.profilePhoto) {
           const { fetchImgs } = await import("../../services/userProfileService");
@@ -340,6 +345,98 @@ const Settings = () => {
                 <p className="text-xs text-gray-400 mt-6 pt-4 border-t border-gray-100">
                   Critical emails, like password resets and account alerts, can't be turned off.
                 </p>
+              </div>
+            </div>
+          )}
+
+          {/* Reviews */}
+          {activeSection === "reviews" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">Review Requests</h2>
+              <p className="text-sm text-gray-500 mb-6">Automatically ask clients for reviews after each visit</p>
+
+              <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+                <div className="mb-6">
+                  <label className="block text-[14px] font-semibold text-gray-900 mb-3">Where should reviews go?</label>
+                  <div className="space-y-2">
+                    {[
+                      { value: "tailsurf", label: "Tailsurf", desc: "Reviews appear on your Tailsurf profile", icon: "🏄" },
+                      { value: "google", label: "Google", desc: "Clients are sent to your Google Business page", icon: "🔍" },
+                      { value: "both", label: "Both", desc: "Tailsurf review link + Google review link in the same email", icon: "✨" },
+                      { value: "none", label: "Off", desc: "Don't send review request emails", icon: "⏸️" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        onClick={() => {
+                          setReviewPreference(opt.value);
+                          saveField({ reviewPreference: opt.value });
+                        }}
+                        className={`w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border transition ${
+                          reviewPreference === opt.value
+                            ? 'border-[#43623D] bg-[#43623D]/5'
+                            : 'border-gray-200 hover:border-gray-300'
+                        }`}
+                      >
+                        <span className="text-lg">{opt.icon}</span>
+                        <div className="flex-1">
+                          <p className={`text-sm font-semibold ${reviewPreference === opt.value ? 'text-[#43623D]' : 'text-gray-900'}`}>{opt.label}</p>
+                          <p className="text-xs text-gray-500">{opt.desc}</p>
+                        </div>
+                        {reviewPreference === opt.value && (
+                          <div className="w-5 h-5 rounded-full bg-[#43623D] flex items-center justify-center">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                          </div>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Tailsurf review link preview */}
+                {(reviewPreference === "tailsurf" || reviewPreference === "both") && (
+                  <div className="bg-green-50 rounded-xl p-4 mb-5">
+                    <p className="text-xs font-semibold text-green-700 mb-1">Your Tailsurf review page</p>
+                    <p className="text-sm text-green-800 font-mono">tailsurf.com/review/{profile?.userName?.toLowerCase()}</p>
+                    <p className="text-xs text-green-600 mt-2">Clients can leave reviews here. They'll appear in your testimonials section automatically.</p>
+                  </div>
+                )}
+
+                {/* Google review link */}
+                {(reviewPreference === "google" || reviewPreference === "both") && (
+                  <div className="mb-5">
+                    <label className="block text-[14px] font-semibold text-gray-900 mb-1">Your Google review link</label>
+                    <input
+                      type="url"
+                      value={googleReviewUrl}
+                      onChange={(e) => setGoogleReviewUrl(e.target.value)}
+                      placeholder="https://g.page/r/your-business/review"
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#655CBC] transition"
+                    />
+
+                    <div className="bg-gray-50 rounded-xl p-4 mt-3">
+                      <p className="text-xs font-semibold text-gray-700 mb-2">How to get your Google review link:</p>
+                      <ol className="text-xs text-gray-500 space-y-1 list-decimal list-inside">
+                        <li>Go to <strong>business.google.com</strong> (create a free profile if you don't have one)</li>
+                        <li>Click "Ask for reviews" on your business profile</li>
+                        <li>Copy the link and paste it above</li>
+                      </ol>
+                    </div>
+
+                    <button
+                      onClick={() => saveField({ googleReviewUrl })}
+                      disabled={saving}
+                      className="mt-3 px-6 py-2.5 text-sm font-semibold rounded-full bg-[#655CBC] text-white hover:bg-[#574faa] transition disabled:opacity-50"
+                    >
+                      {saving ? "Saving..." : "Save Google link"}
+                    </button>
+                  </div>
+                )}
+
+                {reviewPreference !== "none" && (
+                  <p className="text-xs text-green-600 flex items-center gap-1">
+                    <FiStar className="text-[10px]" /> Review requests are active — clients will be emailed the day after each visit.
+                  </p>
+                )}
               </div>
             </div>
           )}
