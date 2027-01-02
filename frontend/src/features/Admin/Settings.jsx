@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { DashboardLayout } from "./Admin";
 import axios from "../../lib/axios";
 import { toastr } from "../../utils/toastr";
-import { FiUser, FiSearch, FiMail, FiFileText, FiCreditCard, FiStar } from "react-icons/fi";
+import { FiUser, FiSearch, FiMail, FiFileText, FiCreditCard, FiStar, FiCalendar } from "react-icons/fi";
 import { ManagePlanContent } from "./ManagePlan";
 
 const sections = [
@@ -10,7 +10,8 @@ const sections = [
   { id: "plan", label: "Manage Plan", icon: <FiCreditCard /> },
   { id: "seo", label: "SEO", icon: <FiSearch /> },
   { id: "notifications", label: "Email Notifications", icon: <FiMail /> },
-  { id: "reviews", label: "Google Reviews", icon: <FiStar /> },
+  { id: "reviews", label: "Reviews", icon: <FiStar /> },
+  { id: "calendar", label: "Calendar Sync", icon: <FiCalendar /> },
   { id: "terms", label: "Terms & Conditions", icon: <FiFileText /> },
 ];
 
@@ -437,6 +438,80 @@ const Settings = () => {
                     <FiStar className="text-[10px]" /> Review requests are active — clients will be emailed the day after each visit.
                   </p>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* Calendar Sync */}
+          {activeSection === "calendar" && (
+            <div>
+              <h2 className="text-lg font-bold text-gray-900 mb-1">Calendar Sync</h2>
+              <p className="text-sm text-gray-500 mb-6">See your Tailsurf bookings in Google Calendar, Apple Calendar, or Outlook</p>
+
+              <div className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
+                <div className="mb-5">
+                  <label className="block text-[14px] font-semibold text-gray-900 mb-2">Your calendar feed URL</label>
+                  <p className="text-xs text-gray-500 mb-3">Subscribe to this URL in any calendar app. Your bookings will appear automatically and stay up to date.</p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      readOnly
+                      value={`https://api.tailsurf.com/calendar/feed/${(profile?.userName || "").toLowerCase()}.ics`}
+                      className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg text-sm bg-gray-50 text-gray-700 font-mono outline-none"
+                    />
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(`https://api.tailsurf.com/calendar/feed/${(profile?.userName || "").toLowerCase()}.ics`);
+                        toastr.success("Feed URL copied!");
+                      }}
+                      className="px-4 py-2.5 text-sm font-semibold rounded-lg bg-[#43623D] text-white hover:bg-[#3a5535] transition flex-shrink-0"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="bg-white border-2 border-[#43623D] rounded-xl p-5">
+                    <div className="flex items-center gap-2 mb-3">
+                      <svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" fill="#4285F4"/><rect x="3" y="4" width="18" height="6" fill="#EA4335"/><text x="12" y="18" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">31</text></svg>
+                      <p className="text-[15px] font-bold text-gray-900">Add to Google Calendar</p>
+                      <span className="text-[10px] font-semibold text-[#43623D] bg-[#e8f0e6] px-2 py-0.5 rounded ml-1">Recommended</span>
+                    </div>
+                    <ol className="text-[13px] text-gray-600 space-y-2 list-decimal list-inside mb-4">
+                      <li>Open <strong>Google Calendar</strong> on your computer</li>
+                      <li>Click the <strong>+</strong> next to "Other calendars" on the left sidebar</li>
+                      <li>Select <strong>"From URL"</strong></li>
+                      <li>Paste the feed URL above and click <strong>"Add calendar"</strong></li>
+                    </ol>
+                    <p className="text-xs text-gray-400">Your bookings will appear in Google Calendar within a few hours and stay in sync automatically.</p>
+                  </div>
+
+                  <details className="group">
+                    <summary className="text-[13px] text-gray-400 cursor-pointer hover:text-gray-700 transition">Other calendar apps (Apple, Outlook)</summary>
+                    <div className="mt-3 space-y-3">
+                      <div className="bg-gray-50 rounded-xl p-4">
+                        <p className="text-sm font-semibold text-gray-700 mb-2">Apple Calendar (iPhone / Mac)</p>
+                        <ol className="text-xs text-gray-500 space-y-1 list-decimal list-inside">
+                          <li>Mac: Calendar app → File → New Calendar Subscription → paste URL</li>
+                          <li>iPhone: Settings → Calendar → Accounts → Add Account → Other → Add Subscribed Calendar</li>
+                        </ol>
+                      </div>
+                      <div className="bg-gray-50 rounded-xl p-4">
+                        <p className="text-sm font-semibold text-gray-700 mb-2">Outlook</p>
+                        <ol className="text-xs text-gray-500 space-y-1 list-decimal list-inside">
+                          <li>Outlook Calendar → Add calendar → Subscribe from web → paste URL</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <div className="mt-5 p-4 bg-blue-50 rounded-xl">
+                  <p className="text-xs text-blue-700">
+                    <strong>How it works:</strong> Your calendar app checks this feed periodically (usually every few hours) and adds any new or updated bookings. Cancelled bookings are automatically hidden.
+                  </p>
+                </div>
               </div>
             </div>
           )}
