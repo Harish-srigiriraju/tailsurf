@@ -89,6 +89,30 @@ public class ShareController {
         return ResponseEntity.ok(html);
     }
 
+    private BufferedImage fetchPhoto(String profilePhoto) {
+        if (profilePhoto == null || profilePhoto.isBlank()) return null;
+        try {
+            String photoUrl;
+            if (profilePhoto.startsWith("http")) {
+                photoUrl = profilePhoto;
+            } else {
+                photoUrl = s3Service.generatePresignedUrl(profilePhoto);
+            }
+            if (photoUrl == null) return null;
+            java.net.http.HttpClient hc = java.net.http.HttpClient.newBuilder()
+                    .connectTimeout(java.time.Duration.ofSeconds(10))
+                    .followRedirects(java.net.http.HttpClient.Redirect.NORMAL).build();
+            java.net.http.HttpRequest req = java.net.http.HttpRequest.newBuilder()
+                    .uri(java.net.URI.create(photoUrl))
+                    .timeout(java.time.Duration.ofSeconds(15)).GET().build();
+            java.net.http.HttpResponse<byte[]> resp = hc.send(req, java.net.http.HttpResponse.BodyHandlers.ofByteArray());
+            if (resp.statusCode() == 200 && resp.body().length > 0) {
+                return ImageIO.read(new java.io.ByteArrayInputStream(resp.body()));
+            }
+        } catch (Exception e) { /* fall through to null */ }
+        return null;
+    }
+
     @GetMapping(value = "/card/{username}", produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> generateCard(@PathVariable String username) {
         UserProfile u = userRepository.findByUserNameIgnoreCase(username);
@@ -106,129 +130,119 @@ public class ShareController {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
-            // Background - purple
-            g.setColor(new Color(101, 92, 188));
+            // White background
+            g.setColor(Color.WHITE);
             g.fillRect(0, 0, 1200, 630);
 
-            // RIGHT SIDE - services card
-            g.setColor(new Color(212, 245, 159));
-            g.fill(new RoundRectangle2D.Float(620, 30, 550, 570, 24, 24));
+            // Green accent bar at top
+            g.setColor(new Color(67, 98, 61));
+            g.fillRect(0, 0, 1200, 6);
 
-            g.setFont(new Font("SansSerif", Font.BOLD, 12));
-            g.setColor(new Color(60, 90, 50));
-            g.drawString("SERVICES", 655, 65);
+            // Profile photo — large, centered
+            int photoSize = 180;
+            int photoCx = 600;
+            int photoCy = 200;
+            BufferedImage photo = fetchPhoto(u.getProfilePhoto());
+            if (photo != null) {
+                BufferedImage circle = new BufferedImage(photoSize, photoSize, BufferedImage.TYPE_INT_ARGB);
+                Graphics2D cg = circle.createGraphics();
+                cg.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                cg.setClip(new Ellipse2D.Float(0, 0, photoSize, photoSize));
+                int pw = photo.getWidth(), ph = photo.getHeight();
+                int pmin = Math.min(pw, ph);
+                cg.drawImage(photo, 0, 0, photoSize, photoSize, (pw - pmin) / 2, (ph - pmin) / 2, (pw + pmin) / 2, (ph + pmin) / 2, null);
+                cg.dispose();
+                g.drawImage(circle, photoCx - photoSize / 2, photoCy - photoSize / 2, null);
+                // Border ring
+                g.setColor(new Color(67, 98, 61));
+                g.setStroke(new BasicStroke(4));
+                g.drawOval(photoCx - photoSize / 2 - 4, photoCy - photoSize / 2 - 4, photoSize + 8, photoSize + 8);
+            } else {
+                // Initials circle
+                g.setColor(new Color(67, 98, 61, 30));
+                g.fillOval(photoCx - photoSize / 2, photoCy - photoSize / 2, photoSize, photoSize);
+                g.setColor(new Color(67, 98, 61));
+                g.setFont(new Font("SansSerif", Font.BOLD, 60));
+                String initials = name.isEmpty() ? "?" : String.valueOf(name.charAt(0));
+                FontMetrics ifm = g.getFontMetrics();
+                g.drawString(initials, photoCx - ifm.stringWidth(initials) / 2, photoCy + ifm.getAscent() / 3);
+            }
 
+            // Name — centered below photo
+            g.setFont(new Font("SansSerif", Font.BOLD, 36));
+            g.setColor(new Color(30, 30, 30));
+            FontMetrics nfm = g.getFontMetrics();
+            g.drawString(name, photoCx - nfm.stringWidth(name) / 2, 328);
+
+            // Location — centered below name
+            if (!location.isEmpty()) {
+                g.setFont(new Font("SansSerif", Font.PLAIN, 18));
+                g.setColor(new Color(120, 120, 120));
+                FontMetrics lfm = g.getFontMetrics();
+                g.drawString(location, photoCx - lfm.stringWidth(location) / 2, 360);
+            }
+
+            // Bio — centered, wrapped
+            String bio = u.getBio() != null ? u.getBio() : "";
+            if (bio.length() > 200) bio = bio.substring(0, 200) + "...";
+            if (!bio.isEmpty()) {
+                g.setFont(new Font("SansSerif", Font.PLAIN, 16));
+                g.setColor(new Color(100, 100, 100));
+                FontMetrics bfm = g.getFontMetrics();
+                String[] words = bio.split(" ");
+                java.util.List<String> lines = new java.util.ArrayList<>();
+                StringBuilder line = new StringBuilder();
+                int maxW = 700;
+                for (String w : words) {
+                    if (bfm.stringWidth(line + w) > maxW && line.length() > 0) {
+                        lines.add(line.toString().trim());
+                        line = new StringBuilder();
+                    }
+                    line.append(w).append(" ");
+                }
+                if (line.length() > 0) lines.add(line.toString().trim());
+                int bioY = 400;
+                for (int i = 0; i < Math.min(lines.size(), 3); i++) {
+                    String l = lines.get(i);
+                    if (i == 2 && lines.size() > 3) l = l + "...";
+                    g.drawString(l, photoCx - bfm.stringWidth(l) / 2, bioY + i * 24);
+                }
+            }
+
+            // Services pills — centered row
             List<ServiceItem> services = u.getServiceCatalog();
             if (services != null && !services.isEmpty()) {
-                int count = Math.min(services.size(), 5);
-                int cardTop = 80;
-                int cardBottom = 555;
-                int totalSpace = cardBottom - cardTop;
-                int rowH = Math.min(70, (totalSpace - (count + 1) * 12) / count);
-                int totalRows = count * rowH;
-                int totalGaps = totalSpace - totalRows;
-                int gapSize = totalGaps / (count + 1);
-
+                g.setFont(new Font("SansSerif", Font.PLAIN, 14));
+                FontMetrics sfm = g.getFontMetrics();
+                int count = Math.min(services.size(), 4);
+                int pillH = 30;
+                int pillGap = 10;
+                int totalW = 0;
+                int[] pillWidths = new int[count];
                 for (int i = 0; i < count; i++) {
-                    ServiceItem svc = services.get(i);
-                    String sName = svc.getServiceName() != null ? svc.getServiceName() : "";
-                    String sPrice = svc.getPrice() != null ? "$" + svc.getPrice().intValue() : "";
-                    String rawType = svc.getPriceType() != null ? svc.getPriceType() : "";
-                    String sPriceType = rawType.equals("THIRTY_MIN") ? "30 min" : rawType.equals("Hourly") ? "hr" : rawType.toLowerCase();
-                    int sy = cardTop + gapSize + i * (rowH + gapSize);
-
-                    // Service row
-                    g.setColor(Color.WHITE);
-                    g.fill(new RoundRectangle2D.Float(645, sy, 500, rowH, 14, 14));
-
-                    // Service name - left
-                    g.setFont(new Font("SansSerif", Font.PLAIN, 18));
-                    g.setColor(new Color(30, 30, 30));
-                    g.drawString(sName, 670, sy + rowH / 2 + 6);
-
-                    // Price - right, purple
-                    String priceStr = sPrice + " / " + sPriceType;
-                    g.setFont(new Font("SansSerif", Font.PLAIN, 16));
-                    g.setColor(new Color(101, 92, 188));
-                    FontMetrics pfm = g.getFontMetrics();
-                    g.drawString(priceStr, 1125 - pfm.stringWidth(priceStr), sy + rowH / 2 + 6);
+                    String sName = services.get(i).getServiceName() != null ? services.get(i).getServiceName() : "";
+                    pillWidths[i] = sfm.stringWidth(sName) + 24;
+                    totalW += pillWidths[i];
+                }
+                totalW += (count - 1) * pillGap;
+                int px = photoCx - totalW / 2;
+                int py = 500;
+                for (int i = 0; i < count; i++) {
+                    String sName = services.get(i).getServiceName() != null ? services.get(i).getServiceName() : "";
+                    g.setColor(new Color(67, 98, 61, 20));
+                    g.fill(new RoundRectangle2D.Float(px, py, pillWidths[i], pillH, 15, 15));
+                    g.setColor(new Color(67, 98, 61));
+                    g.drawString(sName, px + 12, py + 20);
+                    px += pillWidths[i] + pillGap;
                 }
             }
 
+            // Bottom bar
             g.setFont(new Font("SansSerif", Font.PLAIN, 13));
-            g.setColor(new Color(80, 110, 70));
-            g.drawString("tailsurf.com/" + username, 655, 578);
-
-            // LEFT SIDE - profile photo
-            int photoSize = 140;
-            if (u.getProfilePhoto() != null && !u.getProfilePhoto().isBlank()) {
-                String photoUrl = s3Service.generatePresignedUrl(u.getProfilePhoto());
-                if (photoUrl != null) {
-                    // Use HttpClient with timeout for reliable fetch
-                    java.net.http.HttpClient hc = java.net.http.HttpClient.newBuilder()
-                            .connectTimeout(java.time.Duration.ofSeconds(10)).build();
-                    java.net.http.HttpRequest photoReq = java.net.http.HttpRequest.newBuilder()
-                            .uri(java.net.URI.create(photoUrl))
-                            .timeout(java.time.Duration.ofSeconds(15)).GET().build();
-                    java.net.http.HttpResponse<byte[]> photoResp = hc.send(photoReq, java.net.http.HttpResponse.BodyHandlers.ofByteArray());
-                    if (photoResp.statusCode() == 200 && photoResp.body().length > 0) {
-                        BufferedImage photo = ImageIO.read(new java.io.ByteArrayInputStream(photoResp.body()));
-                        if (photo != null) {
-                            BufferedImage circle = new BufferedImage(photoSize, photoSize, BufferedImage.TYPE_INT_ARGB);
-                            Graphics2D cg = circle.createGraphics();
-                            cg.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                            cg.setClip(new Ellipse2D.Float(0, 0, photoSize, photoSize));
-                            int pw = photo.getWidth(), ph = photo.getHeight();
-                            int pmin = Math.min(pw, ph);
-                            cg.drawImage(photo, 0, 0, photoSize, photoSize, (pw-pmin)/2, (ph-pmin)/2, (pw+pmin)/2, (ph+pmin)/2, null);
-                            cg.dispose();
-                            g.drawImage(circle, 63, 63, null);
-                        }
-                    }
-                }
-            }
-            // Lime ring around photo
-            g.setColor(new Color(200, 241, 105));
-            g.setStroke(new BasicStroke(5));
-            g.drawOval(58, 58, photoSize + 10, photoSize + 10);
-
-            // Name
-            g.setFont(new Font("SansSerif", Font.BOLD, 32));
-            g.setColor(Color.WHITE);
-            g.drawString(name, 60, 258);
-
-            // Location
-            if (!location.isEmpty()) {
-                g.setFont(new Font("SansSerif", Font.PLAIN, 16));
-                g.setColor(new Color(200, 241, 105));
-                g.drawString(location, 60, 285);
-            }
-
-            // Bio - word wrapped
-            String bio = u.getBio() != null ? u.getBio() : "";
-            if (bio.length() > 160) bio = bio.substring(0, 160) + "...";
-            g.setFont(new Font("SansSerif", Font.PLAIN, 15));
-            g.setColor(new Color(255, 255, 255, 190));
-            String[] words = bio.split(" ");
-            StringBuilder line = new StringBuilder();
-            int ly = 330;
-            for (String w : words) {
-                if (g.getFontMetrics().stringWidth(line + w) > 500) {
-                    g.drawString(line.toString().trim(), 60, ly);
-                    line = new StringBuilder();
-                    ly += 24;
-                    if (ly > 500) break;
-                }
-                line.append(w).append(" ");
-            }
-            if (ly <= 500) g.drawString(line.toString().trim(), 60, ly);
-
-            // CTA at bottom left
-            g.setColor(new Color(200, 241, 105));
-            g.fill(new RoundRectangle2D.Float(60, 540, 220, 44, 22, 22));
-            g.setFont(new Font("SansSerif", Font.BOLD, 16));
-            g.setColor(new Color(42, 62, 38));
-            g.drawString("View full profile", 100, 568);
+            g.setColor(new Color(180, 180, 180));
+            String url = "tailsurf.com/" + username;
+            FontMetrics ufm = g.getFontMetrics();
+            g.drawString(url, photoCx - ufm.stringWidth(url) / 2, 580);
 
             g.dispose();
 
