@@ -51,7 +51,12 @@ const ImageGrid = () => {
   }, [extImgs]);
 
   const scroll = (dir) => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: dir * 170, behavior: "smooth" });
+    const el = scrollRef.current;
+    if (!el) return;
+    const scrollAmount = dir * Math.min(170, el.clientWidth * 0.8);
+    const newPos = el.scrollLeft + scrollAmount;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    el.scrollTo({ left: Math.max(0, Math.min(newPos, maxScroll)), behavior: "smooth" });
   };
 
   if (extImgs.length === 0) return null;
@@ -85,12 +90,14 @@ const ImageGrid = () => {
       <div
         ref={scrollRef}
         className="flex gap-3 overflow-x-auto pb-3 scroll-smooth items-end gallery-scroll"
-        style={{ scrollbarWidth: "none" }}
+        style={{ scrollbarWidth: "none", scrollSnapType: "x mandatory" }}
         onScroll={checkScroll}
       >
         <style>{`.gallery-scroll::-webkit-scrollbar { display: none; }`}</style>
         {extImgs.map((img, idx) => (
-          <PolaroidCard key={idx} img={img} idx={idx} />
+          <div key={idx} style={{ scrollSnapAlign: "start" }}>
+            <PolaroidCard img={img} idx={idx} />
+          </div>
         ))}
       </div>
     </div>
