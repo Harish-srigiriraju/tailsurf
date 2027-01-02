@@ -15,9 +15,12 @@ const freeTier = {
     { text: "Social media links", included: true },
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: false },
+    { text: "Client & pet management", included: false },
+    { text: "Visit report cards", included: false },
+    { text: "Automated review requests", included: false },
+    { text: "Vaccination tracking", included: false },
     { text: "One-click invoicing", included: false },
     { text: "Analytics", included: false },
-    { text: "Priority support", included: false },
   ],
 };
 
@@ -34,9 +37,15 @@ const proTier = {
     { text: "Social media links", included: true },
     { text: "Contact form with email alerts", included: true },
     { text: "Online request calendar", included: true },
+    { text: "Client & pet management", included: true },
+    { text: "Visit report cards", included: true },
+    { text: "Automated review requests", included: true },
+    { text: "Vaccination tracking", included: true },
+    { text: "Booking reminder emails", included: true },
+    { text: "Emergency care cards", included: true },
+    { text: "Today's schedule dashboard", included: true },
     { text: "One-click invoicing", included: true },
     { text: "Analytics", included: true },
-    { text: "Priority support", included: true },
   ],
 };
 
