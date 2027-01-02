@@ -49,8 +49,24 @@ public class ShareController {
         }
 
         String zip = u.getZipCode() != null ? " " + u.getZipCode() : "";
-        String title = name + " — Pet Sitter on tailsurf";
-        String description = name + (!location.isEmpty() ? " · " + location + zip : "");
+
+        String title = name + (!location.isEmpty() ? " — " + location : "") + " | Pet Sitter";
+        StringBuilder desc = new StringBuilder();
+        if (bio.length() > 5) {
+            String shortBio = bio.length() > 120 ? bio.substring(0, 120) + "..." : bio;
+            desc.append(shortBio);
+        }
+        List<ServiceItem> svcs = u.getServiceCatalog();
+        if (svcs != null && !svcs.isEmpty()) {
+            if (desc.length() > 0) desc.append(" · ");
+            int count = Math.min(svcs.size(), 3);
+            for (int i = 0; i < count; i++) {
+                if (i > 0) desc.append(", ");
+                desc.append(svcs.get(i).getServiceName());
+            }
+            if (svcs.size() > 3) desc.append(" +").append(svcs.size() - 3).append(" more");
+        }
+        String description = desc.length() > 0 ? desc.toString() : name + (!location.isEmpty() ? " · " + location + zip : "");
         String profileUrl = "https://www.tailsurf.com/" + username;
 
         String html = "<!DOCTYPE html><html><head>"
