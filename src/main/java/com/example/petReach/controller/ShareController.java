@@ -249,7 +249,7 @@ public class ShareController {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             ImageIO.write(img, "jpg", out);
             return ResponseEntity.ok()
-                    .header("Cache-Control", "public, max-age=3600")
+                    .header("Cache-Control", "public, max-age=300")
                     .body(out.toByteArray());
         } catch (Exception e) {
             return ResponseEntity.internalServerError().build();
