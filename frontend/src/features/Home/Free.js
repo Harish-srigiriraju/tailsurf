@@ -36,6 +36,8 @@ const proTier = {
     { text: "Client & pet profiles with vet info", included: true },
     { text: "Visit report cards for owners", included: true },
     { text: "Automated review collection", included: true },
+    { text: "Custom terms & conditions", included: true },
+    { text: "SEO settings", included: true },
     { text: "One-click invoicing", included: true },
     { text: "Business dashboard & analytics", included: true },
   ],
