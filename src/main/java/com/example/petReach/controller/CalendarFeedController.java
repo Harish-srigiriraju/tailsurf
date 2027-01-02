@@ -7,14 +7,12 @@ import com.example.petReach.entity.UserProfile;
 import com.example.petReach.repository.ClientRepository;
 import com.example.petReach.repository.ScheduleSlotRepository;
 import com.example.petReach.repository.UserRepository;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/calendar")
@@ -33,7 +31,7 @@ public class CalendarFeedController {
 
     @GetMapping(value = "/feed/{username}.ics", produces = "text/calendar;charset=UTF-8")
     public ResponseEntity<String> getCalendarFeed(@PathVariable String username) {
-        UserProfile sitter = userRepo.findByUserName(username.toLowerCase());
+        UserProfile sitter = userRepo.findByUserNameIgnoreCase(username);
         if (sitter == null) return ResponseEntity.notFound().build();
 
         List<ScheduleSlot> slots = slotRepo.findByUserProfileId(sitter.getId());
@@ -95,6 +93,6 @@ public class CalendarFeedController {
 
     private String escapeIcal(String text) {
         if (text == null) return "";
-        return text.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;");
+        return text.replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "").replace(",", "\\,").replace(";", "\\;");
     }
 }

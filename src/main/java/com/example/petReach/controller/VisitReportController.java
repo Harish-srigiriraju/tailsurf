@@ -129,6 +129,9 @@ public class VisitReportController {
         if (client == null || client.getEmail() == null) {
             return ResponseEntity.status(400).body("Client email not available");
         }
+        if (sitter == null) {
+            return ResponseEntity.status(400).body("Sitter profile not found");
+        }
 
         ScheduleSlot slot = slotRepo.findById(report.getSlotId()).orElse(null);
         String sitterName = sitter.getFirstName() + (sitter.getLastName() != null ? " " + sitter.getLastName() : "");

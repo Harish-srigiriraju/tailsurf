@@ -53,6 +53,7 @@ export const Create = () => {
             <div className="hidden lg:flex items-center gap-7">
               <a href="#features" className="text-[15px] font-medium text-gray-900 hover:text-gray-500 transition">Features</a>
               <a href="#pricing" className="text-[15px] font-medium text-gray-900 hover:text-gray-500 transition">Pricing</a>
+              <a href="/blog" className="text-[15px] font-medium text-gray-900 hover:text-gray-500 transition">Blog</a>
             </div>
           </div>
 

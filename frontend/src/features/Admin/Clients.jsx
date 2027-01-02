@@ -247,14 +247,14 @@ const VaccinationSection = ({ clientId, petId }) => {
     try {
       await axios.delete(`/api/clients/${clientId}/pets/${petId}/vaccinations/${vaxId}`);
       fetchVax();
-    } catch {}
+    } catch { toastr.error("Couldn't delete vaccination"); }
   };
 
   const handleToggleVerified = async (vax) => {
     try {
       await axios.put(`/api/clients/${clientId}/pets/${petId}/vaccinations/${vax.id}`, { verified: !vax.verified });
       fetchVax();
-    } catch {}
+    } catch { toastr.error("Couldn't update vaccination"); }
   };
 
   const isOverdue = (dueDate) => dueDate && new Date(dueDate) < new Date();

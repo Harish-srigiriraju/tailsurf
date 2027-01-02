@@ -185,7 +185,7 @@ const BlogPost = () => {
       {/* Nav */}
       <nav className="border-b border-gray-100 px-6 py-4">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link to="/"><Logo /></Link>
+          <Logo />
           <div className="flex items-center gap-4">
             <Link to="/blog" className="text-[13px] text-gray-500 hover:text-gray-900 transition">All articles</Link>
             <Link to="/register" className="text-[13px] font-semibold text-white bg-[#43623D] px-4 py-2 rounded-xl hover:bg-[#3a5535] transition">Get your free page</Link>

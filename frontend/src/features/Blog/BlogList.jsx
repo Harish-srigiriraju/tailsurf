@@ -27,7 +27,7 @@ const BlogList = () => {
       {/* Nav */}
       <nav className="border-b border-gray-100 px-6 py-4">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link to="/"><Logo /></Link>
+          <Logo />
           <div className="flex items-center gap-4">
             <Link to="/" className="text-[13px] text-gray-500 hover:text-gray-900 transition">Home</Link>
             <Link to="/register" className="text-[13px] font-semibold text-white bg-[#43623D] px-4 py-2 rounded-xl hover:bg-[#3a5535] transition">Get your free page</Link>
@@ -38,7 +38,7 @@ const BlogList = () => {
       {/* Header */}
       <div className="max-w-4xl mx-auto px-6 pt-16 pb-10">
         <h1 className="text-[36px] font-bold text-gray-900 tracking-tight">The Tailsurf Blog</h1>
-        <p className="text-[17px] text-gray-500 mt-3 max-w-xl">Honest advice for pet sitters building a real business. No fluff, no filler — just what actually works.</p>
+        <p className="text-[17px] text-gray-500 mt-3 max-w-xl">Tips, strategies, and real talk for pet sitters who want to grow.</p>
       </div>
 
       {/* Posts */}

@@ -63,8 +63,7 @@ public class BookingReminderService {
                         + "Just a reminder that you have " + serviceType + " scheduled for tomorrow — "
                         + dateStr + " with " + sitterName + ".\n\n"
                         + (client.getAddress() != null ? "Location: " + client.getAddress() + "\n\n" : "")
-                        + "Need to cancel? Use this link:\n"
-                        + "https://www.tailsurf.com/booking/cancel/" + slot.getCancelToken() + "\n\n"
+                        + (slot.getCancelToken() != null ? "Need to cancel? Use this link:\nhttps://www.tailsurf.com/booking/cancel/" + slot.getCancelToken() + "\n\n" : "")
                         + "See you tomorrow!\n"
                         + "— " + sitterName;
 

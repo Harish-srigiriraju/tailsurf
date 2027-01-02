@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import axios from "../lib/axios";
 import { Logo } from "../ui/ui/Logo";
-
-const STARS = [1, 2, 3, 4, 5];
 
 const ReviewPage = () => {
   const { username } = useParams();
@@ -11,11 +10,11 @@ const ReviewPage = () => {
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
   const [review, setReview] = useState("");
-  const [rating, setRating] = useState(5);
-  const [hoverRating, setHoverRating] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const captchaRef = useRef(null);
 
   useEffect(() => {
     const fetchSitter = async () => {
@@ -33,15 +32,18 @@ const ReviewPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim() || !review.trim()) return;
+    if (!captchaToken) { setError("Please complete the captcha"); return; }
     setSubmitting(true);
     setError("");
     try {
       await axios.post(`/review/${username}`, { name: name.trim(), review: review.trim() }, {
-        headers: { "X-Captcha-Token": "test-token" }
+        headers: { "X-Captcha-Token": captchaToken }
       });
       setSubmitted(true);
     } catch (err) {
       setError(err.response?.data || "Something went wrong");
+      if (captchaRef.current) captchaRef.current.resetCaptcha();
+      setCaptchaToken("");
     }
     setSubmitting(false);
   };
@@ -92,7 +94,7 @@ const ReviewPage = () => {
     );
   }
 
-  const sitterName = sitter?.firstName + (sitter?.lastName ? " " + sitter.lastName : "");
+  const sitterName = (sitter?.firstName || "") + (sitter?.lastName ? " " + sitter.lastName : "");
 
   return (
     <div className="min-h-screen bg-white" style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif" }}>
@@ -114,25 +116,6 @@ const ReviewPage = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] p-6">
-          {/* Star rating */}
-          <div className="mb-5 text-center">
-            <p className="text-[12px] font-semibold text-gray-500 uppercase tracking-wider mb-2">Rating</p>
-            <div className="flex justify-center gap-1">
-              {STARS.map(star => (
-                <button key={star} type="button"
-                  onMouseEnter={() => setHoverRating(star)}
-                  onMouseLeave={() => setHoverRating(0)}
-                  onClick={() => setRating(star)}
-                  className="p-1 transition-transform hover:scale-110"
-                >
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill={(hoverRating || rating) >= star ? "#F59E0B" : "none"} stroke={(hoverRating || rating) >= star ? "#F59E0B" : "#D1D5DB"} strokeWidth="1.5">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Name */}
           <div className="mb-4">
             <label className="block text-[12px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Your name <span className="text-red-400">*</span></label>
@@ -150,9 +133,18 @@ const ReviewPage = () => {
             <p className="text-[11px] text-gray-400 mt-1 text-right">{review.length}/1000</p>
           </div>
 
+          <div className="mb-4">
+            <HCaptcha
+              ref={captchaRef}
+              sitekey={process.env.REACT_APP_HCAPTCHA_SITE_KEY || "10000000-ffff-ffff-ffff-000000000001"}
+              onVerify={(token) => setCaptchaToken(token)}
+              onExpire={() => setCaptchaToken("")}
+            />
+          </div>
+
           {error && <p className="text-[13px] text-red-500 mb-4">{error}</p>}
 
-          <button type="submit" disabled={submitting || !name.trim() || !review.trim()}
+          <button type="submit" disabled={submitting || !name.trim() || !review.trim() || !captchaToken}
             className="w-full py-3 rounded-xl text-[14px] font-semibold text-white bg-[#43623D] hover:bg-[#3a5535] disabled:bg-gray-300 transition">
             {submitting ? "Submitting..." : "Submit review"}
           </button>

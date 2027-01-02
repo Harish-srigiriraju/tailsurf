@@ -29,7 +29,7 @@ public class ReviewController {
 
     @GetMapping("/{username}")
     public ResponseEntity<?> getReviewPage(@PathVariable String username) {
-        UserProfile sitter = userRepo.findByUserName(username.toLowerCase());
+        UserProfile sitter = userRepo.findByUserNameIgnoreCase(username);
         if (sitter == null) return ResponseEntity.status(404).body("Sitter not found");
 
         Map<String, Object> result = new LinkedHashMap<>();
@@ -50,7 +50,7 @@ public class ReviewController {
             return ResponseEntity.badRequest().body("Please complete the captcha");
         }
 
-        UserProfile sitter = userRepo.findByUserName(username.toLowerCase());
+        UserProfile sitter = userRepo.findByUserNameIgnoreCase(username);
         if (sitter == null) return ResponseEntity.status(404).body("Sitter not found");
 
         String reviewerName = sanitize(body.get("name"));

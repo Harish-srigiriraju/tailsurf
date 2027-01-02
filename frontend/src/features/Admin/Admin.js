@@ -384,8 +384,9 @@ const TodaysSchedule = ({ userId, isPro }) => {
             const petName = slot.client?.petName;
             const now = new Date();
             const slotStart = new Date(slot.startTime);
-            const isNow = slotStart <= now && new Date(slot.endTime) >= now;
-            const isPast = new Date(slot.endTime) < now;
+            const slotEnd = slot.endTime ? new Date(slot.endTime) : new Date(slotStart.getTime() + 3600000);
+            const isNow = slotStart <= now && slotEnd >= now;
+            const isPast = slotEnd < now;
 
             return (
               <div key={slot.id} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition ${isNow ? 'bg-green-50 border border-green-200' : isPast ? 'bg-gray-50 opacity-60' : 'bg-gray-50 hover:bg-gray-100'}`}>
