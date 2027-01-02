@@ -117,7 +117,7 @@ const Contact = () => {
       <button
         onClick={() => {
           const username = profileData?.userName || window.location.pathname.split("/").pop();
-          const shareUrl = `https://api.tailsurf.com/share/${username}`;
+          const shareUrl = `https://www.tailsurf.com/${username}`;
           if (navigator.share) {
             navigator.share({ title: `${profileData?.firstName || username} on tailsurf`, url: shareUrl }).catch(() => {});
           } else {
